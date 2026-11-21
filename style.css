@@ -1,8 +1,18 @@
-/* ===== הבית של המנהיגות הפדגוגית היוצרת · מינהל הכשרה מקצועית — שפת העוגן v3 ===== */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600&display=swap');
+/* ===== הבית של המנהיגות הפדגוגית היוצרת · מינהל הכשרה מקצועית — שפת העוגן v4 (נייר) ===== */
+/* גל 1 (21.11.26): הטוקנים הישנים מצביעים על פלטת safa.css — נייר, כחול כהה, טורקיז וזהב.
+   השמות הישנים נשמרו, כי article.css, pagenav.css, toolbelt.css וסגנונות פנימיים בדפים משתמשים בהם. */
 :root{
-  --navy:#0D3B66; --navy-800:#124D7A;
-  /* צבע ההדגשה בפועל — היה מפוזר ב-207 מקומות כקבוע */
-  --accent:#0A7799;
+  /* טוקני safa.css */
+  --bg:#f6f2e9; --card:#fffdf8; --card-b:#e6dccb;
+  --ink:#1d2b3a; --ink-2:#5a6b7c; --ink-3:#7d8a97;
+  --navy2:#2b5a7a; --teal2:#5fb3a6; --gold:#c8955a; --gold2:#e2b886;
+  --gold-ink:#8a5a2b; /* זהב לטקסט קטן — עובר 4.5:1 על הנייר */
+  --line:rgba(15,47,82,.12);
+  --font:'IBM Plex Sans Hebrew','Assistant','Noto Sans Hebrew',system-ui,sans-serif;
+  --navy:#0f2f52; --navy-800:#2b5a7a;
+  /* צבע ההדגשה בפועל — טורקיז כהה לטקסט (5.3:1 על הנייר) */
+  --accent:#2a6f68;
   /* סולם טיפוגרפי — באתר היו 55 גדלי גופן שונים, ובהם שבעה
      כמעט זהים לאותו תפקיד (.82 / .84 / .85 / .86 / .87 / .88 / .9). */
   --fs-2xs:.74rem;
@@ -16,33 +26,40 @@
   --fs-3xl:1.55rem;
   --fs-4xl:1.9rem;
   --fs-5xl:2.4rem;
-  --blue:#1677FF; --blue-100:#E8F2FF;
-  --cyan:#27C6F3; --cyan-100:#E7F9FE;
-  --teal:#00CDBB; --teal-100:#E4FAF7;
-  --canvas:#F8FBFF; --surface:#FFFFFF; --soft-bg:#F2F7FC; --blue-bg:#EEF6FF;
-  --text:#102A43; --text2:#52687A; --muted:#5C7285;
-  --border:#D8E6F2; --border-strong:#BED4E7;
-  --grad:linear-gradient(135deg,#124D7A,#087B9C);
-  --sh-sm:0 4px 14px rgba(13,59,102,.06);
-  --sh-md:0 12px 34px rgba(13,59,102,.09);
-  --sh-float:0 20px 60px rgba(13,59,102,.14);
+  /* --cyan היה צבע הריחוף והמיקוד — עכשיו זהב, כמו בשפה החדשה */
+  --blue:#2b5a7a; --blue-100:#e9eef1;
+  --cyan:#c8955a; --cyan-100:#f4ead9;
+  --teal:#3a8f86; --teal-100:#e4f0ec;
+  --canvas:#f6f2e9; --surface:#fffdf8; --soft-bg:#f1ebdf; --blue-bg:#f1ebdf;
+  --text:#1d2b3a; --text2:#5a6b7c; --muted:#616e7b;
+  --border:#e6dccb; --border-strong:#d5c5a8;
+  /* בלי מעברי צבע: --grad נשאר linear-gradient כדי שכל background-image ימשיך לעבוד, אבל בצבע אחד */
+  --grad:linear-gradient(#0f2f52,#0f2f52);
+  /* צל רך רק על כרטיסים מרכזיים ובריחוף */
+  --sh-sm:none;
+  --sh-md:0 18px 40px -30px rgba(60,40,10,.35);
+  --sh-float:0 30px 60px -30px rgba(15,47,82,.45);
   --ease:cubic-bezier(.2,.8,.2,1);
   --px:48px;
   /* פלטת המפגש (מצגת מנהלים) — צבעי הדגשה לקידוד מוקדי אחריות ורכיבי תוכן */
   --m-blue:#2F74C0; --m-green:#2F9F55; --m-yellow:#F2B233;
   --m-red:#EF5656; --m-purple:#8F7AC3; --m-turq:#1FA6A0; --m-navy:#0B2B4C;
-  --m-grad:linear-gradient(to left,var(--m-blue),var(--m-green),var(--m-yellow),var(--m-red),var(--m-purple));
-  --m-grad-v:linear-gradient(180deg,var(--m-blue),var(--m-green),var(--m-yellow),var(--m-red),var(--m-purple));
+  /* פס הקשת הוחלף בקו זהב אחיד (פס הגלילה, קו הריחוף בתפריט, פס הכרטיס) */
+  --m-grad:linear-gradient(#c8955a,#c8955a);
+  --m-grad-v:linear-gradient(#c8955a,#c8955a);
   /* גווני הדיו — לטקסט בלבד. צבעי ההדגשה עצמם נועדו למילוי, מסגרת ונקודה;
      הצהוב על לבן עומד על 1.88:1 והטורקיז על 2.99:1. כל גוון דיו עובר 4.5:1
      על לבן, על רקע הגוף ועל הרקע הרך — ושומר על גון הצבע. */
   --m-blue-ink:#2A66AA; --m-green-ink:#1F7A42; --m-yellow-ink:#8A6209;
   --m-red-ink:#C42B2B; --m-purple-ink:#6E58A8; --m-turq-ink:#15736F;
-  --m-navy-ink:var(--m-navy); --cyan-ink:#0C7095; --teal-ink:#0A6E66; --blue-ink:#0B62DA;
+  --m-navy-ink:var(--m-navy); --cyan-ink:#2a6f68; --teal-ink:#0A6E66; --blue-ink:#2b5a7a;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Assistant','Noto Sans Hebrew',sans-serif;background:var(--canvas);color:var(--text);line-height:1.6}
-h1,h2,h3,h4{color:var(--navy);line-height:1.25;font-weight:800}
+html{background:var(--bg)}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+/* כותרות דקות: הגופן נטען במשקלים 200–600, וכל 700/800 באתר נופל ל-600 */
+h1,h2,h3,h4{color:var(--navy);line-height:1.25;font-weight:500;letter-spacing:-.01em}
+h1{font-weight:300;letter-spacing:-.02em}
 /* מידות width/height על התג נותנות לדפדפן לשריין מקום לפני הטעינה;
    height:auto מוודא שהמידות הללו לא נועלות את הפרופורציה כשהרוחב מוגבל. */
 img{max-width:100%;height:auto}
@@ -244,7 +261,7 @@ a.sys-btn:hover{box-shadow:var(--sh-sm);transform:translateY(-1px)}
 .burger i{width:18px;height:2px;background:var(--navy);border-radius:2px;display:block}
 
 /* ===== buttons / tags / cards ===== */
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 30px;font-weight:700;font-size:var(--fs-base);text-decoration:none;cursor:pointer;transition:all .2s;font-family:'Assistant',sans-serif;border:none}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 30px;font-weight:700;font-size:var(--fs-base);text-decoration:none;cursor:pointer;transition:all .2s;font-family:var(--font);border:none}
 .btn.primary{background:var(--grad);color:#fff;box-shadow:var(--sh-sm)}
 .btn.primary:hover{box-shadow:var(--sh-md);transform:translateY(-2px)}
 /* הכפתור המשני — שני שמות לאותו רכיב בדיוק (24 מופעי line, 57 של ghost).
@@ -676,7 +693,7 @@ kbd.kb{font:inherit;font-size:.78rem;font-weight:700;background:#fff;border:1px 
 /* שורת שיתוף בהגדרת התפקיד */
 .rmodal .rshare{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .rmodal .rshare .lbl{font-size:var(--fs-xs);color:var(--muted);font-weight:700;margin-inline-end:2px}
-.rmodal .sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-strong);background:#fff;color:var(--navy);border-radius:999px;padding:6px 13px;font:700 var(--fs-xs)/1 "Assistant",sans-serif;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.rmodal .sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-strong);background:#fff;color:var(--navy);border-radius:999px;padding:6px 13px;font:700 var(--fs-xs)/1 var(--font);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
 .rmodal .sbtn:hover{border-color:var(--cyan);background:var(--cyan-100)}
 .rmodal .sbtn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .rmodal .sbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -925,7 +942,7 @@ h2 .hic,h3 .hic{width:21px;height:21px;vertical-align:-4px;color:var(--navy)}
 .sbjtabs{display:flex;flex-wrap:wrap;gap:8px}
 .sbjtab{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;
   border:1.5px solid var(--border);background:var(--surface);border-radius:999px;
-  padding:8px 16px;font-family:'Assistant',sans-serif;font-weight:700;font-size:.88rem;
+  padding:8px 16px;font-family:var(--font);font-weight:700;font-size:.88rem;
   color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .2s var(--ease)}
 .sbjtab .hic{width:17px;height:17px;margin-inline-end:6px;color:var(--cyan);transition:color .2s}
 .sbjtab .sbjn{margin-inline-start:8px;min-width:20px;padding:1px 6px;border-radius:999px;
@@ -1156,3 +1173,220 @@ body.pm-open{overflow:hidden}
 /* תת־כותרת בתוך נושא — תיקיית המדריכ/ה (22.10.26) */
 .mdr-sub{font-size:.78rem;font-weight:800;color:var(--text2);margin:8px 2px 0}
 .mdr-sub:first-child{margin-top:0}
+
+/* =====================================================================
+   שפה v4 — נייר, כחול כהה וזהב (גל 1, 21.11.26)
+   המקור: Downloads\pedagogia-redesign\safa.css. רק צבע, גופן, צורה וצל;
+   בלי שינוי מבנה, בלי overflow/transform על .nav (התפריטים הנפתחים בתוכו).
+   ===================================================================== */
+
+/* --- פס עליון: לוגו המשרד בגלולה לבנה, המערכות כקישורי טקסט קטנים --- */
+.govbar{background:transparent;border-bottom:0;padding:10px var(--px) 4px;color:var(--ink-2);font-size:.8rem}
+.govbar>img{height:44px;width:auto;background:#fff;border:1px solid var(--card-b);border-radius:999px;padding:0 6px}
+@media(max-width:1200px){.govbar>img{height:38px}}
+/* בטאבלט עמוד הפתיחה מכניס לפס גם את עוגן, המשוב ומרחב מנהלים — הפס גלש לרוחב עוד לפני השפה החדשה (228px ב-800).
+   עוטפים לשתי שורות במקום לגלוש */
+@media(min-width:641px) and (max-width:1000px){.govbar{flex-wrap:wrap;row-gap:6px}}
+@media(max-width:640px){
+  /* בטלפון: הלוגו אומר "משרד העבודה" — שורת הטקסט שלידו נשברה לארבע שורות ודחפה את הפס לרוחב */
+  .govbar{padding:8px 12px 2px;gap:8px}
+  .govbar>img{height:40px;padding:0 4px}
+  .govbar>span:not(.langsw){display:none}
+  .govbar .left{gap:10px}
+}
+.govbar .sep{color:var(--card-b)}
+.govbar a{color:var(--ink-2)}
+.govbar a:hover{color:var(--navy)}
+.govbar .gov-mid .lnk{font-weight:500;color:var(--navy)}
+.govbar .gov-mid .lnk:hover{border-bottom-color:var(--gold)}
+.langsw .lsep{color:var(--card-b)}
+.langsw button{color:var(--ink-2)}
+.langsw button.on{font-weight:600;color:var(--navy)}
+a.sys-btn,a.sys-btn.menor,a.sys-btn.maagal,a.sys-btn.chanichut,a.sys-btn.tuva,a.sys-btn.tzohar,a.sys-btn.neta{
+  background:transparent;border:1px solid transparent;color:var(--ink-2)}
+a.sys-btn:hover{background:var(--card);border-color:var(--card-b);color:var(--navy);box-shadow:none;transform:none}
+.sys-btn b{font-weight:500;color:var(--navy)}
+.sys-btn small{font-weight:400;color:var(--muted)}
+.sys-d .sys-btn{padding:5px 10px 5px 6px}
+.sys-d .sys-btn img{width:22px;height:22px}
+.sys-d .sys-btn small{display:none}
+@media(max-width:720px){
+  /* בטלפון שלוש המערכות הן כרטיסים קטנים בצבע הנייר */
+  .sys-m .sys-btn,.sys-m a.sys-btn.menor,.sys-m a.sys-btn.maagal,.sys-m a.sys-btn.chanichut{
+    background:var(--card);border-color:var(--card-b);border-radius:16px}
+}
+
+/* --- ניווט: גלולה דביקה בצבע נייר שקוף --- */
+/* הגלולה בולטת 20px מעבר לשולי התוכן — כדי שתפריט עמוד הפתיחה (9 פריטים) יישאר בשורה אחת כמו קודם */
+.nav{top:8px;margin:4px max(10px,calc(var(--px) - 20px)) 0;padding:8px 12px;
+  background:rgba(255,253,248,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid var(--card-b);border-radius:30px;box-shadow:0 10px 26px -20px rgba(60,40,10,.35)}
+.nav .brand .mark{background:var(--navy);border-radius:50%;font-weight:500}
+.nav .brand b{font-weight:500;color:var(--navy)}
+.nav .brand span{color:var(--muted)}
+.nav a.lnk{color:var(--ink-2);font-weight:500}
+.nav a.lnk:hover,.nav a.lnk.active{color:var(--navy)}
+.navitem .sub{background:var(--card);border-color:var(--card-b);border-radius:18px}
+.navitem .sub a,.navitem .sub .dis{font-weight:500}
+.navitem .sub a:hover{background:var(--soft-bg)}
+.burger{background:transparent;border-color:var(--card-b);border-radius:50%}
+.burger:hover{background:var(--card);border-color:var(--gold)}
+.nav .ogen-btn{background:var(--navy);font-weight:500;box-shadow:none}
+.nav .ogen-btn::after{display:none}
+@media(max-width:720px){
+  /* בטלפון הניווט עוטף לשתי שורות — מלבן מעוגל, לא גלולה */
+  .nav{margin:4px 10px 0;padding:8px 10px;border-radius:22px;top:6px}
+  /* גיליון הקטגוריות (עמוד הפתיחה) נפתח בתוך הגלולה — עד שוליה, לא עד שולי המסך */
+  .mcats-sheet{flex-basis:calc(100% + 20px);margin:0 -10px -8px;padding:8px 14px 14px;background:var(--card);border-top-color:var(--card-b);
+    border-radius:0 0 22px 22px;box-shadow:none}
+  .mcat{background:transparent;border-color:var(--card-b);font-weight:500}
+  .mcat.active{border-color:var(--navy)}
+  .mcat.mcat-all{background:var(--soft-bg)}
+}
+
+/* כפתורי הכותרת: חיפוש, עוגן ומשוב כמסגרת בז'; "תפריט" — גלולה כחולה כהה */
+.searchbtn{background:transparent;border-color:var(--card-b);color:var(--ink-2);font-weight:500}
+.searchbtn:hover{background:var(--card);border-color:var(--gold);color:var(--navy);box-shadow:none}
+.pm-hb{background:transparent;border:1px solid var(--card-b);color:var(--navy);font-weight:500}
+.pm-hb:hover{background:var(--card);border-color:var(--gold)}
+.pm-ogen img{background:var(--gold2)}
+.pm-btn{background:var(--navy);font-weight:500;box-shadow:none}
+.pm-btn:hover{background:var(--navy2);box-shadow:none}
+.pm-hb:focus-visible,.pm-btn:focus-visible{outline:2px solid var(--teal)}
+
+/* --- פירורי לחם: קטנים ואפורים --- */
+.crumb,.pagehead .crumb{font-size:.82rem;color:var(--muted)}
+.crumb a,.pagehead .crumb a{color:var(--ink-2);font-weight:400}
+.crumb a:hover,.pagehead .crumb a:hover{color:var(--navy)}
+
+/* --- ראש עמוד וכותרות --- */
+.pagehead h1{font-weight:300;letter-spacing:-.025em}
+.pagehead .lead{color:var(--ink-2)}
+.kicker{font-weight:500;letter-spacing:.02em;color:var(--gold-ink)}
+h2.sub-sec,h3.sub-sec{font-weight:300;letter-spacing:-.015em;border-top-color:var(--line)}
+h2.sub-sec::before,h3.sub-sec::before{width:18px;height:2px;border-radius:2px;background:var(--gold);transform:translateY(-.35em)}
+h2.mini,h3.mini,h4.mini{font-weight:500;color:var(--navy)}
+h2.mini::after,h3.mini::after,h4.mini::after{background:var(--line)}
+
+/* --- כפתורים: גלולות --- */
+.btn{font-weight:500}
+.btn.primary{background:var(--navy);color:#fff;box-shadow:none}
+.btn.primary:hover{background:var(--navy2);box-shadow:none;transform:none}
+.btn.line,.btn.ghost{border:1px solid var(--card-b);background:transparent;color:var(--navy)}
+.btn.line:hover,.btn.ghost:hover{border-color:var(--gold);background:var(--card)}
+.pill{background:transparent;border-color:var(--card-b);font-weight:500}
+.pill:hover:not(.on){border-color:var(--gold);background:var(--card)}
+.pill.on{background:var(--navy);border-color:var(--navy)}
+
+/* --- כרטיסים: #fffdf8 עם מסגרת #e6dccb, בלי צל ובלי פס צבעוני --- */
+.card{background:var(--card);border-color:var(--card-b);border-radius:20px;box-shadow:none}
+a.card:hover,.card.link:hover{border-color:var(--gold);box-shadow:var(--sh-md);transform:translateY(-2px)}
+.card::before{display:none}
+a.card::after,.card.link::after{color:var(--gold-ink)}
+.notice,.callout{background:var(--card);border-color:var(--card-b);box-shadow:none}
+.callout{border-radius:18px;border-inline-start:3px solid var(--teal)}
+.callout.amber{border-inline-start-color:var(--gold);background:#fbf3e4}
+.callout.red{border-inline-start-color:#b34a3c}
+.callout.petrol{border-inline-start-color:var(--teal)}
+.callout .ttl{font-weight:500}
+.mokad,.tipcard,.linkcard{background:var(--card);border-color:var(--card-b);box-shadow:none}
+.linkcard:hover{border-color:var(--gold)}
+.pcard{background:var(--card);border-color:var(--card-b);border-radius:18px;box-shadow:none}
+.pcard:hover{border-color:var(--gold);box-shadow:var(--sh-md)}
+.pcard h3{font-weight:500}
+.pcard-n,.pcards-lbl,.pm-lbl,.pm-sect{color:var(--gold-ink)}
+.pcards-lbl,.pm-lbl{font-weight:500;letter-spacing:.04em}
+.pc-ic{background:var(--card);border-color:var(--card-b)}
+.pc-ic:hover{border-color:var(--gold);background:var(--card)}
+.headshot{border-color:var(--card-b);box-shadow:none}
+a.lk{color:var(--navy2);font-weight:500;border-bottom-color:var(--card-b)}
+a.lk:hover{background:var(--cyan-100);border-bottom-color:var(--gold)}
+a.lk::after{color:var(--gold-ink)}
+
+/* --- כרטיסיות תחום (sbjtabs) — גלולות --- */
+.sbjtab{background:transparent;border:1px solid var(--card-b);font-weight:500}
+.sbjtab .hic{color:var(--teal)}
+.sbjtab:hover{border-color:var(--gold)}
+.sbjtab[aria-selected="true"]{background:var(--navy);box-shadow:none}
+
+/* --- מגירה ותפריט "תפריט" --- */
+.drawer,.pm,.sbox-panel{background:var(--card)}
+.pm-head{background:var(--card);border-bottom-color:var(--card-b)}
+.pm-title{font-weight:500}
+.pm-back,.pm-x,.drawer .close{background:transparent;border:1px solid var(--card-b)}
+.pm-back:hover,.pm-x:hover,.drawer .close:hover{border-color:var(--gold);background:var(--soft-bg)}
+.pm-here{background:var(--soft-bg);border-color:var(--card-b)}
+.pm-here .pm-row{background:var(--card);border-color:var(--card-b)}
+.pm-row{border-bottom-color:var(--line)}
+.pm-row>svg{stroke:var(--teal)}
+.pm-row.pm-cur::after,.pm-badge{background:var(--cyan-100);font-weight:500}
+.pm-row.on{background:var(--navy)}
+.drawer .dsect,.drawer .head b{font-weight:500}
+.scrim,.pm-scrim{background:rgba(15,47,82,.28)}
+
+/* --- חיפוש (Ctrl+K) --- */
+.sbox-scrim{background:rgba(15,47,82,.32)}
+.sbox-foot,.sbox-x{background:var(--soft-bg)}
+.sres.on,.sres:hover{background:var(--soft-bg)}
+.sres-t,.sp-t{font-weight:500}
+.spill.on{background:var(--navy);border-color:var(--navy)}
+.sask{background:var(--navy);box-shadow:none;font-weight:500}
+.sp-go{background:var(--navy);box-shadow:none;font-weight:500}
+.sp-form,.sp-card{box-shadow:none}
+
+/* --- תחתית: נייר, לוגו בגלולה לבנה --- */
+.foot{background:transparent;color:var(--ink-2);border-top:1px solid var(--card-b);padding:22px var(--px) 26px;font-size:.84rem}
+.foot .row{border-bottom:0}
+.foot img{filter:none;opacity:1;height:38px;background:#fff;border:1px solid var(--card-b);border-radius:999px;padding:3px 12px}
+.foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.foot a:hover{color:var(--navy)}
+.foot .partners{color:var(--muted);font-weight:500}
+.foot-links{border-top-color:var(--card-b)}
+.foot-links a{color:var(--ink-2);text-decoration:none}
+.foot-links a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+.foot-links a:focus-visible{outline-color:var(--teal)}
+
+/* --- מיקוד --- */
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* --- ווידג'ט עוגן (ogen-widget.js חיצוני — הסגנון שלו מוזרק אחרי הגיליון,
+       ולכן כל כלל כאן מתחיל ב-body כדי לגבור בלי !important) --- */
+body .ogenw-launcher{background:var(--navy);box-shadow:0 16px 34px -14px rgba(15,47,82,.6)}
+body .ogenw-launcher img{background:var(--gold2)}
+body .ogenw-launcher-label{background:var(--navy);font-family:var(--font);font-weight:500;box-shadow:none}
+body .ogenw-panel{border:1px solid var(--card-b);box-shadow:0 30px 60px -30px rgba(15,47,82,.45);font-family:var(--font);background:var(--card)}
+@media(min-width:961px){body .ogenw-panel{border-radius:24px}}
+body .ogenw-header{background:var(--navy);padding:12px 16px}
+body .ogenw-header img{background:var(--gold2);box-shadow:0 0 0 2px var(--gold2)}
+body .ogenw-header-name{font-weight:500}
+body .ogenw-header-dot{background:#7fd1a0}
+body .ogenw-body{background:var(--bg)}
+body .ogenw-msg{border-radius:16px;box-shadow:none;color:var(--ink);font-family:var(--font)}
+body .ogenw-msg-bot{background:var(--card);border:1px solid var(--card-b);border-top-right-radius:4px}
+body .ogenw-msg a,body .ogenw-src b,body .ogenw-src a{color:var(--navy2)}
+body .ogenw-src{border-top-color:var(--card-b);color:var(--ink-2)}
+body .ogenw-src-btn{border-color:var(--card-b);background:var(--card);color:var(--navy);font-weight:500}
+body .ogenw-src-btn:hover{border-color:var(--gold)}
+body .ogenw-msg-user{background:var(--navy);color:#fff;border-top-left-radius:4px}
+body .ogenw-msg-user a{color:var(--gold2)}
+body .ogenw-msg-user .ogenw-time,body .ogenw-msg-user .ogenw-quip{color:rgba(255,255,255,.72)}
+body .ogenw-time,body .ogenw-quip{color:var(--muted)}
+body .ogenw-typing span{background:var(--gold)}
+body .ogenw-composer{background:var(--card);border-top:1px solid var(--card-b)}
+body .ogenw-input{border:1px solid var(--card-b);background:#fff;font-family:var(--font);color:var(--ink)}
+body .ogenw-input:focus{border-color:var(--gold)}
+body .ogenw-send{background:var(--navy)}
+body .ogenw-footer{background:var(--card);color:var(--muted)}
+body .ogenw-footer a{color:var(--navy2)}
+
+/* --- באנר העוגיות (analytics.js מזריק סגנון עם #pmh-cookies — לכן html body לפני) --- */
+html body #pmh-cookies .pmh-c-box{background:var(--card);color:var(--ink);border-color:var(--card-b);border-radius:22px;box-shadow:0 30px 60px -30px rgba(15,47,82,.45);font-family:var(--font)}
+html body #pmh-cookies .pmh-c-ico{color:var(--gold-ink)}
+html body #pmh-cookies .pmh-c-txt{color:var(--ink-2)}
+html body #pmh-cookies .pmh-c-txt b{color:var(--navy);font-weight:600}
+html body #pmh-cookies .pmh-c-btn{font-weight:500}
+html body #pmh-cookies .pmh-c-ok{background:var(--navy)}
+html body #pmh-cookies .pmh-c-ok:hover{box-shadow:none}
+html body #pmh-cookies .pmh-c-no{border:1px solid var(--card-b);background:transparent;color:var(--navy)}
+html body #pmh-cookies .pmh-c-no:hover{background:var(--soft-bg);border-color:var(--gold)}
+html body #pmh-cookies .pmh-c-link{color:var(--navy2)}

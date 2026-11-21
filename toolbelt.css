@@ -39,8 +39,8 @@
 .tb-btn{
   display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
   height:30px;padding:0 12px;border-radius:999px;cursor:pointer;
-  border:1.5px solid var(--border,#D8E6F2);
-  background:#fff;color:var(--navy,#0D3B66);
+  border:1px solid var(--border,#D8E6F2);
+  background:var(--surface,#fff);color:var(--navy,#0D3B66);
   font:inherit;font-size:.78rem;font-weight:700;line-height:1;
   transition:border-color .2s,background .2s,color .2s,box-shadow .2s,transform .12s;
 }

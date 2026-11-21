@@ -5,7 +5,7 @@
    ========================================================= */
 
 /* ----- שער הקטגוריות ----- */
-.cat-hub{background:#fff;border-bottom:1px solid var(--border);padding:26px var(--px) 30px}
+.cat-hub{background:transparent;border-bottom:1px solid var(--border);padding:26px var(--px) 30px}
 .cat-hub h2{font-size:var(--fs-sm);font-weight:800;letter-spacing:.22em;color:var(--accent);margin-bottom:8px}
 .cat-hub-lead{font-size:var(--fs-md);color:var(--text2);margin-bottom:16px;max-width:62ch}
 .cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
@@ -32,14 +32,14 @@
 .catcard .csub{font-size:var(--fs-xs);color:var(--text2);line-height:1.45}
 
 /* ----- פס הסינון הדביק ----- */
-.cat-bar{position:sticky;top:var(--navh,66px);z-index:80;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.cat-bar{position:sticky;top:var(--navh,66px);z-index:80;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .cat-bar-in{display:flex;align-items:center;gap:12px;padding:10px 0}
 .cb-label{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--muted);flex:0 0 auto}
 /* 11.10.26: הכפתורים עוטפים לכמה שורות במקום גלילה הצידה (כמו שאר פסי הניווט) */
 .cb-pills{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0}
 .cb-pills::-webkit-scrollbar{display:none}
 .cpill{font:inherit;font-size:var(--fs-sm);font-weight:700;white-space:nowrap;cursor:pointer;
-  border:1px solid var(--border);background:#fff;color:var(--text2);border-radius:999px;padding:6px 16px;
+  border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:999px;padding:6px 16px;
   transition:all .2s var(--ease)}
 .cpill:hover{border-color:var(--cyan);background:var(--cyan-100);color:var(--navy)}
 .cpill.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--sh-sm)}
@@ -52,7 +52,7 @@
 .cat-next{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--border)}
 .cat-next>span{font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--muted)}
 .cgo{font:inherit;font-size:var(--fs-md);font-weight:700;cursor:pointer;color:var(--navy);
-  background:#fff;border:1.5px solid var(--border-strong);border-radius:999px;padding:8px 20px;transition:all .2s var(--ease)}
+  background:transparent;border:1px solid var(--border-strong);border-radius:999px;padding:8px 20px;transition:all .2s var(--ease)}
 .cgo:hover{border-color:var(--cyan);background:var(--cyan-100)}
 .cgo:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 

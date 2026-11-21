@@ -5,17 +5,18 @@
 
 /* ---------- פס הניווט הדביק (התפריט העליון של העמוד) ---------- */
 .pn{
-  position:sticky;top:var(--pn-nav);z-index:90;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  /* הניווט הראשי צף 8px מתחת לראש המסך (שפה v4) — הפס נצמד מתחתיו */
+  position:sticky;top:calc(var(--pn-nav) + 8px);z-index:90;
+  background:rgba(246,242,233,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--border);
-  box-shadow:0 8px 20px -18px rgba(13,59,102,.75);
+  box-shadow:none;
 }
 .pn-in{max-width:1140px;margin:0 auto;padding:7px var(--px);display:flex;align-items:center;gap:12px}
 .pn-lbl{
   display:flex;align-items:center;gap:8px;flex:0 0 auto;
   font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--accent);white-space:nowrap;
 }
-.pn-lbl::before{content:"";width:22px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.pn-lbl::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--gold,#c8955a)}
 .pn-tabs{
   display:flex;align-items:center;gap:6px;flex:1;min-width:0;
   overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:smooth;
@@ -28,7 +29,7 @@
 .pn-tab{
   display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
   padding:6px 14px;border-radius:999px;border:1.5px solid var(--border);
-  background:#fff;color:var(--text2);text-decoration:none;
+  background:var(--surface,#fff);color:var(--text2);text-decoration:none;
   font-size:var(--fs-sm);font-weight:700;line-height:1.35;white-space:nowrap;
   transition:color .2s,border-color .2s,background .2s,box-shadow .2s;
 }
@@ -45,7 +46,7 @@
 .pn-tab.on .n{color:rgba(255,255,255,.72)}
 .pn-up{
   flex:0 0 auto;width:34px;height:34px;border-radius:11px;cursor:pointer;
-  border:1.5px solid var(--border);background:#fff;color:var(--navy);
+  border:1.5px solid var(--border);background:var(--surface,#fff);color:var(--navy);
   display:grid;place-content:center;transition:all .2s;
 }
 .pn-up:hover{border-color:var(--cyan);background:var(--cyan-100)}
@@ -61,7 +62,7 @@
 .pnd-btn{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
   height:34px;padding:0 12px;border-radius:11px;cursor:pointer;
-  border:1.5px solid var(--border);background:#fff;color:var(--navy);
+  border:1.5px solid var(--border);background:var(--surface,#fff);color:var(--navy);
   font:inherit;font-size:var(--fs-xs);font-weight:800;line-height:1;
   transition:border-color .2s,background .2s,color .2s,box-shadow .2s;
 }
@@ -80,7 +81,7 @@ body.pnd-open .pnd-scrim{opacity:1;pointer-events:auto}
 .pnd{
   position:fixed;inset-block:0;inset-inline-start:0;z-index:250;
   width:min(360px,88vw);display:flex;flex-direction:column;
-  background:#fff;border-inline-end:1px solid var(--border);box-shadow:var(--sh-float);
+  background:var(--surface,#fff);border-inline-end:1px solid var(--border);box-shadow:var(--sh-float);
   visibility:hidden;transform:translateX(-100%);
   transition:transform .3s var(--ease),visibility .3s;
 }
@@ -91,13 +92,13 @@ body.pnd-open .pnd{visibility:visible;transform:none;transition:transform .34s v
 .pnd-head{
   display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
   padding:16px 20px 14px;border-bottom:1px solid var(--border);
-  background:linear-gradient(180deg,var(--soft-bg),#fff);
+  background:var(--surface,#fff);
 }
 .pnd-head strong{display:block;color:var(--navy);font-size:var(--fs-base);font-weight:800;line-height:1.3}
 .pnd-count{display:block;margin-top:3px;font-size:.76rem;font-weight:700;color:var(--muted)}
 .pnd-x{
   flex:0 0 auto;width:32px;height:32px;border-radius:10px;cursor:pointer;
-  border:1.5px solid var(--border);background:#fff;color:var(--navy);
+  border:1.5px solid var(--border);background:var(--surface,#fff);color:var(--navy);
   display:grid;place-content:center;transition:all .2s;
 }
 .pnd-x:hover{border-color:var(--cyan);background:var(--cyan-100)}
@@ -199,7 +200,7 @@ body.pnd-open .pnd-list{animation:pndIn .4s var(--ease) .06s both}
    ב-pagenav.js רק כשבאמת יש עוד תוכן לכיוון הזה. */
 .pn-arw{
   flex:0 0 auto;width:28px;height:28px;border-radius:9px;cursor:pointer;
-  border:1.5px solid var(--border);background:#fff;color:var(--navy);
+  border:1.5px solid var(--border);background:var(--surface,#fff);color:var(--navy);
   display:grid;place-content:center;padding:0;transition:all .2s}
 .pn-arw:hover{border-color:var(--cyan);background:var(--cyan-100)}
 .pn-arw:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
