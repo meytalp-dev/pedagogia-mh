@@ -865,3 +865,127 @@ main.sd-doc{display:grid;grid-template-columns:240px minmax(0,760px);column-gap:
   main.sd-doc{display:block;padding:0}
 }
 @media (prefers-reduced-motion:reduce){.sd-doc.parts article section.sd-sec.on{animation:none}.sd-route .sd-fill{transition:none}}
+
+/* ==========================================================================
+   כל עמודי המאמר (sd-gen): article-safa.js מוסיף sd-doc ומקבץ את המדורים.
+   כאן הרכיבים החוזרים בשפה החדשה. הכול תחת .sd-gen, כך שעמודים בלי הקובץ
+   לא משתנים.
+   ========================================================================== */
+.sd-doc.sd-notoc{grid-template-columns:minmax(0,760px)}
+.sd-doc.sd-notoc>*{grid-column:1}
+.sd-doc .pcards-wrap,
+.sd-doc .pn,
+.sd-doc .pc-nav{display:none!important}
+/* התוכן עניינים הצדדי מחליף את הכרטיסיות ואת רשימת "מה בעמוד" שנבנית בגלילה */
+.sd-has-toc .tb-toc-target{display:none}
+body:has(main.sd-gen) .pm-top{display:none!important}
+/* תוכן גלוי בלי חשיפה בגלילה */
+html.sr-on .sd-doc .sr,
+html.sr-on .sd-doc .sr.in{opacity:1!important;animation:none!important;transform:none!important;filter:none!important}
+.sd-gen .rv,.sd-gen .hero-stagger>*{animation:none!important}
+
+/* ראש המסמך: הכותרת העליונה (kicker) נשארת כתווית זהב קטנה */
+.sd-gen .hero .kicker{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;
+  display:block;margin-top:14px;font-size:13px;font-weight:400;letter-spacing:.03em;text-transform:none;color:var(--gold-ink)}
+.sd-gen .hero .kicker+h1{margin-top:8px}
+.sd-gen .hero .crumb{white-space:normal;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}
+.sd-gen .hero .subtitle{font-size:20px;font-weight:300;color:var(--ink-2);margin:-4px 0 14px}
+.sd-gen .hero .cta-row{margin-top:20px;gap:10px}
+.sd-gen .hero .cta-row .btn{padding:10px 22px;font-size:14.5px}
+.sd-gen .hero .cta-row a.btn:not(.primary):not(.solid):not(.line):not(.ghost){color:var(--navy);border:1px solid var(--card-b);background:transparent}
+.sd-gen .hero .cta-row a.btn:not(.primary):not(.solid):not(.line):not(.ghost):hover{border-color:var(--gold)}
+.sd-gen .hero .src-note{font-size:13px;color:var(--ink-3)}
+
+/* גוף: פסקאות וכותרות משנה */
+.sd-gen .lead-p{font-size:inherit;color:var(--ink-2)}
+.sd-gen h3.mini,
+.sd-gen .sd-sec h3.sub-sec{font-size:14px;font-weight:500;color:var(--gold-ink);letter-spacing:.03em;margin:28px 0 8px}
+.sd-gen .sd-sec h3:not(.mini):not(.sub-sec){font-weight:500;color:var(--navy)}
+.sd-gen .sd-sec>h2.sub-sec{flex-wrap:wrap}
+.sd-gen .sd-sec>h2.sub-sec small{font-size:15px;font-weight:300;color:var(--ink-3)}
+.sd-gen ol.ed>li{border-bottom:1px solid var(--line);padding:10px 40px 10px 0}
+.sd-gen ol.ed>li::before{font-size:13px;font-weight:400;color:var(--gold-ink);top:13px}
+.sd-gen .tag{font-weight:400;font-size:12.5px;border:1px solid var(--card-b);background:var(--card);color:var(--ink-2)}
+.sd-gen .tag.soon,.sd-gen .tag-soon{background:#fbf3e4;color:var(--gold-ink);border-color:#ecd9b8;font-weight:400}
+
+/* הערה בשוליים: במקום קופסה צבעונית כבדה, קו צבע בצד ובלי רקע */
+.sd-gen .callout{max-width:none;margin:26px 0;padding:4px 0;padding-inline-start:22px;border:0;border-radius:0;background:none;
+  box-shadow:none;border-inline-start:2px solid var(--teal);font-size:16.5px;line-height:1.75;color:var(--ink)}
+.sd-gen .callout.amber{border-inline-start-color:var(--gold);background:none}
+.sd-gen .callout.petrol{border-inline-start-color:var(--teal)}
+.sd-gen .callout.red{border-inline-start-color:#b34a3c}
+.sd-gen .callout .ttl{display:block;font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--teal);margin-bottom:5px}
+.sd-gen .callout.amber .ttl{color:var(--gold-ink)}
+.sd-gen .callout.red .ttl{color:#9a3d30}
+.sd-gen .callout p{margin:0 0 .6em;max-width:none}
+.sd-gen .callout p:last-child{margin-bottom:0}
+.sd-gen .callout.tldr{font-size:22px}
+
+/* טבלאות: קלות, קווים דקים, תוויות זהב קטנות */
+.sd-gen .tbl-scroll{margin:22px 0;border:1px solid var(--card-b);border-radius:20px;background:var(--card)}
+.sd-gen .tbl-scroll:has(>table.shift){border:0;background:none}
+.sd-gen table.doc:not(.shift){border:0;border-radius:0;background:none;box-shadow:none;font-size:15px;line-height:1.6;min-width:520px}
+.sd-gen table.doc:not(.shift) caption{font-size:13px;font-weight:500;color:var(--gold-ink);letter-spacing:.03em;padding:16px 18px 6px;caption-side:top;text-align:right}
+.sd-gen table.doc:not(.shift) caption::after{display:none}
+.sd-gen table.doc:not(.shift) th{background:none;color:var(--gold-ink);font-size:12.5px;font-weight:500;letter-spacing:.03em;padding:14px 18px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sd-gen table.doc:not(.shift) td{padding:12px 18px;border-bottom:1px solid var(--line);color:var(--ink)}
+.sd-gen table.doc:not(.shift) tr:nth-child(even) td:not(.k){background:none}
+.sd-gen table.doc:not(.shift) td.k{background:none;border-inline-start:0;font-weight:500;color:var(--navy);font-size:15px}
+.sd-gen table.doc:not(.shift) tr:last-child td{border-bottom:0}
+.sd-gen table.doc:not(.shift) tbody tr:hover td{background:rgba(226,184,134,.1)}
+
+/* כרטיסים: נייר, בלי צל, כותרת דקה */
+.sd-gen .grid{gap:14px;margin:20px 0}
+.sd-gen .card{background:var(--card);border:1px solid var(--card-b);border-radius:20px;box-shadow:none}
+.sd-gen .card h3,
+.sd-gen .card h4{font-weight:500;color:var(--navy);letter-spacing:-.005em;line-height:1.3}
+.sd-gen .card p,
+.sd-gen .card li{font-size:15px;line-height:1.65;color:var(--ink-2)}
+.sd-gen .card .ic{border-radius:50%;background:none;border:1px solid var(--gold2);color:var(--gold-ink)}
+.sd-gen .card:hover{transform:none}
+.sd-gen a.card:hover{border-color:var(--gold)}
+
+/* מתקפל */
+.sd-gen details.dom,
+.sd-gen details.fold{border:1px solid var(--card-b);border-radius:20px;background:var(--card);box-shadow:none;margin:12px 0}
+.sd-gen details.dom summary:hover,
+.sd-gen details.fold summary:hover{background:rgba(226,184,134,.12)}
+.sd-gen details.dom summary .dn,
+.sd-gen details.fold summary .dn{color:var(--gold-ink);font-weight:500}
+.sd-gen details.dom[open] summary,
+.sd-gen details.fold[open] summary{border-bottom-color:var(--line)}
+.sd-gen details.fold.sec summary{font-size:20px;font-weight:400;color:var(--navy)}
+
+/* הנוהל בקצרה: לוח סיכום נקי */
+.sd-gen .nohal-brief{margin:26px 0 8px;padding:24px 28px 22px;background:var(--card);border:1px solid var(--card-b);border-radius:24px;box-shadow:0 18px 40px -30px rgba(60,40,10,.35)}
+.sd-gen .nohal-brief .nb-title{font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--gold-ink);margin:0 0 8px}
+.sd-gen .nohal-brief .nb-line{font-size:19px;font-weight:300;line-height:1.6;color:var(--navy);margin:0 0 20px}
+.sd-gen .nb-grid{gap:18px 32px;padding-top:18px;border-top:1px solid var(--line)}
+.sd-gen .nb-grid dt{font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--gold-ink);margin:0 0 5px}
+.sd-gen .nb-grid dd{font-size:15px;line-height:1.65;color:var(--ink)}
+.sd-gen .nb-check li::before{border:1.5px solid var(--teal2);border-radius:50%;background:none;width:14px;height:14px}
+.sd-gen .nb-state{font-weight:400;font-size:12px;background:#fbf3e4;color:var(--gold-ink);border:1px solid #ecd9b8}
+.sd-gen .nb-new{background:rgba(95,179,166,.14);color:var(--teal);border-color:rgba(95,179,166,.4)}
+.sd-gen .nb-unknown{background:none;color:var(--ink-3);border-color:var(--card-b)}
+
+/* סוף המסמך: מקור והמשך */
+.sd-gen .sd-end{margin-top:40px}
+.sd-gen .source-box{margin-top:14px;padding:18px 22px;border-radius:20px;background:var(--card);border:1px solid var(--card-b)}
+.sd-gen .source-box .t{font-weight:500}
+.sd-gen .source-box a.btn{background:var(--navy);color:#fff;box-shadow:none;font-weight:500;font-size:14.5px}
+.sd-gen .source-box a.btn:hover{background:var(--navy2);transform:none;box-shadow:none}
+.sd-gen .source-box a.btn.alt{background:none;color:var(--navy);border:1px solid var(--card-b)}
+.sd-gen .source-box a.btn.alt:hover{border-color:var(--gold);background:var(--card)}
+.sd-gen .pagerow a .ttl{font-weight:500}
+
+@media (max-width:700px){
+  .sd-gen .nohal-brief{padding:20px 18px 18px;border-radius:20px}
+  .sd-gen .nohal-brief .nb-line{font-size:17px}
+  .sd-gen .callout{font-size:16px;padding-inline-start:16px}
+  .sd-gen .tbl-scroll{border-radius:16px}
+  .sd-gen .sd-sec>h2.sub-sec{font-size:25px}
+}
+@media print{
+  .sd-gen .callout,.sd-gen .card,.sd-gen .nohal-brief{break-inside:avoid}
+  .sd-gen .tbl-scroll{overflow:visible;border:0}
+}

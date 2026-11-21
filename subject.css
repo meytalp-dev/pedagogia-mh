@@ -189,6 +189,18 @@ body.subj-page .mdr-type{background:var(--bg);color:var(--ink-2);font-weight:400
 .sj-status{margin-top:40px;padding:14px 18px;border-inline-start:3px solid var(--gold2);font-size:13.5px;color:var(--ink-2)}
 .sj-status b{color:var(--ink);font-weight:500}
 
+/* ---------- קבוצות תרגול (עברית: כמה מאגרים בקבוצות) ---------- */
+.sj-res+.sj-h3,.sj-res+.sj-note{margin-top:26px}
+.sj-groups{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.sj-group{border:1px solid var(--card-b);border-radius:22px;background:var(--card);padding:20px 22px 12px}
+.sj-group .kind{display:block;font-size:12.5px;color:var(--gold-ink);letter-spacing:.04em}
+.sj-group h3{font-size:19px;font-weight:500;color:var(--navy);line-height:1.3;margin:4px 0 6px}
+.sj-group>p{font-size:14px;color:var(--ink-2);margin-bottom:6px}
+.sj-group .sj-res{border:0;border-radius:0;background:transparent;padding:0}
+.sj-group .sj-res a{padding:12px 2px}
+.sj-group .sj-note{margin:4px 0 8px}
+@media (max-width:1000px){.sj-groups{grid-template-columns:1fr}}
+
 /* ---------- התאמות מסך ---------- */
 @media (max-width:1000px){
   .sj-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "nav" "body";column-gap:0}

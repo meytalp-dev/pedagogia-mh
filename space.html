@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shaar.css">
 <link rel="stylesheet" href="/pagenav.css">
 <link rel="stylesheet" href="/toolbelt.css">
 </head>
@@ -240,67 +241,25 @@
 
 <main id="main">
 
-<div class="pagehead">
-  <div class="crumb rv"><a href="index.html">דף הבית</a> ‹ המרחב הפדגוגי</div>
-  <h1 class="rv d1">המרחב הפדגוגי</h1>
-</div>
-
-<style>
-.gatepick{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px var(--px) 6px}
-.gatepick a{position:relative;display:block;padding:28px 30px 26px;border-radius:20px;
-  text-decoration:none;color:inherit;border:1.5px solid var(--border);background:var(--surface);
-  box-shadow:var(--sh-sm);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
-.gatepick a:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:var(--tc)}
-.gatepick a::before{content:"";position:absolute;inset-inline-start:0;top:22px;bottom:22px;
-  width:5px;border-radius:0 4px 4px 0;background:var(--tc)}
-.gatepick .kicker{font-size:var(--fs-2xs);font-weight:800;letter-spacing:.12em;color:var(--tc)}
-.gatepick h2{font-size:1.6rem;margin:8px 0 7px;color:var(--navy);line-height:1.2}
-.gatepick p{font-size:var(--fs-sm);color:var(--text2);line-height:1.65;max-width:44ch}
-.gatepick .more{display:inline-flex;align-items:center;gap:7px;margin-top:16px;
-  font-weight:800;font-size:var(--fs-sm);color:var(--tc)}
-.gatepick .more svg{width:15px;height:15px}
-@media(max-width:760px){.gatepick{grid-template-columns:1fr}}
-</style>
-
-<div class="gatepick rv d2">
-  <a href="bagrut.html" style="--tc:var(--accent)">
-    <span class="kicker">משרד החינוך</span>
-    <h2>נתיב הבגרות</h2>
-    <p>שבעה תחומי דעת · תוכניות, שאלונים ותרגולים</p>
-    <span class="more">לשבעת תחומי הדעת
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
-    </span>
-  </a>
-  <a href="gmar.html" style="--tc:var(--navy)">
-    <span class="kicker">משרד העבודה</span>
-    <h2>נתיב הגמר</h2>
-    <p>שבעה תחומי דעת · תוכניות, מטלות ותרגולים</p>
-    <span class="more">לשבעת תחומי הדעת
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
-    </span>
-  </a>
-</div>
-
-<div class="grid c4" style="padding:20px var(--px) 54px;gap:14px">
-  <a class="card rv" href="mecholel.html" style="padding:20px 22px">
-    <span class="tag cyn">כלי AI</span>
-    <h3 style="font-size:var(--fs-lg);margin:10px 0 3px">מחולל שיעורים</h3>
-    <p style="font-size:var(--fs-xs);color:var(--text2)">מערך, מצגת ודף עבודה בכמה לחיצות</p>
-  </a>
-  <a class="card rv d1" href="emergency.html" style="padding:20px 22px">
-    <h3 style="font-size:var(--fs-lg);margin-bottom:3px">למידה בחירום</h3>
-    <p style="font-size:var(--fs-xs);color:var(--text2)">מחולל שיעורים לחירום, נהלים וטפסי דיווח</p>
-  </a>
-  <a class="card rv d2" href="klim-digitaliim.html" style="padding:20px 22px">
-    <h3 style="font-size:var(--fs-lg);margin-bottom:3px">כלים דיגיטליים ומשחקים</h3>
-    <p style="font-size:var(--fs-xs);color:var(--text2)">מחוללי משחקים, בחנים ואינפוגרפיקות</p>
-  </a>
-  <a class="card rv d3" href="alternatives.html" style="padding:20px 22px">
-    <h3 style="font-size:var(--fs-lg);margin-bottom:3px">הערכה</h3>
-    <p style="font-size:var(--fs-xs);color:var(--text2)">מסלולים מותאמים וחלופות הערכה למתקשים</p>
-  </a>
-</div>
-
+<section class="sg" style="--sg-c:#2b5a7a;--sg-ink:#2b5a7a;--sg-na:30deg">
+  <div class="sg-wrap">
+    <div class="sg-id">
+      <nav class="crumbs" aria-label="מיקום"><a href="index.html">דף הבית</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>המרחב הפדגוגי</span></nav>
+      <div class="sg-mini" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle class="ring2" r="50"/><circle class="ring" r="56"/><path class="sec on" stroke="#2b5a7a" d="M5.99 -49.64A50 50 0 0 1 40.00 -30.00"/><path class="sec" stroke="#c8955a" d="M45.98 -19.64A50 50 0 0 1 45.98 19.64"/><path class="sec" stroke="#0f2f52" d="M40.00 30.00A50 50 0 0 1 5.99 49.64"/><path class="sec" stroke="#3a8f86" d="M-5.99 49.64A50 50 0 0 1 -40.00 30.00"/><path class="sec" stroke="#5fb3a6" d="M-45.98 19.64A50 50 0 0 1 -45.98 -19.64"/><path class="sec" stroke="#e2b886" d="M-40.00 -30.00A50 50 0 0 1 -5.99 -49.64"/><g class="rose"><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(0)"/><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(90)"/><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(180)"/><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(270)"/></g><g class="needle"><path class="nn" d="M0 -38 L6 0 L-6 0Z"/><path class="ns" d="M0 26 L6 0 L-6 0Z"/><circle class="pin" r="4"/></g></svg></div>
+      <h1>המרחב <span class="accent">הפדגוגי</span></h1>
+    </div>
+    <div class="sg-list sg-flat" data-pn-skip>
+    <div class="sg-rows">
+        <a href="bagrut.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v15h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></span><span><span class="sg-t">נתיב הבגרות <span class="sg-tag">משרד החינוך</span></span><span class="sg-d">שבעה תחומי דעת · תוכניות, שאלונים ותרגולים</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="sr-only"> לשבעת תחומי הדעת</span></span></a>
+        <a href="gmar.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><span class="sg-t">נתיב הגמר <span class="sg-tag">משרד העבודה</span></span><span class="sg-d">שבעה תחומי דעת · תוכניות, מטלות ותרגולים</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="sr-only"> לשבעת תחומי הדעת</span></span></a>
+        <a href="mecholel.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></svg></span><span><span class="sg-t">מחולל שיעורים <span class="sg-tag">כלי AI</span></span><span class="sg-d">מערך, מצגת ודף עבודה בכמה לחיצות</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="emergency.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.8l9 15.4H3z"/><path d="M12 9.5v4.2M12 16.4v.1"/></svg></span><span><span class="sg-t">למידה בחירום</span><span class="sg-d">מחולל שיעורים לחירום, נהלים וטפסי דיווח</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="klim-digitaliim.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span><span class="sg-t">כלים דיגיטליים ומשחקים</span><span class="sg-d">מחוללי משחקים, בחנים ואינפוגרפיקות</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="alternatives.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9l1.5 1.5L14 7M9 15h6"/></svg></span><span><span class="sg-t">הערכה</span><span class="sg-d">מסלולים מותאמים וחלופות הערכה למתקשים</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- foot:start -->

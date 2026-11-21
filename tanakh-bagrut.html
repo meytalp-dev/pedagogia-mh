@@ -23,8 +23,11 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="/pagenav.css">
 <link rel="stylesheet" href="/toolbelt.css">
+<link rel="stylesheet" href="subject.css">
+<script>document.documentElement.classList.add("sj-js")</script>
+<noscript><style>.sj-sec{display:block!important}</style></noscript>
 </head>
-<body data-pn-min="3">
+<body class="subj-page" data-pn="off">
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
 
 <!-- nav:start section="space" -->
@@ -238,166 +241,146 @@
 </nav>
 <!-- nav:end -->
 
-<main id="main">
+<main id="main" class="sj">
+<div class="sj-wrap">
 
+  <header class="sj-head">
+    <nav class="sj-crumbs" aria-label="מיקום"><a href="space.html">המרחב הפדגוגי</a><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><a href="bagrut.html">נתיב הבגרות</a><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span aria-current="page">תנ״ך</span></nav>
+    <h1><span class="sj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20V8.5a3.5 3.5 0 0 1 7 0V20z"/><path d="M13.5 20V8.5a3.5 3.5 0 0 1 7 0V20z"/><path d="M5.2 12h3.6M15.2 12h3.6"/></svg></span>תנ״ך <span class="track">בגרות</span></h1>
+  </header>
 
-<div class="pagehead" style="padding-top:40px">
-  <div class="crumb rv"><a href="space.html">המרחב הפדגוגי</a> ‹ <a href="bagrut.html">נתיב הבגרות</a> ‹ תנ״ך</div>
-  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px">
-    <div>
-      <h1 class="rv d1" style="font-size:2.6rem;margin:10px 0 4px">תנ״ך · נתיב הבגרות</h1>
-      <p class="rv d1 lead">"תנ״ך דרך הרגליים והלב" — מהטקסט אל השטח: ניתוח בכיתה, סיורים בנופי המקרא וחקר דיגיטלי. תשתית ערכית לכלל התלמידים, ט׳–י״ב.</p>
-    </div>
-  </div>
-</div>
+  <nav class="sj-nav" aria-label="מדורי העמוד">
+    <p>בעמוד הזה</p>
+    <ol>
+      <li><a href="#sj-rishmi" aria-current="page">המקורות הרשמיים</a></li>
+      <li><a href="#sj-bagrut">בגרות ומקורות</a></li>
+      <li><a href="#sj-azarim">עזרים למורה</a></li>
+      <li><a href="#sj-haasharaa">העשרה למורה</a></li>
+      <li><a href="#sj-reshet">חומרים מהרשת</a></li>
+      <li><a href="#sj-shetach">מהמדריכים ומהשטח</a></li>
+    </ol>
+  </nav>
 
-<div style="padding:8px var(--px) 8px">
-  <div class="sbjtabs-wrap">
-    <div class="sbjtabs" role="tablist" aria-label="חומרים לפי מגזר">
-      <button class="sbjtab on" role="tab" id="sbjt-klali" aria-selected="true" aria-controls="sbjp-klali" tabindex="0" data-sp="sbjp-klali"><span>כללי</span><b class="sbjn">3</b></button>
-      <button class="sbjtab" role="tab" id="sbjt-charedi" aria-selected="false" aria-controls="sbjp-charedi" tabindex="-1" data-sp="sbjp-charedi"><span>חרדי</span><b class="sbjn">3</b></button>
-      <button class="sbjtab" role="tab" id="sbjt-aravi" aria-selected="false" aria-controls="sbjp-aravi" tabindex="-1" data-sp="sbjp-aravi"><span>ערבי</span><b class="sbjn">0</b></button>
-    </div>
-  </div>
+  <div class="sj-body">
 
-  <div class="sbjpanel on" id="sbjp-klali" role="tabpanel" aria-labelledby="sbjt-klali">
-    <div style="display:grid;gap:8px;font-size:var(--fs-md);margin-top:14px">
-      <a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/pedagogy-state-bible-junior-high/curriculum/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:inherit;text-decoration:none"><span><b>תוכניות לימודים</b> — תנ״ך ממלכתי לחטיבה עליונה</span><span class="tag tea">תוכנית</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="bagrut-bank.html#tanakh" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:inherit;text-decoration:none"><span><b>שאלוני הבגרות והמחוונים</b> — המאגר המלא בתנ״ך</span><span class="tag cyn">מאגר</span></a>
-      <a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:inherit;text-decoration:none"><span><b>הפורטל הרשמי · תנ״ך חטיבה עליונה</b> — מיקודים, הנחיות ועדכוני מבנה ההיבחנות</span><span class="tag tea">פתוח</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-    </div>
-  </div>
-  <div class="sbjpanel" id="sbjp-charedi" role="tabpanel" aria-labelledby="sbjt-charedi" hidden>
-    <div style="display:grid;gap:8px;font-size:var(--fs-md);margin-top:14px">
-      <a href="https://pop-charedi.education.gov.il/topics/bible/high-school/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:inherit;text-decoration:none"><span><b>הפורטל החרדי · תנ״ך לחטיבה עליונה</b> — תוכנית לימודים, בחינות בגרות ובגרות גמישה</span><span class="tag tea">פתוח</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="https://haredi-bible.education.gov.il" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:inherit;text-decoration:none"><span><b>שולחן המפמ״ר</b> — haredi-bible.education.gov.il</span><span class="tag cyn">מפמ״ר</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="bagrut-bank.html#tanakh-hrd" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:inherit;text-decoration:none"><span><b>השאלונים המותאמים</b> — נוסח החינוך החרדי — קישור ישיר ל-PDF</span><span class="tag cyn">מאגר</span></a>
-      <div style="background:var(--blue-bg);border-radius:10px;padding:10px 14px;font-size:var(--fs-sm);color:var(--text2)">חומרים פנימיים למגזר החרדי — בהשלמה.</div>
-    </div>
-  </div>
-  <div class="sbjpanel" id="sbjp-aravi" role="tabpanel" aria-labelledby="sbjt-aravi" hidden>
-    <div style="display:grid;gap:8px;font-size:var(--fs-md);margin-top:14px">
-      <div style="background:var(--blue-bg);border-radius:10px;padding:10px 14px;font-size:var(--fs-sm);color:var(--text2)">בפורטל הרשמי אין מדור חטיבה עליונה בתנ״ך לחינוך הערבי, ואין אצלנו שאלון מותאם. בהשלמה.</div>
-    </div>
-  </div>
-</div>
-
-
-
-
-
-<div class="grid" data-pn-skip style="padding:22px var(--px);gap:16px">
-  
-  <div class="card rv d2" style="padding:26px;border-top:4px solid var(--cyan)">
-    <span class="tag bgr">נתיב בגרות ומאגרי לימוד</span>
-    <h2 style="font-size:var(--fs-2xl);margin:12px 0 10px;color:var(--accent)">בגרות ומקורות</h2>
-    <div style="display:grid;gap:8px;font-size:var(--fs-md)">
-      <a href="https://edu.929.org.il/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>929 החינוכי</b> — שיעורים מצולמים לכל פרקי התנ״ך, אידיאלי ללמידה עצמית</span><span class="tag tea">פתוח</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/pedagogy-state-bible-junior-high/matriculation-secondary-exams/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>שאלוני עבר + שאלות עמ״ר</b> — היבחנות בתנ״ך ממלכתי</span><span class="tag tea">פתוח</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="https://www.sefaria.org.il" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>ספריא</b> — תנ״ך ומפרשים בספרייה דיגיטלית פתוחה</span><span class="tag tea">פתוח</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="https://tanach.herzog.ac.il" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>תנ״ך הרצוג</b> — מקראות גדולות הכתר ועיונים</span><span class="tag tea">פתוח</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>פורטל עובדי הוראה</b> — תנ״ך ממלכתי · חטיבה עליונה: מיקודים ושאלונים</span><span class="tag tea">פתוח</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      <a href="bagrut-bank.html#tanakh" style="background:var(--navy);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;color:#fff;text-decoration:none"><span><b>מאגר שאלוני הבגרות</b> — קישור ישיר לכל שאלון ומחוון בתנ״ך</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">181 במאגר</span></a>
-      <a href="alternatives.html" style="background:var(--blue-bg);border-radius:10px;padding:10px 14px;display:block;color:inherit;text-decoration:none">היבחנות מותאמת ← <b style="color:#145FA8">כל חלופות ההערכה במקום אחד</b></a>
-    </div>
-  </div>
-</div>
-
-
-
-
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="mekorot-hutz" style="margin-bottom:6px">חומרים מהרשת · המקורות הרשמיים</h2>
-  <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 14px;max-width:760px">הפורטל הרשמי של המקצוע במרחב הפדגוגי של משרד החינוך — שם מתפרסמים המיקודים וההנחיות — ולצידו מערכי שיעור, מאגרי תרגול וחומרי העשרה שנבדקו אחד־אחד: כל קישור מוביל לחומר עצמו, פתוח בחינם וללא הרשמה.</p>
-
-  <div class="grid c3" style="gap:13px;padding-bottom:14px">
-    <a class="card rv" href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/" target="_blank" rel="noopener" style="padding:18px 20px">
-      <h3 style="font-size:var(--fs-base);margin-bottom:3px">פורטל התנ״ך</h3>
-      <p style="font-size:var(--fs-xs);color:var(--text2)">תנ״ך ממלכתי · חטיבה עליונה <span class="tag tea">פעיל</span></p>
-    <span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-  </div>
-
-<ul class="ed tight rv">
-    <li><a class="lk" href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/noseem_nilmadim/hitmazut_tanach/" target="_blank" rel="noopener">העשרה · ההתמצאות בתנ״ך<span class="sr-only"> (נפתח בלשונית חדשה)</span></a> — חומרי העשרה לפיתוח מיומנות ההתמצאות במקרא, שהיא תנאי מקדים לכל שאר הלמידה בתחום.</li>
-    <li><a class="lk" href="https://pop.education.gov.il/tchumey_daat/bible-hemed/high-school/pedagogy/teacher-enrichment-materials-databases/" target="_blank" rel="noopener">חומרי העשרה ומאגרי מידע למורה · תנ״ך חמ״ד<span class="sr-only"> (נפתח בלשונית חדשה)</span></a> — רשימה מוערת של מאגרי פרשנות, מקורות וכלי עזר. נבנתה לחמ״ד, ורוב הכלים שבה משמשים גם בהוראה הממלכתית.</li>
-    <li><a class="lk" href="https://www.mikranet.org.il/teachers/" target="_blank" rel="noopener">מקראנט · אזור המורים<span class="sr-only"> (נפתח בלשונית חדשה)</span></a> — סרטוני מיומנויות, הצעות הוראה וקהילת מורים בתנ״ך. חינמי, ומיועד ישירות למורה ולא לתלמיד.</li>
-    <li><a class="lk" href="https://www.sefaria.org.il/texts/Tanakh" target="_blank" rel="noopener">ספריא · ספריית התנ״ך<span class="sr-only"> (נפתח בלשונית חדשה)</span></a> — הטקסט המלא עם פרשנים מקושרים ברמת הפסוק, בעברית. חינם, בלי פרסומות ובלי הרשמה — ואפשר לבנות ממנו דף מקורות לכיתה.</li>
-  </ul>
-
-  <div class="callout amber rv">
-    <span class="ttl"><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 3.6 19h16.8z"/><path d="M12 9.6v4.2M12 16.4v.1"/></svg>אלה מקורות חיצוניים</span>
-    הקישורים שבמדור זה מפנים לאתרים שאינם באחריות מינהל הכשרה מקצועית ואינם מתוחזקים על ידו. התוכן שבהם עשוי להשתנות או לרדת מהרשת בלי הודעה, והוא אינו מחליף את המיקוד וההנחיות הרשמיות של אגף בכיר בחינות. לפני שימוש בכיתה — ודאו התאמה לשאלון ולמיקוד של תשפ״ז.
-  </div>
-</div>
-
-
-
-
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="chomarim-madrichim" style="margin-bottom:6px">חומרי למידה מהמדריכים</h2>
-  <p class="mdr-lead">מצגות, דפי עבודה, מבחני תרגול ומיקודים שמדריכי המקצוע בהכשרה המקצועית העלו לקבוצות ההדרכה שלהם, לנתיב הבגרות.</p>
-  <div class="mdr-box" data-subject="tanakh" data-track="bagrut"></div>
-</div>
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="mishtatfim">מאגר חומרי למידה · משתפים מהשטח</h2>
-  <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 14px;max-width:760px">מערכי שיעור, מצגות, דפי עבודה ומבחנים ש<strong>מורים בהכשרה המקצועית</strong> בנו בתנ״ך לנתיב הבגרות — ומשתפים עם כולם. המאגר נפתח עכשיו ומתמלא ממה שתשלחו.</p>
-
-  <div style="border:1.5px dashed var(--border-strong);border-radius:16px;padding:22px 26px;background:var(--soft-bg)">
-    <span class="tag soon">בבנייה</span>
-    <h3 style="font-size:var(--fs-lg);margin:10px 0 5px">יש לכם חומר בתנ״ך שעובד בכיתה?</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2);max-width:70ch;line-height:1.7">שלחו אותו ונפרסם אותו כאן בשמכם ובשם בית הספר. כל פורמט מתאים — מערך, מצגת, דף עבודה, מבחן, משימת הערכה או פעילות פתיחה.</p>
-    <a class="btn" href="mailto:merhav@pedagogiamh.co.il?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%97%D7%95%D7%9E%D7%A8%20%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%20%C2%B7%20%D7%AA%D7%A0%D7%B4%D7%9A%20%C2%B7%20%D7%A0%D7%AA%D7%99%D7%91%20%D7%94%D7%91%D7%92%D7%A8%D7%95%D7%AA&amp;body=%D7%A9%D7%9D%3A%0A%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%3A%0A%D7%A9%D7%9D%20%D7%94%D7%97%D7%95%D7%9E%D7%A8%3A%0A%D7%9C%D7%90%D7%99%D7%96%D7%95%20%D7%A9%D7%9B%D7%91%D7%94/%D7%A0%D7%95%D7%A9%D7%90%3A%0A%0A%28%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A6%D7%A8%D7%A3%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%91%D7%A5%20%D7%9C%D7%94%D7%95%D7%93%D7%A2%D7%94%29" style="margin-top:16px;display:inline-flex;align-items:center;gap:8px">
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5z"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
-      לשיתוף חומר בתנ״ך
-    </a>
-  </div>
-</div>
-
-<div style="padding:18px var(--px) 8px">
-  <h2 class="sub-sec" style="margin-bottom:14px">עזרים למורה</h2>
-  <div class="grid c3" style="gap:13px">
-    <div class="card" style="padding:20px">
-      <span class="tag cyn">פרומפט מוכן</span>
-      <h3 style="font-size:var(--fs-base);margin:10px 0 8px">מערך שיעור עם AI</h3>
-      <p id="tprompt" style="font-size:var(--fs-xs);color:var(--text2);background:var(--soft-bg);border-radius:10px;padding:10px 12px;line-height:1.5">אתה מתכנן שיעור תנ״ך לתלמידי כיתה [ט׳–י״ב] בחינוך היוצר לנוער, שיעור של [45/90] דקות על [פרק ופסוקים]. היסוד המארגן: [למשל: הגנה על החלש]. בנה מערך הכולל: פתיחה חווייתית מחוברת לחיי התלמידים, קריאה מודרכת עם שאלות מדורגות (ידע, ניתוח, ערכים), פעילות יישום המקשרת לאקטואליה ישראלית, ורפלקציה. התאם לרמות קריאה שונות וכלול הערכה מעצבת קצרה. הקפד על נאמנות לפשט הכתוב לפני מדרש.</p>
-      <button class="pill" onclick="copyPrompt(this)" style="margin-top:10px;font-size:var(--fs-xs)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4V2.8h5V4"/><path d="M9.5 10h5M9.5 14h4"/></svg>העתקת הפרומפט</button>
-      <p style="font-size:var(--fs-2xs);color:var(--text2);margin-top:8px">מתוך תוכנית הלימודים — הדביקו בעוגן או בכל כלי AI מאושר והשלימו את הסוגריים.</p>
-    </div>
-    <div class="card" style="padding:20px">
-      <span class="tag tea">מחוללי המרכז</span>
-      <h3 style="font-size:var(--fs-base);margin:10px 0 8px">בונים חומרים לתנ״ך בדקות</h3>
-      <div style="display:grid;gap:6px;font-size:var(--fs-sm)">
-        <a href="mecholel.html" style="background:var(--soft-bg);border-radius:10px;padding:8px 12px;color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="m12 3.8 1.8 5.4 5.4 1.8-5.4 1.8L12 18.2l-1.8-5.4L4.8 11l5.4-1.8z"/><path d="M18.6 3.6v2.8M17.2 5h2.8"/></svg>מחולל השיעורים — מערך, מצגת, דף עבודה, בוחן, משחק ופעילות פתיחה</a>
-        <a href="tools/video-builder/" style="background:var(--soft-bg);border-radius:10px;padding:8px 12px;color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7.5 5v4M12 5v4M16.5 5v4"/><path d="M10.5 12.5v4l3.5-2z"/></svg>מחולל סרטונים — לתוצרי מטלת הגמר</a>
-        <a href="ai.html" style="padding:4px 12px;color:var(--accent);font-weight:700;text-decoration:none">כל הכלים ←</a>
+  <!-- המקורות הרשמיים לפי מגזר -->
+  <section class="sj-sec on" id="sj-rishmi">
+    <div class="sj-sec-h"><h2>המקורות הרשמיים</h2>
+      <div class="sbjtabs" role="tablist" aria-label="חומרים לפי מגזר">
+        <button class="sbjtab on" role="tab" id="sbjt-klali" aria-selected="true" aria-controls="sbjp-klali" tabindex="0" data-sp="sbjp-klali"><span>כללי</span><b class="sbjn">3</b></button>
+        <button class="sbjtab" role="tab" id="sbjt-charedi" aria-selected="false" aria-controls="sbjp-charedi" tabindex="-1" data-sp="sbjp-charedi"><span>חרדי</span><b class="sbjn">3</b></button>
+        <button class="sbjtab" role="tab" id="sbjt-aravi" aria-selected="false" aria-controls="sbjp-aravi" tabindex="-1" data-sp="sbjp-aravi"><span>ערבי</span><b class="sbjn">0</b></button>
       </div>
     </div>
-    <div class="card" style="padding:20px">
-      <span class="tag gmr">תכנון שנתי</span>
-      <h3 style="font-size:var(--fs-base);margin:10px 0 8px">תבנית התוכנית השנתית</h3>
-      <p style="font-size:var(--fs-xs);color:var(--text2);margin-bottom:10px">תבנית אחידה של המינהל — גרסת גמר וגרסת בגרות + תרשים זרימה לכתיבת תוכנית.</p>
-      <a class="pill" href="https://drive.google.com/drive/folders/1uwCfsTbkWa_qH5JiPctKH2ABauThjic4" target="_blank" rel="noopener" style="font-size:var(--fs-xs);text-decoration:none;display:inline-block"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17.5z"/></svg>לתיקיית התבניות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+
+    <div class="sbjpanel on" id="sbjp-klali" role="tabpanel" aria-labelledby="sbjt-klali">
+      <ul class="sj-res">
+        <li><a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/pedagogy-state-bible-junior-high/curriculum/" target="_blank" rel="noopener"><span><b class="t">תוכניות לימודים</b><span class="sr-only"> — </span><span class="d">תנ״ך ממלכתי לחטיבה עליונה</span></span><span class="sj-badge">תוכנית</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="bagrut-bank.html#tanakh"><span><b class="t">שאלוני הבגרות והמחוונים</b><span class="sr-only"> — </span><span class="d">המאגר המלא בתנ״ך</span></span><span class="sj-badge n">מאגר</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/" target="_blank" rel="noopener"><span><b class="t">הפורטל הרשמי · תנ״ך חטיבה עליונה</b><span class="sr-only"> — </span><span class="d">מיקודים, הנחיות ועדכוני מבנה ההיבחנות</span></span><span class="sj-badge g">פתוח</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      </ul>
     </div>
+    <div class="sbjpanel" id="sbjp-charedi" role="tabpanel" aria-labelledby="sbjt-charedi" hidden>
+      <ul class="sj-res">
+        <li><a href="https://pop-charedi.education.gov.il/topics/bible/high-school/" target="_blank" rel="noopener"><span><b class="t">הפורטל החרדי · תנ״ך לחטיבה עליונה</b><span class="sr-only"> — </span><span class="d">תוכנית לימודים, בחינות בגרות ובגרות גמישה</span></span><span class="sj-badge g">פתוח</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="https://haredi-bible.education.gov.il" target="_blank" rel="noopener"><span><b class="t">שולחן המפמ״ר</b><span class="sr-only"> — </span><span class="d">haredi-bible.education.gov.il</span></span><span class="sj-badge n">מפמ״ר</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="bagrut-bank.html#tanakh-hrd"><span><b class="t">השאלונים המותאמים</b><span class="sr-only"> — </span><span class="d">נוסח החינוך החרדי — קישור ישיר ל-PDF</span></span><span class="sj-badge n">מאגר</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      </ul>
+      <p class="sj-note">חומרים פנימיים למגזר החרדי — בהשלמה.</p>
+    </div>
+    <div class="sbjpanel" id="sbjp-aravi" role="tabpanel" aria-labelledby="sbjt-aravi" hidden>
+      <p class="sj-lead">בפורטל הרשמי אין מדור חטיבה עליונה בתנ״ך לחינוך הערבי, ואין אצלנו שאלון מותאם. בהשלמה.</p>
+    </div>
+  </section>
+
+  <!-- בגרות -->
+  <section class="sj-sec" id="sj-bagrut">
+    <div class="sj-sec-h"><div><span class="sj-kind">נתיב בגרות ומאגרי לימוד</span><h2>בגרות ומקורות</h2></div></div>
+    <ul class="sj-res">
+      <li><a href="https://edu.929.org.il/" target="_blank" rel="noopener"><span><b class="t">929 החינוכי</b><span class="sr-only"> — </span><span class="d">שיעורים מצולמים לכל פרקי התנ״ך, אידיאלי ללמידה עצמית</span></span><span class="sj-badge g">פתוח</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      <li><a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/pedagogy-state-bible-junior-high/matriculation-secondary-exams/" target="_blank" rel="noopener"><span><b class="t">שאלוני עבר + שאלות עמ״ר</b><span class="sr-only"> — </span><span class="d">היבחנות בתנ״ך ממלכתי</span></span><span class="sj-badge g">פתוח</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      <li><a href="https://www.sefaria.org.il" target="_blank" rel="noopener"><span><b class="t">ספריא</b><span class="sr-only"> — </span><span class="d">תנ״ך ומפרשים בספרייה דיגיטלית פתוחה</span></span><span class="sj-badge g">פתוח</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      <li><a href="https://tanach.herzog.ac.il" target="_blank" rel="noopener"><span><b class="t">תנ״ך הרצוג</b><span class="sr-only"> — </span><span class="d">מקראות גדולות הכתר ועיונים</span></span><span class="sj-badge g">פתוח</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      <li><a href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/" target="_blank" rel="noopener"><span><b class="t">פורטל עובדי הוראה</b><span class="sr-only"> — </span><span class="d">תנ״ך ממלכתי · חטיבה עליונה: מיקודים ושאלונים</span></span><span class="sj-badge g">פתוח</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      <li><a href="bagrut-bank.html#tanakh"><span><b class="t">מאגר שאלוני הבגרות</b><span class="sr-only"> — </span><span class="d">קישור ישיר לכל שאלון ומחוון בתנ״ך</span></span><span class="sj-badge">181 במאגר</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+    </ul>
+    <a class="sj-more" href="alternatives.html">היבחנות מותאמת ← <b>כל חלופות ההערכה במקום אחד</b></a>
+  </section>
+
+  <!-- עזרים למורה -->
+  <section class="sj-sec" id="sj-azarim">
+    <div class="sj-sec-h"><h2>עזרים למורה</h2></div>
+    <div class="sj-tools">
+      <div class="sj-prompt">
+        <small>פרומפט מוכן</small><h3>מערך שיעור עם AI</h3>
+        <blockquote id="tprompt">אתה מתכנן שיעור תנ״ך לתלמידי כיתה <em>[ט׳–י״ב]</em> בחינוך היוצר לנוער, שיעור של <em>[45/90]</em> דקות על <em>[פרק ופסוקים]</em>. היסוד המארגן: <em>[למשל: הגנה על החלש]</em>. בנה מערך הכולל: פתיחה חווייתית מחוברת לחיי התלמידים, קריאה מודרכת עם שאלות מדורגות (ידע, ניתוח, ערכים), פעילות יישום המקשרת לאקטואליה ישראלית, ורפלקציה. התאם לרמות קריאה שונות וכלול הערכה מעצבת קצרה. הקפד על נאמנות לפשט הכתוב לפני מדרש.</blockquote>
+        <div class="row"><button class="sj-copy" type="button" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>העתקת הפרומפט</span></button>מתוך תוכנית הלימודים — הדביקו בעוגן או בכל כלי AI מאושר והשלימו את הסוגריים.</div>
+      </div>
+      <div class="sj-stack">
+        <div class="sj-mini"><small>מחוללי המרכז</small><h3>בונים חומרים לתנ״ך בדקות</h3>
+          <div class="sj-links">
+            <a href="mecholel.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 1.8 5.4 5.4 1.8-5.4 1.8L12 18.2l-1.8-5.4L4.8 11l5.4-1.8z"/><path d="M18.6 3.6v2.8M17.2 5h2.8"/></svg>מחולל השיעורים — מערך, מצגת, דף עבודה, בוחן, משחק ופעילות פתיחה</a>
+            <a href="tools/video-builder/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M7.5 5v4M12 5v4M16.5 5v4"/><path d="M10.5 12.5v4l3.5-2z"/></svg>מחולל סרטונים — לתוצרי מטלת הגמר</a>
+            <a class="plain" href="ai.html">כל הכלים ←</a>
+          </div></div>
+        <div class="sj-mini"><small>תכנון שנתי</small><h3>תבנית התוכנית השנתית</h3>
+          <p>תבנית אחידה של המינהל — גרסת גמר וגרסת בגרות + תרשים זרימה לכתיבת תוכנית.</p>
+          <div class="sj-links"><a href="https://drive.google.com/drive/folders/1uwCfsTbkWa_qH5JiPctKH2ABauThjic4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17.5z"/></svg>לתיקיית התבניות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></div></div>
+      </div>
+    </div>
+    <section class="sktbx" data-subject="tanakh" data-official="off"></section>
+  </section>
+
+  <!-- העשרה למורה -->
+  <section class="sj-sec" id="sj-haasharaa">
+    <div class="sj-sec-h"><h2 id="haasharaa">העשרה למורה · קורסים אקדמיים פתוחים</h2></div>
+    <p class="sj-lead">העמקה בתוכן עצמו, לא חומר להוראה בכיתה — קורסים אקדמיים פתוחים בקמפוס IL, בחינם וללא הרשמה.</p>
+    <ul class="sj-res">
+      <li><a href="https://campus.gov.il/course/biu-acd-rfp1-bibleofancientneareast-he/" target="_blank" rel="noopener"><span><b class="t">המקרא לאור המזרח הקדום</b><span class="sr-only"> — </span><span class="d">אוניברסיטת בר-אילן</span></span><span class="sj-badge">קורס מלא</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      <li><a href="https://campus.gov.il/course/v1biu-acd-nrfp-israelbibleorigins-he/" target="_blank" rel="noopener"><span><b class="t">הסיפור של ראשית עם ישראל</b><span class="sr-only"> — </span><span class="d">בין מקרא לחז״ל</span></span><span class="sj-badge">קורס מלא</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      <li><a href="https://campus.gov.il/course/biu-bibarc101/" target="_blank" rel="noopener"><span><b class="t">ארכיאולוגיה מקראית</b><span class="sr-only"> — </span><span class="d">ישראל ויהודה הקדומים</span></span><span class="sj-badge">קורס מלא</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+    </ul>
+  </section>
+
+  <!-- חומרים מהרשת -->
+  <section class="sj-sec" id="sj-reshet">
+    <div class="sj-sec-h"><h2 id="mekorot-hutz">חומרים מהרשת · המקורות הרשמיים</h2></div>
+    <p class="sj-lead">הפורטל הרשמי של המקצוע במרחב הפדגוגי של משרד החינוך — שם מתפרסמים המיקודים וההנחיות — ולצידו מערכי שיעור, מאגרי תרגול וחומרי העשרה שנבדקו אחד־אחד: כל קישור מוביל לחומר עצמו, פתוח בחינם וללא הרשמה.</p>
+    <div class="sj-web">
+      <a class="sj-portal" href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/" target="_blank" rel="noopener"><span><b>פורטל התנ״ך</b><span class="sm">תנ״ך ממלכתי · חטיבה עליונה</span></span><span class="sj-badge g">פעיל</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+      <ul>
+        <li><a class="lk" href="https://pop.education.gov.il/tchumey_daat/tanach_mamlachti/chativa-elyona/noseem_nilmadim/hitmazut_tanach/" target="_blank" rel="noopener">העשרה · ההתמצאות בתנ״ך<span class="sr-only"> (נפתח בלשונית חדשה)</span></a><span class="sr-only"> — </span><p>חומרי העשרה לפיתוח מיומנות ההתמצאות במקרא, שהיא תנאי מקדים לכל שאר הלמידה בתחום.</p></li>
+        <li><a class="lk" href="https://pop.education.gov.il/tchumey_daat/bible-hemed/high-school/pedagogy/teacher-enrichment-materials-databases/" target="_blank" rel="noopener">חומרי העשרה ומאגרי מידע למורה · תנ״ך חמ״ד<span class="sr-only"> (נפתח בלשונית חדשה)</span></a><span class="sr-only"> — </span><p>רשימה מוערת של מאגרי פרשנות, מקורות וכלי עזר. נבנתה לחמ״ד, ורוב הכלים שבה משמשים גם בהוראה הממלכתית.</p></li>
+        <li><a class="lk" href="https://www.mikranet.org.il/teachers/" target="_blank" rel="noopener">מקראנט · אזור המורים<span class="sr-only"> (נפתח בלשונית חדשה)</span></a><span class="sr-only"> — </span><p>סרטוני מיומנויות, הצעות הוראה וקהילת מורים בתנ״ך. חינמי, ומיועד ישירות למורה ולא לתלמיד.</p></li>
+        <li><a class="lk" href="https://www.sefaria.org.il/texts/Tanakh" target="_blank" rel="noopener">ספריא · ספריית התנ״ך<span class="sr-only"> (נפתח בלשונית חדשה)</span></a><span class="sr-only"> — </span><p>הטקסט המלא עם פרשנים מקושרים ברמת הפסוק, בעברית. חינם, בלי פרסומות ובלי הרשמה — ואפשר לבנות ממנו דף מקורות לכיתה.</p></li>
+      </ul>
+    </div>
+    <div class="sj-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 3.6 19h16.8z"/><path d="M12 9.6v4.2M12 16.4v.1"/></svg><div><b>אלה מקורות חיצוניים</b> הקישורים שבמדור זה מפנים לאתרים שאינם באחריות מינהל הכשרה מקצועית ואינם מתוחזקים על ידו. התוכן שבהם עשוי להשתנות או לרדת מהרשת בלי הודעה, והוא אינו מחליף את המיקוד וההנחיות הרשמיות של אגף בכיר בחינות. לפני שימוש בכיתה — ודאו התאמה לשאלון ולמיקוד של תשפ״ז.</div></div>
+  </section>
+
+  <!-- מהמדריכים ומהשטח -->
+  <section class="sj-sec" id="sj-shetach">
+    <div class="sj-block">
+      <div class="sj-sec-h"><h2 id="chomarim-madrichim">חומרי למידה מהמדריכים</h2></div>
+      <p class="mdr-lead">מצגות, דפי עבודה, מבחני תרגול ומיקודים שמדריכי המקצוע בהכשרה המקצועית העלו לקבוצות ההדרכה שלהם, לנתיב הבגרות.</p>
+      <div class="mdr-box" data-subject="tanakh" data-track="bagrut"></div>
+    </div>
+    <div class="sj-block">
+      <div class="sj-sec-h"><h2 id="mishtatfim">מאגר חומרי למידה · משתפים מהשטח</h2></div>
+      <p class="sj-lead">מערכי שיעור, מצגות, דפי עבודה ומבחנים ש<strong>מורים בהכשרה המקצועית</strong> בנו בתנ״ך לנתיב הבגרות — ומשתפים עם כולם. המאגר נפתח עכשיו ומתמלא ממה שתשלחו.</p>
+      <div class="sj-cta">
+        <span class="sj-badge s">בבנייה</span>
+        <h3>יש לכם חומר בתנ״ך שעובד בכיתה?</h3>
+        <p>שלחו אותו ונפרסם אותו כאן בשמכם ובשם בית הספר. כל פורמט מתאים — מערך, מצגת, דף עבודה, מבחן, משימת הערכה או פעילות פתיחה.</p>
+        <a class="sj-pill" href="mailto:merhav@pedagogiamh.co.il?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%97%D7%95%D7%9E%D7%A8%20%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%20%C2%B7%20%D7%AA%D7%A0%D7%B4%D7%9A%20%C2%B7%20%D7%A0%D7%AA%D7%99%D7%91%20%D7%94%D7%91%D7%92%D7%A8%D7%95%D7%AA&amp;body=%D7%A9%D7%9D%3A%0A%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%3A%0A%D7%A9%D7%9D%20%D7%94%D7%97%D7%95%D7%9E%D7%A8%3A%0A%D7%9C%D7%90%D7%99%D7%96%D7%95%20%D7%A9%D7%9B%D7%91%D7%94/%D7%A0%D7%95%D7%A9%D7%90%3A%0A%0A%28%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A6%D7%A8%D7%A3%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%91%D7%A5%20%D7%9C%D7%94%D7%95%D7%93%D7%A2%D7%94%29">לשיתוף חומר בתנ״ך<span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5z"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <p class="sj-status"><b>סטטוס:</b> תוכנית הלימודים היא טיוטה לאישור הפיקוח (יולי 2026). מבנה שאלון בחינת הגמר העדכני באימות — הנוסח המחייב הוא זה שיאושר על ידי הפיקוח.</p>
+
   </div>
 </div>
-
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="haasharaa">העשרה למורה · קורסים אקדמיים פתוחים</h2>
-  <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 14px;max-width:760px">העמקה בתוכן עצמו, לא חומר להוראה בכיתה — קורסים אקדמיים פתוחים בקמפוס IL, בחינם וללא הרשמה.</p>
-  <div style="display:grid;gap:8px;font-size:var(--fs-md)">
-    <a href="https://campus.gov.il/course/biu-acd-rfp1-bibleofancientneareast-he/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>המקרא לאור המזרח הקדום</b> — אוניברסיטת בר-אילן</span><span class="tag tea">קורס מלא</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-    <a href="https://campus.gov.il/course/v1biu-acd-nrfp-israelbibleorigins-he/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>הסיפור של ראשית עם ישראל</b> — בין מקרא לחז״ל</span><span class="tag tea">קורס מלא</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-    <a href="https://campus.gov.il/course/biu-bibarc101/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>ארכיאולוגיה מקראית</b> — ישראל ויהודה הקדומים</span><span class="tag tea">קורס מלא</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-  </div>
-</div>
-
-
-<section class="sktbx rv" data-subject="tanakh" data-official="off"></section>
-
-<div class="notice rv" style="margin:24px var(--px) 48px;border-inline-start:4px solid var(--teal)">
-  <b style="color:#087565">סטטוס:</b> תוכנית הלימודים היא טיוטה לאישור הפיקוח (יולי 2026). מבנה שאלון בחינת הגמר העדכני באימות — הנוסח המחייב הוא זה שיאושר על ידי הפיקוח.
-</div>
-
 </main>
 
 <!-- foot:start tagline="תנ״ך · עודכן 25.8.2026" -->

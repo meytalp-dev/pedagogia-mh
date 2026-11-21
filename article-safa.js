@@ -1,5 +1,5 @@
 /* ===== article-safa.js — מסמך קריאה בשפת העיצוב החדשה =====
-   מוסיף לעמוד מאמר (main.sd-doc עם section.sd-sec):
+   מוסיף לעמוד מאמר (main.sd-doc עם section.sd-sec; בעמודי מאמר רגילים הקובץ בונה את המדורים מתוך h2.sub-sec):
    1) תוכן עניינים בצד שמסמן איפה נמצאים (במחשב), ומתקפל בנייד
    2) מתג אופציונלי: "כל המסמך" / "חלק אחד בכל פעם"
    התוכן עצמו תמיד HTML סטטי בעמוד. הקובץ בונה רק את הניווט, ואם הוא לא נטען
@@ -7,11 +7,72 @@
    המחלקות והעיצוב ב-article.css (קטע sd-). */
 (function () {
   'use strict';
-  var main = document.querySelector('main.sd-doc');
+  var main = document.querySelector('main.sd-doc') || document.getElementById('main');
   if (!main) return;
-  var secs = [].slice.call(main.querySelectorAll('article section.sd-sec'));
-  if (secs.length < 2) return;
 
+  /* עמוד מאמר קיים (ללא סימון sd-): מקבצים את המדורים מתוך המבנה הרגיל
+     (כל h2.sub-sec פותח מדור, והתוכן שאחריו שייך לו). לא משנים טקסט, רק עוטפים. */
+  if (!main.querySelector('article section.sd-sec')) {
+    main.classList.add('sd-doc', 'sd-gen');
+    buildSections();
+  }
+  var secs = [].slice.call(main.querySelectorAll('article section.sd-sec'));
+  if (secs.length < 3) { main.classList.add('sd-notoc'); return; }
+
+  function cleanText(el) {
+    var c = el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.tag,.tag-soon,.soon,small,sup,button,.n,.c,.vh,.sr-only'), function (x) { x.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function buildSections() {
+    var hs = [].filter.call(main.querySelectorAll('h2.sub-sec'), function (h) {
+      return !h.closest('.hero,.nohal-brief,details,.card,.callout,.pn,.pcards-wrap,dialog,template');
+    });
+    hs = hs.filter(function (h) { return !h.closest('.cat-panel,[role=tabpanel],form'); });
+    /* אם הכותרות מפוזרות בכמה מכלים, בונים מהמכל הגדול (לפחות שלוש) והשאר נשארות כמות שהן */
+    var groups = [];
+    hs.forEach(function (h) {
+      var g = groups.filter(function (x) { return x.host === h.parentNode; })[0];
+      if (!g) groups.push(g = { host: h.parentNode, hs: [] });
+      g.hs.push(h);
+    });
+    groups.sort(function (a, b) { return b.hs.length - a.hs.length; });
+    if (!groups.length || groups[0].hs.length < 3) return;
+    var host = groups[0].host;
+    hs = groups[0].hs;
+    if (!host.closest('article') || host === main) return;
+    var kids = [].slice.call(host.childNodes);
+    var firstIdx = kids.indexOf(hs[0]);
+    /* בסוף המסמך: קופסאות מקור וניווט "הבא/הקודם" נשארות מחוץ למדורים */
+    var tailStart = kids.length;
+    for (var i = kids.length - 1; i > firstIdx; i--) {
+      var k = kids[i];
+      if (k.nodeType === 3 && !k.textContent.trim()) { continue; }
+      if (k.nodeType === 8) { continue; }
+      if (k.nodeType === 1 && k.matches('.pagerow,.source-box')) { tailStart = i; continue; }
+      break;
+    }
+    var cur = null, n = 0;
+    for (var j = firstIdx; j < tailStart; j++) {
+      var node = kids[j];
+      if (node === hs[n]) {
+        cur = document.createElement('section');
+        cur.className = 'sd-sec';
+        cur.id = 'sd-g' + (n + 1);
+        cur.setAttribute('data-t', cleanText(node));
+        host.insertBefore(cur, node);
+        n++;
+      }
+      cur.appendChild(node);
+    }
+    if (tailStart < kids.length) {
+      var end = document.createElement('div');
+      end.className = 'sd-end';
+      host.appendChild(end);
+      for (var t = tailStart; t < kids.length; t++) end.appendChild(kids[t]);
+    }
+  }
   var ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var ARROW_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -20,7 +81,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function title(s) { return s.getAttribute('data-t') || (s.querySelector('h2') || {}).textContent || ''; }
 
-  var items = secs.map(function (s) { return '<li><a href="#' + s.id + '">' + esc(title(s)) + '</a></li>'; }).join('');
+  var items = secs.map(function (s, i) { return '<li><a href="#' + s.id + '" data-i="' + i + '">' + esc(title(s)) + '</a></li>'; }).join('');
 
   /* תוכן עניינים בצד */
   var toc = document.createElement('aside');
@@ -28,6 +89,7 @@
   toc.setAttribute('aria-label', 'תוכן העניינים');
   toc.innerHTML = '<p>בעמוד הזה</p><nav><ol class="sd-route"><span class="sd-fill" aria-hidden="true"></span>' + items + '</ol></nav>';
   main.insertBefore(toc, main.firstChild);
+  main.classList.add('sd-has-toc');
 
   /* מתג אופן הקריאה + תוכן עניינים מתקפל לנייד */
   var tools = document.createElement('div');
@@ -106,7 +168,8 @@
   /* בחירה מתוכן העניינים: במסמך מלא קופצים, בחלק אחד מציגים את החלק */
   [].forEach.call(document.querySelectorAll('.sd-route a, .sd-mtoc a'), function (a) {
     a.addEventListener('click', function (e) {
-      var i = secs.map(function (s) { return '#' + s.id; }).indexOf(a.getAttribute('href'));
+      var i = parseInt(a.getAttribute('data-i'), 10);
+      if (isNaN(i)) i = -1;
       if (a.closest('.sd-mtoc')) a.closest('details').open = false;
       if (mode === 'parts' && i > -1) { e.preventDefault(); showPart(i, true); }
     });
@@ -117,7 +180,17 @@
 
   var saved = 'all';
   try { saved = localStorage.getItem(STORE) || 'all'; } catch (e) {}
-  var hashIdx = secs.map(function (s) { return '#' + s.id; }).indexOf(location.hash);
+  function idxOfHash() {
+    var id = decodeURIComponent((location.hash || '').slice(1)), t = id && document.getElementById(id);
+    var sec = t && t.closest ? t.closest('section.sd-sec') : null;
+    return sec ? secs.indexOf(sec) : -1;
+  }
+  var hashIdx = idxOfHash();
   if (hashIdx > -1) part = hashIdx;
   setMode(saved === 'parts' ? 'parts' : 'all');
+  /* קישור פנימי לתוך מדור מוסתר (במצב "חלק אחד") פותח את המדור */
+  addEventListener('hashchange', function () {
+    var h = idxOfHash();
+    if (mode === 'parts' && h > -1 && h !== part) showPart(h, true);
+  });
 })();

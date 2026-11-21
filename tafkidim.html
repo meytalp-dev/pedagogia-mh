@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shaar.css">
 <link rel="stylesheet" href="/pagenav.css">
 <link rel="stylesheet" href="/toolbelt.css">
 </head>
@@ -240,200 +241,77 @@
 
 <main id="main">
 
-
-<div style="background:linear-gradient(160deg,var(--blue-bg),#fff 70%);padding:34px var(--px) 26px">
-  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-    <h1>בעלי תפקידים</h1>
-    <span class="tag" style="background:var(--navy);color:#fff;font-size:var(--fs-xs)">שדרת ההנהגה הבית־ספרית</span>
-  </div>
-  <div class="rv d3" style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
-    <a class="btn primary" href="baaley-tafkidim.html">ההנחיות המלאות: שעות, גמולים ודגשים</a>
-  </div>
-</div>
-
-<h2 class="rv" id="bchira" style="margin:26px var(--px) 4px;font-size:var(--fs-2xl)">לאן תרצו להגיע?</h2>
-<div class="grid c2 rv d1" style="padding:6px var(--px) 10px">
-
-  <div class="card" style="padding:22px">
-    <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-    <h3 style="font-size:var(--fs-xl);margin:12px 0 4px;color:var(--navy)"><a href="#roles" style="color:inherit;text-decoration:none">הגדרות תפקידים</a></h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 10px">התקן, השעות והגמול של כל תפקיד</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs);font-weight:600">
-      <a href="#roles" style="color:var(--accent);text-decoration:none">מפת התפקידים וההגדרות</a><span style="color:var(--border-strong)">·</span>
-      <a href="baaley-tafkidim.html" style="color:var(--accent);text-decoration:none">חלוקת שעות, גמולים ודגשים</a>
+<section class="sg sg-wide" style="--sg-c:#3a8f86;--sg-ink:#3a8f86;--sg-na:210deg">
+  <div class="sg-wrap">
+    <div class="sg-id">
+      <nav class="crumbs" aria-label="מיקום"><a href="index.html">דף הבית</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>בעלי תפקידים</span></nav>
+      <div class="sg-mini" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle class="ring2" r="50"/><circle class="ring" r="56"/><path class="sec" stroke="#2b5a7a" d="M5.99 -49.64A50 50 0 0 1 40.00 -30.00"/><path class="sec" stroke="#c8955a" d="M45.98 -19.64A50 50 0 0 1 45.98 19.64"/><path class="sec" stroke="#0f2f52" d="M40.00 30.00A50 50 0 0 1 5.99 49.64"/><path class="sec on" stroke="#3a8f86" d="M-5.99 49.64A50 50 0 0 1 -40.00 30.00"/><path class="sec" stroke="#5fb3a6" d="M-45.98 19.64A50 50 0 0 1 -45.98 -19.64"/><path class="sec" stroke="#e2b886" d="M-40.00 -30.00A50 50 0 0 1 -5.99 -49.64"/><g class="rose"><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(0)"/><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(90)"/><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(180)"/><path d="M0 -34 L4 -4 L0 0 L-4 -4Z" transform="rotate(270)"/></g><g class="needle"><path class="nn" d="M0 -38 L6 0 L-6 0Z"/><path class="ns" d="M0 26 L6 0 L-6 0Z"/><circle class="pin" r="4"/></g></svg></div>
+      <h1>בעלי <span class="accent">תפקידים</span></h1>
+      <a class="sg-btn" href="baaley-tafkidim.html">ההנחיות המלאות: שעות, גמולים ודגשים</a>
+    </div>
+    <div class="sg-list" data-pn-skip>
+    <details class="sg-grp" id="bchira" name="sg" open>
+      <summary><i aria-hidden="true"></i><span><h2>לאן תרצו להגיע?</h2></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <div class="sg-rows">
+        <div class="sg-r">
+        <a href="#roles"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9l1.5 1.5L14 7M9 15h6"/></svg></span><span><span class="sg-t">הגדרות תפקידים</span><span class="sg-d">התקן, השעות והגמול של כל תפקיד</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <div class="sg-sub"><a href="#roles">מפת התפקידים וההגדרות</a><a href="baaley-tafkidim.html">חלוקת שעות, גמולים ודגשים</a></div>
+        </div>
+        <div class="sg-r">
+        <a href="chevrati-tafkid.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.2 19c0-2 1-3.4 2.8-3.4S21 17 21 19"/></svg></span><span><span class="sg-t">ריכוז חברתי</span><span class="sg-d">התפקיד, ההכשרה וכל חומרי המרחב החברתי</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <div class="sg-sub"><a href="chevrati.html">שער המרחב החברתי</a><a href="chevrati-klim.html">ארגז הכלים · מעגל השנה</a><a href="chevrati-tochnit.html">בניית תוכנית העבודה</a></div>
+        </div>
+        <div class="sg-r">
+        <a href="rakaz-pedagogi-klim.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v15h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></span><span><span class="sg-t">ריכוז פדגוגי</span><span class="sg-d">תוכנית עבודה, תבניות ומיפוי</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <div class="sg-sub"><a href="rakaz-tochnit-avoda.html">תוכנית עבודה שנתית</a><a href="rakaz-tavnit-tichnun.html">תבנית לתכנון לימודי</a><a href="rakaz-mipuy-beit-sifri.html">מיפוי בית ספרי</a></div>
+        </div>
+        <div class="sg-r">
+        <a href="chanichut-rakaz.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18M12 12v2"/></svg></span><span><span class="sg-t">רכז חניכות</span><span class="sg-d">הנוהל, המעסיקים וכלי העבודה</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <div class="sg-sub"><a href="nohal-rakaz-chanichut.html">נוהל רכז החניכות והתעסוקה</a><a href="career-rakaz.html">ארגז הכלים של רכז.ת החניכות</a><a href="chanichut.html">תפיסת החניכות</a></div>
+        </div>
+      </div>
+    </details>
+    <details class="sg-grp" id="roles" name="sg">
+      <summary><i aria-hidden="true"></i><span><h2>מפת התפקידים וההגדרות · תשפ״ז</h2></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <div class="sg-rows sg-cols">
+        <p class="sg-note"><b>לחיצה על תפקיד תפתח את הגדרת התפקיד הרשמית של משרד העבודה</b> — תפיסה, מטרות, עקרונות, עיקרי הפעולות וקישור למסמך ההנחיות המלא. חובה למנות את כלל בעלי התפקידים ולהקצות את שעות התפקיד במלואן; כל מינוי והחלפה — באישור הפיקוח. ריכוז השעות והגמולים — <a class="lk" href="baaley-tafkidim.html">במסמך ההנחיות</a>.</p>
+        <div class="sg-main sg-role rolecard" id="rakaz-pedagogi" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v15h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></span><span><span class="sg-t">רכז.ת פדגוגי.ת · סגן.ית מנהל.ת <span class="sg-tag">0.5 ש״ש לכיתה + 4/5</span> <span class="sg-tag">גמול 8% / 25.4%</span></span><span class="sg-d">הובלת החזון הפדגוגי, הטמעת פדגוגיה דואלית, פיתוח והובלת צוותים, חדשנות והערכה מבוססת נתונים.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="hinuch-hevrati" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.2 19c0-2 1-3.4 2.8-3.4S21 17 21 19"/></svg></span><span><span class="sg-t">רכז.ת חינוך חברתי <span class="sg-tag">0.5 ש״ש לכיתה + 4/5</span> <span class="sg-tag">גמול 10%+</span></span><span class="sg-d">הובלת החינוך הערכי־חברתי ברוח החינוך היוצר: מעורבות חברתית, מנהיגות תלמידים ואקלים מיטבי.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="tzevet-tzair" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M8.5 13L7 21l5-3 5 3-1.5-8"/></svg></span><span><span class="sg-t">רכז.ת צוות צעיר</span><span class="sg-d">ריכוז והובלת תחום בני ובנות השירות (הצוות הצעיר) בבית הספר.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="chanichut" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18M12 12v2"/></svg></span><span><span class="sg-t">רכז.ת חניכות <span class="sg-tag">5.5 ש״ש (יא׳–יב׳)</span> <span class="sg-tag">תשלום בית־ספרי</span></span><span class="sg-d">הובלת תחום החניכות והתעסוקה: שותפויות עם מעסיקים, ליווי תלמידים ומנטורים ובקרת רצף החניכות.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="matal" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9.5a4 4 0 0 1 7-2.5 4 4 0 0 1 7 2.5C19 15.500 12 20 12 20z"/></svg></span><span><span class="sg-t">מת״ל/ית <span class="sg-tag">2.2 ש״ש לכיתה</span> <span class="sg-tag">גמול 6%</span></span><span class="sg-d">מעריך.ה ומקדם.ת תפקודי למידה. ליווי רגשי־לימודי, מענים מותאמים, מיפוי תלמידים, תיקי התאמות, הדרכת צוותים ועבודה עם הורים.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="hachala" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13l4-4 3 2 3-2 4 4-5 6z"/><path d="M8 9V6M16 9V6"/></svg></span><span><span class="sg-t">רכז.ת הכלה ושילוב <span class="sg-tag">0.5 ש״ש לכיתה</span> <span class="sg-tag">גמול 6%</span></span><span class="sg-d">הובלת ההכלה: מיפוי תלמידים, תוכניות התערבות וליווי, שילוב חינוך מיוחד והדרכת צוותים.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="yoetz" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><span class="sg-t">יועץ.ת חינוכי.ת <span class="sg-tag">4 ש״ש</span> <span class="sg-tag">גמול 12%–18%</span></span><span class="sg-d">הובלת המענה הרגשי־מערכתי, אקלים מיטבי, ליווי תלמידים הורים וצוותים, והוראת כישורי חיים.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="asa" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></span><span><span class="sg-t">רכז.ת אס״א <span class="sg-tag">גמול 6%</span></span><span class="sg-d">אלכוהול, סמים ואלימות — תוכנית בית־ספרית למניעת אלימות והתנהגויות סיכון, קידום חוסן ואקלים חינוכי מיטבי.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="megama" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span><span><span class="sg-t">רכז.ת מגמה <span class="sg-tag">2 ש״ש למגמה</span></span><span class="sg-d">הובלת המגמה המקצועית: תוכניות לימוד, חיבור לעולם העבודה, פרויקטים ומבחני גמר וקשר עם מפקח המקצוע.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="miktzoa" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v6"/></svg></span><span><span class="sg-t">רכז.ת מקצוע (מתמטיקה ואנגלית) <span class="sg-tag">1 ש״ש למקצוע</span> <span class="sg-tag">גמול 9%</span></span><span class="sg-d">ריכוז המקצוע: ליווי מורים, תוכניות ייעודיות, מעקב הישגים וקשר עם המדריך הפדגוגי.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="tikshuv" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span><span class="sg-t">רכז.ת תקשוב וטכנולוגיות <span class="sg-tag">2.5 נקודות זכות</span> <span class="sg-tag">שגרירי חדשנות טכנולוגית</span></span><span class="sg-d">הטמעת התקשוב והבינה המלאכותית בהוראה, בלמידה ובהערכה: הדרכת צוות המורים, מדיניות AI בית־ספרית ותשתית דיגיטלית מותאמת.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="shichva" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/></svg></span><span><span class="sg-t">רכז.ת שכבה <span class="sg-tag">1 ש״ש לכיתה + 0.5</span> <span class="sg-tag">4 נ״ז</span></span><span class="sg-d">הובלת השכבה חינוכית, פדגוגית וארגונית: תיאום מחנכים, מעקב התקדמות ואקלים מיטבי.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="bitachon" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/></svg></span><span><span class="sg-t">רכז.ת ביטחון <span class="sg-tag">גמול 6%</span></span><span class="sg-d">ניהול ביטחון, בטיחות והיערכות לחירום: תרגילים, הדרכות, נהלים ותיאום מול גורמי הביטחון.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="tiyulim" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg></span><span><span class="sg-t">רכז.ת טיולים <span class="sg-tag">גמול 6%</span></span><span class="sg-d">תכנון והובלת מערך הטיולים, הסיורים וימי העיון — בטיחות, נהלים ושילוב בתוכנית החינוכית.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="mechanech" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span><span class="sg-t">מחנך.ת כיתה <span class="sg-tag">3 ש״ש לכיתה</span> <span class="sg-tag">גמול 10% / 1000 ₪</span></span><span class="sg-d">הובלת הכיתה חינוכית, חברתית ורגשית: ליווי אישי, תחושת שייכות וקשר רציף עם ההורים והצוות.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+        <div class="sg-main sg-role rolecard" id="chonech" role="button" tabindex="0" aria-haspopup="dialog"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3 2-5 5-5M21 19c0-3-2-5-5-5M9 19c0-2.5 1.3-4 3-4s3 1.5 3 4"/></svg></span><span><span class="sg-t">מורה חונך.ת <span class="sg-tag">גמול 2.4%</span></span><span class="sg-d">ליווי מורה חדש בקליטה: התפתחות מקצועית ופדגוגית, שייכות לצוות והשתלבות מיטיבה.</span></span><span class="sr-only">הגדרת התפקיד המלאה</span></div>
+      </div>
+    </details>
+    <details class="sg-grp" id="homrim" name="sg">
+      <summary><i aria-hidden="true"></i><span><h2>חומרים ותבניות</h2></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <div class="sg-rows sg-cols">
+        <a href="matal.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9.5a4 4 0 0 1 7-2.5 4 4 0 0 1 7 2.5C19 15.500 12 20 12 20z"/></svg></span><span><span class="sg-t">מחברת המת״ל · תפקודי למידה <span class="sg-tag">חדש</span></span><span class="sg-d">הגדרת התפקיד, הסדירויות, ישיבות המשולש, מודל RTI, תיק תלמיד והתאמות בדרכי היבחנות — החוברת המלאה כעמוד.</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="kehilot.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3 2-5 5-5M21 19c0-3-2-5-5-5M9 19c0-2.5 1.3-4 3-4s3 1.5 3 4"/></svg></span><span><span class="sg-t">קהילות מקצועיות · קישורי הצטרפות <span class="sg-tag">חדש</span></span><span class="sg-d">כל קבוצות הווטסאפ של המינהל — קהילה לכל בעל.ת תפקיד וקהילה לומדת לכל תחום דעת, בעברית ובערבית. לחיצה אחת ומצטרפים.</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="tashpaz.html#kehilot"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 4-9 4-9-4z"/><path d="M6 10.5V15c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></span><span><span class="sg-t">השתלמויות וקהילות לומדות</span><span class="sg-d">ההכשרות השנתיות של כל בעלי התפקידים — רכזים, מת״לים, יועצים ומנהלים.</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="rakaz-pedagogi-klim.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v15h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></span><span><span class="sg-t">ארגז הכלים של הרכז.ת הפדגוגי.ת</span><span class="sg-d">כלי העבודה לתשפ״ז — תוכנית עבודה שנתית, תבנית תכנון לימודי, תוכנית פדגוגית פרטנית, פריסת היבחנות, מיפוי ושאלוני פדגוגיה.</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="morim-honchim.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span><span class="sg-t">מורים חונכים</span><span class="sg-d">ההנחיות והכללים, איגרת למנהלים ולחונכים, תהליך ההערכה, טופס משוב אמצע שנה וסיום ההתמחות — הכול באתר.</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="manak-schar-limud.html"><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v9.6M14.4 9.6c0-1-1.1-1.7-2.4-1.7s-2.4.7-2.4 1.7 1.1 1.5 2.4 1.8 2.4.8 2.4 1.8-1.1 1.7-2.4 1.7-2.4-.7-2.4-1.7"/></svg></span><span><span class="sg-t">מענק שכר לימוד לעובדי הוראה</span><span class="sg-d">תנאי הסף, מסלולי הלימוד המאושרים, שיעורי המענק, אופן ההגשה, סדרי הקדימות ושלושת הנספחים — הכול בעמוד, עם קישור למסמך המקורי.</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a href="docs/ovdey-horaa-sheelon.pdf" download><span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><span class="sg-t">שאלון לעובד.ת הוראה · מועמד.ת להוראה</span><span class="sg-d">הטופס לקליטת עובד.ת הוראה חדש.ה בבית הספר.</span></span><span class="sg-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+      </div>
+    </details>
     </div>
   </div>
-
-  <div class="card" style="padding:22px">
-    <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.2 19c0-2 1-3.4 2.8-3.4S21 17 21 19"/></svg></div>
-    <h3 style="font-size:var(--fs-xl);margin:12px 0 4px;color:var(--navy)"><a href="chevrati-tafkid.html" style="color:inherit;text-decoration:none">ריכוז חברתי</a></h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 10px">התפקיד, ההכשרה וכל חומרי המרחב החברתי</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs);font-weight:600">
-      <a href="chevrati.html" style="color:var(--accent);text-decoration:none">שער המרחב החברתי</a><span style="color:var(--border-strong)">·</span>
-      <a href="chevrati-klim.html" style="color:var(--accent);text-decoration:none">ארגז הכלים · מעגל השנה</a><span style="color:var(--border-strong)">·</span>
-      <a href="chevrati-tochnit.html" style="color:var(--accent);text-decoration:none">בניית תוכנית העבודה</a>
-    </div>
-  </div>
-
-  <div class="card" style="padding:22px">
-    <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v15h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></div>
-    <h3 style="font-size:var(--fs-xl);margin:12px 0 4px;color:var(--navy)"><a href="rakaz-pedagogi-klim.html" style="color:inherit;text-decoration:none">ריכוז פדגוגי</a></h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 10px">תוכנית עבודה, תבניות ומיפוי</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs);font-weight:600">
-      <a href="rakaz-tochnit-avoda.html" style="color:var(--accent);text-decoration:none">תוכנית עבודה שנתית</a><span style="color:var(--border-strong)">·</span>
-      <a href="rakaz-tavnit-tichnun.html" style="color:var(--accent);text-decoration:none">תבנית לתכנון לימודי</a><span style="color:var(--border-strong)">·</span>
-      <a href="rakaz-mipuy-beit-sifri.html" style="color:var(--accent);text-decoration:none">מיפוי בית ספרי</a>
-    </div>
-  </div>
-
-  <div class="card" style="padding:22px">
-    <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18M12 12v2"/></svg></div>
-    <h3 style="font-size:var(--fs-xl);margin:12px 0 4px;color:var(--navy)"><a href="chanichut-rakaz.html" style="color:inherit;text-decoration:none">רכז חניכות</a></h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 10px">הנוהל, המעסיקים וכלי העבודה</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs);font-weight:600">
-      <a href="nohal-rakaz-chanichut.html" style="color:var(--accent);text-decoration:none">נוהל רכז החניכות והתעסוקה</a><span style="color:var(--border-strong)">·</span>
-      <a href="career-rakaz.html" style="color:var(--accent);text-decoration:none">ארגז הכלים של רכז.ת החניכות</a><span style="color:var(--border-strong)">·</span>
-      <a href="chanichut.html" style="color:var(--accent);text-decoration:none">תפיסת החניכות</a>
-    </div>
-  </div>
-
-</div>
-
-<h2 class="rv" id="roles" style="margin:26px var(--px) 4px;font-size:var(--fs-2xl)">מפת התפקידים וההגדרות · תשפ״ז</h2>
-<p class="rv" style="margin:0 var(--px) 14px;font-size:var(--fs-md);color:var(--text2)"><b>לחיצה על תפקיד תפתח את הגדרת התפקיד הרשמית של משרד העבודה</b> — תפיסה, מטרות, עקרונות, עיקרי הפעולות וקישור למסמך ההנחיות המלא. חובה למנות את כלל בעלי התפקידים ולהקצות את שעות התפקיד במלואן; כל מינוי והחלפה — באישור הפיקוח. ריכוז השעות והגמולים — <a class="lk" href="baaley-tafkidim.html">במסמך ההנחיות</a>.</p>
-<div class="grid c3" style="padding:6px var(--px) 10px">
-  <div class="card rv rolecard" id="rakaz-pedagogi" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת פדגוגי.ת · סגן.ית מנהל.ת</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">0.5 ש״ש לכיתה + 4/5</span> <span class="tag tea">גמול 8% / 25.4%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת החזון הפדגוגי, הטמעת פדגוגיה דואלית, פיתוח והובלת צוותים, חדשנות והערכה מבוססת נתונים.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv rolecard" id="hinuch-hevrati" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת חינוך חברתי</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">0.5 ש״ש לכיתה + 4/5</span> <span class="tag tea">גמול 10%+</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת החינוך הערכי־חברתי ברוח החינוך היוצר: מעורבות חברתית, מנהיגות תלמידים ואקלים מיטבי.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv rolecard" id="tzevet-tzair" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת צוות צעיר</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">ריכוז והובלת תחום בני ובנות השירות (הצוות הצעיר) בבית הספר.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d1 rolecard" id="chanichut" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת חניכות</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">5.5 ש״ש (יא׳–יב׳)</span> <span class="tag tea">תשלום בית־ספרי</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת תחום החניכות והתעסוקה: שותפויות עם מעסיקים, ליווי תלמידים ומנטורים ובקרת רצף החניכות.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d1 rolecard" id="matal" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">מת״ל/ית</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">2.2 ש״ש לכיתה</span> <span class="tag tea">גמול 6%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">מעריך.ה ומקדם.ת תפקודי למידה. ליווי רגשי־לימודי, מענים מותאמים, מיפוי תלמידים, תיקי התאמות, הדרכת צוותים ועבודה עם הורים.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d1 rolecard" id="hachala" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת הכלה ושילוב</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">0.5 ש״ש לכיתה</span> <span class="tag tea">גמול 6%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת ההכלה: מיפוי תלמידים, תוכניות התערבות וליווי, שילוב חינוך מיוחד והדרכת צוותים.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d1 rolecard" id="yoetz" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">יועץ.ת חינוכי.ת</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">4 ש״ש</span> <span class="tag tea">גמול 12%–18%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת המענה הרגשי־מערכתי, אקלים מיטבי, ליווי תלמידים הורים וצוותים, והוראת כישורי חיים.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d1 rolecard" id="asa" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת אס״א</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag tea">גמול 6%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">אלכוהול, סמים ואלימות — תוכנית בית־ספרית למניעת אלימות והתנהגויות סיכון, קידום חוסן ואקלים חינוכי מיטבי.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d1 rolecard" id="megama" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת מגמה</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">2 ש״ש למגמה</span> </div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת המגמה המקצועית: תוכניות לימוד, חיבור לעולם העבודה, פרויקטים ומבחני גמר וקשר עם מפקח המקצוע.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d2 rolecard" id="miktzoa" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת מקצוע (מתמטיקה ואנגלית)</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">1 ש״ש למקצוע</span> <span class="tag tea">גמול 9%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">ריכוז המקצוע: ליווי מורים, תוכניות ייעודיות, מעקב הישגים וקשר עם המדריך הפדגוגי.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d2 rolecard" id="tikshuv" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת תקשוב וטכנולוגיות</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">2.5 נקודות זכות</span> <span class="tag tea">שגרירי חדשנות טכנולוגית</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הטמעת התקשוב והבינה המלאכותית בהוראה, בלמידה ובהערכה: הדרכת צוות המורים, מדיניות AI בית־ספרית ותשתית דיגיטלית מותאמת.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d2 rolecard" id="shichva" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת שכבה</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">1 ש״ש לכיתה + 0.5</span> <span class="tag tea">4 נ״ז</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת השכבה חינוכית, פדגוגית וארגונית: תיאום מחנכים, מעקב התקדמות ואקלים מיטבי.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d2 rolecard" id="bitachon" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת ביטחון</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag tea">גמול 6%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">ניהול ביטחון, בטיחות והיערכות לחירום: תרגילים, הדרכות, נהלים ותיאום מול גורמי הביטחון.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d2 rolecard" id="tiyulim" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">רכז.ת טיולים</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag tea">גמול 6%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">תכנון והובלת מערך הטיולים, הסיורים וימי העיון — בטיחות, נהלים ושילוב בתוכנית החינוכית.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d2 rolecard" id="mechanech" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">מחנך.ת כיתה</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag cyn">3 ש״ש לכיתה</span> <span class="tag tea">גמול 10% / 1000 ₪</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הובלת הכיתה חינוכית, חברתית ורגשית: ליווי אישי, תחושת שייכות וקשר רציף עם ההורים והצוות.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-  <div class="card rv d2 rolecard" id="chonech" style="padding:20px" role="button" tabindex="0" aria-haspopup="dialog">
-    <h3 style="font-size:var(--fs-lg);margin:0 0 6px">מורה חונך.ת</h3>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag tea">גמול 2.4%</span></div>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">ליווי מורה חדש בקליטה: התפתחות מקצועית ופדגוגית, שייכות לצוות והשתלבות מיטיבה.</p>
-    <span class="open">הגדרת התפקיד המלאה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
-  </div>
-</div>
-
-<h2 class="rv" id="homrim" style="margin:30px var(--px) 4px;font-size:var(--fs-2xl)">חומרים ותבניות</h2>
-<div class="grid c3 rv d1" style="margin:14px var(--px) 48px;padding:0">
-  <a class="card" href="matal.html" style="padding:18px">
-    <h3 style="font-size:var(--fs-base);margin:0 0 4px">מחברת המת״ל · תפקודי למידה</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הגדרת התפקיד, הסדירויות, ישיבות המשולש, מודל RTI, תיק תלמיד והתאמות בדרכי היבחנות — החוברת המלאה כעמוד.</p>
-    <span class="tag cyn" style="margin-top:8px">חדש</span>
-  </a>
-  <a class="card" href="kehilot.html" style="padding:18px">
-    <h3 style="font-size:var(--fs-base);margin:0 0 4px">קהילות מקצועיות · קישורי הצטרפות</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">כל קבוצות הווטסאפ של המינהל — קהילה לכל בעל.ת תפקיד וקהילה לומדת לכל תחום דעת, בעברית ובערבית. לחיצה אחת ומצטרפים.</p>
-    <span class="tag cyn" style="margin-top:8px">חדש</span>
-  </a>
-  <a class="card" href="tashpaz.html#kehilot" style="padding:18px">
-    <h3 style="font-size:var(--fs-base);margin:0 0 4px">&#127891; השתלמויות וקהילות לומדות</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">ההכשרות השנתיות של כל בעלי התפקידים — רכזים, מת״לים, יועצים ומנהלים.</p>
-  </a>
-  <a class="card" href="rakaz-pedagogi-klim.html" style="padding:18px">
-    <h3 style="font-size:var(--fs-base);margin:0 0 4px">ארגז הכלים של הרכז.ת הפדגוגי.ת</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">כלי העבודה לתשפ״ז — תוכנית עבודה שנתית, תבנית תכנון לימודי, תוכנית פדגוגית פרטנית, פריסת היבחנות, מיפוי ושאלוני פדגוגיה.</p>
-  </a>
-  <a class="card" href="morim-honchim.html" style="padding:18px">
-    <h3 style="font-size:var(--fs-base);margin:0 0 4px">מורים חונכים</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">ההנחיות והכללים, איגרת למנהלים ולחונכים, תהליך ההערכה, טופס משוב אמצע שנה וסיום ההתמחות — הכול באתר.</p>
-  </a>
-  <a class="card" href="manak-schar-limud.html" style="padding:18px">
-    <h3 style="font-size:var(--fs-base);margin:0 0 4px">מענק שכר לימוד לעובדי הוראה</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">תנאי הסף, מסלולי הלימוד המאושרים, שיעורי המענק, אופן ההגשה, סדרי הקדימות ושלושת הנספחים — הכול בעמוד, עם קישור למסמך המקורי.</p>
-  </a>
-  <a class="card" href="docs/ovdey-horaa-sheelon.pdf" download style="padding:18px">
-    <h3 style="font-size:var(--fs-base);margin:0 0 4px">שאלון לעובד.ת הוראה · מועמד.ת להוראה</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">הטופס לקליטת עובד.ת הוראה חדש.ה בבית הספר.</p>
-  </a>
-</div>
-
+</section>
+<script>
+(function(){function o(){var h=location.hash.slice(1),d=h&&document.getElementById(h);if(d&&d){(d.closest('details')||d).open=true;d.scrollIntoView({block:'nearest'})}}
+addEventListener('hashchange',o);o();})();
+</script>
 </main>
 
 <!-- foot:start tagline="בעלי תפקידים" -->
