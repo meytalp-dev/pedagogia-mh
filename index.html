@@ -22,8 +22,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="/toolbelt.css">
+<link rel="stylesheet" href="bayit.css">
 </head>
-<body>
+<body class="bt-home">
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
 
 <!-- nav:start -->
@@ -239,78 +240,143 @@
 
 <main id="main">
 
+<!-- דף הבית בשפה החדשה (גל 3): פתיחה + מצפן התחומים, במסך אחד.
+     התוכן כולו כאן ב-HTML הסטטי; bayit.js רק מצייר את המצפן ומחליף איזה כרטיס גלוי. -->
+<section class="bt-hero" aria-label="פתיחה">
+  <div class="bt-wrap">
+    <div class="bt-grid hero-grid">
+      <div class="bt-col">
 
-<!-- hero -->
-<div style="position:relative;padding:38px var(--px) 34px;overflow:hidden">
-  <div style="position:absolute;top:-120px;left:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--cyan-100),transparent 65%)"></div>
-  <div style="position:absolute;bottom:-140px;right:38%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,var(--blue-100),transparent 65%)"></div>
-  <div class="hero-grid" style="display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;position:relative">
-    <div>
-      <div class="kicker rv">מינהל הכשרה מקצועית · משרד העבודה</div>
-      <h1 class="rv d1" style="font-size:clamp(2rem,4.2vw,2.6rem);margin:12px 0 12px">הבית של<br><span style="background:linear-gradient(90deg,var(--navy-800),#0B9BC9);-webkit-background-clip:text;background-clip:text;color:transparent">המנהיגות הפדגוגית היוצרת</span></h1>
-      <p class="rv d2" style="font-size:var(--fs-lg);color:var(--text2);max-width:470px">ידע, כלים ותוכניות שמחברים בין למידה, מקצוע ועתיד.</p>
-      <form class="sp-form hero-search rv d3" action="chipus.html" method="get" role="search" style="margin-top:20px;max-width:470px">
-        <span class="sp-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-        <input type="search" name="q" class="sp-in" placeholder="חיפוש באתר — נוהל, טופס, תחום דעת, דרייב…" aria-label="חיפוש באתר">
-        <button type="submit" class="sp-go">חיפוש</button>
-      </form>
-      <div class="rv d3" style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn primary" href="space.html">אל המרחב הפדגוגי</a>
-        <button type="button" class="btn line open-ogen">שאל את עוגן</button>
-        <a class="btn line hbtn" href="hodaot.html">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-          הודעות ועדכונים<span class="hbadge" id="hbadge" hidden></span>
-        </a>
-      </div>
-    </div>
-    <div class="rv d2" style="position:relative">
-      <div class="shine" style="border-radius:24px;background:#fff;border:1px solid var(--border);box-shadow:var(--sh-md);overflow:hidden">
-        <div class="fieldshow" data-cap-target="#fieldcap" style="aspect-ratio:16/8.5;width:100%">
-          <img class="on" src="img/yotzer/media.jpg" data-cap="מגמת מדיה בצילומי שטח · צילום: החינוך היוצר" alt="ארבעה תלמידי מגמת מדיה מחייכים עם מצלמות בצילומי שטח" width="1024" height="484">
-          <img src="img/yotzer/culinary.jpg" loading="lazy" data-cap="מגמת קולינריה במטבח המקצועי · צילום: החינוך היוצר" alt="תלמיד מגמת קולינריה בסינר במטבח מקצועי" width="1024" height="768">
-          <img src="img/yotzer/workshop.jpg" loading="lazy" data-cap="הכשרה מקצועית בסדנה · צילום: החינוך היוצר" alt="מורה ותלמיד עובדים יחד על מכונת חיתוך בסדנה" width="1024" height="768">
-          <img src="img/yotzer/microscope.jpg" loading="lazy" data-cap="מעבדת המדעים מקרוב · צילום: החינוך היוצר" alt="תלמידה מתבוננת במיקרוסקופ במעבדה" width="1024" height="768">
-          <img src="img/yotzer/navigation.jpg" loading="lazy" data-cap="לימודי ניווט על מפה ימית · צילום: החינוך היוצר" alt="שני תלמידים לומדים ניווט על מפה ימית" width="1024" height="576">
-          <img src="img/yotzer/makerspace.jpg" loading="lazy" data-cap="עבודת צוות סביב שולחן העבודה · צילום: החינוך היוצר" alt="מורה יושבת עם קבוצת תלמידים סביב שולחן עבודה" width="1024" height="768">
+        <div class="bt-intro" id="bt-intro">
+          <span class="bt-eyebrow"><i></i>מינהל הכשרה מקצועית · משרד העבודה</span>
+          <h1 class="bt-h1" aria-label="הבית של המנהיגות הפדגוגית היוצרת">
+            <span class="ln" aria-hidden="true"><span class="w">הבית</span> <span class="w">של</span> <b class="w">המנהיגות</b></span>
+            <span class="ln" aria-hidden="true"><b class="w">הפדגוגית</b> <span class="w">היוצרת</span></span>
+          </h1>
+          <p class="bt-lead">ידע, כלים ותוכניות שמחברים בין למידה, מקצוע ועתיד. בחרו תחום בגלגל, או חפשו ישירות.</p>
+          <form class="bt-search" action="chipus.html" method="get" role="search">
+            <svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+            <input type="search" name="q" placeholder="חיפוש באתר — נוהל, טופס, תחום דעת, דרייב…" aria-label="חיפוש באתר">
+            <button class="bt-go" type="submit" aria-label="חיפוש"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          </form>
+          <div class="bt-live">
+            <button type="button" class="bt-lv" data-bt-open="bt-p-week" aria-controls="bt-p-week">
+              <span class="bt-lv-k"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>השבוע במינהל<svg class="bt-i bt-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+              <span class="bt-lv-t" id="bt-wk-prev"></span>
+            </button>
+            <button type="button" class="bt-lv" data-bt-open="bt-p-hodaot" aria-controls="bt-p-hodaot">
+              <span class="bt-lv-k"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>הודעות ועדכונים<span class="hbadge" id="hbadge" hidden></span><svg class="bt-i bt-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+              <span class="bt-lv-t" id="bt-hd-prev">טוען הודעות…</span>
+            </button>
+          </div>
+          <div class="bt-facts">
+            <div><b>64</b>בתי ספר</div>
+            <div><b>40+</b>מגמות</div>
+            <div><b>6</b>תחומים</div>
+          </div>
         </div>
-        <div style="padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <b id="fieldcap" style="color:var(--navy);font-size:var(--fs-md)">מגמת מדיה בצילומי שטח · צילום: החינוך היוצר</b>
-          <span class="tag cyn">מהשטח</span>
-        </div>
-      </div>
-      <div style="position:absolute;top:-14px;left:-14px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 18px;box-shadow:var(--sh-md);font-size:var(--fs-sm);font-weight:700;color:var(--navy)">64 בתי ספר במנהל</div>
-      <a href="install.html" aria-label="הוספה לדף הבית בנייד" style="position:absolute;top:-20px;right:-12px;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--navy-800),#087B9C);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:.68rem;font-weight:700;line-height:1.2;padding:12px;box-shadow:0 10px 24px rgba(13,59,102,.28);text-decoration:none;z-index:5">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 6.5v5"/><path d="M9.8 9.3 12 11.5l2.2-2.2"/><path d="M10.5 18.5h3"/></svg>
-        <span>הוספה לדף<br>הבית בנייד</span>
-      </a>
-    </div>
-  </div>
-</div>
 
+        <!-- כרטיסי התחומים: נפתחים במקום הטקסט (בטלפון: מסך נפרד). data-s / data-tags / data-ic = הכיתוב באצבע המצפן -->
+        <section class="bt-panel" id="bt-p-pedagogi" data-dom data-s="פדגוגי" data-tags="בגרות · גמר · מחולל · הערכה" data-ic="book" style="--c:#2b5a7a" aria-labelledby="bt-h-pedagogi" hidden>
+          <div class="bt-ptop"><span class="bt-pk">תחום</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
+          <h2 class="bt-ptitle" id="bt-h-pedagogi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5c3-1.6 6-1.6 9 0V19c-3-1.6-6-1.6-9 0z"/><path d="M12 6.5c3-1.6 6-1.6 9 0V19c-3-1.6-6-1.6-9 0z"/></svg>מרחב פדגוגי</h2>
+          <p class="bt-pdesc">תחומי הדעת, בגרות וגמר, מחולל השיעורים, הערכה ולמידה בחירום.</p>
+          <ul class="bt-plist">
+            <li><a href="luach-mivchanim.html">לוח מבחנים · בגרויות וגמר<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="bagrut.html">נתיב הבגרות<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="gmar.html">נתיב הגמר<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="mecholel.html">מחולל השיעורים<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="klim-digitaliim.html">כלים דיגיטליים ומשחקים<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="ai.html">שילוב AI בחינוך<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="alternatives.html">הערכה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="emergency.html">למידה בחירום<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+          </ul>
+          <div class="bt-pfoot"><a class="bt-pill" href="space.html">לשער התחום <span class="o"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span></a></div>
+        </section>
+
+        <section class="bt-panel" id="bt-p-chanichut" data-dom data-s="חניכות" data-tags="מודלים · רכזים · קריירה" data-ic="path" style="--c:#c8955a" aria-labelledby="bt-h-chanichut" hidden>
+          <div class="bt-ptop"><span class="bt-pk">תחום</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
+          <h2 class="bt-ptitle" id="bt-h-chanichut"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/></svg>חניכות וקריירה</h2>
+          <p class="bt-pdesc">מודלי החניכות, ארגז הכלים של הרכז.ת ונתיבים לקריירה בכיתה.</p>
+          <ul class="bt-plist">
+            <li><a href="career-rakaz.html">ארגז הכלים של רכז.ת החניכות<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="nohal-rakaz-chanichut.html">נוהל רכז החניכות<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="chanichut.html#models">שמונת מודלי החניכות<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="career.html">נתיבים לקריירה · התוכנית בכיתה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="career.html#lessons">מערכי שיעור · ט׳–י״ב<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+          </ul>
+          <div class="bt-pfoot"><a class="bt-pill" href="chanichut.html">לשער התחום <span class="o"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span></a></div>
+        </section>
+
+        <section class="bt-panel" id="bt-p-nehalim" data-dom data-s="נהלים" data-tags="תקציבים · אירוע חריג · הדרכה" data-ic="doc" style="--c:#0f2f52" aria-labelledby="bt-h-nehalim" hidden>
+          <div class="bt-ptop"><span class="bt-pk">תחום</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
+          <h2 class="bt-ptitle" id="bt-h-nehalim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg>נהלים</h2>
+          <p class="bt-pdesc">נהלי מינהל, תקציבים, אירוע חריג והדרכה ופיתוח מקצועי.</p>
+          <ul class="bt-plist">
+            <li><a href="nehalim-minhal.html">נהלי מינהל<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="takzivim.html">תקציבים<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="cherum-nehalim.html">אירוע חריג<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="hadracha.html">הדרכה ופיתוח מקצועי<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="hishtalmuyot.html">השתלמויות תשפ״ז<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+          </ul>
+          <div class="bt-pfoot"><a class="bt-pill" href="procedures.html">לשער התחום <span class="o"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span></a></div>
+        </section>
+
+        <section class="bt-panel" id="bt-p-tafkidim" data-dom data-s="תפקידים" data-tags="שעות · גמולים · חונכים" data-ic="role" style="--c:#3a8f86" aria-labelledby="bt-h-tafkidim" hidden>
+          <div class="bt-ptop"><span class="bt-pk">תחום</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
+          <h2 class="bt-ptitle" id="bt-h-tafkidim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>בעלי תפקידים</h2>
+          <p class="bt-pdesc">הגדרות, שעות וגמולים, אוגדן שעות וארגזי כלים לכל תפקיד.</p>
+          <ul class="bt-plist">
+            <li><a href="baaley-tafkidim.html">חלוקת שעות, גמולים ודגשים<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="ogdan-shaot.html">אוגדן שעות תשפ״ז<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="rakaz-pedagogi-klim.html">ארגז הכלים של הרכז.ת הפדגוגי.ת<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="morim-honchim.html">מורים חונכים<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="matal.html">מחברת המת״ל<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="kehilot.html">קהילות מקצועיות<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+          </ul>
+          <div class="bt-pfoot"><a class="bt-pill" href="tafkidim.html">לשער התחום <span class="o"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span></a></div>
+        </section>
+
+        <section class="bt-panel" id="bt-p-chevrati" data-dom data-s="חברתי" data-tags="תפיסה · תוכנית · הכשרה" data-ic="social" style="--c:#5fb3a6" aria-labelledby="bt-h-chevrati" hidden>
+          <div class="bt-ptop"><span class="bt-pk">תחום</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
+          <h2 class="bt-ptitle" id="bt-h-chevrati"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3 19c0-2.8 2.2-4.6 5-4.6 1.6 0 3 .6 4 1.6 1-1 2.4-1.6 4-1.6 2.8 0 5 1.8 5 4.6"/></svg>חינוך חברתי יוצר</h2>
+          <p class="bt-pdesc">התפיסה, תוכנית העבודה, ההכשרה השנתית וארגז הכלים.</p>
+          <ul class="bt-plist">
+            <li><a href="chevrati-tfisa.html">התפיסה וארבעת העקרונות<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="chevrati-tochnit.html">בניית תוכנית העבודה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="chevrati-hachshara.html">ההכשרה השנתית ומפגשיה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="chevrati-klim.html">ארגז הכלים · מעגל השנה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="chevrati-arabic.html" lang="ar">التربية الاجتماعية · بالعربية<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+          </ul>
+          <div class="bt-pfoot"><a class="bt-pill" href="chevrati.html">לשער התחום <span class="o"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span></a></div>
+        </section>
+
+        <section class="bt-panel" id="bt-p-menahalim" data-dom data-s="מנהלים" data-tags="היערכות · פיקוח · חוזרים" data-ic="compass" style="--c:#e2b886" aria-labelledby="bt-h-menahalim" hidden>
+          <div class="bt-ptop"><span class="bt-pk">תחום</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
+          <h2 class="bt-ptitle" id="bt-h-menahalim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>מרחב מנהלים</h2>
+          <p class="bt-pdesc">היערכות לשנה, פיקוח מקצועי, מנהלים חדשים וחוזרי מנכ״ל.</p>
+          <ul class="bt-plist">
+            <li><a href="tashpaz.html">היערכות תשפ״ז<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="pikuah-miktzoi.html">פיקוח מקצועי · מגמות ומפקחים<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="menahalim-hadashim.html">מנהלים חדשים · ערכת הכניסה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="sikum-mifgash-menahalim.html">סיכום מפגש פתיחת השנה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="vaada-melava.html">להיערך לוועדה מלווה<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="drive-menahalim.html">דרייב מנהלים<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+            <li><a href="https://apps.education.gov.il/mankal/" target="_blank" rel="noopener">חוזרי מנכ״ל<span class="bt-sr"> (נפתח בלשונית חדשה)</span><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
+          </ul>
+          <div class="bt-pfoot"><a class="bt-pill" href="menahalim.html">לשער התחום <span class="o"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span></a></div>
+        </section>
+
+        <section class="bt-panel" id="bt-p-week" style="--c:#c8955a" aria-labelledby="wk-h" hidden>
+          <div class="bt-ptop"><span class="bt-pk">עדכונים</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
 <!-- ====== השבוע במינהל ======
      בלוק לעריכה ידנית. 3-5 פריטים בלבד — מה שמנהל.ת צריכ.ה לדעת השבוע.
      לכל פריט: מחלקת דחיפות ב-span.wk-tag (wk-now אדום / wk-new טורקיז / wk-soon כחול),
      טקסט קצר, וקישור אחד. פריט שעבר זמנו — למחוק. הבלוק נגמר בשורת הסימון של סוף השבוע (סימון HTML אחרי סוגר ה-section).
-     כדי להסתיר את המדור זמנית — להוסיף hidden ל-section.week-strip. -->
-<style>
-.week-strip{margin:6px var(--px) 4px;padding:16px 18px;background:linear-gradient(180deg,#fff,var(--surface));border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh-sm)}
-.week-strip .wk-head{display:flex;align-items:center;gap:9px;margin:0 0 10px}
-.week-strip .wk-head h2{font-size:1.15rem;margin:0;color:var(--navy)}
-.week-strip .wk-head .wk-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 4px var(--cyan-100)}
-.week-strip .wk-head small{color:var(--text2);font-size:var(--fs-sm);margin-inline-start:auto}
-.week-strip ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.week-strip li{display:flex;align-items:flex-start;gap:11px;padding:9px 4px;border-top:1px solid var(--border)}
-.week-strip li:first-child{border-top:none}
-.week-strip .wk-tag{flex:none;font-size:var(--fs-2xs);font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;margin-top:1px;white-space:nowrap}
-.week-strip .wk-now{background:#FDECEC;color:#B42318}
-.week-strip .wk-new{background:var(--cyan-100);color:#0A6E8A}
-.week-strip .wk-soon{background:var(--blue-100);color:var(--navy-800)}
-.week-strip .wk-tx{flex:1;min-width:0;font-size:var(--fs-md);color:var(--text);line-height:1.5}
-.week-strip .wk-tx a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--cyan)}
-.week-strip .wk-tx a:hover{color:var(--accent)}
-@media(max-width:560px){.week-strip li{flex-wrap:wrap}.week-strip .wk-tx{flex-basis:100%}}
-</style>
-<section class="week-strip rv" aria-labelledby="wk-h">
+     כדי להסתיר את המדור זמנית — להוסיף hidden ל-section.week-strip.
+     בדף הבית החדש (22.11.26) הבלוק יושב בכרטיס שנפתח מהכפתור "השבוע במינהל", והפריט הראשון מוצג בכפתור עצמו.
+     העיצוב ב-bayit.css. -->
+<section class="week-strip" aria-labelledby="wk-h">
   <div class="wk-head"><span class="wk-dot" aria-hidden="true"></span><h2 id="wk-h">השבוע במינהל</h2><small>עודכן 1.9.2026</small></div>
   <ul>
     <li><span class="wk-tag wk-now">עד 20.9</span><span class="wk-tx">דיווח לקב״ס, למפקח הפדגוגי ולמפקחת על הצוותים הטיפוליים על תלמידים שלא הגיעו עם פתיחת השנה — <a href="bikur-sadir.html">נוהל ביקור סדיר ומניעת נשירה</a>.</span></li>
@@ -321,96 +387,18 @@
 </section>
 <!-- /השבוע -->
 
-<!-- task shortcuts -->
-<div style="padding:8px var(--px) 26px">
-  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:6px">
-    <h2 style="font-size:1.7rem">מה תרצו לקדם היום?</h2>
-    <a href="space.html" style="color:var(--accent);font-weight:700;font-size:var(--fs-md);text-decoration:none">לכל תחומי המרחב הפדגוגי ←</a>
-  </div>
-  <p style="color:var(--text2);font-size:var(--fs-md);margin-bottom:18px">קיצורי דרך לפי מה שצריך עכשיו — כל כרטיס מוביל אל התחום המתאים במרחב הפדגוגי.</p>
-  <div class="grid c3">
-    <a class="card" href="mecholel.html" style="padding:20px">
-      <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24"><path d="M4 19V6a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 13h8M8 16h5"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">להכין שיעור</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">מחולל השיעורים — מערך, מצגת, דף עבודה, בוחן, משחק ופעילות פתיחה</p>
-    </a>
-    <a class="card" href="space.html" style="padding:20px">
-      <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 12v4"/><path d="M8 21c0-2.2 1.8-4 4-4s4 1.8 4 4"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">להכין לגמר או לבגרות</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">תחומי הדעת — שני נתיבי "הדרך לתעודה" וחלופות הערכה</p>
-    </a>
-    <div class="card" style="padding:20px">
-      <div class="ic" style="background:var(--teal-100);color:#087565"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3M9 11h6M9 14h6M9 17h4"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">לבנות תוכנית עבודה <span class="tag soon">בקרוב</span></h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">תבנית שנתית לפי מסלול — תוכניות לימודים</p>
-    </div>
-    <a class="card" href="ai.html" style="padding:20px">
-      <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 3.9 4.3.5-3.2 2.9.9 4.2L12 12.4l-3.7 2.1.9-4.2L6 7.4l4.3-.5z"/><path d="M5 18h14M5 21h8" opacity=".6"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">לשלב AI בהוראה</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">מחוללי המרכז, הכלים המאושרים לפי גיל ופרקטיקות לכיתה ולניהול — שילוב AI בחינוך</p>
-    </a>
-    <a class="card" href="alternatives.html" style="padding:20px">
-      <div class="ic" style="background:var(--teal-100);color:#087565"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">להעריך ולהתאים</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">מסלולים מותאמים, חלופות בהערכה והתאמות לתלמידים — הערכה</p>
-    </a>
-    <a class="card" href="chevrati.html" style="padding:20px">
-      <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15 19c0-2 1-3.4 2.6-3.4S21 17 21 19"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">לחזק חינוך חברתי <span class="tag cyn">חדש</span></h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">התפיסה, תוכנית העבודה וארגז הכלים — המרחב החברתי</p>
-    </a>
-    <a class="card" href="tafkidim.html" style="padding:20px">
-      <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">בעלי תפקידים</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">שני מסלולי כניסה — הגדרת התפקיד (תקן, שעות וגמול) או ארגז הכלים למי שכבר ממלא אותו — בעלי תפקידים</p>
-    </a>
-    <a class="card" href="procedures.html" style="padding:20px">
-      <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">לנהל בית ספר</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">אוגדן שעות, תכנון תשפ״ז וקודי תקצוב — נהלים</p>
-    </a>
-    <a class="card" href="luach-mivchanim.html" style="padding:20px">
-      <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 18h3"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">לבדוק מועד מבחן</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">כל מועדי תשפ״ז — בגרויות וגמר, חורף וקיץ — לוח מבחנים</p>
-    </a>
-    <a class="card" href="cherum-nehalim.html" style="padding:20px">
-      <div class="ic" style="background:var(--teal-100);color:#087565"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">לטפל באירוע חריג</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">חובת דיווח, טופס הדיווח, הרחקת תלמיד וצל״ח — נהלי אירוע חריג</p>
-    </a>
-    <a class="card" href="vaada-melava.html" style="padding:20px">
-      <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M10.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg></div>
-      <h3 style="font-size:var(--fs-lg);margin:12px 0 3px">להיערך לוועדה מלווה</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2)">מה מביאים, מי משתתף ואיך נראה המפגש — מרחב פיקוח</p>
-    </a>
-  </div>
-</div>
+        </section>
 
-<!-- announcements & trainings -->
-<style>
-.ann-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
-@media(max-width:860px){.ann-grid{grid-template-columns:1fr}}
-.ann{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none}
-.ann:last-of-type{border-bottom:none;padding-bottom:2px}
-.ann .tag{flex:none;margin-top:2px}
-.ann b{color:var(--navy);font-size:.93rem;display:block}
-.ann span.sub{color:var(--text2);font-size:.85rem}
-</style>
-<div style="padding:8px var(--px) 34px">
-  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:6px">
-    <h2 style="font-size:1.7rem">הודעות והשתלמויות</h2>
-  </div>
-  <p style="color:var(--text2);font-size:var(--fs-md);margin-bottom:18px">עדכונים שוטפים מהמינהל ומסלולי פיתוח מקצועי — לצוותי ההוראה, לבעלי התפקידים ולהנהלה.</p>
-  <div class="ann-grid">
-    <div class="card" style="padding:22px 24px">
-      <h3 style="font-size:var(--fs-lg);margin-bottom:6px;color:var(--navy)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="M9.5 3h5l-.8 5.2 3.3 3.3H7l3.3-3.3z"/><path d="M12 11.5V21"/></svg>לוח הודעות</h3>
-      <!-- ההודעות נטענות חיות מפאנל הניהול (admin.html). אין לערוך אותן כאן. -->
-      <div id="hcards"><p style="color:var(--muted);font-size:var(--fs-sm);padding:10px 0">טוען הודעות…</p></div>
-      <a class="lk" href="hodaot.html" style="display:inline-block;margin-top:10px;font-size:var(--fs-sm);font-weight:700">לכל ההודעות ←</a>
-    </div>
-    <div class="card" style="padding:22px 24px">
-      <h3 style="font-size:var(--fs-lg);margin-bottom:6px;color:var(--navy)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="M2.5 8.5 12 4.5l9.5 4-9.5 4z"/><path d="M6.5 10.7V15c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6v-4.3"/></svg>השתלמויות ופיתוח מקצועי</h3>
+        <section class="bt-panel" id="bt-p-hodaot" style="--c:#c8955a" aria-labelledby="bt-h-hodaot" hidden>
+          <div class="bt-ptop"><span class="bt-pk">עדכונים</span><button class="bt-pclose" type="button"><svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</button></div>
+          <h2 class="bt-ptitle" id="bt-h-hodaot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>הודעות והשתלמויות</h2>
+          <p class="bt-pdesc">עדכונים שוטפים מהמינהל ומסלולי פיתוח מקצועי — לצוותי ההוראה, לבעלי התפקידים ולהנהלה.</p>
+          <h3 class="bt-sub">לוח הודעות</h3>
+          <!-- ההודעות נטענות חיות מפאנל הניהול (admin.html) דרך hodaot.js. אין לערוך אותן כאן. -->
+          <div id="hcards" class="bt-hlist"><p style="color:var(--muted);font-size:var(--fs-sm);padding:10px 0">טוען הודעות…</p></div>
+          <a class="bt-more" href="hodaot.html">לכל ההודעות<svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <h3 class="bt-sub">השתלמויות ופיתוח מקצועי</h3>
+          <div class="bt-hlist">
       <a class="ann" href="hishtalmuyot.html">
         <span class="tag cyn">חדש</span>
         <span><b>השתלמויות תשפ״ז — כל המסלולים</b><span class="sub">רכזים חברתיים ורכזים פדגוגיים, הכשרת מת״לים, התחום הייעוצי, מפגשי מנהלים ופיקוח והכשרת בני ובנות שירות — מועדים, סילבוסים והרשמה.</span></span>
@@ -431,44 +419,30 @@
         <span class="tag bgr">מנהלים</span>
         <span><b>מנור — ההדרכות הפדגוגיות</b><span class="sub">מעקב ופיקוח על מערך ההדרכות הבית־ספרי.</span></span>
       <span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="bt-wheel-box">
+        <div class="bt-wheel"><svg id="bt-wheel" viewBox="-256 -256 512 512" role="group" aria-label="מצפן התחומים"></svg></div>
+        <button class="bt-now" type="button" id="bt-now"><span class="bt-now-t" id="bt-nowT">מרחב פדגוגי</span><span class="bt-now-n" id="bt-nowN"></span><span class="bt-now-go">לפתיחה <svg class="bt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+      </div>
     </div>
   </div>
-</div>
-
-<!-- ogen band -->
-<div style="margin:26px var(--px) 40px">
-  <div class="hero-grid" style="background:var(--grad);border-radius:22px;padding:34px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;box-shadow:var(--sh-md)">
-    <div>
-      <span style="color:var(--cyan);font-weight:800;font-size:var(--fs-xs);letter-spacing:.08em">הסוכן החכם של המרכז</span>
-      <h2 style="color:#fff;font-size:var(--fs-4xl);margin:8px 0 6px">שואלים את העוגן</h2>
-      <p style="color:#CFE4F2;font-size:var(--fs-base);max-width:400px">נהלים, חוזרים, תוכניות לימודים ותקצוב — תשובה מדויקת עם מקור, בכל עמוד באתר.</p>
-      <button type="button" class="btn open-ogen" style="background:#fff;color:var(--navy);margin-top:18px">פתיחת שיחה</button>
-    </div>
-    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px;font-size:var(--fs-sm)">
-      <div style="background:#fff;border-radius:12px 12px 3px 12px;padding:9px 14px;margin-bottom:8px;max-width:80%;color:var(--text)">מה ההבדל בין מסלול 55 ל-63?</div>
-      <div style="background:var(--cyan-100);border-radius:12px 12px 12px 3px;padding:9px 14px;max-width:88%;margin-inline-start:auto;color:var(--text)"><b>מסלול 55</b> — נוער לתעודת גמר · <b>63</b> — צל״ש. המקור: אוגדן תשפ״ז, עמ׳ 4</div>
-      <div style="background:rgba(255,255,255,.85);border-radius:12px;padding:4px 12px;margin-top:8px;max-width:fit-content"><span class="typing"><i></i><i></i><i></i></span></div>
-    </div>
-  </div>
-</div>
-
-<!-- numbers -->
-<div class="grid c3" style="padding:6px var(--px) 50px">
-  <div class="card" style="padding:20px;text-align:center"><div class="num-count" data-count="64" style="font-size:2.1rem;font-weight:800;color:var(--navy)">64</div><div style="font-size:var(--fs-sm);color:var(--text2);font-weight:600">בתי ספר</div></div>
-  <div class="card" style="padding:20px;text-align:center"><div class="num-count" data-count="40" data-suffix="+" style="font-size:2.1rem;font-weight:800;color:var(--navy)">40+</div><div style="font-size:var(--fs-sm);color:var(--text2);font-weight:600">מגמות מקצועיות</div></div>
-  <div class="card" style="padding:20px;text-align:center"><div class="num-count" data-count="7" style="font-size:2.1rem;font-weight:800;color:var(--navy)">7</div><div style="font-size:var(--fs-sm);color:var(--text2);font-weight:600">מקצועות ליבה</div></div>
-</div>
+</section>
 
 </main>
 
-<div class="foot">
-  <div class="row">
-    <div style="display:flex;align-items:center;gap:14px"><img src="logo.png" alt="משרד העבודה" width="1200" height="420"><span>© מינהל הכשרה מקצועית</span></div>
-    <div class="partners"><span>מה״ט</span><span>החינוך היוצר</span><span>רשתות מפעילות</span></div>
-    <span><a href="negishut.html">הצהרת נגישות</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="kesher.html">יצירת קשר</a></span>
+<footer class="bt-foot">
+  <div class="bt-wrap">
+    <span>© מינהל הכשרה מקצועית · משרד העבודה</span>
+    <nav aria-label="קישורים משפטיים"><a href="about.html">מי אנחנו</a><a href="kesher.html">יצירת קשר</a><a href="negishut.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="install.html">עוגן והאתר בנייד</a></nav>
+    <span>האתר נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos</a></span>
   </div>
-<nav class="foot-links" aria-label="קישורים משפטיים"><a href="negishut.html">הצהרת נגישות</a><a href="kesher.html">יצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="about.html">מי אנחנו</a></nav></div>
+</footer>
 
+<script src="bayit.js" defer></script>
 <script src="site.js" defer></script>
 <script src="search.js" defer></script>
 <script>window.OGEN_WIDGET_POSITION="left";</script>
