@@ -1390,3 +1390,32 @@ html body #pmh-cookies .pmh-c-ok:hover{box-shadow:none}
 html body #pmh-cookies .pmh-c-no{border:1px solid var(--card-b);background:transparent;color:var(--navy)}
 html body #pmh-cookies .pmh-c-no:hover{background:var(--soft-bg);border-color:var(--gold)}
 html body #pmh-cookies .pmh-c-link{color:var(--navy2)}
+
+/* ===== כותרת קומפקטית בטלפון (גל 1, תיקון) =====
+   בנייד הכותרת תפסה כ-200px: פס ממשלתי + שורת מותג + שלושה כרטיסי מערכות.
+   עכשיו: פס ממשלתי דק (לוגו בגלולה לבנה + נגישות/עברית) ושורה אחת בניווט —
+   צ'יפים של מנור/מעגל/חניכות שנגללים לרוחב, חיפוש, עוגן, משוב ותפריט. ~95px בסך הכול.
+   במחשב (מעל 640px) אין שינוי. */
+@media(max-width:640px){
+  .govbar{padding:6px 12px 0;gap:8px;min-height:0}
+  .govbar>img{height:32px;padding:0 4px}
+  .nav{margin:4px 8px 0;padding:6px 8px;gap:6px;flex-wrap:nowrap;align-items:center;top:4px}
+  /* שם האתר נכנס ל-aria/מגירה; המותג נעלם כדי לפנות מקום לשורה אחת */
+  .nav .brand{display:none}
+  .nav .sys-m{order:1;flex:1 1 0;min-width:0;flex-basis:0;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav .sys-m::-webkit-scrollbar{display:none}
+  .nav .sys-m .sys-btn{flex:0 0 auto;flex-direction:row;gap:5px;padding:4px 10px 4px 6px;border-radius:999px;min-height:36px}
+  .nav .sys-m .sys-btn img{width:20px;height:20px}
+  .nav .sys-m .sys-btn small{display:none}
+  .nav .sys-m .sys-btn b{font-size:.8rem;white-space:nowrap}
+  .nav .searchbtn{order:2;flex:0 0 auto}
+  .nav .pm-bar{order:3}
+  .nav .tools{order:3}
+  .nav .searchbtn,.nav .pm-hb,.nav .pm-btn{height:36px}
+  .nav .searchbtn{width:36px;padding:0;justify-content:center}
+  .nav .pm-hb{width:36px}
+  .nav .pm-ogen img{width:26px;height:26px}
+  .nav .pm-btn{width:36px;padding:0;justify-content:center;gap:0}
+  .nav .pm-btn svg{margin:0}
+  .nav .pm-btn span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
