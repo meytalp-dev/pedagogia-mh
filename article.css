@@ -969,6 +969,50 @@ main.sd-doc{display:grid;grid-template-columns:240px minmax(0,760px);column-gap:
   .sd-doc .quad.axes .q:nth-child(n){order:0;padding:20px 18px}
 }
 
+/* ===== גל 2, מקבץ ג2: חמש דמויות, מרכז עם שלושה מקורות, מרכז עם פסקאות ארוכות, מרכז עם תגיות ===== */
+.sd-doc .figs.f5{grid-template-columns:repeat(6,1fr);gap:30px 0;padding:34px 22px 30px}
+.sd-doc .figs.f5::before{display:none}
+.sd-doc .figs.f5 .fig{grid-column:span 2}
+.sd-doc .figs.f5 .fig:nth-child(4){grid-column:2/4}
+.sd-doc .figs.f5 .fig:nth-child(5){grid-column:4/6}
+.sd-doc .figs.f5 .fig h3{font-size:17px;line-height:1.45;margin:0}
+.sd-doc .hub.h3 .s1{grid-column:1;grid-row:1}
+.sd-doc .hub.h3 .s3{grid-column:1;grid-row:2}
+.sd-doc .hub.h3 .s2{grid-column:3;grid-row:1/3}
+.sd-doc .hub .src p+p{margin-top:10px}
+.sd-doc .hub .lbl{display:block;font-size:12px;color:var(--gold-ink);letter-spacing:.03em;margin-bottom:2px}
+.sd-doc .hub.long{grid-template-columns:1fr 150px 1fr;gap:16px 30px}
+.sd-doc .hub.long .core{width:150px;height:150px;padding:18px;font-size:15px}
+.sd-doc .hub.long .src.r::after{left:-31px;width:30px}
+.sd-doc .hub.long .src.l::after{right:-31px;width:30px}
+.sd-doc .hub.chips .src{text-align:center}
+.sd-doc .hub.chips .src h3,
+.sd-doc.sd-gen .hub.chips .src h3{justify-content:center;margin:0;font-size:24px;font-weight:300}
+.sd-doc.sd-gen .sd-sec .figs .fig h3{color:#fff;font-weight:300}
+@media (max-width:860px){
+  .sd-doc .figs.f5{padding:30px 14px 26px}
+  .sd-doc .hub.long{grid-template-columns:1fr 130px 1fr;gap:14px 22px}
+  .sd-doc .hub.long .core{width:130px;height:130px;font-size:14px}
+  .sd-doc .hub.long .src.r::after{left:-23px;width:22px}
+  .sd-doc .hub.long .src.l::after{right:-23px;width:22px}
+}
+@media (max-width:700px){
+  .sd-doc .figs.f5{grid-template-columns:1fr;gap:24px;padding:26px 20px}
+  .sd-doc .figs.f5 .fig:nth-child(n){grid-column:auto}
+  .sd-doc .hub.h3,
+  .sd-doc .hub.long{grid-template-columns:1fr;gap:12px}
+  .sd-doc .hub.h3 .s1,
+  .sd-doc .hub.h3 .s2,
+  .sd-doc .hub.h3 .s3{grid-column:1;grid-row:auto}
+  .sd-doc .hub.long .core{width:150px;height:150px;font-size:15px}
+  .sd-doc .hub.chips{grid-template-columns:1fr 1fr;gap:12px}
+  .sd-doc .hub.chips .core{grid-column:1/-1;grid-row:1}
+  .sd-doc .hub.chips .s1,
+  .sd-doc .hub.chips .s3{grid-column:1;grid-row:auto}
+  .sd-doc .hub.chips .s2,
+  .sd-doc .hub.chips .s4{grid-column:2;grid-row:auto}
+}
+
 /* ==========================================================================
    כל עמודי המאמר (sd-gen): article-safa.js מוסיף sd-doc ומקבץ את המדורים.
    כאן הרכיבים החוזרים בשפה החדשה. הכול תחת .sd-gen, כך שעמודים בלי הקובץ
