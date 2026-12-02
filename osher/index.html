@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המצפן שלי · אושר הוא לא במקרה</title>
+<meta name="description" content="כלי לחשיבה עצמית על מנהיגות מחברת ואושר ארגוני, על פי שישה עקרונות המצפן של רויטל אמיר.">
+<script src="/analytics.js" defer></script>
+<script src="/api-route.js"></script>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EDE2; --ink:#1D1B18; --muted:#5E574D; --line:#DDD3C2;
+    --teal:#1F6F5C; --teal-soft:rgba(31,111,92,.16); --amber:#C2620C; --avg:#8C8478;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Assistant",sans-serif;font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%}
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .top .in{max-width:720px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top img{height:46px;width:auto;display:block}
+  .top a.home{font-size:.85rem;color:var(--muted);text-decoration:none}
+  main{max-width:720px;margin:0 auto;padding:34px 20px 50px;min-height:70vh}
+  .kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--amber);margin:0 0 6px}
+  h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(2.3rem,8vw,3.4rem);line-height:1.05;margin:0 0 10px}
+  h2{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:1.7rem;line-height:1.2;margin:0 0 10px}
+  h3{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:1.25rem;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .rule{border-top:2px solid var(--ink);margin:26px 0 18px}
+  .hidden{display:none!important}
+
+  /* בחירות פתיחה */
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 22px}
+  .pick button{font:inherit;text-align:right;background:transparent;border:0;border-top:3px solid var(--line);padding:14px 4px 6px;cursor:pointer;color:var(--ink)}
+  .pick button b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:1.3rem}
+  .pick button span{font-size:.9rem;color:var(--muted)}
+  .pick button[aria-pressed="true"]{border-top-color:var(--teal)}
+  .pick button[aria-pressed="true"] b{color:var(--teal)}
+  .label{font-weight:700;margin:0 0 2px}
+
+  .btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:var(--teal);color:#fff}
+  .btn:disabled{opacity:.35;cursor:default}
+  .btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal);padding:10px 22px}
+  .btn.link{background:transparent;color:var(--muted);padding:8px 4px;font-weight:600;text-decoration:underline}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+
+  /* שאלה */
+  .prog{display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--muted);margin-bottom:26px}
+  .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--teal);transition:width .25s}
+  .q-sec{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--amber);margin-bottom:8px}
+  .q-pre{color:var(--muted);font-size:.95rem;margin-bottom:4px}
+  .q-text{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(1.45rem,5.4vw,2rem);line-height:1.3;min-height:3.2em;margin:0 0 26px}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scale button{font:inherit;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:1.5rem;height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink)}
+  .scale button:hover{border-color:var(--teal)}
+  .scale button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:6px}
+  textarea{width:100%;font:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:12px;background:#fff;min-height:110px;resize:vertical}
+  textarea:focus,.scale button:focus-visible,.btn:focus-visible,.pick button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  /* תוצאות */
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin:4px 0 6px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--teal)}
+  .sw.avg{border-top:2px dashed var(--avg)}
+  .sw.box{height:10px;border:0;border-radius:2px;background:var(--teal)}
+  .sw.box.avg{background:var(--avg)}
+  .radar{display:block;width:100%;max-width:460px;margin:0 auto}
+  .radar text{font-family:"Assistant",sans-serif;font-size:13px;fill:var(--ink);font-weight:700}
+  .rows{margin:8px 0 0;padding:0;list-style:none}
+  .rows li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+  .rows .nm{font-weight:700}
+  .rows .val{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:1.2rem}
+  .rows .sub{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+  .anchor{border-inline-start:4px solid var(--amber);background:#fff;padding:14px 16px;margin:18px 0;border-radius:4px}
+  .anchor.strong{border-inline-start-color:var(--teal)}
+  .anchor .t{font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--amber)}
+  .anchor.strong .t{color:var(--teal)}
+  .anchor h3{margin:2px 0 4px}
+  .anchor p{margin:0;font-size:.95rem}
+  .dims{margin:10px 0 0}
+  .dim{padding:10px 0;border-top:1px solid var(--line)}
+  .dim .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .dim .hd b{font-family:"Frank Ruhl Libre",serif;font-size:1.15rem}
+  .dim .hd small{color:var(--muted);font-size:.82rem}
+  .hb{display:grid;grid-template-columns:5.5em 1fr 2.4em;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin-top:5px}
+  .hb .track{display:block;height:12px;background:rgba(0,0,0,.05);border-radius:4px;position:relative}
+  .hb .fill{position:absolute;right:0;top:0;bottom:0;border-radius:4px 0 0 4px;background:var(--teal)}
+  .hb .fill.avg{background:var(--avg)}
+  .hb .num{color:var(--ink);font-weight:700;text-align:left}
+  .note{font-size:.88rem;color:var(--muted);margin-top:10px}
+  .share{background:#fff;border-top:3px solid var(--teal);padding:16px;margin-top:26px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+
+  footer{text-align:center;padding:20px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
+  footer .cr{font-size:.72rem;color:#8A97A6;margin-top:4px}
+  footer a{color:inherit}
+
+  @media (max-width:420px){
+    .pick{grid-template-columns:1fr}
+    .scale button{height:54px;font-size:1.3rem}
+  }
+  @media print{
+    body{background:#fff;font-size:13px}
+    .top a.home,.actions,.share,.toast,footer .cr{display:none!important}
+    main{padding:10px 0}
+    textarea{border:1px solid #999;min-height:60px}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="/vaada/logo-minhal.png" alt="משרד העבודה · מינהל הכשרה מקצועית">
+  <a class="home" href="/">המרחב הפדגוגי</a>
+</div></header>
+
+<main id="app" aria-live="polite"></main>
+
+<footer>
+  על פי "אושר הוא לא במקרה" · רויטל אמיר · המנהל להכשרה מקצועית · משרד העבודה
+  <div class="cr">נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos · impactos.co.il</a></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbwz4i36rvP-B1QmNV-2rnv-EdcBjdtc5L9_za9FB-Ug3uJdIzz6asdnNYaJS3GihXfS/exec';
+  var STORE = 'osher:v1';
+  var MIN_N = 5; /* ממוצע מוצג רק כשיש לפחות 5 משיבים */
+
+  /* ===== תוכן — נוסח שאושר על ידי רויטל (2.12.26). [נקבה, זכר] ===== */
+  var PRINCIPLES = [
+    { name: 'משמעות', quote: 'כשיש לנו בשביל מה, קל יותר למצוא את האיך.', doing: 'לחבר כל משימה לחזון ולתכלית שלה.' },
+    { name: 'ראיית הטוב', quote: 'הקושי הוא חלק מהתמונה. הוא לא כל התמונה.', doing: 'לזהות חוזקות והצלחות גם בתוך מציאות מורכבת.' },
+    { name: 'אנשים ושייכות', quote: 'לראות אנשים, להאמין בהם ולתת להם להרגיש משמעותיים.', doing: 'התעניינות אישית, מילה טובה, מכתבי הערכה וחיבור חברתי.' },
+    { name: 'מסוגלות', quote: 'לפעמים אדם צריך שמישהו יאמין בו לפני שיצליח להאמין בעצמו.', doing: 'לתת לאנשים במה, אחריות והזדמנות לחוות הצלחה.' },
+    { name: 'השפעה', quote: 'לא צריך תפקיד או סמכות כדי להשפיע.', doing: 'להפוך רעיון לפרויקט: צורך, חזון, שותפים, תוכנית וביצוע.' },
+    { name: 'אושר ארגוני', quote: 'לא מספיק לבנות ארגון מצליח, צריך לבנות ארגון שאנשים רוצים להצליח בו.', doing: 'ליצור סביבת עבודה עם משמעות, הכרה, קשרים והזדמנויות לצמיחה.' }
+  ];
+  var M = [
+    ['האנשים שלי יודעים לא רק מה הם צריכים לעשות, אלא גם למה.'],
+    ['אני מחברת כל משימה לחזון ולתכלית שלה, לא רק ליעד.', 'אני מחבר כל משימה לחזון ולתכלית שלה, לא רק ליעד.'],
+    ['החזון שלנו ניכר בהתנהלות היומיומית, לא רק על הקיר.'],
+    ['האנשים החשובים לי בעבודה יודעים עד כמה הם חשובים לי.'],
+    ['אני שמה לב להצלחות, גם כשהן קטנות ושקטות.', 'אני שם לב להצלחות, גם כשהן קטנות ושקטות.'],
+    ['אני משקיעה בפיתוח חוזקות לא פחות מאשר בתיקון חולשות.', 'אני משקיע בפיתוח חוזקות לא פחות מאשר בתיקון חולשות.'],
+    ['אני יודעת להוביל גם כשאין לי את כל התשובות.', 'אני יודע להוביל גם כשאין לי את כל התשובות.'],
+    ['העובדים שלי יודעים מה אני רואה בהם.'],
+    ['אני מתעניינת בעובדים שלי גם בלי קשר למשימה שעליהם לבצע.', 'אני מתעניין בעובדים שלי גם בלי קשר למשימה שעליהם לבצע.'],
+    ['אני יודעת אם יש בצוות מישהו שמרגיש שקוף, ופונה אליו.', 'אני יודע אם יש בצוות מישהו שמרגיש שקוף, ופונה אליו.'],
+    ['אני לא מחכה לסוף השנה כדי להוקיר עובד.'],
+    ['האנשים שלי מרגישים שהם חלק ממשהו גדול יותר.'],
+    ['אני נותנת הזדמנות גם למי שעוד לא מאמין בעצמו.', 'אני נותן הזדמנות גם למי שעוד לא מאמין בעצמו.'],
+    ['אני מעריכה את הדרך וההתקדמות, לא רק את התוצאה.', 'אני מעריך את הדרך וההתקדמות, לא רק את התוצאה.'],
+    ['האנשים שלי מסתדרים גם כשאני לא שם.'],
+    ['אני רואה באנשים שלי יכולות שהם עוד לא רואים בעצמם.'],
+    ['כשיש לי רעיון שחשוב לי, אני הופכת אותו לתוכנית עם שותפים.', 'כשיש לי רעיון שחשוב לי, אני הופך אותו לתוכנית עם שותפים.'],
+    ['אני מתחילה לפעול גם כשהדבר עוד לא מושלם.', 'אני מתחיל לפעול גם כשהדבר עוד לא מושלם.'],
+    ['כשהתוכנית לא מצליחה, אני משנה את הדרך בלי לוותר על המטרה.'],
+    ['יש בארגון דברים שנוצרו בזכותי וימשיכו להתקיים גם אחרי שאעזוב.'],
+    ['הייתי רוצה להיות עובדת בארגון שאני מנהלת.', 'הייתי רוצה להיות עובד בארגון שאני מנהל.'],
+    ['אנשים יוצאים משיחה איתי בתחושה טובה יותר משנכנסו.'],
+    ['ההצלחה שלנו באה בזכות ההתפתחות של האנשים, לא על חשבונם.'],
+    ['אני עושה דברים מכוונים כדי שלאנשים שלי יהיה טוב יותר.']
+  ];
+  var DIMS = [
+    { name: 'מנטלי', sub: 'דפוסי חשיבה, חוזקות וראיית הטוב', doing: 'להפוך קושי לאתגר ורעיון לפרויקט.' },
+    { name: 'רגשי', sub: 'הכרת תודה, פרגון וחוסן', doing: 'מילה טובה, מכתב הערכה וטלפון לבן הזוג.' },
+    { name: 'פיזי', sub: 'תנועה, מנוחה וניהול אנרגיה', doing: 'לעודד מנוחה, התחדשות ואיזון.' },
+    { name: 'חברתי', sub: 'קשרים, אמון, שייכות וקהילה', doing: 'צוות מגובש, מפגשים וקהילות מקצועיות.' }
+  ];
+  /* [נקבה, זכר, לשון הצוות כשלא יודעים] */
+  var T = [
+    ['בעבודה שלי מתייחסים לקושי כאתגר שאפשר להתמודד איתו.'],
+    ['יש לי מקום להציע רעיון ולהוביל אותו.'],
+    ['אני מרגישה שמשתמשים כאן בחוזקות שלי.', 'אני מרגיש שמשתמשים כאן בחוזקות שלי.', 'אני מרגיש/ה שמשתמשים כאן בחוזקות שלי.'],
+    ['כשאני עושה עבודה טובה, רואים את זה ואומרים לי.'],
+    ['אכפת לאנשים כאן ממני, לא רק מהעבודה שלי.'],
+    ['בתקופות קשות אני מקבלת כאן תמיכה.', 'בתקופות קשות אני מקבל כאן תמיכה.', 'בתקופות קשות אני מקבל/ת כאן תמיכה.'],
+    ['העומס בעבודה מאפשר לי לשמור על אנרגיה לאורך השבוע.'],
+    ['מעודדים כאן מנוחה והתחדשות.'],
+    ['יש לי מקום לאזן בין העבודה לחיים שמחוצה לה.'],
+    ['יש לי בעבודה אנשים שאני סומכת עליהם.', 'יש לי בעבודה אנשים שאני סומך עליהם.', 'יש לי בעבודה אנשים שאני סומך/ת עליהם.'],
+    ['אני מרגישה שייכת לצוות.', 'אני מרגיש שייך לצוות.', 'אני מרגיש/ה שייך/ת לצוות.'],
+    ['יש לנו מפגשים שמחברים בינינו, לא רק ישיבות עבודה.']
+  ];
+  var LEN = { menahel: 24, mara: 12, tsevet: 12 };
+
+  /* ===== מצב ===== */
+  var S = load() || fresh();
+  function fresh() { return { role: '', g: '', stage: 'intro', idx: 0, ans: { menahel: [], mara: [], tsevet: [] }, open: '', tomorrow: '', saved: {}, avg: null }; }
+  function load() { try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+  if (/[?&]v=tsevet\b/.test(location.search) && S.stage === 'intro') S.role = 'tsevet';
+
+  var app = document.getElementById('app');
+  function g(f, m) { return S.g === 'm' ? m : f; }
+  function txt(item, kind) {
+    if (kind === 'mara') return item[2] || item[0];
+    return item.length > 1 && S.g === 'm' ? item[1] : item[0];
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(x) { return x == null ? '–' : (Math.round(x * 10) / 10).toFixed(1); }
+  function mean(a) { var s = 0, n = 0; a.forEach(function (v) { if (v != null) { s += v; n++; } }); return n ? s / n : null; }
+  function groups(arr, size) { var out = []; for (var i = 0; i < arr.length; i += size) out.push(mean(arr.slice(i, i + size))); return out; }
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 2200); }
+  function top() { window.scrollTo(0, 0); }
+
+  /* ===== שרת ===== */
+  function call(opts) {
+    return ApiRoute.url(API + (opts && opts.qs || '')).then(function (u) {
+      return fetch(u, opts && opts.body ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(opts.body) } : { cache: 'no-store' });
+    }).then(function (r) { return r.json(); }).catch(function (e) { ApiRoute.failed(); throw e; });
+  }
+  function submit(kind) {
+    if (S.saved[kind]) return Promise.resolve();
+    var body = { kind: kind, scores: S.ans[kind] };
+    if (kind === 'tsevet') body.open = S.open;
+    return call({ body: body }).then(function (j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || 'server');
+      S.saved[kind] = true; S.avg = j.avg; save();
+    });
+  }
+  function fetchAvg() {
+    return call({ qs: '?a=avg' }).then(function (j) { if (j && j.ok) { S.avg = j.avg; save(); } });
+  }
+  function avgOf(kind) {
+    var a = S.avg && S.avg[kind];
+    if (!a || a.n < MIN_N) return null;
+    return a;
+  }
+
+  /* ===== מסכים ===== */
+  function render() {
+    save();
+    if (S.stage === 'intro') return intro();
+    if (S.stage === 'q') return question();
+    if (S.stage === 'open') return openQ();
+    if (S.stage === 'res-menahel') return resMenahel();
+    if (S.stage === 'res-mara') return resMara();
+    if (S.stage === 'res-tsevet') return resTsevet();
+  }
+
+  function intro() {
+    var team = S.role === 'tsevet';
+    app.innerHTML =
+      '<p class="kicker">אושר הוא לא במקרה</p>' +
+      '<h1>המצפן שלי</h1>' +
+      '<p>כלי קצר לחשיבה עצמית על שישה עקרונות של מנהיגות מחברת ועל ארבעה ממדים של אושר ארגוני. אין תשובות נכונות, והכלי לא נועד להערכה.</p>' +
+      '<p class="muted">לא נשמרים שמות ולא פרטים מזהים. כל היגד מדורגים מ-1 (כלל לא) עד 5 (במידה רבה מאוד).</p>' +
+      '<div class="rule"></div>' +
+      '<p class="label">מי ממלא?</p>' +
+      '<div class="pick" role="group" aria-label="מי ממלא">' +
+        '<button type="button" data-role="menahel" aria-pressed="' + (S.role === 'menahel') + '"><b>מנהל/ת</b><span>24 היגדים · כ-5 דקות</span></button>' +
+        '<button type="button" data-role="tsevet" aria-pressed="' + team + '"><b>איש/אשת צוות</b><span>12 היגדים · כ-3 דקות</span></button>' +
+      '</div>' +
+      '<p class="label">לפנות אליי בלשון</p>' +
+      '<div class="pick" role="group" aria-label="לשון פנייה">' +
+        '<button type="button" data-g="f" aria-pressed="' + (S.g === 'f') + '"><b>נקבה</b></button>' +
+        '<button type="button" data-g="m" aria-pressed="' + (S.g === 'm') + '"><b>זכר</b></button>' +
+      '</div>' +
+      '<div class="actions"><button class="btn" id="go"' + (S.role && S.g ? '' : ' disabled') + '>מתחילים</button></div>';
+    app.querySelectorAll('[data-role]').forEach(function (b) { b.onclick = function () { S.role = b.getAttribute('data-role'); intro(); save(); }; });
+    app.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { S.g = b.getAttribute('data-g'); intro(); save(); }; });
+    document.getElementById('go').onclick = function () {
+      S.kind = S.role === 'menahel' ? 'menahel' : 'tsevet';
+      S.idx = 0; S.stage = 'q'; render(); top();
+    };
+  }
+
+  function question() {
+    var kind = S.kind, n = LEN[kind], i = S.idx;
+    var item = kind === 'menahel' ? M[i] : T[i];
+    var sec = kind === 'menahel' ? PRINCIPLES[Math.floor(i / 4)].name : DIMS[Math.floor(i / 3)].name;
+    var cur = S.ans[kind][i];
+    var pre = kind === 'mara' ? '<p class="q-pre">איך לדעתך הצוות שלך היה מדרג:</p>' : '';
+    var h = '<div class="prog"><span>' + (i + 1) + ' מתוך ' + n + '</span><div class="bar"><i style="width:' + Math.round(i / n * 100) + '%"></i></div></div>' +
+      '<div class="q-sec">' + esc(sec) + '</div>' + pre +
+      '<p class="q-text" id="qt">' + esc(txt(item, kind)) + '</p>' +
+      '<div class="scale" role="group" aria-labelledby="qt">';
+    for (var v = 1; v <= 5; v++) h += '<button type="button" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + v + '</button>';
+    h += '</div><div class="ends"><span>כלל לא</span><span>במידה רבה מאוד</span></div>' +
+      '<div class="actions">' + (i > 0 ? '<button class="btn link" id="back">להיגד הקודם</button>' : '<button class="btn link" id="back">חזרה להתחלה</button>') + '</div>';
+    app.innerHTML = h;
+    app.querySelectorAll('[data-v]').forEach(function (b) {
+      b.onclick = function () {
+        S.ans[kind][i] = +b.getAttribute('data-v');
+        app.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        setTimeout(next, 220);
+      };
+    });
+    document.getElementById('back').onclick = function () {
+      if (i > 0) { S.idx--; render(); }
+      else { S.stage = kind === 'mara' ? 'res-menahel' : 'intro'; render(); }
+      top();
+    };
+    function next() {
+      if (i < n - 1) { S.idx++; render(); return; }
+      S.ans[kind] = S.ans[kind].slice(0, n);
+      if (kind === 'tsevet') { S.stage = 'open'; render(); top(); return; }
+      S.stage = kind === 'menahel' ? 'res-menahel' : 'res-mara';
+      finish(kind);
+    }
+  }
+
+  function openQ() {
+    app.innerHTML =
+      '<div class="prog"><span>שאלה אחרונה</span><div class="bar"><i style="width:100%"></i></div></div>' +
+      '<div class="q-sec">שאלה פתוחה</div>' +
+      '<p class="q-text" id="oq">דבר אחד שהיה עושה לך טוב יותר כאן:</p>' +
+      '<textarea id="open" maxlength="500" aria-labelledby="oq" placeholder="' + g('אפשר לדלג אם את מעדיפה', 'אפשר לדלג אם אתה מעדיף') + '">' + esc(S.open || '') + '</textarea>' +
+      '<p class="note">התשובה נשמרת בלי שם, ורק צוות המרחב הפדגוגי רואה אותה.</p>' +
+      '<div class="actions"><button class="btn" id="done">סיום</button><button class="btn link" id="back">להיגד הקודם</button></div>';
+    var ta = document.getElementById('open');
+    ta.oninput = function () { S.open = ta.value; save(); };
+    document.getElementById('back').onclick = function () { S.stage = 'q'; S.idx = 11; render(); top(); };
+    document.getElementById('done').onclick = function () { S.open = ta.value; S.stage = 'res-tsevet'; finish('tsevet'); };
+  }
+
+  function finish(kind) {
+    app.innerHTML = '<p class="muted">שומרים...</p>';
+    top();
+    submit(kind).catch(function () {}).then(function () {
+      if (!S.avg) return fetchAvg().catch(function () {});
+    }).then(render);
+  }
+
+  function saveFail(kind) {
+    if (S.saved[kind]) return '';
+    return '<p class="note">התשובות לא נשמרו בשרת, כנראה בגלל בעיית חיבור. התוצאה שלך מוצגת בכל זאת. <button class="btn link" id="retry">לנסות לשמור שוב</button></p>';
+  }
+  function bindRetry(kind) {
+    var b = document.getElementById('retry');
+    if (b) b.onclick = function () { finish(kind); };
+  }
+
+  /* ----- מצפן (רדאר) ----- */
+  function radar(mine, avg) {
+    var W = 460, H = 420, cx = W / 2, cy = H / 2 + 4, R = 140, n = 6;
+    function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v / 5, cy + Math.sin(a) * R * v / 5]; }
+    var s = '<svg class="radar" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="המצפן שלך לפי שישה עקרונות">';
+    for (var r = 1; r <= 5; r++) {
+      var ring = []; for (var i = 0; i < n; i++) ring.push(pt(i, r).join(','));
+      s += '<polygon points="' + ring.join(' ') + '" fill="none" stroke="#DDD3C2" stroke-width="' + (r === 5 ? 1.5 : 1) + '"/>';
+    }
+    for (i = 0; i < n; i++) {
+      var e = pt(i, 5), l = pt(i, 6.05);
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0] + '" y2="' + e[1] + '" stroke="#DDD3C2"/>';
+      var anchor = Math.abs(l[0] - cx) < 5 ? 'middle' : (l[0] > cx ? 'start' : 'end');
+      s += '<text x="' + l[0] + '" y="' + (l[1] + 5) + '" text-anchor="' + anchor + '">' + esc(PRINCIPLES[i].name) + '</text>';
+    }
+    if (avg) {
+      var ap = avg.map(function (v, i) { return pt(i, v).join(','); });
+      s += '<polygon points="' + ap.join(' ') + '" fill="none" stroke="#8C8478" stroke-width="2" stroke-dasharray="5 4"/>';
+    }
+    var mp = mine.map(function (v, i) { return pt(i, v).join(','); });
+    s += '<polygon points="' + mp.join(' ') + '" fill="rgba(31,111,92,.16)" stroke="#1F6F5C" stroke-width="2" stroke-linejoin="round"/>';
+    mine.forEach(function (v, i) {
+      var p = pt(i, v);
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#1F6F5C" stroke="#F3EDE2" stroke-width="2"><title>' + esc(PRINCIPLES[i].name) + ': ' + fmt(v) + (avg ? ' · ממוצע ' + fmt(avg[i]) : '') + '</title></circle>';
+    });
+    return s + '</svg>';
+  }
+
+  function pickExtremes(vals) {
+    var hi = 0, lo = 0;
+    vals.forEach(function (v, i) { if (v > vals[hi]) hi = i; if (v < vals[lo]) lo = i; });
+    return { hi: hi, lo: lo };
+  }
+
+  function resMenahel() {
+    var mine = groups(S.ans.menahel, 4);
+    var A = avgOf('menahel'), avg = A ? groups(A.items, 4) : null;
+    var ex = pickExtremes(mine), flat = mine[ex.hi] === mine[ex.lo];
+    var h = '<p class="kicker">התוצאה שלך</p><h2>המצפן שלך</h2>' + saveFail('menahel') +
+      '<div class="legend"><span><i class="sw"></i>' + g('את', 'אתה') + '</span>' +
+      (avg ? '<span><i class="sw avg"></i>ממוצע כל המנהלים שמילאו (' + A.n + ')</span>' : '') + '</div>' +
+      radar(mine, avg) +
+      '<ul class="rows">' + PRINCIPLES.map(function (p, i) {
+        return '<li><span class="nm">' + esc(p.name) + '</span><span class="val">' + fmt(mine[i]) + '</span>' +
+          '<span class="sub">' + esc(p.quote) + (avg ? ' · ממוצע: ' + fmt(avg[i]) : '') + '</span></li>';
+      }).join('') + '</ul>' +
+      (avg ? '' : '<p class="note">הממוצע של כל המשיבים יוצג כשימלאו לפחות ' + MIN_N + ' מנהלים.</p>');
+    if (!flat) {
+      h += '<div class="anchor strong"><div class="t">העוגן החזק שלך</div><h3>' + esc(PRINCIPLES[ex.hi].name) + '</h3><p>' + esc(PRINCIPLES[ex.hi].quote) + '</p></div>' +
+        '<div class="anchor"><div class="t">עוגן אחד לחיזוק</div><h3>' + esc(PRINCIPLES[ex.lo].name) + '</h3><p><b>בפועל:</b> ' + esc(PRINCIPLES[ex.lo].doing) + '</p></div>';
+    }
+    h += '<div class="rule"></div><h3>מה אעשה אחרת ממחר בבוקר?</h3>' +
+      '<p class="muted" style="font-size:.9rem">פעולה אחת קטנה. נשארת רק במכשיר שלך, ולא נשלחת לשום מקום.</p>' +
+      '<textarea id="tomorrow" maxlength="400">' + esc(S.tomorrow || '') + '</textarea>' +
+      '<div class="actions"><button class="btn ghost" id="print">הדפסה או שמירה כ-PDF</button></div>' +
+      '<div class="share"><h3>איך הצוות שלך מרגיש?</h3>' +
+      '<p>' + g('שלחי', 'שלח') + ' לצוות את הקישור לגרסה שלהם (12 היגדים, בעילום שם). ' + g('את יכולה', 'אתה יכול') + ' גם לדרג איך לדעתך הם היו עונים, ולהשוות לתשובות של אנשי צוות.</p>' +
+      '<div class="actions"><button class="btn" id="mara">' + (S.ans.mara.length === 12 ? 'להשוואה שלי' : 'איך לדעתי הצוות היה עונה') + '</button>' +
+      '<button class="btn ghost" id="copy">העתקת הקישור לצוות</button></div></div>' +
+      '<div class="actions"><button class="btn link" id="reset">להתחיל מחדש</button></div>';
+    app.innerHTML = h;
+    bindRetry('menahel');
+    var ta = document.getElementById('tomorrow');
+    ta.oninput = function () { S.tomorrow = ta.value; save(); };
+    document.getElementById('print').onclick = function () { window.print(); };
+    document.getElementById('mara').onclick = function () {
+      if (S.ans.mara.length === 12) { S.stage = 'res-mara'; render(); top(); return; }
+      S.kind = 'mara'; S.idx = 0; S.stage = 'q'; render(); top();
+    };
+    document.getElementById('copy').onclick = copyLink;
+    document.getElementById('reset').onclick = reset;
+  }
+
+  function copyLink() {
+    var u = location.origin + location.pathname + '?v=tsevet';
+    if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+      navigator.share({ title: 'המצפן שלי · גרסת הצוות', url: u }).catch(function () {});
+      return;
+    }
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('הקישור הועתק'); }, function () { prompt('הקישור לצוות:', u); });
+  }
+
+  function dimBars(mine, avg, mineLabel, avgLabel) {
+    return '<div class="dims">' + DIMS.map(function (d, i) {
+      var row = function (lab, v, cls) {
+        return '<div class="hb"><span>' + lab + '</span><span class="track"><span class="fill' + cls + '" style="width:' + (v / 5 * 100) + '%"></span></span><span class="num">' + fmt(v) + '</span></div>';
+      };
+      return '<div class="dim"><div class="hd"><b>' + d.name + '</b><small>' + d.sub + '</small></div>' +
+        row(mineLabel, mine[i], '') + (avg ? row(avgLabel, avg[i], ' avg') : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function resMara() {
+    var mine = groups(S.ans.mara, 3);
+    var A = avgOf('tsevet'), avg = A ? groups(A.items, 3) : null;
+    var h = '<p class="kicker">ההשוואה</p><h2>מה חשבת מול מה שאנשי צוות ענו</h2>' + saveFail('mara') +
+      '<div class="legend"><span><i class="sw box"></i>ההערכה שלך</span>' +
+      (avg ? '<span><i class="sw box avg"></i>אנשי צוות (' + A.n + ')</span>' : '') + '</div>' +
+      dimBars(mine, avg, 'ההערכה שלך', 'אנשי צוות');
+    if (avg) {
+      var gap = 0, gi = 0;
+      mine.forEach(function (v, i) { if (v - avg[i] > gap) { gap = v - avg[i]; gi = i; } });
+      if (gap >= 0.5) h += '<div class="anchor"><div class="t">כדאי לשים לב</div><h3>' + DIMS[gi].name + '</h3><p>הערכת גבוה יותר ממה שאנשי צוות ענו. <b>בפועל:</b> ' + DIMS[gi].doing + '</p></div>';
+      h += '<p class="note">"אנשי צוות" הם כל אנשי הצוות שמילאו את הכלי, לא רק הצוות שלך.</p>';
+    } else {
+      h += '<p class="note">ההשוואה תוצג כשימלאו לפחות ' + MIN_N + ' אנשי צוות. ' + g('שלחי', 'שלח') + ' להם את הקישור.</p>';
+    }
+    h += '<div class="actions"><button class="btn" id="copy">העתקת הקישור לצוות</button><button class="btn ghost" id="backres">חזרה למצפן שלי</button>' +
+      '<button class="btn link" id="redo">לדרג שוב</button></div>';
+    app.innerHTML = h;
+    bindRetry('mara');
+    document.getElementById('copy').onclick = copyLink;
+    document.getElementById('backres').onclick = function () { S.stage = 'res-menahel'; render(); top(); };
+    document.getElementById('redo').onclick = function () { S.ans.mara = []; S.saved.mara = false; S.kind = 'mara'; S.idx = 0; S.stage = 'q'; render(); top(); };
+  }
+
+  function resTsevet() {
+    var mine = groups(S.ans.tsevet, 3);
+    var A = avgOf('tsevet'), avg = A ? groups(A.items, 3) : null;
+    var h = '<p class="kicker">תודה!</p><h2>ארבעת ממדי האושר שלך בעבודה</h2>' + saveFail('tsevet') +
+      '<div class="legend"><span><i class="sw box"></i>' + g('את', 'אתה') + '</span>' +
+      (avg ? '<span><i class="sw box avg"></i>כל אנשי הצוות שמילאו (' + A.n + ')</span>' : '') + '</div>' +
+      dimBars(mine, avg, g('את', 'אתה'), 'כל המשיבים') +
+      '<p class="note">ארבעת הממדים בהשראת אורן אפל וחברת PLUS.' + (avg ? '' : ' הממוצע של כל המשיבים יוצג כשימלאו לפחות ' + MIN_N + ' אנשי צוות.') + '</p>' +
+      '<div class="actions"><button class="btn link" id="reset">להתחיל מחדש</button></div>';
+    app.innerHTML = h;
+    bindRetry('tsevet');
+    document.getElementById('reset').onclick = reset;
+  }
+
+  function reset() {
+    if (!confirm('להתחיל מחדש? התוצאה שעל המסך תימחק מהמכשיר.')) return;
+    S = fresh(); save(); render(); top();
+  }
+
+  if (S.stage === 'res-menahel' || S.stage === 'res-mara' || S.stage === 'res-tsevet') fetchAvg().catch(function () {}).then(render);
+  render();
+})();
+</script>
+</body>
+</html>
