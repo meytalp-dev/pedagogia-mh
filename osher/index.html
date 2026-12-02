@@ -7,7 +7,7 @@
 <meta name="description" content="כלי לחשיבה עצמית על מנהיגות מחברת ואושר ארגוני, על פי שישה עקרונות המצפן של רויטל אמיר.">
 <script src="/analytics.js" defer></script>
 <script src="/api-route.js"></script>
-<link rel="icon" href="/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230f2f52'/%3E%3Cpath d='M32 10 39 32 32 54 25 32Z' fill='%23e2b886'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -185,15 +185,11 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <a class="home" href="/">המרחב הפדגוגי</a>
-</div></header>
-
 <main id="app" aria-live="polite"></main>
 
 <div class="art strip" id="strip" aria-hidden="true"></div>
 <footer>
-  <div class="who"><span>רויטל אמיר</span><i></i><span>אושר הוא לא במקרה</span><i></i><span>המנהל להכשרה מקצועית · משרד העבודה</span></div>
+  <div class="who"><span>רויטל אמיר</span><i></i><span>אושר הוא לא במקרה</span></div>
   <div class="cr">נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos · impactos.co.il</a></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -520,7 +516,7 @@
       '<div class="qhead">' + mini(4, 4) + '<div class="qmeta"><div class="sec">שאלה אחרונה</div><div class="cnt">בלי דירוג · אפשר לדלג</div></div></div>' +
       '<div class="stmt in"><p class="q-text" id="oq" style="min-height:0">דבר אחד שהיה עושה לך טוב יותר כאן:</p></div>' +
       '<textarea id="open" maxlength="500" aria-labelledby="oq">' + esc(S.open || '') + '</textarea>' +
-      '<p class="note">התשובה נשמרת בלי שם, ורק צוות המרחב הפדגוגי רואה אותה.</p>' +
+      '<p class="note">התשובה נשמרת בלי שם.</p>' +
       '<div class="actions"><button class="btn" id="done">לתוצאה שלי</button><button class="btn link" id="back">להיגד הקודם</button></div>';
     var ta = document.getElementById('open');
     ta.oninput = function () { S.open = ta.value; save(); };
