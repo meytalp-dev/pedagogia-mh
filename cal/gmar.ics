@@ -25,31 +25,21 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:d712fddb@pedagogiamh.co.il
+UID:1b683c9c@pedagogiamh.co.il
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270506
-DTEND;VALUE=DATE:20270507
-SUMMARY:בחינת גמר: מתמטיקה
-DESCRIPTION:קיץ תשפ״ז · יום חמישי\nhttps://pedagogiamh.
- co.il/luach-mivchanim.html#gmar
-URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
-END:VEVENT
-BEGIN:VEVENT
-UID:b9bdf5a8@pedagogiamh.co.il
-DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270509
-DTEND;VALUE=DATE:20270510
-SUMMARY:בחינת גמר: לשון עברית לדוברי ערבית
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:בחינת גמר: אזרחות לדוברי עברית
 DESCRIPTION:קיץ תשפ״ז · יום ראשון\nhttps://pedagogiamh.
  co.il/luach-mivchanim.html#gmar
 URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
 END:VEVENT
 BEGIN:VEVENT
-UID:bac20c21@pedagogiamh.co.il
+UID:d712fddb@pedagogiamh.co.il
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270513
-DTEND;VALUE=DATE:20270514
-SUMMARY:בחינת גמר: ספרות ערבית
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:בחינת גמר: מתמטיקה
 DESCRIPTION:קיץ תשפ״ז · יום חמישי\nhttps://pedagogiamh.
  co.il/luach-mivchanim.html#gmar
 URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
@@ -65,82 +55,101 @@ DESCRIPTION:קיץ תשפ״ז · יום שלישי\nhttps://pedagogiamh.
 URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
 END:VEVENT
 BEGIN:VEVENT
-UID:eb53c0a6@pedagogiamh.co.il
+UID:80a1954b@pedagogiamh.co.il
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270524
-DTEND;VALUE=DATE:20270525
-SUMMARY:בחינת גמר: אזרחות לדוברי עברית · אז
- רחות לדוברי ערבית
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:מבחני מגמה · 4 בחינות
+DESCRIPTION:קיץ תשפ״ז · יום שני · תורת החשמל ·
+  תורת החשמל מוסמך · אוטוטרוניקה · אוטוט
+ רוניקה- התמחות כלי צמ"ה\nhttps://pedagogiamh.co.il/lua
+ ch-mivchanim.html#gmar
+URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
+END:VEVENT
+BEGIN:VEVENT
+UID:b5985dbb@pedagogiamh.co.il
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:מבחני מגמה · 7 בחינות
+DESCRIPTION:קיץ תשפ״ז · יום רביעי · התקנת מחי
+ צות גבס וטפסנות · מחנכת שנות ינקות במעו
+ נות יום · עיצוב שיער · עיצוב שיער רמה ב׳ 
+ · אופטיקה סוג 2 · מכונות חשמל ומתקני חשמ
+ ל · מכונות חשמל ומתקני חשמל מוסמך\nhttps://pe
+ dagogiamh.co.il/luach-mivchanim.html#gmar
+URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
+END:VEVENT
+BEGIN:VEVENT
+UID:eeeeb2c5@pedagogiamh.co.il
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:מבחני מגמה · 7 בחינות
+DESCRIPTION:קיץ תשפ״ז · יום חמישי · טבחות · קו
+ נדיטאות ואפייה · תפירת מוצרי אופנה וסטי
+ ילינג · טכנולוגיות עץ ורהיטים · קירור ו
+ מיזוג אוויר לחשמל שירות · מערכות תיכון 
+ וייצור באמצעות מחשב · עיצוב מדיה וקריאי
+ יטיב\nhttps://pedagogiamh.co.il/luach-mivchanim.html#gmar
+URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
+END:VEVENT
+BEGIN:VEVENT
+UID:4f22c3d8@pedagogiamh.co.il
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:מבחני מגמה · 4 בחינות
+DESCRIPTION:קיץ תשפ״ז · יום ראשון · קריאת סרט
+ וט · תורה וחומרי הבנייה · תורת החומרים ·
+  התקנה ושירות למתקני קירור ומ"א- דרג 2\nhttp
+ s://pedagogiamh.co.il/luach-mivchanim.html#gmar
+URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
+END:VEVENT
+BEGIN:VEVENT
+UID:2c389d98@pedagogiamh.co.il
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:בחינת גמר: לשון עברית לדוברי ערבית
 DESCRIPTION:קיץ תשפ״ז · יום שני\nhttps://pedagogiamh.co.i
  l/luach-mivchanim.html#gmar
 URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
 END:VEVENT
 BEGIN:VEVENT
-UID:35eb51c8@pedagogiamh.co.il
-DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270531
-DTEND;VALUE=DATE:20270601
-SUMMARY:מבחני מגמה · 6 בחינות
-DESCRIPTION:קיץ תשפ״ז · יום שני · תורת החשמל ·
-  תורת החשמל מוסמך · טבחות · קונדיטאות וא
- פייה · אוטוטרוניקה · אוטוטרוניקה- התמחו
- ת כלי צמ"ה\nhttps://pedagogiamh.co.il/luach-mivchanim.html#gmar
-URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
-END:VEVENT
-BEGIN:VEVENT
-UID:defc3461@pedagogiamh.co.il
-DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270602
-DTEND;VALUE=DATE:20270603
-SUMMARY:מבחני מגמה · 5 בחינות
-DESCRIPTION:קיץ תשפ״ז · יום רביעי · התקנת מחי
- צות גבס וטפסנות · מחנכת שנות ינקות במעו
- נות יום · עיצוב שיער · עיצוב שיער רמה ב׳ 
- · אופטיקה סוג 2\nhttps://pedagogiamh.co.il/luach-mivchanim.ht
- ml#gmar
-URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
-END:VEVENT
-BEGIN:VEVENT
-UID:27a4eefb@pedagogiamh.co.il
-DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270603
-DTEND;VALUE=DATE:20270604
-SUMMARY:מבחני מגמה · 6 בחינות
-DESCRIPTION:קיץ תשפ״ז · יום חמישי · תפירת מוצ
- רי אופנה וסטיילינג · טכנולוגיות עץ ורהי
- טים · התקנה ושירות למתקני קירור ומ"א- דר
- ג 2 · קירור ומיזוג אוויר לחשמל שירות · מע
- רכות תיכון וייצור באמצעות מחשב · עיצוב 
- מדיה וקריאייטיב\nhttps://pedagogiamh.co.il/luach-mivchanim
- .html#gmar
-URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
-END:VEVENT
-BEGIN:VEVENT
-UID:3ae3a3f4@pedagogiamh.co.il
+UID:958acef2@pedagogiamh.co.il
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:מבחני מגמה · 11 בחינות
-DESCRIPTION:קיץ תשפ״ז · יום שלישי · תורה וחומ
- רי הבנייה · אקו ים- שימשו אקולוגי במשאבי
-  ים · קוסמטיקה · מכניקה הנדסית · מערכות 
- הנדסיות התמחות כלי טיס · מערכות הנדסיות
-  ימיות · ניהול מלאי ורכש · עיצוב צליל (סא
- ונד) · צילום סטילס ווידאו · תורת החומרים
-  · עתודה ניהולית בתיירות\nhttps://pedagogiamh.co.il/
- luach-mivchanim.html#gmar
+DESCRIPTION:קיץ תשפ״ז · יום שלישי · אקו ים- שי
+ משו אקולוגי במשאבי ים · קוסמטיקה · מכני
+ קה הנדסית · מערכות הנדסיות התמחות כלי ט
+ יס · מערכות הנדסיות ימיות · ניהול מלאי ו
+ רכש · עיצוב צליל (סאונד) · צילום סטילס וו
+ ידאו · עתודה ניהולית בתיירות · בנייה חד
+ שנית ואקולוגית · טכנאות שיניים\nhttps://pedago
+ giamh.co.il/luach-mivchanim.html#gmar
 URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
 END:VEVENT
 BEGIN:VEVENT
-UID:2daeff24@pedagogiamh.co.il
+UID:dc3cae8@pedagogiamh.co.il
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:בחינת גמר: ספרות ערבית
+DESCRIPTION:קיץ תשפ״ז · יום רביעי\nhttps://pedagogiamh.
+ co.il/luach-mivchanim.html#gmar
+URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
+END:VEVENT
+BEGIN:VEVENT
+UID:a6975552@pedagogiamh.co.il
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270622
 DTEND;VALUE=DATE:20270623
-SUMMARY:מבחני מגמה · 4 בחינות
-DESCRIPTION:קיץ תשפ״ז · יום שלישי · בנייה חדש
- נית ואקולוגית · מכונות חשמל ומתקני חשמל
-  · מכונות חשמל ומתקני חשמל מוסמך · טכנאו
- ת שיניים\nhttps://pedagogiamh.co.il/luach-mivchanim.html#gmar
+SUMMARY:בחינת גמר: אזרחות לדוברי ערבית
+DESCRIPTION:קיץ תשפ״ז · יום שלישי\nhttps://pedagogiamh.
+ co.il/luach-mivchanim.html#gmar
 URL:https://pedagogiamh.co.il/luach-mivchanim.html#gmar
 END:VEVENT
 END:VCALENDAR
