@@ -147,6 +147,16 @@
   [].forEach.call(document.querySelectorAll('[data-bt-open]'), function (b) {
     b.addEventListener('click', function () { var p = document.getElementById(b.getAttribute('data-bt-open')); if (p) openPanel(p); });
   });
+  /* ---------- "אני…": התפקיד שנבחר נשמר בדפדפן ומסומן בפעם הבאה ---------- */
+  var roleBtns = [].slice.call(document.querySelectorAll('.bt-role'));
+  function markRole(r) { roleBtns.forEach(function (b) { b.classList.toggle('mine', b.getAttribute('data-role') === r); }); }
+  try { markRole(localStorage.getItem('pmh-role')); } catch (e) {}
+  roleBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = b.getAttribute('data-role'); markRole(r);
+      try { localStorage.setItem('pmh-role', r); } catch (e) {}
+    });
+  });
   select(0);
   if (!reduce) auto = setInterval(function () { if (!touched) select((cur + 1) % n); }, 3800);
 
