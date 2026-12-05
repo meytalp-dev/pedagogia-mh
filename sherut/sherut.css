@@ -150,3 +150,21 @@ svg.sh-ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;st
   .sh-sec{padding:0}
   .sh-sec .article{max-width:none;padding:0}
 }
+
+/* ---------- מסך רחב (5.12.26): המדור גדל עם המסך כמו שאר האתר; ההדפסה לא משתנה ---------- */
+@media screen{
+  .sh-paper h2{font-size:1.55rem}
+  .sh-pf{padding:8px 12px 10px;min-height:54px}
+  .sh-pf .l{font-size:.9rem}
+  .sh-topics{font-size:.98rem;gap:6px 18px}
+  .sh-topics span::before{width:13px;height:13px}
+  .sh-steps li{height:32px}
+  .sh-pf.h2{min-height:96px}.sh-pf.h3{min-height:136px}
+}
+@media screen and (min-width:1200px){
+  body[data-sherut] main .article{max-width:1080px}
+  .sh-paper{max-width:none;padding:30px 34px}
+}
+@media screen and (min-width:1500px){body[data-sherut] main{zoom:1.1}}
+@media screen and (min-width:1700px){body[data-sherut] main{zoom:1.2}}
+@media screen and (min-width:2100px){body[data-sherut] main{zoom:1.3}}
