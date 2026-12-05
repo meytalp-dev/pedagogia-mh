@@ -1427,3 +1427,8 @@ html body #pmh-cookies .pmh-c-link{color:var(--navy2)}
   .nav .pm-btn svg{margin:0}
   .nav .pm-btn span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 }
+/* מסך מחשב רחב (5.12.26): דפי מאמר ודפי תחום דעת גדלים יחד עם המסך, באותו יחס, כדי שלא יישאר רווח ריק בצדדים
+   (zoom מגדיל את הטקסט, הצורות והרווחים יחד; עמודת הקריאה נשארת באותו אורך שורה) */
+@media(min-width:1500px){main.sd-doc,main.sj{zoom:1.1}}
+@media(min-width:1700px){main.sd-doc,main.sj{zoom:1.2}}
+@media(min-width:2100px){main.sd-doc,main.sj{zoom:1.3}}

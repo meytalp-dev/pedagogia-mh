@@ -280,23 +280,37 @@ html.pmh-widgets body.bt-home .ogenw-launcher-label:hover{transform:translateY(-
 }
 /* מסך מחשב רחב: הכול גדול יותר. המצפן גדל לפי גובה המסך, כדי שהדף עדיין ייכנס בלי גלילה */
 @media(min-width:1200px){
-  .bt-wheel-box{max-width:min(560px,calc(100vh - 275px),calc(100svh - 275px))}
-  .bt-home h1.bt-h1{font-size:clamp(48px,5.4vw,86px)}
-  .bt-eyebrow{font-size:14px;padding:6px 15px}
-  .bt-lead{font-size:19.5px}
-  .bt-search,.bt-live,.bt-facts{width:min(620px,100%)}
-  .bt-search{height:60px}
-  .bt-search input{font-size:17.5px}
-  .bt-search .bt-go{width:46px;height:46px}
-  .bt-lv{padding:13px 16px 14px}
-  .bt-lv-k{font-size:15.5px}
-  .bt-lv-t{font-size:14.5px}
-  .bt-lv-tag{font-size:12.5px}
-  .bt-facts{font-size:14.5px}
-  .bt-facts b{font-size:34px}
-  .bt-now{font-size:15.5px}
-  .bt-now-n,.bt-now-go{font-size:14px}
-  .bt-home .govbar{font-size:.86rem}
+  .bt-wheel-box{max-width:min(640px,calc(100vh - 285px),calc(100svh - 285px))}
+  .bt-home h1.bt-h1{font-size:clamp(50px,5.7vw,98px)}
+  .bt-eyebrow{font-size:15px;padding:6px 16px}
+  .bt-lead{font-size:21px}
+  .bt-search,.bt-live,.bt-facts{width:min(680px,100%)}
+  .bt-search{height:64px}
+  .bt-search input{font-size:18.5px}
+  .bt-search .bt-go{width:50px;height:50px}
+  .bt-lv{padding:14px 18px 15px}
+  .bt-lv-k{font-size:16.5px}
+  .bt-lv-t{font-size:15.5px}
+  .bt-lv-tag{font-size:13px}
+  .bt-facts{font-size:15px}
+  .bt-facts b{font-size:38px}
+  .bt-now{font-size:16.5px}
+  .bt-now-n,.bt-now-go{font-size:15px}
+  .bt-home .govbar{font-size:.9rem}
+  .w-lab{font-size:13.5px}
+}
+/* שורת התחומים למעלה: גדלה במסך רחב, והכותרת מתרחבת כדי שהכול יישאר בשורה אחת */
+@media(min-width:1340px){.bt-home .nav>.navitem>a.lnk{font-size:15px}}
+@media(min-width:1500px){.bt-home .nav>.navitem>a.lnk{font-size:15.5px}}
+@media(min-width:1600px){
+  .bt-home .nav>.navitem>a.lnk,.bt-home .nav .sbtn{font-size:16px}
+  .bt-home .nav .brand b{font-size:1.02rem}
+}
+@media(min-width:1700px){
+  .bt-home .govbar{padding-inline:calc((100% - 1540px)/2)}
+  .bt-home .nav{margin-inline:calc((100% - 1580px)/2)}
+  .bt-home .bt-wrap{max-width:1540px}
+  .bt-home .nav>.navitem>a.lnk,.bt-home .nav .sbtn{font-size:17px}
 }
 @media print{
   body.bt-home{display:block}
