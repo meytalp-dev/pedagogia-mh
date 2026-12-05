@@ -237,3 +237,22 @@ body.subj-page .mdr-type{background:var(--bg);color:var(--ink-2);font-weight:400
   .sj-block+.sj-block{margin-top:36px}
 }
 @media (prefers-reduced-motion:reduce){.sj-sec.on{animation:none}.sj-card,.sj-res a,.sj-pill .o{transition:none}}
+
+/* ---------- נתיב הגמר: עובדות בתוך רשימה, מערך שיעור לדוגמה ---------- */
+.sj-fact{display:block;padding:14px 2px}
+.sj-lesson{border:1px solid var(--card-b);border-radius:22px;background:var(--card);padding:2px 22px}
+.sj-lesson summary{cursor:pointer;padding:16px 0;font-size:17px;font-weight:500;color:var(--navy);line-height:1.5}
+.sj-lesson-b{display:grid;gap:12px;padding:2px 0 18px;font-size:15px;color:var(--ink-2)}
+.sj-lesson-b b{color:var(--ink);font-weight:500}
+.sj-lesson-b ol{margin:6px 24px 0 0}
+.sj-lesson-b li{margin-bottom:4px}
+.sj-tw{overflow-x:auto}
+.sj-tw table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;background:#fff}
+.sj-tw th{padding:8px 10px;text-align:right;background:var(--navy);color:#fff;font-weight:500}
+.sj-tw td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.sj-tw tr:last-child td{border-bottom:0}
+.sj-hint{font-size:13.5px;color:var(--ink-3)}
+.sj-hint svg,.sj-tip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-inline-end:7px}
+.sj-tip{margin-top:14px;padding:14px 18px;border-radius:16px;background:rgba(226,184,134,.16);font-size:14px;color:var(--ink-2)}
+.sj-tip b{color:var(--navy);font-weight:500}
+.sj-note a{color:var(--navy);border-bottom:1px solid var(--gold2)}

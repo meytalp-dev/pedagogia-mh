@@ -23,8 +23,11 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="/pagenav.css">
 <link rel="stylesheet" href="/toolbelt.css">
+<link rel="stylesheet" href="subject.css">
+<script>document.documentElement.classList.add("sj-js")</script>
+<noscript><style>.sj-sec{display:block!important}</style></noscript>
 </head>
-<body data-pn-min="3">
+<body class="subj-page" data-pn="off">
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
 
 <!-- nav:start section="space" -->
@@ -238,199 +241,178 @@
 </nav>
 <!-- nav:end -->
 
-<main id="main">
+<main id="main" class="sj">
+<div class="sj-wrap">
 
+  <header class="sj-head">
+    <nav class="sj-crumbs" aria-label="מיקום"><a href="space.html">המרחב הפדגוגי</a><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><a href="gmar.html">נתיב הגמר</a><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span aria-current="page">עברית · הבנה, הבעה ולשון</span></nav>
+    <h1><span class="sj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg></span>עברית <span class="track">גמר</span></h1>
+  </header>
 
-<div class="pagehead" style="padding-top:40px">
-  <div class="crumb rv"><a href="space.html">המרחב הפדגוגי</a> ‹ <a href="gmar.html">נתיב הגמר</a> ‹ עברית · הבנה, הבעה ולשון</div>
-  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px">
-    <div>
-      <h1 class="rv d1" style="font-size:2.6rem;margin:10px 0 4px">עברית · הבנה, הבעה ולשון · נתיב הגמר</h1>
-      <p class="rv d1 lead">להבין, לחשוב, לבחור, ליצור ולהשפיע — השפה ככלי פעולה. מקצוע ליבה עיוני-הומניסטי, כיתות ט׳–י״ב.</p>
+  <nav class="sj-nav" aria-label="מדורי העמוד">
+    <p>בעמוד הזה</p>
+    <ol>
+      <li><a href="#sj-gmar" aria-current="page">תעודת גמר</a></li>
+      <li><a href="#sj-mivchanim">מבחני גמר</a></li>
+      <li><a href="#sj-tirgulim">התרגולים שלנו</a></li>
+      <li><a href="#sj-lesson">מערך שיעור לדוגמה</a></li>
+      <li><a href="#sj-azarim">עזרים למורה</a></li>
+      <li><a href="#sj-shetach">מהמדריכים ומהשטח</a></li>
+    </ol>
+  </nav>
+
+  <div class="sj-body">
+
+  <section class="sj-sec on" id="sj-gmar">
+    <div class="sj-sec-h"><div><span class="sj-kind">נתיב גמר · תעודת גמר טכנולוגית</span><h2>תעודת גמר</h2></div></div>
+    <ul class="sj-res">
+        <li><a href="luach-mivchanim.html#gmar"><span><b class="t">מועד בחינת הגמר · קיץ תשפ״ז:</b><span class="sr-only"> — </span><span class="d">הבעה, הבנה ולשון עברית — יום שלישי, 18.5.2027 (22024) · לשון עברית לדוברי ערבית — יום ראשון, 9.5.2027 (22025)</span></span><span class="sj-badge">טיוטה</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><div class="sj-fact"><span><b class="t">בחינת הגמר (22024):</b><span class="sr-only"> — </span><span class="d">3 שעות · 100 נק׳ · חלק א׳ — הבנת הנקרא, אוצר מילים וכתיבת טיעון/סיכום (70 נק׳) · חלק ב׳ — תחביר וצורות (30 נק׳) · ציון עובר 55</span></span></div></li>
+        <li><div class="sj-fact"><span><b class="t">שקלול:</b><span class="sr-only"> — </span><span class="d">הערכה חלופית בית-ספרית 40% (בכיתה י׳ או י״א) + בחינת גמר 60%</span></span></div></li>
+        <li><div class="sj-fact"><span><b class="t">מטלת הגמר — "להשפיע":</b><span class="sr-only"> — </span><span class="d">פרויקט מבוסס-שפה בעל השפעה קהילתית — כתבה, קמפיין, פודקאסט או מצגת המוצגים בפני קהל</span></span></div></li>
+      </ul>
+  </section>
+
+  <section class="sj-sec" id="sj-mivchanim">
+    <div class="sj-block">
+      <div class="sj-sec-h"><h2 id="mivchanei-gmar">מבחני גמר לדוגמה · תשפ״ה</h2></div>
+      <ul class="sj-res">
+        <li><a href="https://drive.google.com/file/d/17uKzSSqpoFcozCptT7448irnTH7UWJAd/view" target="_blank" rel="noopener"><span><b class="t">מבחן הגמר בעברית תשפ״ה</b><span class="sr-only"> — </span><span class="d">הנוסח המלא — כך נראית הבחינה בפועל</span></span><span class="sj-badge">PDF</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="https://drive.google.com/file/d/1ZEenwd2FpYg6eYH5H5l-_o-iFZHZK_MR/view" target="_blank" rel="noopener"><span><b class="t">הפתרון המלא</b><span class="sr-only"> — </span><span class="d">מבחן פתור — ללמידה עצמית ולהכנת התלמידים</span></span><span class="sj-badge">פתרון</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="https://drive.google.com/file/d/1kQXHxWe7v7RJobby5-yK8-cOuxJ7ho5S/view" target="_blank" rel="noopener"><span><b class="t">מחוון הבדיקה הרשמי</b><span class="sr-only"> — </span><span class="d">איך מוערכת כל שאלה — כלי עבודה למורה</span></span><span class="sj-badge">מחוון</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      </ul>
+      <p class="sj-note">כל הקבצים: <a href="https://drive.google.com/drive/folders/1OqW1FZi9xLs_IzJ1sTXemjCcAx9yDU4I" rel="noopener" target="_blank">תיקיית מבחני הגמר בדרייב<span class="sr-only"> (נפתח בלשונית חדשה)</span></a> · כולל תיקיית "עברית לדוברי ערבית"</p>
     </div>
-  </div>
-</div>
-
-
-
-
-<div class="grid" data-pn-skip style="padding:22px var(--px);gap:16px">
-  <div class="card rv d1" style="padding:26px;border-top:4px solid var(--navy)">
-    <span class="tag gmr">נתיב גמר · תעודת גמר טכנולוגית</span>
-    <h2 style="font-size:var(--fs-2xl);margin:12px 0 10px">תעודת גמר</h2>
-    <div style="display:grid;gap:8px;font-size:var(--fs-md)">
-      <a href="luach-mivchanim.html#gmar" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:inherit;text-decoration:none"><span><b>מועד בחינת הגמר · קיץ תשפ״ז:</b> הבעה, הבנה ולשון עברית — יום שלישי, 18.5.2027 (22024) · לשון עברית לדוברי ערבית — יום ראשון, 9.5.2027 (22025)</span><span class="tag gmr">טיוטה</span></a>
-      <div style="background:var(--soft-bg);border-radius:10px;padding:10px 14px"><b>בחינת הגמר (22024):</b> 3 שעות · 100 נק׳ · חלק א׳ — הבנת הנקרא, אוצר מילים וכתיבת טיעון/סיכום (70 נק׳) · חלק ב׳ — תחביר וצורות (30 נק׳) · ציון עובר 55</div>
-      <div style="background:var(--soft-bg);border-radius:10px;padding:10px 14px"><b>שקלול:</b> הערכה חלופית בית-ספרית 40% (בכיתה י׳ או י״א) + בחינת גמר 60%</div>
-      <div style="background:var(--soft-bg);border-radius:10px;padding:10px 14px"><b>מטלת הגמר — "להשפיע":</b> פרויקט מבוסס-שפה בעל השפעה קהילתית — כתבה, קמפיין, פודקאסט או מצגת המוצגים בפני קהל</div>
+    <div class="sj-block">
+      <div class="sj-sec-h"><h2 id="mivchanei-gmar-avar">מבחני גמר משנים קודמות · עברית</h2></div>
+      <p class="sj-lead">21 מבחני גמר לדוגמה מהמאגר הרשמי של משרד העבודה, לפי שאלון ולפי שנה — בעברית ובערבית. נפתחים ישירות בקבוצת השאלון הרלוונטית.</p>
+      <ul class="sj-res">
+        <li><a href="gmar-bank.html#q22024"><span><b class="t">הבעה, הבנה ולשון עברית · שאלון 22024</b><span class="sr-only"> — </span><span class="d">2013–2019</span></span><span class="sj-badge">4 מבחנים</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="gmar-bank.html#q22001"><span><b class="t">עברית וספרות · שאלון 22001</b><span class="sr-only"> — </span><span class="d">2004–2012</span></span><span class="sj-badge">7 מבחנים</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="gmar-bank.html#q22025"><span><b class="t">לשון עברית לדוברי ערבית · שאלון 22025</b><span class="sr-only"> — </span><span class="d">2013–2019</span></span><span class="sj-badge">4 מבחנים</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="gmar-bank.html#q22009"><span><b class="t">עברית וספרות לדוברי ערבית · שאלון 22009</b><span class="sr-only"> — </span><span class="d">2006–2012</span></span><span class="sj-badge">6 מבחנים</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      </ul>
+      <a class="sj-more" href="gmar-bank.html">למאגר המלא ← <b>כל המגמות וכל מקצועות הליבה</b></a>
     </div>
-  </div>
-  
-</div>
-
-
-
-
-
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="mivchanei-gmar" style="margin-bottom:14px">מבחני גמר לדוגמה · תשפ״ה</h2>
-  <div class="grid c3" style="gap:13px">
-    <a class="card" href="https://drive.google.com/file/d/17uKzSSqpoFcozCptT7448irnTH7UWJAd/view" target="_blank" rel="noopener" style="padding:18px"><span class="tag gmr">PDF</span><h3 style="font-size:var(--fs-base);margin:10px 0 2px">מבחן הגמר בעברית תשפ״ה</h3><p style="font-size:var(--fs-xs);color:var(--text2)">הנוסח המלא — כך נראית הבחינה בפועל</p><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-    <a class="card" href="https://drive.google.com/file/d/1ZEenwd2FpYg6eYH5H5l-_o-iFZHZK_MR/view" target="_blank" rel="noopener" style="padding:18px"><span class="tag cyn">פתרון</span><h3 style="font-size:var(--fs-base);margin:10px 0 2px">הפתרון המלא</h3><p style="font-size:var(--fs-xs);color:var(--text2)">מבחן פתור — ללמידה עצמית ולהכנת התלמידים</p><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-    <a class="card" href="https://drive.google.com/file/d/1kQXHxWe7v7RJobby5-yK8-cOuxJ7ho5S/view" target="_blank" rel="noopener" style="padding:18px"><span class="tag tea">מחוון</span><h3 style="font-size:var(--fs-base);margin:10px 0 2px">מחוון הבדיקה הרשמי</h3><p style="font-size:var(--fs-xs);color:var(--text2)">איך מוערכת כל שאלה — כלי עבודה למורה</p><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-  </div>
-  <p style="font-size:var(--fs-xs);color:var(--text2);margin-top:8px">כל הקבצים: <a href="https://drive.google.com/drive/folders/1OqW1FZi9xLs_IzJ1sTXemjCcAx9yDU4I" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">תיקיית מבחני הגמר בדרייב<span class="sr-only"> (נפתח בלשונית חדשה)</span></a> · כולל תיקיית "עברית לדוברי ערבית"</p>
-</div>
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="mivchanei-gmar-avar">מבחני גמר משנים קודמות · עברית</h2>
-  <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 14px;max-width:760px">21 מבחני גמר לדוגמה מהמאגר הרשמי של משרד העבודה, לפי שאלון ולפי שנה — בעברית ובערבית. נפתחים ישירות בקבוצת השאלון הרלוונטית.</p>
-  <div class="grid c3" style="gap:12px">
-    <a class="card rv" href="gmar-bank.html#q22024" style="padding:16px 18px"><span class="tag gmr">4 מבחנים</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">הבעה, הבנה ולשון עברית · שאלון 22024</h3><p style="font-size:var(--fs-xs);color:var(--text2)">2013–2019</p></a>
-    <a class="card rv" href="gmar-bank.html#q22001" style="padding:16px 18px"><span class="tag gmr">7 מבחנים</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">עברית וספרות · שאלון 22001</h3><p style="font-size:var(--fs-xs);color:var(--text2)">2004–2012</p></a>
-    <a class="card rv" href="gmar-bank.html#q22025" style="padding:16px 18px"><span class="tag gmr">4 מבחנים</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">לשון עברית לדוברי ערבית · שאלון 22025</h3><p style="font-size:var(--fs-xs);color:var(--text2)">2013–2019</p></a>
-    <a class="card rv" href="gmar-bank.html#q22009" style="padding:16px 18px"><span class="tag gmr">6 מבחנים</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">עברית וספרות לדוברי ערבית · שאלון 22009</h3><p style="font-size:var(--fs-xs);color:var(--text2)">2006–2012</p></a>
-    <a class="card rv" href="gmar-bank.html" style="padding:16px 18px;background:var(--navy);border-color:var(--navy)"><h3 style="font-size:var(--fs-base);margin-bottom:2px;color:#fff">למאגר המלא ←</h3><p style="font-size:var(--fs-xs);color:rgba(255,255,255,.72)">כל המגמות וכל מקצועות הליבה</p></a>
-  </div>
-</div>
-
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="tirgulei-gmar" style="margin-bottom:6px">מאגר תרגולי הגמר · עברית</h2>
-  <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 6px;max-width:760px">6 בחינות שנבנו כאן — בחינות הגמר עצמן ובחינות תרגול בהשראתן. התלמיד.ה עונה במסך ומקבל.ת בדיקה מיידית; אין הרשמה ואין התקנה.</p>
-  <h3 class="mini rv" style="font-size:1.02rem;margin:16px 0 8px">מגזר כללי</h3>
-  <div class="grid c2" style="gap:12px">
-    <a class="card rv" href="tools/practice-exams/practice.html?e=hebrew-taspe-general" style="padding:16px 18px"><span class="tag gmr">בחינת גמר</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">בחינת גמר עברית (הבעה והבנה) — תשפ״ה</h3><p style="font-size:var(--fs-xs);color:var(--text2)">21 שאלות · 150 דק׳</p></a>
-    <a class="card rv" href="tools/practice-exams/practice.html?e=hebrew-practice-01" style="padding:16px 18px"><span class="tag cyn">תרגול</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">בחינת תרגול בעברית (מבחן 1) — שינה ובריאות</h3><p style="font-size:var(--fs-xs);color:var(--text2)">19 שאלות · 90 דק׳ · עם מחוון</p></a>
-    <a class="card rv" href="tools/practice-exams/practice.html?e=hebrew-practice-02" style="padding:16px 18px"><span class="tag cyn">תרגול</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">בחינת תרגול בעברית (מבחן 2) — רשתות חברתיות</h3><p style="font-size:var(--fs-xs);color:var(--text2)">19 שאלות · 90 דק׳ · עם מחוון</p></a>
-    <a class="card rv" href="tools/practice-exams/practice.html?e=hebrew-practice-03" style="padding:16px 18px"><span class="tag cyn">תרגול</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">בחינת תרגול בעברית (מבחן 3) — התנדבות וחברה</h3><p style="font-size:var(--fs-xs);color:var(--text2)">19 שאלות · 90 דק׳ · עם מחוון</p></a>
-  </div>
-  <h3 class="mini rv" style="font-size:1.02rem;margin:16px 0 8px">מגזר ערבי</h3>
-  <div class="grid c2" style="gap:12px">
-    <a class="card rv" href="tools/practice-exams/practice.html?e=hebrew-taspe-arab" style="padding:16px 18px"><span class="tag gmr">בחינת גמר</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">בחינת גמר עברית לדוברי ערבית — תשפ״ה</h3><p style="font-size:var(--fs-xs);color:var(--text2)">21 שאלות · 150 דק׳</p></a>
-    <a class="card rv" href="tools/practice-exams/practice.html?e=hebrew-practice-01-arab" style="padding:16px 18px"><span class="tag cyn">תרגול</span><h3 style="font-size:var(--fs-base);margin:9px 0 3px">בחינת תרגול בעברית לדוברי ערבית — טקסט פשוט</h3><p style="font-size:var(--fs-xs);color:var(--text2)">18 שאלות · 90 דק׳ · עם מחוון</p></a>
-  </div>
-  <div class="rv" style="margin-top:14px;background:var(--blue-bg);border-radius:14px;padding:13px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:var(--fs-sm)">
-    <b style="color:#2b5a7a">כל המאגר</b>
-    <a href="tools/practice-exams/index.html" style="color:inherit">מאגר מבחני הגמר · כל המקצועות</a>
-    <a href="tools/practice-exams/teacher.html" style="color:inherit">כניסת מורה · פתיחת תרגול לכיתה</a>
-  </div>
-</div>
-
-<div style="padding:18px var(--px) 8px">
-  <h2 class="sub-sec" style="margin-bottom:14px">מערך שיעור לדוגמה</h2>
-  <details class="card" style="padding:22px 26px">
-    <summary style="cursor:pointer;font-weight:700;font-size:var(--fs-lg);color:var(--navy)">"אמין או מטעה?" · מודולה 5 "לבדוק" · שיעור כפול, 90 דקות — לחצו לפתיחה</summary>
-    <div style="margin-top:14px;font-size:var(--fs-md);display:grid;gap:12px">
-      <div><b>מטרות:</b> התלמיד יעריך אמינות של מקור דיגיטלי, יזהה אמצעי מניפולציה וינסח ניתוח ביקורתי קצר ומבוסס.</div>
-      <div><b>מהלך השיעור:</b><ol style="margin:6px 24px 0 0">
-        <li><b>פתיחה (10 דק׳):</b> שני פוסטים על אותו אירוע — מה שונה ביניהם? למי מאמינים ולמה?</li>
-        <li><b>הקניה (15 דק׳):</b> סימני אמינות של מקור — מי כתב, מתי, אילו מקורות, ניסוח עובדתי מול רגשי.</li>
-        <li><b>תרגול מודרך (15 דק׳):</b> ניתוח כתבה אמיתית במליאה לפי רשימת התיוג.</li>
-        <li><b>עבודה בזוגות (30 דק׳):</b> כל זוג בודק פוסט/כתבה — ממלא רשימת תיוג ומסמן אמצעי שכנוע.</li>
-        <li><b>סיכום (20 דק׳):</b> הצגת ממצאים + כתיבת ניתוח ביקורתי קצר (5–7 משפטים).</li>
-      </ol></div>
-      <div><b>עזרים:</b> רשימת תיוג להערכת מקור · פוסטים וכתבות מודפסים · דף עזר לשוני.</div>
-      <div style="overflow-x:auto"><b>מחוון ניתוח ביקורתי:</b>
-        <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:var(--fs-sm);background:#fff">
-          <tr style="background:var(--navy);color:#fff"><th style="padding:8px 10px;text-align:right">קריטריון</th><th style="padding:8px 10px;text-align:right">מצוין</th><th style="padding:8px 10px;text-align:right">טוב</th><th style="padding:8px 10px;text-align:right">מתפתח</th></tr>
-          <tr><td style="padding:8px 10px;border-bottom:1px solid var(--border)"><b>סימני אמינות</b></td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">3+ סימנים זוהו ונומקו</td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">1–2 סימנים</td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">קביעה ללא סימנים</td></tr>
-          <tr><td style="padding:8px 10px;border-bottom:1px solid var(--border)"><b>זיהוי מניפולציה</b></td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">אמצעי רטורי זוהה והוסבר</td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">זוהה ללא הסבר</td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">לא זוהה</td></tr>
-          <tr><td style="padding:8px 10px;border-bottom:1px solid var(--border)"><b>ביסוס בדוגמאות</b></td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">ציטוט/דוגמה מהטקסט לכל טענה</td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">דוגמה חלקית</td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">ללא דוגמאות</td></tr>
-          <tr><td style="padding:8px 10px"><b>ניסוח</b></td><td style="padding:8px 10px">משפטים תקינים ומחוברים</td><td style="padding:8px 10px">מובן עם שגיאות קלות</td><td style="padding:8px 10px">קשה למעקב</td></tr>
-        </table>
-      </div>
-      <div style="font-size:var(--fs-xs);color:var(--text2)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5h5c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 3.5"/></svg>רוצים גרסה למודולה אחרת? השתמשו בפרומפט המוכן שבמדור "עזרים למורה" למטה.</div>
+    <div class="sj-block">
+      <div class="sj-sec-h"><h2 id="tirgulei-gmar">מאגר תרגולי הגמר · עברית</h2></div>
+      <p class="sj-lead">6 בחינות שנבנו כאן — בחינות הגמר עצמן ובחינות תרגול בהשראתן. התלמיד.ה עונה במסך ומקבל.ת בדיקה מיידית; אין הרשמה ואין התקנה.</p>
+      <h3 class="sj-h3">מגזר כללי</h3>
+      <ul class="sj-res">
+        <li><a href="tools/practice-exams/practice.html?e=hebrew-taspe-general"><span><b class="t">בחינת גמר עברית (הבעה והבנה) — תשפ״ה</b><span class="sr-only"> — </span><span class="d">21 שאלות · 150 דק׳</span></span><span class="sj-badge n">בחינת גמר</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="tools/practice-exams/practice.html?e=hebrew-practice-01"><span><b class="t">בחינת תרגול בעברית (מבחן 1) — שינה ובריאות</b><span class="sr-only"> — </span><span class="d">19 שאלות · 90 דק׳ · עם מחוון</span></span><span class="sj-badge">תרגול</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="tools/practice-exams/practice.html?e=hebrew-practice-02"><span><b class="t">בחינת תרגול בעברית (מבחן 2) — רשתות חברתיות</b><span class="sr-only"> — </span><span class="d">19 שאלות · 90 דק׳ · עם מחוון</span></span><span class="sj-badge">תרגול</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="tools/practice-exams/practice.html?e=hebrew-practice-03"><span><b class="t">בחינת תרגול בעברית (מבחן 3) — התנדבות וחברה</b><span class="sr-only"> — </span><span class="d">19 שאלות · 90 דק׳ · עם מחוון</span></span><span class="sj-badge">תרגול</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      </ul>
+      <h3 class="sj-h3">מגזר ערבי</h3>
+      <ul class="sj-res">
+        <li><a href="tools/practice-exams/practice.html?e=hebrew-taspe-arab"><span><b class="t">בחינת גמר עברית לדוברי ערבית — תשפ״ה</b><span class="sr-only"> — </span><span class="d">21 שאלות · 150 דק׳</span></span><span class="sj-badge n">בחינת גמר</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="tools/practice-exams/practice.html?e=hebrew-practice-01-arab"><span><b class="t">בחינת תרגול בעברית לדוברי ערבית — טקסט פשוט</b><span class="sr-only"> — </span><span class="d">18 שאלות · 90 דק׳ · עם מחוון</span></span><span class="sj-badge">תרגול</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      </ul>
+      <h3 class="sj-h3">כל המאגר</h3>
+      <ul class="sj-res">
+        <li><a href="tools/practice-exams/index.html"><span><b class="t">מאגר מבחני הגמר · כל המקצועות</b></span><span></span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+        <li><a href="tools/practice-exams/teacher.html"><span><b class="t">כניסת מורה · פתיחת תרגול לכיתה</b></span><span></span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      </ul>
     </div>
-  </details>
-  <div style="margin-top:14px;background:var(--soft-bg);border-radius:14px;padding:14px 18px;font-size:var(--fs-sm)">
-    <b style="color:var(--navy)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="M4 9.5A5.5 5.5 0 0 1 9.5 4h5.6"/><path d="M12.8 1.8 15.5 4l-2.7 2.2"/><path d="M20 14.5A5.5 5.5 0 0 1 14.5 20H8.9"/><path d="M11.2 22.2 8.5 20l2.7-2.2"/></svg>מעגל התיקון — התלמיד לא הגיע לשליטה? דרכים אחרות ללמד:</b>
+  </section>
+
+  <section class="sj-sec" id="sj-tirgulim">
+    <div class="sj-sec-h"><h2 id="tirgulim-shelanu">התרגולים שלנו</h2></div>
+    <p class="sj-lead">פעילויות אינטראקטיביות שנבנו בהכשרה המקצועית — פתוחות לשימוש חופשי בכל בית ספר.</p>
+    <ul class="sj-res">
+        <li><a href="https://meytalp-dev.github.io/milutkishur-/" target="_blank" rel="noopener"><span><b class="t">מילות קישור · ערכת שיעור</b><span class="sr-only"> — </span><span class="d">חידון, משחק התאמה, משחק זיכרון, מחולל משפטים וכרטיס יציאה</span></span><span class="sj-badge">ערכה מלאה</span><span class="sj-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg></span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+      </ul>
+    <p class="sj-note">התרגולים בכרטיסים האחרים הם מקורות חיצוניים. הערכה הזו נבנתה כאן, ואפשר להעתיק את הרעיון לכל נושא אחר בתוכנית.</p>
+  </section>
+
+  <section class="sj-sec" id="sj-lesson">
+    <div class="sj-sec-h"><h2>מערך שיעור לדוגמה</h2></div>
+    <details class="sj-lesson">
+<summary>"אמין או מטעה?" · מודולה 5 "לבדוק" · שיעור כפול, 90 דקות — לחצו לפתיחה</summary>
+<div class="sj-lesson-b">
+<div><b>מטרות:</b> התלמיד יעריך אמינות של מקור דיגיטלי, יזהה אמצעי מניפולציה וינסח ניתוח ביקורתי קצר ומבוסס.</div>
+<div><b>מהלך השיעור:</b><ol>
+<li><b>פתיחה (10 דק׳):</b> שני פוסטים על אותו אירוע — מה שונה ביניהם? למי מאמינים ולמה?</li>
+<li><b>הקניה (15 דק׳):</b> סימני אמינות של מקור — מי כתב, מתי, אילו מקורות, ניסוח עובדתי מול רגשי.</li>
+<li><b>תרגול מודרך (15 דק׳):</b> ניתוח כתבה אמיתית במליאה לפי רשימת התיוג.</li>
+<li><b>עבודה בזוגות (30 דק׳):</b> כל זוג בודק פוסט/כתבה — ממלא רשימת תיוג ומסמן אמצעי שכנוע.</li>
+<li><b>סיכום (20 דק׳):</b> הצגת ממצאים + כתיבת ניתוח ביקורתי קצר (5–7 משפטים).</li>
+</ol></div>
+<div><b>עזרים:</b> רשימת תיוג להערכת מקור · פוסטים וכתבות מודפסים · דף עזר לשוני.</div>
+<div class="sj-tw"><b>מחוון ניתוח ביקורתי:</b>
+<table>
+<tr><th>קריטריון</th><th>מצוין</th><th>טוב</th><th>מתפתח</th></tr>
+<tr><td><b>סימני אמינות</b></td><td>3+ סימנים זוהו ונומקו</td><td>1–2 סימנים</td><td>קביעה ללא סימנים</td></tr>
+<tr><td><b>זיהוי מניפולציה</b></td><td>אמצעי רטורי זוהה והוסבר</td><td>זוהה ללא הסבר</td><td>לא זוהה</td></tr>
+<tr><td><b>ביסוס בדוגמאות</b></td><td>ציטוט/דוגמה מהטקסט לכל טענה</td><td>דוגמה חלקית</td><td>ללא דוגמאות</td></tr>
+<tr><td><b>ניסוח</b></td><td>משפטים תקינים ומחוברים</td><td>מובן עם שגיאות קלות</td><td>קשה למעקב</td></tr>
+</table>
+</div>
+<div class="sj-hint"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4"></path><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5h5c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 3.5"></path></svg>רוצים גרסה למודולה אחרת? השתמשו בפרומפט המוכן שבמדור "עזרים למורה" למטה.</div>
+</div>
+</details>
+    <div class="sj-tip">
+<b><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 9.5A5.5 5.5 0 0 1 9.5 4h5.6"></path><path d="M12.8 1.8 15.5 4l-2.7 2.2"></path><path d="M20 14.5A5.5 5.5 0 0 1 14.5 20H8.9"></path><path d="M11.2 22.2 8.5 20l2.7-2.2"></path></svg>מעגל התיקון — התלמיד לא הגיע לשליטה? דרכים אחרות ללמד:</b>
     ניתוח פוסטים אמיתיים מהרשת · סיווג כתבות "אמין/מטעה" · משחק זיהוי פייק-ניוז · תיקון עמיתים · רפלקציה על צריכת המידע האישית
   </div>
-</div>
+  </section>
 
-
-
-
-
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="tirgulim-shelanu">התרגולים שלנו</h2>
-  <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 14px;max-width:760px">פעילויות אינטראקטיביות שנבנו בהכשרה המקצועית — פתוחות לשימוש חופשי בכל בית ספר.</p>
-  <div class="grid c2" style="gap:14px">
-    <div class="card rv" style="padding:24px;border-top:4px solid #7B4EC8">
-      <span class="tag bgr">נבנה אצלנו</span>
-      <h3 style="font-size:var(--fs-xl);margin:11px 0 6px">התרגולים שלנו</h3>
-      <p style="font-size:var(--fs-sm);color:var(--text2);margin-bottom:12px">פעילויות אינטראקטיביות שנבנו בהכשרה המקצועית — פתוחות לשימוש חופשי בכל בית ספר.</p>
-      <div style="display:grid;gap:8px;font-size:var(--fs-sm)">
-        <a href="https://meytalp-dev.github.io/milutkishur-/" target="_blank" rel="noopener" style="background:var(--soft-bg);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none"><span><b>מילות קישור · ערכת שיעור</b> — חידון, משחק התאמה, משחק זיכרון, מחולל משפטים וכרטיס יציאה</span><span class="tag tea">ערכה מלאה</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-        <div style="background:var(--blue-bg);border-radius:10px;padding:10px 14px;font-size:var(--fs-sm);color:var(--text2)">התרגולים בכרטיסים האחרים הם מקורות חיצוניים. הערכה הזו נבנתה כאן, ואפשר להעתיק את הרעיון לכל נושא אחר בתוכנית.</div>
+  <section class="sj-sec" id="sj-azarim">
+    <div class="sj-sec-h"><h2>עזרים למורה</h2></div>
+    <div class="sj-tools">
+      <div class="sj-prompt">
+        <small>פרומפט מוכן</small><h3>מערך שיעור עם AI</h3>
+        <blockquote id="tprompt">בנה מערך שיעור בן 90 דקות במודולה '<em>[שם המודולה]</em>' בעברית לתלמידי כיתה <em>[X]</em> בבתי הספר של המנהל להכשרה מקצועית (משרד העבודה), לאוכלוסייה עם לקויות למידה ופערי שפה. כלול: מטרה מדידה אחת, פתיחה מעוררת (5 דק׳), הקניה מקוטעת עם דוגמה, משימת התנסות אותנטית, מחוון קצר לתוצר, והתאמות לתלמיד מתקשה ולתלמיד מתקדם. הצג טקסט קריאה מקורי באורך מתאים לרמה, ותוצר הערכה מעצבת.</blockquote>
+        <div class="row"><button class="sj-copy" type="button" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>העתקת הפרומפט</span></button>הדביקו בעוגן או בכל כלי AI מאושר והשלימו את הסוגריים.</div>
+      </div>
+      <div class="sj-stack">
+        <div class="sj-mini"><small>מחוללי המרכז</small><h3>בונים חומרים לעברית בדקות</h3>
+          <div class="sj-links">
+            <a href="mecholel.html"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m12 3.8 1.8 5.4 5.4 1.8-5.4 1.8L12 18.2l-1.8-5.4L4.8 11l5.4-1.8z"></path><path d="M18.6 3.6v2.8M17.2 5h2.8"></path></svg>מחולל השיעורים — מערך, מצגת, דף עבודה, בוחן, משחק ופעילות פתיחה</a>
+            <a href="tools/practice-exams/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2.5 8.5 12 4.5l9.5 4-9.5 4z"></path><path d="M6.5 10.7V15c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6v-4.3"></path></svg>מבחני תרגול</a>
+            <a class="plain" href="ai.html">כל הכלים ←</a>
+          </div></div>
+        <div class="sj-mini"><small>תכנון שנתי</small><h3>תבנית התוכנית השנתית</h3>
+          <p>תבנית אחידה של המינהל — גרסת גמר וגרסת בגרות לכל מקצוע + תרשים זרימה לכתיבת תוכנית. ממלאים את אותו מבנה בכל מוסד.</p>
+          <div class="sj-links"><a href="https://drive.google.com/drive/folders/1uwCfsTbkWa_qH5JiPctKH2ABauThjic4" target="_blank" rel="noopener"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17.5z"></path></svg>לתיקיית התבניות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></div></div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="chomarim-madrichim" style="margin-bottom:6px">חומרי למידה מהמדריכים</h2>
-  <p class="mdr-lead">מצגות, דפי עבודה, מבחני תרגול ומיקודים שמדריכי המקצוע בהכשרה המקצועית העלו לקבוצות ההדרכה שלהם, לנתיב הגמר.</p>
-  <div class="mdr-box" data-subject="hebrew" data-track="gmar"></div>
-</div>
-<div style="padding:8px var(--px) 8px">
-  <h2 class="sub-sec" id="mishtatfim">מאגר חומרי למידה · משתפים מהשטח</h2>
-  <p style="font-size:var(--fs-sm);color:var(--text2);margin:0 0 14px;max-width:760px">מערכי שיעור, מצגות, דפי עבודה ומבחנים ש<strong>מורים בהכשרה המקצועית</strong> בנו בעברית לנתיב הגמר — ומשתפים עם כולם. המאגר נפתח עכשיו ומתמלא ממה שתשלחו.</p>
-
-  <div style="border:1.5px dashed var(--border-strong);border-radius:16px;padding:22px 26px;background:var(--soft-bg)">
-    <span class="tag soon">בבנייה</span>
-    <h3 style="font-size:var(--fs-lg);margin:10px 0 5px">יש לכם חומר בעברית שעובד בכיתה?</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2);max-width:70ch;line-height:1.7">שלחו אותו ונפרסם אותו כאן בשמכם ובשם בית הספר. כל פורמט מתאים — מערך, מצגת, דף עבודה, מבחן, משימת הערכה או פעילות פתיחה.</p>
-    <a class="btn" href="mailto:merhav@pedagogiamh.co.il?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%97%D7%95%D7%9E%D7%A8%20%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%20%C2%B7%20%D7%A2%D7%91%D7%A8%D7%99%D7%AA%20%C2%B7%20%D7%A0%D7%AA%D7%99%D7%91%20%D7%94%D7%92%D7%9E%D7%A8&amp;body=%D7%A9%D7%9D%3A%0A%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%3A%0A%D7%A9%D7%9D%20%D7%94%D7%97%D7%95%D7%9E%D7%A8%3A%0A%D7%9C%D7%90%D7%99%D7%96%D7%95%20%D7%A9%D7%9B%D7%91%D7%94/%D7%A0%D7%95%D7%A9%D7%90%3A%0A%0A%28%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A6%D7%A8%D7%A3%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%91%D7%A5%20%D7%9C%D7%94%D7%95%D7%93%D7%A2%D7%94%29" style="margin-top:16px;display:inline-flex;align-items:center;gap:8px">
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5z"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
-      לשיתוף חומר בעברית
-    </a>
-  </div>
-</div>
-
-<div style="padding:18px var(--px) 8px">
-  <h2 class="sub-sec" style="margin-bottom:14px">עזרים למורה</h2>
-  <div class="grid c3" style="gap:13px">
-    <div class="card" style="padding:20px">
-      <span class="tag cyn">פרומפט מוכן</span>
-      <h3 style="font-size:var(--fs-base);margin:10px 0 8px">מערך שיעור עם AI</h3>
-      <p id="tprompt" style="font-size:var(--fs-xs);color:var(--text2);background:var(--soft-bg);border-radius:10px;padding:10px 12px;line-height:1.5">בנה מערך שיעור בן 90 דקות במודולה '[שם המודולה]' בעברית לתלמידי כיתה [X] בבתי הספר של המנהל להכשרה מקצועית (משרד העבודה), לאוכלוסייה עם לקויות למידה ופערי שפה. כלול: מטרה מדידה אחת, פתיחה מעוררת (5 דק׳), הקניה מקוטעת עם דוגמה, משימת התנסות אותנטית, מחוון קצר לתוצר, והתאמות לתלמיד מתקשה ולתלמיד מתקדם. הצג טקסט קריאה מקורי באורך מתאים לרמה, ותוצר הערכה מעצבת.</p>
-      <button class="pill" onclick="copyPrompt(this)" style="margin-top:10px;font-size:var(--fs-xs)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4V2.8h5V4"/><path d="M9.5 10h5M9.5 14h4"/></svg>העתקת הפרומפט</button>
-      <p style="font-size:var(--fs-2xs);color:var(--text2);margin-top:8px">הדביקו בעוגן או בכל כלי AI מאושר והשלימו את הסוגריים.</p>
+  <section class="sj-sec" id="sj-shetach">
+    <div class="sj-block">
+      <div class="sj-sec-h"><h2 id="chomarim-madrichim">חומרי למידה מהמדריכים</h2></div>
+      <p class="mdr-lead">מצגות, דפי עבודה, מבחני תרגול ומיקודים שמדריכי המקצוע בהכשרה המקצועית העלו לקבוצות ההדרכה שלהם, לנתיב הגמר.</p>
+      <div class="mdr-box" data-subject="hebrew" data-track="gmar"></div>
     </div>
-    <div class="card" style="padding:20px">
-      <span class="tag tea">מחוללי המרכז</span>
-      <h3 style="font-size:var(--fs-base);margin:10px 0 8px">בונים חומרים לעברית בדקות</h3>
-      <div style="display:grid;gap:6px;font-size:var(--fs-sm)">
-        <a href="mecholel.html" style="background:var(--soft-bg);border-radius:10px;padding:8px 12px;color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="m12 3.8 1.8 5.4 5.4 1.8-5.4 1.8L12 18.2l-1.8-5.4L4.8 11l5.4-1.8z"/><path d="M18.6 3.6v2.8M17.2 5h2.8"/></svg>מחולל השיעורים — מערך, מצגת, דף עבודה, בוחן, משחק ופעילות פתיחה</a>
-        <a href="tools/practice-exams/" style="background:var(--soft-bg);border-radius:10px;padding:8px 12px;color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="M2.5 8.5 12 4.5l9.5 4-9.5 4z"/><path d="M6.5 10.7V15c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6v-4.3"/></svg>מבחני תרגול</a>
-        <a href="ai.html" style="padding:4px 12px;color:var(--accent);font-weight:700;text-decoration:none">כל הכלים ←</a>
+    <div class="sj-block">
+      <div class="sj-sec-h"><h2 id="mishtatfim">מאגר חומרי למידה · משתפים מהשטח</h2></div>
+      <p class="sj-lead">מערכי שיעור, מצגות, דפי עבודה ומבחנים ש<strong>מורים בהכשרה המקצועית</strong> בנו בעברית לנתיב הגמר — ומשתפים עם כולם. המאגר נפתח עכשיו ומתמלא ממה שתשלחו.</p>
+      <div class="sj-cta">
+        <span class="sj-badge s">בבנייה</span>
+        <h3>יש לכם חומר בעברית שעובד בכיתה?</h3>
+        <p>שלחו אותו ונפרסם אותו כאן בשמכם ובשם בית הספר. כל פורמט מתאים — מערך, מצגת, דף עבודה, מבחן, משימת הערכה או פעילות פתיחה.</p>
+        <a class="sj-pill" href="mailto:merhav@pedagogiamh.co.il?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%97%D7%95%D7%9E%D7%A8%20%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%20%C2%B7%20%D7%A2%D7%91%D7%A8%D7%99%D7%AA%20%C2%B7%20%D7%A0%D7%AA%D7%99%D7%91%20%D7%94%D7%92%D7%9E%D7%A8&amp;body=%D7%A9%D7%9D%3A%0A%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%3A%0A%D7%A9%D7%9D%20%D7%94%D7%97%D7%95%D7%9E%D7%A8%3A%0A%D7%9C%D7%90%D7%99%D7%96%D7%95%20%D7%A9%D7%9B%D7%91%D7%94/%D7%A0%D7%95%D7%A9%D7%90%3A%0A%0A%28%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A6%D7%A8%D7%A3%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%91%D7%A5%20%D7%9C%D7%94%D7%95%D7%93%D7%A2%D7%94%29">לשיתוף חומר בעברית<span class="o"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5z"></path><path d="m3.5 7.5 8.5 6 8.5-6"></path></svg></span></a>
       </div>
     </div>
-    <div class="card" style="padding:20px">
-      <span class="tag gmr">תכנון שנתי</span>
-      <h3 style="font-size:var(--fs-base);margin:10px 0 8px">תבנית התוכנית השנתית</h3>
-      <p style="font-size:var(--fs-xs);color:var(--text2);margin-bottom:10px">תבנית אחידה של המינהל — גרסת גמר וגרסת בגרות לכל מקצוע + תרשים זרימה לכתיבת תוכנית. ממלאים את אותו מבנה בכל מוסד.</p>
-      <a class="pill" href="https://drive.google.com/drive/folders/1uwCfsTbkWa_qH5JiPctKH2ABauThjic4" target="_blank" rel="noopener" style="font-size:var(--fs-xs);text-decoration:none;display:inline-block"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:7px"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17.5z"/></svg>לתיקיית התבניות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-    </div>
+  </section>
+
   </div>
 </div>
-
-
-
-
-
 </main>
 
 <!-- foot:start tagline="עברית · עודכן 25.8.2026" -->
 <div class="foot"><div class="row"><div style="display:flex;align-items:center;gap:14px"><img src="logo.png" alt="משרד העבודה" width="1200" height="420"><span>© מינהל הכשרה מקצועית</span></div><span>עברית · עודכן 25.8.2026</span></div><nav class="foot-links" aria-label="קישורים משפטיים"><a href="negishut.html">הצהרת נגישות</a><a href="kesher.html">יצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="about.html">מי אנחנו</a></nav><div style="text-align:center;font-size:.72rem;color:#7d8a97;padding:8px 0 2px;opacity:.9">האתר נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener" style="color:inherit;font-weight:600">impactos · impactos.co.il</a></div></div>
 <!-- foot:end -->
 
+<script src="sbjtabs.js" defer></script>
 <script src="subject-tools.js"></script>
 <script src="chomarim-madrichim.js?v=20261020a" defer></script>
 <script src="site.js" defer></script>
 <script src="search.js" defer></script>
 <script>
-function copyPrompt(btn){const t=document.getElementById('tprompt').textContent.trim();navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='✓ הועתק!';setTimeout(()=>btn.textContent=o,2000)});}
+function copyPrompt(btn){var t=document.getElementById('tprompt').textContent.trim();var s=btn.querySelector('span')||btn;var o=s.textContent;navigator.clipboard.writeText(t).then(function(){s.textContent='הועתק';setTimeout(function(){s.textContent=o},2000)});}
 </script>
 <script>window.OGEN_WIDGET_POSITION="left";</script>
 <script src="https://meytalp-dev.github.io/ogen/ogen-widget.js" defer></script>
