@@ -1389,3 +1389,89 @@ html.sr-on .sd-doc .sr.in{opacity:1!important;animation:none!important;transform
 }
 /* גל 5 (5.12.26): שורות מילוי ארוכות (______) וכתובות בלי רווחים נשברות במקום לדחוף את הדף לרוחב בנייד */
 .sd-doc p,.sd-doc li,.sd-doc td,.sd-doc dd{overflow-wrap:break-word}
+
+/* ===== גל 5, סבב צורות 4 (5.12.26): שלוש צורות חדשות ===== */
+/* .split: שלם שמחולק לפי מספרים (60/20/20, 15/25/10). רוחב כל חלק = --w (אחוז מהשלם).
+   במחשב: פס אחד רציף והטקסט מתחת לכל חלק. בנייד: חלק בכל שורה, והפס באורך יחסי. */
+.sd-doc .split{display:flex;gap:4px;margin:20px 0 14px}
+.sd-doc .split .sp-seg{flex:var(--w,1) 1 0;min-width:0}
+.sd-doc .split .sp-bar{display:flex;align-items:center;height:58px;padding:0 16px;background:rgba(95,179,166,.16);color:var(--navy);
+  font-size:26px;font-weight:300;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.sd-doc .split .sp-seg:first-child .sp-bar{border-start-start-radius:16px;border-end-start-radius:16px}
+.sd-doc .split .sp-seg:last-child .sp-bar{border-start-end-radius:16px;border-end-end-radius:16px}
+.sd-doc .split .sp-seg.lead .sp-bar{background:var(--navy);color:#fff}
+.sd-doc .split .sp-seg:nth-child(3) .sp-bar{background:rgba(226,184,134,.32)}
+.sd-doc .split .sp-txt{padding:12px 4px 0;border-top:0}
+.sd-doc .split h3{font-size:16px;font-weight:500;color:var(--navy);line-height:1.35;margin:0 0 4px}
+.sd-doc .split p{font-size:14.5px;line-height:1.6;color:var(--ink-2);margin:0;max-width:none}
+
+/* .paths: שני מסלולים שווים זה לצד זה (על טבלה אמיתית, בלי קו מחיקה). שורה משותפת (colspan) = תחתית לשניהם */
+.sd-doc .tbl-scroll:has(>table.paths),
+.sd-gen .tbl-scroll:has(>table.paths){overflow:visible;border:0;background:none;margin:22px 0 10px}
+.sd-doc table.doc.paths{display:block;min-width:0;width:100%;border:0;background:none;box-shadow:none;font-size:inherit}
+.sd-doc table.doc.paths caption{display:block;text-align:right;padding:0 0 10px;font-size:13px;font-weight:500;color:var(--gold-ink);letter-spacing:.03em}
+.sd-doc table.doc.paths caption::after{display:none}
+.sd-doc .paths thead,
+.sd-doc .paths tbody{display:block}
+/* במחשב: שלוש עמודות — מסלול א׳ | ציר התוויות באמצע | מסלול ב׳ */
+.sd-doc .paths tr{display:grid;grid-template-columns:1fr 92px 1fr;align-items:stretch}
+.sd-doc table.doc.paths tr:nth-child(n) th,
+.sd-doc table.doc.paths tr:nth-child(n) td:nth-child(n){border:0;background:var(--card);padding:4px 20px 16px;text-align:right;white-space:normal;
+  border-inline:1px solid var(--card-b);font-size:15px;line-height:1.6;color:var(--ink)}
+.sd-doc table.doc.paths tr th:nth-child(2),
+.sd-doc table.doc.paths tr td:nth-child(2){grid-column:1;grid-row:1}
+.sd-doc table.doc.paths tr th:nth-child(3),
+.sd-doc table.doc.paths tr td:nth-child(3){grid-column:3;grid-row:1}
+.sd-doc table.doc.paths tr:nth-child(n) th:first-child{grid-column:2;grid-row:1;background:none;border:0;padding:0;font-size:0}
+.sd-doc table.doc.paths tr:nth-child(n) th:not(:first-child){padding:18px 20px 12px;border-top:1px solid var(--card-b);border-radius:20px 20px 0 0;
+  font-size:17px;font-weight:500;letter-spacing:0;color:var(--navy);box-shadow:inset 0 4px 0 var(--teal2)}
+.sd-doc table.doc.paths tr:nth-child(n) th:nth-child(3){box-shadow:inset 0 4px 0 var(--gold2)}
+.sd-doc table.doc.paths tr:nth-child(n) td.k:nth-child(n){grid-column:2;grid-row:1;background:none;border:0;padding:4px 6px 0;text-align:center;
+  font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:.03em;color:var(--gold-ink);
+  background-image:linear-gradient(var(--card-b),var(--card-b));background-size:1px 100%;background-repeat:no-repeat;background-position:center}
+.sd-doc table.doc.paths tbody tr:nth-last-child(2) td:not(.k){border-bottom:1px solid var(--card-b);border-radius:0 0 20px 20px;padding-bottom:20px}
+/* השורה המשותפת (colspan): תחתית אחת לשני המסלולים */
+.sd-doc table.doc.paths tbody tr:last-child{grid-template-columns:auto 1fr;align-items:baseline;margin-top:12px;
+  background:var(--navy);border-radius:16px;padding:14px 20px;column-gap:14px}
+.sd-doc table.doc.paths tbody tr:last-child td:nth-child(n){grid-row:1;background:none;border:0;border-radius:0;padding:0;color:#fff;font-size:15px;line-height:1.6;text-align:right}
+.sd-doc table.doc.paths tbody tr:last-child td.k:nth-child(n):not(.x){grid-column:1;padding:0;text-align:right;font-size:12.5px;color:var(--gold2);background:none}
+.sd-doc table.doc.paths tbody tr:last-child td:nth-child(2){grid-column:2}
+.sd-doc table.doc.paths tbody tr:hover td:nth-child(n):not(.k){background:var(--card)}
+.sd-doc table.doc.paths tbody tr:last-child:hover td:nth-child(n){background:none}
+
+/* hub שהלוויינים שלו הם חלקי משפט עם קישור (בלי כותרת): אייקון + המשפט */
+.sd-doc .hub .src p.hp{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6;color:var(--navy)}
+.sd-doc .hub .src p.hp svg{width:22px;height:22px;flex:none;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* .trio: שלוש שאלות שוות במשולש — שלושה כרטיסים זהים בשורה */
+.sd-doc .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 12px}
+.sd-doc .trio .t{background:var(--card);border:1px solid var(--card-b);border-radius:20px;padding:20px 20px 22px;text-align:center}
+.sd-doc .trio .t svg{display:block;width:40px;height:40px;margin:0 auto 12px;padding:8px;border-radius:50%;background:rgba(226,184,134,.22);
+  fill:none;stroke:var(--gold-ink,#8a6236);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+.sd-doc .trio .t p{font-size:19px;font-weight:300;line-height:1.4;color:var(--navy);margin:0;max-width:none}
+
+@media (max-width:700px){
+  .sd-doc .split{display:block}
+  .sd-doc .split .sp-seg{margin-bottom:16px}
+  .sd-doc .split .sp-bar{width:max(calc(var(--w,1) * 1%),72px);height:44px;font-size:20px;border-radius:12px!important}
+  .sd-doc .split .sp-txt{padding:8px 2px 0}
+  /* בנייד: שני המסלולים נשארים זה לצד זה, והתווית עוברת לשורה מעליהם */
+  .sd-doc .paths tr{grid-template-columns:1fr 1fr;column-gap:8px}
+  .sd-doc table.doc.paths tr:nth-child(n) th:first-child{display:none}
+  .sd-doc table.doc.paths tr th:nth-child(3),
+  .sd-doc table.doc.paths tr td:nth-child(3){grid-column:2;grid-row:auto}
+  .sd-doc table.doc.paths tr th:nth-child(2),
+  .sd-doc table.doc.paths tr td:nth-child(2){grid-row:auto}
+  .sd-doc table.doc.paths tr:nth-child(n) th:not(:first-child){font-size:15px;padding:16px 12px 10px}
+  .sd-doc table.doc.paths tr:nth-child(n) td:nth-child(n):not(.k){font-size:14px;padding:2px 12px 14px}
+  /* התווית חוצה את שני הכרטיסים; הרקע נקטע ברווח שביניהם כדי ששני המסלולים יישארו נפרדים */
+  .sd-doc table.doc.paths tr:nth-child(n) td.k:nth-child(n){grid-column:1/-1;grid-row:auto;padding:10px 13px 4px;text-align:right;border:0;
+    background:linear-gradient(to left,var(--card-b) 1px,var(--card) 1px calc(50% - 5px),var(--card-b) calc(50% - 5px) calc(50% - 4px),
+      transparent calc(50% - 4px) calc(50% + 4px),var(--card-b) calc(50% + 4px) calc(50% + 5px),var(--card) calc(50% + 5px) calc(100% - 1px),var(--card-b) calc(100% - 1px))}
+  .sd-doc table.doc.paths tbody tr:last-child{grid-template-columns:1fr;padding:14px 16px}
+  .sd-doc table.doc.paths tbody tr:last-child td:nth-child(n):not(.x){grid-column:1;grid-row:auto;padding:0;font-size:14px}
+  .sd-doc .trio{grid-template-columns:1fr;gap:10px}
+  .sd-doc .trio .t{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;text-align:right;padding:16px 18px}
+  .sd-doc .trio .t svg{margin:0}
+  .sd-doc .trio .t p{font-size:17px}
+}
