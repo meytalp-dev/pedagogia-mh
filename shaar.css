@@ -106,3 +106,46 @@
   .sg-role .sg-d{-webkit-line-clamp:3}
 }
 @media (prefers-reduced-motion:reduce){.sg-mini .needle{animation:none}}
+
+/* ===== שער המרחב הפדגוגי (5.12.26): מה קרוב, לפי משימה, כל הסעיפים, חדש במרחב ===== */
+.sp-h{font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--gold-ink,#8a6420);margin:0 0 10px}
+.sp-karov{padding-top:16px}
+.sp-karov .sp-h{margin:0 4px 6px}
+#karov>a{grid-template-columns:auto 1fr 30px}
+#karov>a:has(.sg-ico){grid-template-columns:38px 1fr 30px}
+.kr-when{min-width:86px;font-size:13px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--card-b);border-radius:12px;padding:6px 10px;text-align:center;line-height:1.35}
+.kr-cat{display:block;font-size:12px;color:var(--sg-ink,var(--accent));font-weight:600;letter-spacing:.02em}
+.sp-more{background:var(--bg);padding:8px 0 56px}
+.sp-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.sp-wrap>.sp-h{margin-top:34px}
+.sp-wrap>.sp-h:first-child{margin-top:6px}
+.sp-news{margin-top:34px;position:relative}
+.sp-tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sp-task{border:1px solid var(--card-b);border-radius:22px;background:var(--card);padding:16px 18px;display:grid;grid-template-columns:38px 1fr;column-gap:12px;row-gap:12px;align-content:start}
+.sp-task .sp-links{grid-column:1/-1}
+.sp-task h3{font-family:var(--font);font-size:18px;font-weight:500;color:var(--navy);margin:0;line-height:1.3;align-self:center}
+.sp-links{display:flex;flex-wrap:wrap;gap:6px}
+.sp-links a{font-size:13.5px;color:var(--ink-2);text-decoration:none;border:1px solid var(--card-b);border-radius:99px;padding:4px 12px;background:#fff;transition:background .2s,color .2s,border-color .2s}
+.sp-links a:hover{background:var(--navy);border-color:var(--navy);color:var(--gold2)}
+.sp-links a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sp-all .sg-cols{column-gap:28px}
+.sp-news:has(#hstrip:empty){display:none}
+#hstrip .striphead{position:absolute;top:-2px;left:0}
+#hstrip .striphead b{display:none}
+#hstrip .striphead a{font-size:13.5px;color:var(--accent);font-weight:600}
+#hstrip .stripitems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#hstrip .stripitem{display:flex;flex-direction:column;gap:6px;border:1px solid var(--card-b);border-radius:18px;background:var(--card);padding:14px 16px;color:inherit;text-decoration:none;transition:border-color .2s}
+#hstrip .stripitem:hover{border-color:var(--navy)}
+#hstrip .stripitem b{font-size:15px;font-weight:500;color:var(--navy);line-height:1.4}
+#hstrip .htag{align-self:flex-start;font-size:11.5px;color:var(--ink-2);border:1px solid var(--card-b);border-radius:99px;padding:0 8px;background:#fff}
+#hstrip .hdate{font-size:12.5px;color:var(--ink-3)}
+@media (max-width:900px){
+  .sp-wrap{padding:0 16px}
+  .sp-tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #hstrip .stripitems{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .sp-tasks{grid-template-columns:1fr}
+  .kr-when{min-width:72px;font-size:12px;padding:5px 8px}
+  #karov>a{grid-template-columns:auto 1fr}
+}
