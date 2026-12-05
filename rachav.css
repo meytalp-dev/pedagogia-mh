@@ -1,0 +1,18 @@
+/* rachav.css — כלים וטפסים עם עיצוב משלהם: גדלים עם המסך במחשב (5.12.26).
+   כמו הגדלה קבועה בדפדפן: הכיתוב, השדות והרוחב גדלים יחד. בטלפון ובהדפסה — בלי שינוי.
+   rz-a = כיתוב קטן (13–14.5), rz-b = בינוני (15–16.5), rz-c = רגיל אבל טור צר.
+   rz-main = דף שטוען את עיצוב האתר: מגדילים רק את התוכן, לא את הראש. */
+@media screen and (min-width:1200px){
+  html.rz-a:not(.rz-main),html.rz-a.rz-main main{zoom:1.2}
+  html.rz-b:not(.rz-main),html.rz-b.rz-main main{zoom:1.1}
+}
+@media screen and (min-width:1500px){
+  html.rz-a:not(.rz-main),html.rz-a.rz-main main{zoom:1.3}
+  html.rz-b:not(.rz-main),html.rz-b.rz-main main{zoom:1.2}
+  html.rz-c:not(.rz-main),html.rz-c.rz-main main{zoom:1.1}
+}
+@media screen and (min-width:1800px){
+  html.rz-a:not(.rz-main),html.rz-a.rz-main main{zoom:1.4}
+  html.rz-b:not(.rz-main),html.rz-b.rz-main main{zoom:1.3}
+  html.rz-c:not(.rz-main),html.rz-c.rz-main main{zoom:1.2}
+}
