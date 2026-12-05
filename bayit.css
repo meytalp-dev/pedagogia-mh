@@ -85,6 +85,13 @@ body.bt-home>main{flex:1 0 auto;display:flex;align-items:center;width:100%}
 .bt-role:hover{border-color:var(--gold2);background:rgba(255,255,255,.14)}
 .bt-role.mine{background:var(--gold2);border-color:var(--gold2);color:var(--navy);font-weight:500}
 .bt-home .bt-search{margin-top:30px}
+/* במחשב: כל התפקידים בשורה אחת לכל רוחב הטור */
+@media(min-width:1200px){
+  .bt-home .bt-roles{padding-inline:16px}
+  .bt-roles-row{flex-wrap:nowrap;gap:6px;width:100%}
+  .bt-role{flex:1 1 auto;padding:8px 9px;font-size:13px}
+}
+@media(min-width:1500px){.bt-role{font-size:14px;padding:9px 12px}}
 
 /* --- הנתונים החיים: השבוע במינהל + הודעות --- */
 .bt-live{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(540px,100%);margin-top:16px}
@@ -302,7 +309,7 @@ html.pmh-widgets body.bt-home .ogenw-launcher-label:hover{transform:translateY(-
   .bt-home h1.bt-h1{font-size:clamp(50px,5.7vw,98px)}
   .bt-eyebrow{font-size:15px;padding:6px 16px}
   .bt-lead{font-size:21px}
-  .bt-search,.bt-roles{width:min(680px,100%)}
+  .bt-search{width:min(680px,100%)}
   .bt-search{height:64px}
   .bt-search input{font-size:18.5px}
   .bt-search .bt-go{width:50px;height:50px}
