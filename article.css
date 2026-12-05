@@ -1387,3 +1387,5 @@ html.sr-on .sd-doc .sr.in{opacity:1!important;animation:none!important;transform
   .sd-shapes .qa .ax{display:none}
   .sd-shapes .quad.axes .q:nth-child(n){order:0;padding:20px 18px}
 }
+/* גל 5 (5.12.26): שורות מילוי ארוכות (______) וכתובות בלי רווחים נשברות במקום לדחוף את הדף לרוחב בנייד */
+.sd-doc p,.sd-doc li,.sd-doc td,.sd-doc dd{overflow-wrap:break-word}
