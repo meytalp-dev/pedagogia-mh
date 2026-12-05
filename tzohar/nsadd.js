@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var GATE = 'https://script.google.com/macros/s/AKfycbynKp-eTNj7pY5lTaSD5_S_qhBH2RgEeLWOPW5ZeF2dTQ5hifL3Q7Lb4KDdQYJ_4Vz9/exec';
+  var GATE = 'https://script.google.com/macros/s/AKfycbywIY6p7ZaAqABYVDfZi7lWXJavv0OLa0ocyU3V4Cc6ZTnc1lTVmHRe1bJmQ0a8F359/exec';
   /* זהה ל-TZ_NISPACH_ROLES בשער */
   var ROLES = ['רכז.ת פדגוגי.ת · סגן.ית מנהל.ת', 'רכז.ת חינוך חברתי יוצר', 'רכז.ת צוות צעיר', 'רכז.ת חניכות',
     'מת״ל/ית — מעריך.ה ומקדם.ת תפקודי למידה', 'רכז.ת הכלה ושילוב', 'יועץ.ת חינוכי.ת',

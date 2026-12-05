@@ -4,7 +4,7 @@
    הסיכום — בתובה, אצל האדמין: "שימוש · תובה וצוהר". קובץ נפרד כדי לא לגעת ב-app.js. */
 (function () {
   'use strict';
-  var GATE = 'https://script.google.com/macros/s/AKfycbynKp-eTNj7pY5lTaSD5_S_qhBH2RgEeLWOPW5ZeF2dTQ5hifL3Q7Lb4KDdQYJ_4Vz9/exec';
+  var GATE = 'https://script.google.com/macros/s/AKfycbywIY6p7ZaAqABYVDfZi7lWXJavv0OLa0ocyU3V4Cc6ZTnc1lTVmHRe1bJmQ0a8F359/exec';
   var NAMES = { home: 'דשבורד', o: "צ'ק ליסט · משרדי", c: "צ'ק ליסט · אישי", s: 'בית הספר שלי', m: 'מנור', g: 'מארג',
     k: 'הידע', t: 'ארגז הכלים', p: 'התוכניות שלי', v: 'הכנה לוועדה', h: 'ישיבת הנהלה', l: 'מכתבים', e: 'אירוע חריג' };
   var AS = /[?&]as=/.test(location.search) ? 1 : 0, last = '';

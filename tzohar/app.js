@@ -11,7 +11,7 @@
   'use strict';
 
   var GAS = 'https://script.google.com/macros/s/';
-  var GATE = GAS + 'AKfycbynKp-eTNj7pY5lTaSD5_S_qhBH2RgEeLWOPW5ZeF2dTQ5hifL3Q7Lb4KDdQYJ_4Vz9/exec';
+  var GATE = GAS + 'AKfycbywIY6p7ZaAqABYVDfZi7lWXJavv0OLa0ocyU3V4Cc6ZTnc1lTVmHRe1bJmQ0a8F359/exec';
   var SRC = {
     mosdot: '/data/mosdot.json',
     menor:  GAS + 'AKfycbwDOLGv0Hr7KNjFJBIslJkDt9cDa2g4-Gfho3dTfI0AP3uwjlM3NGCwSnQkXZd4DUlyHg/exec?action=registration.count&by=school',
