@@ -5,7 +5,7 @@
    track: bagrut מציג בגרות+שניהם · gmar מציג גמר+שניהם. מגזרים — לפי המדריכ/ה.
    הסדר (22.10.26): לשונית מגזר ← נושא ← תיקיית המדריכ/ה. */
 (function () {
-  var EXEC = 'https://script.google.com/macros/s/AKfycbwDOLGv0Hr7KNjFJBIslJkDt9cDa2g4-Gfho3dTfI0AP3uwjlM3NGCwSnQkXZd4DUlyHg/exec';
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwLs0UR-N58hb9lx7-8gso9LyeUbXGrfA-IhB8g4EkgiQMRlXcDVyOPHGMWi6aZI9nv9Q/exec';
   var SECTORS = [['kelali', 'כללי'], ['haredi', 'חרדי'], ['arab', 'ערבי']];
 
   function esc(s) {

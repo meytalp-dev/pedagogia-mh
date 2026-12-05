@@ -312,7 +312,7 @@ var ICON = {
    stats: כמה מונים חיים מאותה קריאה. pick מחזיר מספר, base הוא המכנה (או 0).
    links: כפתורי הכרטיס. copy:true מוסיף כפתור העתקת קישור לשליחה למנהלים. */
 var GAS = "https://script.google.com/macros/s/";
-var HADRACHOT = GAS + "AKfycbwDOLGv0Hr7KNjFJBIslJkDt9cDa2g4-Gfho3dTfI0AP3uwjlM3NGCwSnQkXZd4DUlyHg/exec";
+var HADRACHOT = GAS + "AKfycbwLs0UR-N58hb9lx7-8gso9LyeUbXGrfA-IhB8g4EkgiQMRlXcDVyOPHGMWi6aZI9nv9Q/exec";
 
 /* אישורי המנהלים לרשימת המורים — הרשומה האחרונה לכל בית ספר.
    מגיעות מ-questions.list של מנור, עם teacherId שמתחיל ב-"verify:". */
@@ -358,7 +358,7 @@ var ACTIVE = [
     icon:"guide", title:"הרשמת המורים למנור (מבט המורה)",
     sub:"קישור אחד וקבוע לכל המורים · מייל וקוד → השתלמות ויח״ל → הדשבורד",
     desc:"כל מורה נרשם.ת פעם אחת: בוחר.ת בית ספר, מקצוע ושם (או ”השם שלי לא ברשימה”), מאמת.ת את המייל בקוד, ועונה על שאלת ההשתלמות המקצועית — וביח״ל במתמטיקה ובאנגלית. מאותו רגע זה הקישור לרישום הנוכחות בתחילת כל מפגש ולדשבורד האישי. בדף המעקב: מי לא נכנס, מי קיבל קוד ולא אימת, מי נרשם וחסר לו שלב, ומי סיים — לפי בית ספר ולפי מדריכ.ה, עם העתקה לכל קבוצה.",
-    api:GAS+"AKfycbwDOLGv0Hr7KNjFJBIslJkDt9cDa2g4-Gfho3dTfI0AP3uwjlM3NGCwSnQkXZd4DUlyHg/exec?action=registration.count",
+    api:GAS+"AKfycbwLs0UR-N58hb9lx7-8gso9LyeUbXGrfA-IhB8g4EkgiQMRlXcDVyOPHGMWi6aZI9nv9Q/exec?action=registration.count",
     stats:[{pick:function(j){ return j && j.ok ? j.registered : null; },
             baseOf:function(j){ return j && j.ok ? j.total : 0; }, lbl:"מורים נרשמו",
             extra:function(j){ return j && j.ok ? j.done + " סיימו · " + j.started + " התחילו ולא אימתו · " + j.none + " לא נכנסו" : ""; }}],
