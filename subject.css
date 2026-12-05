@@ -256,3 +256,7 @@ body.subj-page .mdr-type{background:var(--bg);color:var(--ink-2);font-weight:400
 .sj-tip{margin-top:14px;padding:14px 18px;border-radius:16px;background:rgba(226,184,134,.16);font-size:14px;color:var(--ink-2)}
 .sj-tip b{color:var(--navy);font-weight:500}
 .sj-note a{color:var(--navy);border-bottom:1px solid var(--gold2)}
+/* שורת מצב בראש דף מקצוע (5.12.26) */
+.sj-state{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:6px 14px;border:1px solid var(--card-b,#e2d9c6);border-radius:14px;background:var(--card,#fffdf8);font-size:14px;color:var(--ink-2,#5a6b7c)}
+.sj-state .dot{width:8px;height:8px;border-radius:50%;background:var(--gold,#c08a3e);flex:none}
+.sj-state a{color:var(--accent,#2a6f68);font-weight:600}
