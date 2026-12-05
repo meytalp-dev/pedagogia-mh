@@ -8,26 +8,26 @@
 <script src="/analytics.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0D3B66; --navy-2:#124D7A; --blue:#1677FF; --blue-soft:#E8F2FF;
-  --bg:#F4F7FB; --surface:#fff; --surface-2:#FAFCFE;
-  --line:#DEE7F0; --line-2:#C3D5E5;
-  --ink:#122B43; --ink-2:#51677C; --ink-3:#7C8FA3;
-  --l1:#8098AF; --l1-soft:#EEF2F6;
-  --l2:#2496C4; --l2-soft:#E6F4FA;
+  --navy:#0f2f52; --navy-2:#0f2f52; --blue:#2b5a7a; --blue-soft:#e9eef1;
+  --bg:#f6f2e9; --surface:#fff; --surface-2:#fffdf8;
+  --line:#e6dccb; --line-2:#d6e1e8;
+  --ink:#0f2f52; --ink-2:#5a6b7c; --ink-3:#7d8a97;
+  --l1:#7d8a97; --l1-soft:#f1ebdf;
+  --l2:#2b5a7a; --l2-soft:#e9eef1;
   --l3:#2F9F62; --l3-soft:#E7F5EC;
   --l4:#C08A22; --l4-soft:#FBF2DF;
   --warn:#B4453C; --warn-soft:#FBECEB;
   --r:14px; --r-sm:9px;
-  --sh:0 1px 2px rgba(13,59,102,.04), 0 6px 20px rgba(13,59,102,.06);
-  --sh-lift:0 10px 30px rgba(13,59,102,.13);
+  --sh:0 1px 2px rgba(15,47,82,.04), 0 6px 20px rgba(15,47,82,.06);
+  --sh-lift:0 10px 30px rgba(15,47,82,.13);
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'Assistant','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);
+body{font-family:IBM Plex Sans Hebrew,Assistant,system-ui,sans-serif;background:var(--bg);color:var(--ink);
   font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
@@ -38,25 +38,25 @@ a{color:var(--navy-2)}
 
 /* ================= LAYOUT ================= */
 .app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
-.side{background:#12283F;color:#D7E1EC;position:sticky;top:0;height:100vh;
+.side{background:#0f2f52;color:#d6e1e8;position:sticky;top:0;height:100vh;
   display:flex;flex-direction:column;overflow-y:auto}
 .side .brand{padding:20px 20px 15px;border-bottom:1px solid rgba(255,255,255,.09)}
 .side .brand h1{font-size:17px;color:#fff;font-weight:800;letter-spacing:-.2px;display:flex;gap:8px;align-items:center}
-.side .brand p{font-size:11.5px;color:#8AA0B6;margin-top:4px;line-height:1.45}
+.side .brand p{font-size:11.5px;color:#7d8a97;margin-top:4px;line-height:1.45}
 .idbox{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03)}
-.idbox label{display:block;font-size:10.5px;color:#8AA0B6;margin:0 0 3px;font-weight:600}
+.idbox label{display:block;font-size:10.5px;color:#7d8a97;margin:0 0 3px;font-weight:600}
 .side .idbox input,.side .idbox select{width:100%;background:rgba(255,255,255,.07);
   border:1px solid rgba(255,255,255,.13);
   color:#fff;border-radius:7px;padding:6px 9px;font-size:13px;margin-bottom:8px}
-.idbox input::placeholder{color:#7E93A8}
-.idbox select option{background:#12283F}
+.idbox input::placeholder{color:#7d8a97}
+.idbox select option{background:#0f2f52}
 .side .idbox input:focus,.side .idbox select:focus{background:rgba(255,255,255,.16);color:#fff;
-  border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.28)}
+  border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,90,122,.28)}
 .idbox .row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 nav{padding:10px 10px 4px;flex:1}
-nav .grp{font-size:10.5px;color:#728AA2;font-weight:700;padding:11px 10px 5px;letter-spacing:.3px}
+nav .grp{font-size:10.5px;color:#7d8a97;font-weight:700;padding:11px 10px 5px;letter-spacing:.3px}
 nav button{display:flex;align-items:center;gap:9px;width:100%;text-align:right;padding:8px 10px;
-  border-radius:8px;color:#C3D2E0;font-size:13.5px;transition:background .16s,color .16s}
+  border-radius:8px;color:#d6e1e8;font-size:13.5px;transition:background .16s,color .16s}
 nav button:hover{background:rgba(255,255,255,.07);color:#fff}
 nav button.on{background:var(--blue);color:#fff;font-weight:700}
 nav button .num{width:19px;height:19px;border-radius:6px;background:rgba(255,255,255,.13);
@@ -65,10 +65,10 @@ nav button.on .num{background:rgba(255,255,255,.26)}
 nav button .avg{margin-inline-start:auto;font-size:11px;font-weight:800;opacity:.8;
   font-variant-numeric:tabular-nums}
 .sidefoot{padding:12px 14px 16px;border-top:1px solid rgba(255,255,255,.09);display:grid;gap:6px}
-.sidefoot button{background:rgba(255,255,255,.08);color:#C3D2E0;border-radius:8px;padding:7px 10px;
+.sidefoot button{background:rgba(255,255,255,.08);color:#d6e1e8;border-radius:8px;padding:7px 10px;
   font-size:12.5px;display:flex;align-items:center;gap:7px;justify-content:center}
 .sidefoot button:hover{background:rgba(255,255,255,.15);color:#fff}
-.sidefoot .saved{font-size:10.5px;color:#728AA2;text-align:center;padding-top:3px}
+.sidefoot .saved{font-size:10.5px;color:#7d8a97;text-align:center;padding-top:3px}
 
 main{padding:30px 40px 90px;max-width:1180px}
 .topbar{display:none}
@@ -95,7 +95,7 @@ textarea{width:100%;min-height:62px;border:1px solid var(--line-2);border-radius
   font-size:14px;line-height:1.55;resize:vertical;background:var(--surface-2);
   transition:border-color .15s,box-shadow .15s}
 textarea:focus,input:focus,select:focus{outline:none;border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(22,119,255,.13);background:#fff}
+  box-shadow:0 0 0 3px rgba(43,90,122,.13);background:#fff}
 
 /* ================= PRACTICE CARD ================= */
 .prac{margin-top:16px;padding:20px 22px 18px}
@@ -133,7 +133,7 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:var(--blue);
 .prac.flag .ev textarea{border-color:#E0A9A3;background:#FEF8F7}
 
 /* ================= PERSONAL PAUSE ================= */
-.pause{background:linear-gradient(180deg,#FFFDF6,#FFF);border-color:#EADCB6}
+.pause{background:linear-gradient(#FFFDF6,#FFFDF6);border-color:#EADCB6}
 .pause > h3{color:#8A6B1A}
 .timer{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 14px;background:#FFF8E6;
   border:1px solid #EADCB6;border-radius:11px;flex-wrap:wrap}
@@ -163,8 +163,8 @@ ol.teamq li::before{content:counter(tq);position:absolute;inset-inline-start:0;t
 .deep a{font-weight:700;white-space:nowrap}
 
 /* ================= PARTNERSHIP ================= */
-.partner{background:linear-gradient(180deg,#F3FBFA,#fff);border-color:#B9E4DE}
-.partner > h3{color:#116E66}
+.partner{background:linear-gradient(#fffdf8,#fffdf8);border-color:#b9dcd5}
+.partner > h3{color:#1f5a54}
 
 /* ================= STORY ================= */
 .storygrid{display:grid;gap:16px;margin-top:6px}
@@ -182,8 +182,8 @@ table.bridge textarea{min-height:46px;font-size:13px;border:none;background:tran
 table.bridge textarea:focus{box-shadow:none;background:#fff}
 .anchor{margin-top:18px;background:var(--navy);color:#fff;border-radius:12px;padding:15px 18px;
   display:flex;gap:11px;align-items:flex-start;font-size:14px}
-.anchor b{color:#8FD8FF}
-.anchor .ico{color:#8FD8FF;font-size:21px;margin-top:2px}
+.anchor b{color:#d6e1e8}
+.anchor .ico{color:#d6e1e8;font-size:21px;margin-top:2px}
 
 /* ================= DASHBOARD ================= */
 .dashgrid{display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1.05fr);gap:20px;margin-top:6px}
@@ -281,7 +281,7 @@ select,input[type=text],input[type=date]{border:1px solid var(--line-2);border-r
   .head h2{font-size:23px}
   .stones{grid-template-columns:1fr}
   .dist{grid-template-columns:repeat(2,1fr)}
-  #scrim{display:block;position:fixed;inset:0;background:rgba(8,25,42,.45);z-index:50;opacity:0;
+  #scrim{display:block;position:fixed;inset:0;background:rgba(15,47,82,.45);z-index:50;opacity:0;
     pointer-events:none;transition:opacity .25s}
   #scrim.on{opacity:1;pointer-events:auto}
 }
@@ -812,7 +812,7 @@ function viewPlan(){
    '<div class="anchor" style="margin-bottom:6px">'+icon('i-anchor')+
    '<div><b>בדקו מול הסיפור:</b> האם הפרקטיקות שבחרתם מקדמות את הרעיון המאחד ואת האבנים הגדולות? '+
    'אם לא — או שהבחירה תשתנה, או שהסיפור יתעדכן.</div></div>'+
-   '<div class="anchor" style="background:#0F5C56">'+icon('i-bridge')+
+   '<div class="anchor" style="background:#1f5a54">'+icon('i-bridge')+
    '<div><b>אתם לא מחזיקים את השינוי לבד:</b> "איזו עזרה נדרשת" הוא הבסיס לשיחה עם המפקח.ת ועם המטה — '+
    'ממקום של שותפות, לא של שיפוט.</div></div>'+
    '<div id="plan-body"></div></section>';

@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0D3B66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="/pagenav.css">
 <link rel="stylesheet" href="/toolbelt.css">
@@ -44,15 +44,15 @@
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:900px){.two-col{grid-template-columns:1fr}}
 .p-green .stripe{background:#A9DDBB}.p-green .meta span{background:#DCF3E3;border-color:#A9DDBB;color:#17603A}
-.p-blue .stripe{background:#A9CDF3}.p-blue .meta span{background:#DBEBFF;border-color:#A9CDF3;color:#164E85}
+.p-blue .stripe{background:#d6e1e8}.p-blue .meta span{background:#e9eef1;border-color:#d6e1e8;color:#2b5a7a}
 .p-pink .stripe{background:#F0B7CD}.p-pink .meta span{background:#FBE2EC;border-color:#F0B7CD;color:#97365C}
 .p-peach .stripe{background:#F5BE93}.p-peach .meta span{background:#FFE3CC;border-color:#F5BE93;color:#8A4A16}
 .p-lime .stripe{background:#CDDE8B}.p-lime .meta span{background:#EAF2C8;border-color:#CDDE8B;color:#55650F}
 .p-coral .stripe{background:#F0B5B5}.p-coral .meta span{background:#FBDDDD;border-color:#F0B5B5;color:#9A3535}
-.p-teal .stripe{background:#9FD3E8}.p-teal .meta span{background:#D7EEF7;border-color:#9FD3E8;color:#12617F}
+.p-teal .stripe{background:#5fb3a6}.p-teal .meta span{background:#e9eef1;border-color:#5fb3a6;color:#2b5a7a}
 .p-violet .stripe{background:#C7BCEA}.p-violet .meta span{background:#E9E3FA;border-color:#C7BCEA;color:#4B3A8C}
 .p-sand .stripe{background:#E3CDA4}.p-sand .meta span{background:#F7EBD6;border-color:#E3CDA4;color:#7A5A16}
-.p-mint .stripe{background:#9FDCC8}.p-mint .meta span{background:#DDF4EC;border-color:#9FDCC8;color:#14634D}
+.p-mint .stripe{background:#5fb3a6}.p-mint .meta span{background:#DDF4EC;border-color:#5fb3a6;color:#1f5a54}
 .subgrp{margin-top:26px}
 .subgrp:first-child{margin-top:0}
 .subgrp-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -68,7 +68,7 @@
 .note-box b{color:#7A5A10}
 .dl-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 /* ---- רישום להשתלמויות ---- */
-.p-navy .stripe{background:linear-gradient(180deg,#124D7A,#087B9C)}
+.p-navy .stripe{background:linear-gradient(#0f2f52,#0f2f52)}
 #rishum{scroll-margin-top:90px}
 .rg-pick{border:0;margin:0;padding:0;min-width:0}
 .rg-lbl{display:block;font-weight:800;color:var(--navy);font-size:.95rem;margin-bottom:8px}
@@ -80,7 +80,7 @@
 .rg-opt .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
 .rg-opt b{display:block;color:var(--navy);font-size:.93rem;line-height:1.35}
 .rg-opt small{display:block;color:var(--text2);font-size:.78rem;margin-top:2px;line-height:1.45}
-.rg-opt:has(input:checked){border-color:var(--accent);background:#EAF6FA;box-shadow:0 0 0 3px rgba(10,119,153,.14)}
+.rg-opt:has(input:checked){border-color:var(--accent);background:#e9eef1;box-shadow:0 0 0 3px rgba(43,90,122,.14)}
 .rg-opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .rg-body{margin-top:22px;padding-top:20px;border-top:1px solid var(--border)}
 .rg-chosen{font-size:.9rem;color:var(--text2);margin-bottom:14px}
@@ -89,7 +89,7 @@
 .rg-full{grid-column:1/-1}
 @media(max-width:700px){.rg-grid{grid-template-columns:1fr}}
 .rg-grid input[type=text],.rg-grid input[type=tel],.rg-grid input[type=email],.rg-grid select{width:100%;padding:11px 14px;border:1.5px solid var(--border-strong);border-radius:12px;font-family:inherit;font-size:1rem;background:#fff;color:var(--text)}
-.rg-grid input:focus,.rg-grid select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(10,119,153,.15)}
+.rg-grid input:focus,.rg-grid select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(43,90,122,.15)}
 .rg-grid input[dir=ltr]{text-align:right}
 .rg-grid .bad{border-color:#C42B2B !important}
 .rg-seg{display:flex;gap:8px;flex-wrap:wrap}
@@ -758,7 +758,7 @@
       </table>
       </div>
       <div class="note-box"><b>חובות הקורס:</b> השתתפות בלפחות <b>80%</b> מהמפגשים והמטלות, ובסיום — הגשת מטלת סיום.</div>
-      <div class="note-box" style="background:#F4F1FC;border-color:#C7BCEA"><b>מנחות הקורס:</b> רחל פולק — רכזת חונכים, מכללת הרצוג · רויטל אמיר — מפקחת פדגוגית ארצית, משרד העבודה.</div>
+      <div class="note-box" style="background:#fffdf8;border-color:#C7BCEA"><b>מנחות הקורס:</b> רחל פולק — רכזת חונכים, מכללת הרצוג · רויטל אמיר — מפקחת פדגוגית ארצית, משרד העבודה.</div>
       <div class="dl-row">
         <a class="btn primary" href="#rishum" data-rg="honchim">להרשמה להשתלמות</a>
         <a class="btn" style="border:1.5px solid var(--border-strong);color:var(--navy)" href="https://rashim3.herzog.ac.il/Portals/ex/registration/chonchimfree" target="_blank" rel="noopener">הרשמה בפורטל מכללת הרצוג ↗<span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
@@ -864,7 +864,7 @@
 </main>
 
 <!-- foot:start tagline="השתלמויות ופיתוח מקצועי · תשפ״ז" -->
-<div class="foot"><div class="row"><div style="display:flex;align-items:center;gap:14px"><img src="logo.png" alt="משרד העבודה" width="1200" height="420"><span>© מינהל הכשרה מקצועית</span></div><span>השתלמויות ופיתוח מקצועי · תשפ״ז</span></div><nav class="foot-links" aria-label="קישורים משפטיים"><a href="negishut.html">הצהרת נגישות</a><a href="kesher.html">יצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="about.html">מי אנחנו</a></nav><div style="text-align:center;font-size:.72rem;color:#8A97A6;padding:8px 0 2px;opacity:.9">האתר נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener" style="color:inherit;font-weight:600">impactos · impactos.co.il</a></div></div>
+<div class="foot"><div class="row"><div style="display:flex;align-items:center;gap:14px"><img src="logo.png" alt="משרד העבודה" width="1200" height="420"><span>© מינהל הכשרה מקצועית</span></div><span>השתלמויות ופיתוח מקצועי · תשפ״ז</span></div><nav class="foot-links" aria-label="קישורים משפטיים"><a href="negishut.html">הצהרת נגישות</a><a href="kesher.html">יצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="about.html">מי אנחנו</a></nav><div style="text-align:center;font-size:.72rem;color:#7d8a97;padding:8px 0 2px;opacity:.9">האתר נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener" style="color:inherit;font-weight:600">impactos · impactos.co.il</a></div></div>
 <!-- foot:end -->
 
 <script>

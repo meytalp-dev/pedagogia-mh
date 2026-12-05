@@ -7,13 +7,13 @@
 <script src="/auth.js" data-space="netunim"></script>
 <meta name="robots" content="noindex,nofollow">
 <title>מצבת תלמידים תשפ״ז — מעקב לפי פיקוח</title>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* העמוד עומד בפני עצמו, אבל הטוקנים שלו הם של מערכת העיצוב של האתר */
-  :root{ --navy:#0D3B66; --blue:#124D7A; --green:#1F7A42; --amber:#8A6209;
-         --line:#D8E6F2; --bg:#F8FBFF; --ink:#102A43; --mute:#5C7285; }
+  :root{ --navy:#0f2f52; --blue:#0f2f52; --green:#1F7A42; --amber:#8A6209;
+         --line:#d6e1e8; --bg:#f6f2e9; --ink:#0f2f52; --mute:#5a6b7c; }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Assistant',Arial,sans-serif;padding:30px 16px 60px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:IBM Plex Sans Hebrew,Assistant,system-ui,sans-serif;padding:30px 16px 60px}
   .wrap{max-width:900px;margin:0 auto}
   header{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:16px}
   h1{margin:0 0 4px;font-size:25px;color:var(--navy)}
@@ -24,8 +24,8 @@
   .kpi .n{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2}
   .kpi .l{font-size:13px;color:var(--mute)}
   .kpi.ok .n{color:var(--green)} .kpi.wait .n{color:var(--amber)}
-  .barwrap{height:9px;background:#e9edf4;border-radius:6px;overflow:hidden;margin-top:16px}
-  .barwrap>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:width .9s ease}
+  .barwrap{height:9px;background:#f1ebdf;border-radius:6px;overflow:hidden;margin-top:16px}
+  .barwrap>div{height:100%;background:linear-gradient(var(--blue),var(--blue));width:0;transition:width .9s ease}
   .grp{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
   .ghead{display:flex;align-items:center;gap:10px;padding:13px 18px;background:var(--navy);color:#fff}
   .ghead .who{font-weight:500;font-size:16px;flex:1}
@@ -33,16 +33,16 @@
   table{width:100%;border-collapse:collapse;font-size:15px}
   td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
   tr:last-child td{border-bottom:0}
-  tr.done{background:#fbfdfc}
+  tr.done{background:#fffdf8}
   tr.wait td{color:var(--mute)}
   td.st{width:34px;text-align:center}
   td.st svg{width:19px;height:19px;display:block;margin:0 auto}
-  tr.done td.st{color:var(--green)} tr.wait td.st{color:#c3ccd9}
+  tr.done td.st{color:var(--green)} tr.wait td.st{color:#d5c5a8}
   td.school{font-weight:500}
   tr.wait td.school{font-weight:400}
   td.rep{color:var(--mute);font-size:14px}
   td.num{width:80px;text-align:center;font-weight:700;color:var(--blue)}
-  tr.wait td.num{color:#c3ccd9;font-weight:400}
+  tr.wait td.num{color:#d5c5a8;font-weight:400}
   .approx{color:var(--amber);font-size:12px;margin-inline-start:5px;font-weight:400}
   .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:18px}
   .note h2{margin:0 0 6px;font-size:17px;color:var(--navy)}
@@ -52,7 +52,7 @@
   .legend a.back:hover{text-decoration:underline}
   @media (max-width:560px){ td.rep{display:none} }
   @media print{ body{background:#fff;padding:0} header,.grp,.note{border:0;box-shadow:none}
-    .ghead{background:#12224a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ghead{background:#0f2f52 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .grp{break-inside:avoid} }
 </style>
 </head>
