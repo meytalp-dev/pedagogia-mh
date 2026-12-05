@@ -37,7 +37,7 @@
   var ERR = {
     network: 'אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב.', server: 'משהו השתבש בשרת. מנסים שוב בעוד רגע.',
     forbidden: 'אין לחשבון הזה הרשאה לפעולה.', notfound: 'הוועדה לא נמצאה.', closed: 'הוועדה סגורה. המנהל.ת יכול.ה לפתוח אותה מחדש.', notclosed: 'חותמים אחרי שסוגרים את הוועדה.', nofile: 'המסמך עדיין לא זמין במערכת החדשה.',
-    toolong: 'התחום ארוך מדי לשמירה. כדאי לקצר או להעביר חלק לקובץ.', toolarge: 'הקובץ גדול מ-8MB.', toomany: 'כבר יש 10 תמונות בוועדה הזו. כדי להוסיף, מוחקים תמונה אחרת.', badmail: 'כתובת המייל לא תקינה.', otherschool: 'המייל הזה רשום בנספח בעלי התפקידים בבית ספר אחר, ולכן אי אפשר לשייך אותו לכאן. אם זו טעות, פנו למרחב הפדגוגי.',empty: 'לא נכתב טקסט.',
+    toolong: 'התחום ארוך מדי לשמירה. כדאי לקצר או להעביר חלק לקובץ.', toolarge: 'הקובץ גדול מ-8MB.', toolargeNet: 'מהרשת הזאת אפשר להעלות תמונה עד 3MB. מקטינים את התמונה או מעלים מרשת אחרת (למשל מהטלפון).',toomany: 'כבר יש 10 תמונות בוועדה הזו. כדי להוסיף, מוחקים תמונה אחרת.', badmail: 'כתובת המייל לא תקינה.', otherschool: 'המייל הזה רשום בנספח בעלי התפקידים בבית ספר אחר, ולכן אי אפשר לשייך אותו לכאן. אם זו טעות, פנו למרחב הפדגוגי.',empty: 'לא נכתב טקסט.',
     notlisted: 'המייל הזה לא ברשימה. אפשר לנסות מייל אחר שלך, או ללחוץ "נתקלתם בבעיה?" למטה.',
     cooldown: 'קוד נשלח לפני פחות מדקה. בודקים במייל (גם בספאם).', quota: 'הגענו למכסת המיילים של היום. מנסים שוב מחר.',
     nothing: 'אין מה לשלוח: הכול כבר נשלח.', noprincipal: 'אין לבית הספר מנהל.ת עם מייל ברשימה. פנו למרחב הפדגוגי.',
@@ -47,10 +47,18 @@
 
   function api(action, data) {
     var body = Object.assign({ action: action, token: S.token }, data || {});
-    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    /* ApiRoute (../api-route.js): ברשת שחוסמת את גוגל (משרד העבודה) עוברים דרך api.pedagogiamh.co.il */
+    var route = window.ApiRoute ? window.ApiRoute.url(API) : Promise.resolve(API);
+    return route.then(function (u) {
+      var text = JSON.stringify(body);
+      /* התחנה ב-Vercel לא מקבלת יותר מ-4MB; מעל זה הדפדפן היה מקבל "אין חיבור" במקום הסבר */
+      if (u !== API && text.length > 4e6) return { json: function () { return { ok: false, error: 'toolargeNet' }; } };
+      return fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text });
+    })
       .then(function (r) { return r.json(); })
-      .catch(function () { return { ok: false, error: 'network' }; })
+      .catch(function () { if (window.ApiRoute) window.ApiRoute.failed(); return { ok: false, error: 'network' }; })
       .then(function (r) {
+        if (r && r.error === 'toolarge' && window.ApiRoute && window.ApiRoute.mode() === 'proxy') r.error = 'toolargeNet';
         if (r && r.error === 'badsession') { logout(true); throw new Error('session'); }
         return r;
       });
@@ -364,7 +372,7 @@
     ]);
     var nSeed = a && a.status === 'closed' ? 0 : (r.seedSecs || []).length;
     h += '<h2 class="sh">ועדת תחילת שנה ' + esc(VAADA.YEAR) + '</h2>' + tilesOf([
-      [base + '/prep', 'הכנה', 'תחנות וסוגיית ליבה'], [base + '/fill', 'מילוי מצגת האב', (a ? a.done : 0) + ' מתוך ' + (a ? a.total : 18) + ' תחומים' + (nSeed ? ' · ' + count(nSeed, 'תחום אחד מוכן לבדיקה', 'תחומים מוכנים לבדיקה') : '')], [base + '/deck', 'מצגת הוועדה', 'שקפים נבחרים או מצגת אב'],
+      [base + '/prep', 'הכנה', 'תחנות וסוגיית ליבה'], [base + '/fill', 'מילוי מצגת האב', (a ? a.done : 0) + ' מתוך ' + (a ? a.total : 18) + ' תחומים' + (nSeed ? ' · ' + count(nSeed, 'תחום אחד מוכן לבדיקה', 'תחומים מוכנים לבדיקה') : '')], [base + '/deck', 'מצגת הוועדה', 'מצגת הוועדה המלווה עם התחנות, או מצגת האב המלאה'],
       [base + '/pre', 'הערות הפיקוח', preSub(r.pre)], [base + '/recs', 'המלצות המפקח.ת', 'של המפקח.ת הפדגוגי.ת'], [base + '/tasks', 'החלטות ומשימות', 'ההחלטות מהוועדה והסטטוס שלהן'], [base + '/sign', 'פרוטוקול וחתימות', 'אחרי סגירת הוועדה']
     ]);
     h += '<div class="tl future"><h3>ועדת סיכום שנה</h3><div class="rs">' + (r.dateB ? 'מועד: ' + fmtDate(r.dateB) + ' · ' : 'אפריל–יוני · זימונים עד 15.5. ') + 'תיפתח כאן בהמשך השנה, עם המשימות של ועדת תחילת השנה.</div></div>';
@@ -502,7 +510,7 @@
     var tiles = [
       ['prep', 'הכנה', nSt ? 'נבחרו ' + count(nSt, 'תחנה אחת', 'תחנות') : 'בחירת 3–4 תחנות וסוגיית ליבה'],
       ['fill', 'מילוי מצגת האב', 'הושלמו ' + d.done + ' מתוך ' + d.total + ' תחומים'],
-      ['deck', 'מצגת הוועדה', 'שקפים נבחרים או מצגת אב, על המסך'],
+      ['deck', 'מצגת הוועדה', 'מצגת הוועדה המלווה עם התחנות, או מצגת האב המלאה'],
       ['pre', 'הערות הפיקוח', (V.preNotes || []).length ? preSub({ n: V.preNotes.length, done: V.preNotes.filter(function (n) { return n.reply || n.mark; }).length }) : 'הערות המפקחים על מצגת האב'],
       ['recs', 'המלצות המפקח.ת', V.recs.length ? count(V.recs.length, 'המלצה אחת', 'המלצות') : 'עדיין אין המלצות'],
       ['tasks', 'החלטות ומשימות', V.tasks.length ? 'בוצעו ' + doneT + ' מתוך ' + V.tasks.length : 'עדיין אין החלטות'],
@@ -1469,11 +1477,11 @@
   function viewDeck() {
     var V = S.V, out = collectSlides(true);
     var nSt = realStations(V);
-    var hint = nSt ? '' : '<div class="card">עוד לא נבחרו תחנות, ולכן בשקפים הנבחרים לא יהיו שקפי תחנות. כל הנתונים והגרפים שמולאו נכנסים בכל מקרה. <a href="#v/' + V.v.id + '/prep">בחירת תחנות</a></div>';
-    var miss = out.missing.length ? '<details class="card"><summary><b>' + (out.missing.length === 1 ? 'תחום אחד עוד לא מולא ולא ייכנס' : out.missing.length + ' תחומים עוד לא מולאו ולא ייכנסו') + '</b></summary><div class="val" style="margin-top:8px">' + esc(out.missing.join('\n')) + '</div></details>' : '';
+    var hint = nSt ? '' : '<div class="card">עוד לא נבחרו תחנות, ולכן במצגת הוועדה המלווה לא יהיו שקפי תחנות. כל הנתונים והגרפים שמולאו נכנסים בכל מקרה. <a href="#v/' + V.v.id + '/prep">בחירת תחנות</a></div>';
+    var miss = out.missing.length ? '<details class="card"><summary><b>' + (out.missing.length === 1 ? 'תחום אחד עוד לא מולא. במצגת האב הוא מופיע עם ההודעה "טרם מולא"' : out.missing.length + ' תחומים עוד לא מולאו. במצגת האב הם מופיעים עם ההודעה "טרם מולא"') + '</b></summary><div class="val" style="margin-top:8px">' + esc(out.missing.join('\n')) + '</div></details>' : '';
     shell(vHead() + hint + miss + '<div class="tiles">' +
-      '<a class="tile big" href="#v/' + V.v.id + '/live/0"><b>שקפים נבחרים</b><span>מה שמציגים בוועדה: הצלחות, התחנות, כל הנתונים והגרפים שמולאו, היוועצות וסיכום. לצד כל שקף רושמים הערות והחלטות.</span></a>' +
-      '<a class="tile big" href="#v/' + V.v.id + '/all/0"><b>מצגת אב</b><span>כל מה שמולא. המפקחים רואים אותה כאן כשבועיים לפני הוועדה, לרקע ולא להצגה, וכותבים הערות לכל תחום. ההערות מופיעות לממלאים בטופס התחום.</span></a></div>' +
+      '<a class="tile big" href="#v/' + V.v.id + '/live/0"><b>מצגת הוועדה המלווה עם התחנות</b><span>מה שמציגים בוועדה: הצלחות, התחנות, כל הנתונים והגרפים שמולאו, היוועצות וסיכום. לצד כל שקף רושמים הערות והחלטות.</span></a>' +
+      '<a class="tile big" href="#v/' + V.v.id + '/all/0"><b>מצגת האב · המצגת המלאה</b><span>כל מה שמולא. המפקחים רואים אותה כאן כשבועיים לפני הוועדה, לרקע ולא להצגה, וכותבים הערות לכל תחום. ההערות מופיעות לממלאים בטופס התחום.</span></a></div>' +
       '<p class="rs">בכל שקף אפשר ללחוץ "עריכה", לתקן בטופס של התחום ולחזור לשקף המעודכן.</p>');
   }
 
@@ -1487,6 +1495,8 @@
     return VAADA.section(V.v.stage, e) && V.caps.edit.indexOf(e) > -1 ? '#v/' + id + '/e/' + e : '';
   }
   var SIDE_HIDE = false;
+  /* שמות שתי המצגות, בתפריט ובשקף (מיטל, 24.11.26) */
+  var KIND_ALL = 'מצגת האב · המצגת המלאה', KIND_LIVE = 'מצגת הוועדה המלווה עם התחנות';
   function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   /* במסך מלא הדף נראה כמו מצגת: בלי הכותרת, התפריט והשלבים. הכפתור מתעדכן גם כשיוצאים ב-Esc */
   function fsSync() {
@@ -1498,30 +1508,92 @@
   document.addEventListener('webkitfullscreenchange', fsSync);
   /* שקף ארוך מתכווץ עד שהכול נכנס, בלי פס גלילה בתוך השקף (מיטל, 17.11.26).
      scale ולא zoom: הרוחב בפריסה מוגדל ב-1/z, כך שאחרי ההקטנה התוכן תופס בדיוק את רוחב השקף */
-  function fitSlide() {
-    var main = document.querySelector('#slidewrap .dk-main');
-    if (!main) return;
+  function fitBox(main) {
     var box = main.querySelector('.dk-fit');
     if (!box) {
-      box = document.createElement('div'); box.className = 'dk-fit';
+      box = main.ownerDocument.createElement('div'); box.className = 'dk-fit';
       while (main.firstChild) box.appendChild(main.firstChild);
       main.appendChild(box);
     }
-    var slide = main.closest('.slide');
     box.style.transform = ''; box.style.width = ''; main.classList.remove('fitted');
+    return box;
+  }
+  /* מקטין את התוכן עד שנכנס, לא פחות מ-0.45. מחזיר false אם גם בהקטנה המרבית לא נכנס.
+     חיפוש בינארי: ההקטנה הגדולה ביותר שעדיין נכנסת. כשהתוכן מתרחב הוא נשבר לפחות שורות,
+     ולכן חישוב ישיר הקטין יותר מדי והשאיר שטח ריק מתחת (24.11.26) */
+  function shrink(main, box) {
+    var cs = main.ownerDocument.defaultView.getComputedStyle(main), avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    function fits(z) {
+      box.style.width = z < 1 ? (100 / z) + '%' : '';
+      box.style.transform = z < 1 ? 'scale(' + z + ')' : '';
+      return box.scrollHeight * z <= avail + 1;
+    }
+    if (fits(1)) return true;
+    if (!fits(0.45)) { main.classList.add('fitted'); return false; }
+    var lo = 0.45, hi = 1;
+    for (var i = 0; i < 7; i++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+    fits(lo);
+    main.classList.add('fitted');
+    return true;
+  }
+  function fitSlide() {
+    var main = document.querySelector('#slidewrap .dk-main');
+    if (!main) return;
+    var box = fitBox(main), slide = main.closest('.slide');
     slide.style.aspectRatio = ''; slide.style.height = '';
     if (getComputedStyle(main).overflowY !== 'auto') return;   /* בטלפון השקף נפתח לגובה, אין מה להקטין */
     /* קודם השקף נמתח לגובה המסך (לא פחות מ-16:9), ורק אם עדיין לא נכנס, התוכן מוקטן */
     var top = slide.getBoundingClientRect().top + window.scrollY, room = Math.floor(window.innerHeight - top - 14);
     if (room > slide.clientHeight) { slide.style.aspectRatio = 'auto'; slide.style.height = room + 'px'; }
-    var cs = getComputedStyle(main), avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    var z = 1;
-    for (var i = 0; i < 6 && box.scrollHeight * z > avail + 1; i++) {
-      z = Math.max(0.45, z * avail / (box.scrollHeight * z));
-      box.style.width = (100 / z) + '%';
-      box.style.transform = 'scale(' + z + ')';
+    shrink(main, box);
+  }
+
+  /* ===== הורדה ל-PDF (מיטל, 24.11.26) =====
+     השקפים נבנים בדף נפרד (pdf.html) ברוחב קבוע של 1280px, כך שגם בטלפון ה-PDF יוצא בשקפים מלאים של 16:9.
+     שומרים דרך חלון ההדפסה של הדפדפן ("שמירה כ-PDF"): הטקסט נשאר טקסט, והקובץ קטן.
+     בלי הרישום שבצד (הערות, החלטות, הערות הפיקוח): רק השקפים.
+     pdf.html קורא ל-window.opener.VAADA_PDF(window) כשהוא נטען */
+  function deckPdf(all) {
+    var V = S.V, v = V.v, slides = collectSlides(all).slides, kind = all ? KIND_ALL : KIND_LIVE;
+    window.VAADA_PDF = function (w) { window.VAADA_PDF = null; pdfFill(w, slides, kind, 'מעגל - ' + v.school + ' - ' + kind); };
+    var w = window.open('pdf.html', '_blank');
+    if (!w) { window.VAADA_PDF = null; toast('הדפדפן חסם את החלון של ה-PDF. צריך לאפשר חלונות קופצים באתר ולנסות שוב'); }
+  }
+  function pdfFill(w, slides, kind, title) {
+    var d = w.document;
+    d.title = title;
+    d.getElementById('pmsg').textContent = 'מכינים ' + slides.length + ' שקפים…';
+    d.getElementById('pdeck').innerHTML = slides.map(function (sl, i) {
+      return '<div class="slidewrap"><div class="slide' + (sl.cover ? ' is-cover' : '') + '">' + VAADA_DECK.toHtml(sl, { n: i + 1, of: slides.length, kind: kind }) + '</div></div>';
+    }).join('');
+    function loaded(el) {
+      return new Promise(function (ok) {
+        if (el.tagName === 'LINK' ? el.sheet : el.complete && el.naturalWidth) return ok();
+        el.addEventListener('load', ok); el.addEventListener('error', ok);
+      });
     }
-    if (z < 1) main.classList.add('fitted');
+    var styles = Array.prototype.map.call(d.querySelectorAll('link[rel=stylesheet]'), loaded);
+    /* תמונות מהדרייב: נטענות דרך השרת, כמו בהצגה */
+    var imgs = Array.prototype.map.call(d.querySelectorAll('[data-img]'), function (img) {
+      return api('file', { fileId: img.getAttribute('data-img') }).then(function (r) {
+        if (!r.ok) return;
+        img.src = 'data:' + r.mime + ';base64,' + r.b64;
+        return loaded(img);
+      }).catch(function () {});
+    });
+    Promise.all(styles.concat(imgs)).then(function () { return d.fonts && d.fonts.ready; }).then(function () {
+      /* כל שקף נכנס לעמוד אחד. שקף שגם בהקטנה לא נכנס, ממשיך לעמוד הבא ולא נחתך */
+      Array.prototype.forEach.call(d.querySelectorAll('.pdeck .dk-main'), function (main) {
+        var box = fitBox(main);
+        if (!shrink(main, box)) { fitBox(main); main.closest('.slidewrap').classList.add('grow'); }
+      });
+      var go = d.getElementById('pgo');
+      d.getElementById('pmsg').textContent = 'בחלון שנפתח בוחרים "שמירה כ-PDF" (Save as PDF) ושומרים';
+      go.disabled = false;
+      go.onclick = function () { w.print(); };
+      d.body.setAttribute('data-ready', '1');
+      if (!isMobile()) setTimeout(function () { w.print(); }, 150);
+    });
   }
   var fitT;
   function fitSoon() { clearTimeout(fitT); fitT = setTimeout(fitSlide, 60); }
@@ -1539,10 +1611,12 @@
     shell(vHead() + '<div class="lnav">' + prevN + '<select id="lsel" aria-label="מעבר לשקף">' + slides.map(function (s, i) { return '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(s.cover ? 'פתיחה' : s.title) + '</option>'; }).join('') + '</select>' + nextN +
       (edit ? '<a class="btn small" href="' + edit + '" id="editBtn">עריכה</a>' : '') +
       (side ? '<button type="button" class="btn small" id="sideBtn" aria-pressed="' + !SIDE_HIDE + '">' + (SIDE_HIDE ? 'הצגת הרישום' : 'הסתרת הרישום') + '</button>' : '') +
-      '<button type="button" class="btn small" id="fsBtn">' + (fsOn() ? 'יציאה ממסך מלא' : 'מסך מלא') + '</button></div>' +
-      '<div class="live' + (secId && !SIDE_HIDE ? '' : ' solo') + '"><div class="lmain"><div class="slidewrap" id="slidewrap"><div class="slide' + (sl.cover ? ' is-cover' : '') + '">' + VAADA_DECK.toHtml(sl, { n: n + 1, of: slides.length, kind: all ? 'מצגת אב' : 'שקפים נבחרים' }) + '</div></div></div>' + side + '</div>');
+      '<button type="button" class="btn small" id="fsBtn">' + (fsOn() ? 'יציאה ממסך מלא' : 'מסך מלא') + '</button>' +
+      '<button type="button" class="btn small" id="pdfBtn">הורדה ל-PDF</button></div>' +
+      '<div class="live' + (secId && !SIDE_HIDE ? '' : ' solo') + '"><div class="lmain"><div class="slidewrap" id="slidewrap"><div class="slide' + (sl.cover ? ' is-cover' : '') + '">' + VAADA_DECK.toHtml(sl, { n: n + 1, of: slides.length, kind: all ? KIND_ALL : KIND_LIVE }) + '</div></div></div>' + side + '</div>');
     $('#lsel').onchange = function () { go(base + this.value); };
     if (edit) $('#editBtn').onclick = function () { BACK = { to: edit, from: base + n }; };
+    $('#pdfBtn').onclick = function () { deckPdf(all); };
     /* מסך מלא על כל הדף ולא על השקף בלבד: המעבר בין שקפים לא מוציא ממנו, והניווט והרישום נשארים (מיטל, 7.11.26) */
     $('#fsBtn').onclick = function () {
       var d = document, el = d.documentElement;

@@ -16,8 +16,8 @@
     mosdot: '/data/mosdot.json',
     menor:  GAS + 'AKfycbwDOLGv0Hr7KNjFJBIslJkDt9cDa2g4-Gfho3dTfI0AP3uwjlM3NGCwSnQkXZd4DUlyHg/exec?action=registration.count&by=school',
     matz:   GAS + 'AKfycbyozBbEf78cLV61ODLyzhzLSyI2auAUMd8YVgp0qZLGs3O4MYAFhAQuVG7NIxjX0Mq7Lw/exec?mode=list',
-    bs:     GAS + 'AKfycbybTYpXL_XPluv-r1wUZaWwDsZjAtXX4BeaO7quSQOvqWf0u8EUNJUbAxleScvchzcX/exec?mode=public',
-    rg:     GAS + 'AKfycbxraYAhcv_oefTLHxyOfripC0R2LlmPMgYNIWR4rCQUa0FFybRoFHIe4zqgWB1MikF9/exec?mode=schools'
+    bs:     GAS + 'AKfycbw3JdztW3jnIi61SdrVSKW_zTaPvtp7L9ohYtdhq-mMLAtvyzW7imw1d5uSi5IneKNywQ/exec?mode=public',
+    rg:     GAS + 'AKfycbxapV13H61PPngDI3TvFO8sOVA47XlZ20AlN2deuPQEik2TnbSBDAtYQdkWkt867aYI/exec?mode=schools'
   };
   var SITE = 'https://pedagogiamh.co.il/';
   var LINK = {

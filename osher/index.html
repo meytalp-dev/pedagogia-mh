@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המצפן שלי · אושר הוא לא במקרה</title>
+<meta name="description" content="כלי לחשיבה עצמית על מנהיגות מחברת ואושר ארגוני, על פי שישה עקרונות המצפן של רויטל אמיר.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="רויטל אמיר · אושר הוא לא במקרה">
+<meta property="og:title" content="המצפן שלי · אושר הוא לא במקרה">
+<meta property="og:description" content="כלי לחשיבה עצמית על מנהיגות מחברת ואושר ארגוני, על פי שישה עקרונות המצפן של רויטל אמיר.">
+<meta property="og:image" content="https://pedagogiamh.co.il/osher/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="המצפן שלי · רויטל אמיר · אושר הוא לא במקרה">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pedagogiamh.co.il/osher/og.jpg">
+<script src="/analytics.js" defer></script>
+<script src="/api-route.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230f2f52'/%3E%3Cpath d='M32 10 39 32 32 54 25 32Z' fill='%23e2b886'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* בשפת המצגת "אושר הוא לא במקרה": כחול כהה, טורקיז וזהב, מצפן, גלים, אנשים ונקודות */
+  :root{
+    --navy:#0f2f52; --navy2:#2b5a7a; --teal:#3a8f86; --teal2:#5fb3a6; --gold:#c8955a; --gold2:#e2b886;
+    --paper:#fbfaf7; --ink:#1d2b3a; --muted:#5a6b7c; --ease:cubic-bezier(.2,.75,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Heebo",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;font-size:18px;line-height:1.55;
+    background:radial-gradient(ellipse 60% 40% at 100% 0%,rgba(95,179,166,.16),transparent 70%),
+               radial-gradient(ellipse 60% 45% at 0% 100%,rgba(226,184,134,.22),transparent 70%),var(--paper);
+    background-attachment:fixed;min-height:100vh}
+  em{font-style:normal}
+  .top{background:#fff;border-bottom:1px solid rgba(226,184,134,.5)}
+  .top .in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top img{height:44px;width:auto;display:block}
+  .top a.home{font-size:.85rem;color:var(--muted);text-decoration:none}
+  main{max-width:760px;margin:0 auto;padding:26px 20px 30px;min-height:68vh}
+  .hidden{display:none!important}
+
+  /* כותרות בשפת המצגת */
+  .lbl{display:inline-flex;align-items:center;gap:12px;font-size:.85rem;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:6px}
+  .lbl::before{content:"";width:34px;height:2px;background:var(--gold2)}
+  h1{font-weight:900;font-size:clamp(2.8rem,11vw,4.6rem);line-height:.98;letter-spacing:-.02em;color:var(--navy);margin:6px 0 10px}
+  h1 em,h2 em{background:linear-gradient(90deg,var(--teal),var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-weight:900;font-size:clamp(1.9rem,7vw,2.7rem);line-height:1.05;letter-spacing:-.015em;color:var(--navy);margin:4px 0 8px}
+  h3{font-weight:800;font-size:1.2rem;color:var(--navy);margin:0 0 4px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .tag{display:flex;align-items:center;gap:14px;font-size:1.05rem;font-weight:700;color:var(--navy2);margin:6px 0 14px}
+  .tag i{flex:0 0 40px;height:2px;background:var(--gold2)}
+  .tag em{color:var(--gold)}
+  .rule{display:block;width:120px;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2));margin:16px 0}
+
+  /* איור המצפן והגלים */
+  .art{position:relative;height:210px;margin:6px -20px 0;pointer-events:none;overflow:hidden}
+  .art svg{width:100%;height:100%;display:block}
+  .art.strip{height:96px;opacity:.6;margin:30px 0 0}
+  html,body{overflow-x:hidden}
+  .art .wv{stroke-dasharray:2400;animation:wave 2.6s ease-out both}
+  .art .spin{transform-box:view-box;transform-origin:500px 245px;animation:spin 160s linear infinite}
+  .art .needle{transform-box:fill-box;transform-origin:center;animation:wob 8s ease-in-out infinite}
+  .art .halo{transform-box:fill-box;transform-origin:center;animation:pulse 5.5s ease-in-out infinite}
+  .art .node{animation:drift var(--t,6s) ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+  .art .ppl{animation:bob 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+  @keyframes wave{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.18}50%{transform:scale(1.8);opacity:.05}}
+  @keyframes drift{to{transform:translate(var(--dx,0),var(--dy,0))}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+  /* כניסה הדרגתית */
+  .in{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*.09s)}
+  @keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+  /* בחירות פתיחה */
+  .card{background:rgba(255,255,255,.8);border-radius:22px;box-shadow:0 18px 50px -30px rgba(15,47,82,.45),inset 0 0 0 1.5px rgba(226,184,134,.5);padding:20px}
+  .q-label{font-weight:800;color:var(--navy);margin:0 0 8px}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+  .pick button{font:inherit;text-align:right;background:#fff;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--ink);
+    box-shadow:inset 0 0 0 1.5px rgba(43,90,122,.22);transition:box-shadow .2s,transform .2s;position:relative}
+  .pick button:hover{transform:translateY(-2px)}
+  .pick button b{display:block;font-size:1.15rem;font-weight:800;color:var(--navy)}
+  .pick button span{font-size:.88rem;color:var(--muted)}
+  .pick button[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px var(--teal),0 10px 26px -16px rgba(58,143,134,.9)}
+  .pick button[aria-pressed="true"]::after{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;transform:translateY(-50%) rotate(45deg);background:var(--gold)}
+
+  .btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 30px;cursor:pointer;color:#fff;
+    background:linear-gradient(135deg,var(--navy2),var(--navy));box-shadow:0 12px 28px -14px rgba(15,47,82,.8);transition:transform .2s,opacity .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:disabled{opacity:.3;cursor:default;transform:none}
+  .btn.teal{background:linear-gradient(135deg,var(--teal2),var(--teal))}
+  .btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--gold2)}
+  .btn.link{background:transparent;color:var(--muted);box-shadow:none;padding:8px 4px;font-weight:600;text-decoration:underline}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+
+  /* מסך השאלה */
+  .qhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .mini{flex:0 0 74px;height:74px}
+  .mini .ndl{transform-origin:50px 50px;transition:transform 1s var(--ease)}
+  .qmeta{flex:1}
+  .qmeta .sec{font-weight:900;font-size:1.35rem;color:var(--navy);line-height:1.1}
+  .qmeta .cnt{font-size:.85rem;color:var(--muted)}
+  .pdots{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap}
+  .pdots i{width:11px;height:11px;transform:rotate(45deg);background:rgba(226,184,134,.4)}
+  .pdots i.done{background:var(--teal2)}
+  .pdots i.on{background:var(--gold);box-shadow:0 0 0 3px rgba(200,149,90,.2)}
+  .stmt{position:relative;background:rgba(255,255,255,.86);border-radius:24px;padding:26px 24px 24px;margin:6px 0 20px;
+    box-shadow:0 18px 50px -30px rgba(15,47,82,.5),inset 0 0 0 1.5px rgba(226,184,134,.55);overflow:hidden}
+  .stmt::before{content:"";position:absolute;right:0;top:24px;bottom:24px;width:6px;border-radius:4px 0 0 4px;background:linear-gradient(var(--teal2),var(--teal))}
+  .stmt .q-pre{color:var(--gold);font-weight:700;font-size:.9rem;margin-bottom:6px}
+  .stmt .q-text{font-weight:800;font-size:clamp(1.4rem,5.6vw,1.95rem);line-height:1.28;color:var(--navy);margin:0;min-height:3.9em}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .scale button{font:inherit;font-weight:900;font-size:1.45rem;aspect-ratio:1;max-height:72px;border:0;border-radius:50%;background:#fff;cursor:pointer;color:var(--navy);
+    box-shadow:inset 0 0 0 2px rgba(43,90,122,.25),0 8px 20px -14px rgba(15,47,82,.6);transition:transform .15s,box-shadow .2s,background .2s}
+  .scale button:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--teal),0 10px 24px -12px rgba(58,143,134,.8)}
+  .scale button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;box-shadow:0 0 0 5px rgba(95,179,166,.25)}
+  .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:8px}
+  textarea{width:100%;font:inherit;font-size:1rem;border:0;border-radius:16px;padding:14px;background:#fff;min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1.5px rgba(43,90,122,.25)}
+  textarea:focus{outline:none;box-shadow:inset 0 0 0 2.5px var(--teal)}
+  .scale button:focus-visible,.btn:focus-visible,.pick button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* שושנת הרוחות של התוצאה */
+  .dial{position:relative;margin:4px -8px 0}
+  .dial svg{display:block;width:100%;max-width:600px;margin:0 auto;overflow:visible}
+  .dial .lab{font-family:"Heebo",sans-serif;font-weight:800;font-size:21px;fill:var(--navy)}
+  .dial .val{font-family:"Heebo",sans-serif;font-weight:900;font-size:27px;fill:var(--teal)}
+  .dial .val.lo{fill:var(--gold)}
+  .dial .ring-spin{transform-box:view-box;transform-origin:340px 300px;animation:spin 120s linear infinite}
+  .dial .petal{transform-box:view-box;transform-origin:340px 300px;animation:grow 1.1s var(--ease) both;animation-delay:calc(.25s + var(--k)*.13s)}
+  .dial .rose{transform-box:view-box;transform-origin:340px 300px;animation:turn 1.8s var(--ease) both}
+  .dial .outline{stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.6s ease-out 1s both}
+  .dial .avgl{opacity:0;animation:fade .8s ease-out 1.6s both}
+  .dial .halo2{transform-box:fill-box;transform-origin:center;animation:pulse2 2.6s ease-in-out 2s infinite}
+  .dial .txt{opacity:0;animation:fade .6s ease-out both;animation-delay:calc(.6s + var(--k)*.13s)}
+  @keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes turn{from{transform:rotate(-50deg)}to{transform:rotate(0)}}
+  @keyframes trace{to{stroke-dashoffset:0}}
+  @keyframes fade{to{opacity:1}}
+  @keyframes pulse2{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.9);opacity:0}}
+  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;font-size:.85rem;color:var(--muted);margin:2px 0 0}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{display:inline-block;width:14px;height:14px;transform:rotate(45deg);background:linear-gradient(135deg,var(--navy2),var(--navy))}
+  .sw.avg{width:24px;height:0;transform:none;background:none;border-top:2px dashed var(--gold)}
+
+  .rows{margin:16px 0 0;padding:0;list-style:none}
+  .rows li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 12px;padding:12px 0;border-top:1px solid rgba(226,184,134,.5)}
+  .rows li::before{content:"";width:12px;height:12px;transform:rotate(45deg);background:var(--teal2);grid-row:span 2}
+  .rows .nm{font-weight:800;color:var(--navy)}
+  .rows .v{font-weight:900;font-size:1.3rem;color:var(--teal);font-variant-numeric:tabular-nums;grid-row:span 2}
+  .rows .sub{font-size:.86rem;color:var(--muted)}
+  .anchors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+  .anchor{position:relative;background:rgba(255,255,255,.86);border-radius:20px;padding:18px 18px 16px;box-shadow:0 18px 50px -32px rgba(15,47,82,.5),inset 0 0 0 1.5px rgba(226,184,134,.5);overflow:hidden}
+  .anchor::before{content:"";position:absolute;right:0;top:18px;bottom:18px;width:6px;border-radius:4px 0 0 4px;background:var(--c,var(--teal))}
+  .anchor .t{font-size:.78rem;font-weight:800;letter-spacing:.05em;color:var(--c,var(--teal))}
+  .anchor h3{font-size:1.4rem;font-weight:900;margin:2px 0 6px}
+  .anchor p{margin:0;font-size:.95rem}
+  .anchor.lo{--c:var(--gold)}
+  .anchor.wide{grid-column:1/-1}
+  .share{position:relative;margin-top:24px;border-radius:24px;padding:22px;color:#fff;overflow:hidden;
+    background:radial-gradient(ellipse 60% 70% at 95% 0%,rgba(95,179,166,.35),transparent 70%),radial-gradient(ellipse 60% 70% at 0% 100%,rgba(200,149,90,.32),transparent 70%),linear-gradient(160deg,#123a63,#0b2542)}
+  .share h3{color:#fff;font-size:1.35rem}
+  .share p{color:#dfe7ee}
+  .share .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--gold2)}
+  .share .btn.teal{box-shadow:none}
+  .note{font-size:.88rem;color:var(--muted);margin-top:10px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+  .toast.on{opacity:1}
+
+  footer{text-align:center;padding:16px 20px 22px;font-size:.8rem;color:var(--muted)}
+  footer .who{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+  footer .who i{width:2px;height:14px;background:var(--gold2)}
+  footer .cr{font-size:.72rem;color:#8A97A6;margin-top:6px}
+  footer a{color:inherit}
+
+  @media (max-width:480px){
+    .pick,.anchors{grid-template-columns:1fr}
+    .scale{gap:7px}
+    .art{height:170px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .dial .outline{stroke-dashoffset:0}.dial .avgl,.dial .txt{opacity:1}
+  }
+  @media print{
+    body{background:#fff;font-size:13px}
+    .top a.home,.actions,.share,.toast,.art,footer .cr{display:none!important}
+    *{animation:none!important}
+    .dial .outline{stroke-dashoffset:0}.dial .avgl,.dial .txt{opacity:1}
+  }
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+
+<div class="art strip" id="strip" aria-hidden="true"></div>
+<footer>
+  <div class="who"><span>רויטל אמיר</span><i></i><span>אושר הוא לא במקרה</span></div>
+  <div class="cr">נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos · impactos.co.il</a></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbwz4i36rvP-B1QmNV-2rnv-EdcBjdtc5L9_za9FB-Ug3uJdIzz6asdnNYaJS3GihXfS/exec';
+  var STORE = 'osher:v1';
+  var MIN_N = 5; /* ממוצע מוצג רק כשיש לפחות 5 משיבים */
+  var NS = 'http://www.w3.org/2000/svg';
+
+  /* ===== תוכן — נוסח שאושר על ידי רויטל (2.12.26). [נקבה, זכר] ===== */
+  var PRINCIPLES = [
+    { name: 'משמעות', quote: 'כשיש לנו בשביל מה, קל יותר למצוא את האיך.', doing: 'לחבר כל משימה לחזון ולתכלית שלה.' },
+    { name: 'ראיית הטוב', quote: 'הקושי הוא חלק מהתמונה. הוא לא כל התמונה.', doing: 'לזהות חוזקות והצלחות גם בתוך מציאות מורכבת.' },
+    { name: 'אנשים ושייכות', quote: 'לראות אנשים, להאמין בהם ולתת להם להרגיש משמעותיים.', doing: 'התעניינות אישית, מילה טובה, מכתבי הערכה וחיבור חברתי.' },
+    { name: 'מסוגלות', quote: 'לפעמים אדם צריך שמישהו יאמין בו לפני שיצליח להאמין בעצמו.', doing: 'לתת לאנשים במה, אחריות והזדמנות לחוות הצלחה.' },
+    { name: 'השפעה', quote: 'לא צריך תפקיד או סמכות כדי להשפיע.', doing: 'להפוך רעיון לפרויקט: צורך, חזון, שותפים, תוכנית וביצוע.' },
+    { name: 'אושר ארגוני', quote: 'לא מספיק לבנות ארגון מצליח, צריך לבנות ארגון שאנשים רוצים להצליח בו.', doing: 'ליצור סביבת עבודה עם משמעות, הכרה, קשרים והזדמנויות לצמיחה.' }
+  ];
+  var M = [
+    ['האנשים שלי יודעים לא רק מה הם צריכים לעשות, אלא גם למה.'],
+    ['אני מחברת כל משימה לחזון ולתכלית שלה, לא רק ליעד.', 'אני מחבר כל משימה לחזון ולתכלית שלה, לא רק ליעד.'],
+    ['החזון שלנו ניכר בהתנהלות היומיומית, לא רק על הקיר.'],
+    ['האנשים החשובים לי בעבודה יודעים עד כמה הם חשובים לי.'],
+    ['אני שמה לב להצלחות, גם כשהן קטנות ושקטות.', 'אני שם לב להצלחות, גם כשהן קטנות ושקטות.'],
+    ['אני משקיעה בפיתוח חוזקות לא פחות מאשר בתיקון חולשות.', 'אני משקיע בפיתוח חוזקות לא פחות מאשר בתיקון חולשות.'],
+    ['אני יודעת להוביל גם כשאין לי את כל התשובות.', 'אני יודע להוביל גם כשאין לי את כל התשובות.'],
+    ['העובדים שלי יודעים מה אני רואה בהם.'],
+    ['אני מתעניינת בעובדים שלי גם בלי קשר למשימה שעליהם לבצע.', 'אני מתעניין בעובדים שלי גם בלי קשר למשימה שעליהם לבצע.'],
+    ['אני יודעת אם יש בצוות מישהו שמרגיש שקוף, ופונה אליו.', 'אני יודע אם יש בצוות מישהו שמרגיש שקוף, ופונה אליו.'],
+    ['אני לא מחכה לסוף השנה כדי להוקיר עובד.'],
+    ['האנשים שלי מרגישים שהם חלק ממשהו גדול יותר.'],
+    ['אני נותנת הזדמנות גם למי שעוד לא מאמין בעצמו.', 'אני נותן הזדמנות גם למי שעוד לא מאמין בעצמו.'],
+    ['אני מעריכה את הדרך וההתקדמות, לא רק את התוצאה.', 'אני מעריך את הדרך וההתקדמות, לא רק את התוצאה.'],
+    ['האנשים שלי מסתדרים גם כשאני לא שם.'],
+    ['אני רואה באנשים שלי יכולות שהם עוד לא רואים בעצמם.'],
+    ['כשיש לי רעיון שחשוב לי, אני הופכת אותו לתוכנית עם שותפים.', 'כשיש לי רעיון שחשוב לי, אני הופך אותו לתוכנית עם שותפים.'],
+    ['אני מתחילה לפעול גם כשהדבר עוד לא מושלם.', 'אני מתחיל לפעול גם כשהדבר עוד לא מושלם.'],
+    ['כשהתוכנית לא מצליחה, אני משנה את הדרך בלי לוותר על המטרה.'],
+    ['יש בארגון דברים שנוצרו בזכותי וימשיכו להתקיים גם אחרי שאעזוב.'],
+    ['הייתי רוצה להיות עובדת בארגון שאני מנהלת.', 'הייתי רוצה להיות עובד בארגון שאני מנהל.'],
+    ['אנשים יוצאים משיחה איתי בתחושה טובה יותר משנכנסו.'],
+    ['ההצלחה שלנו באה בזכות ההתפתחות של האנשים, לא על חשבונם.'],
+    ['אני עושה דברים מכוונים כדי שלאנשים שלי יהיה טוב יותר.']
+  ];
+  var DIMS = [
+    { name: 'מנטלי', sub: 'דפוסי חשיבה, חוזקות וראיית הטוב', doing: 'להפוך קושי לאתגר ורעיון לפרויקט.' },
+    { name: 'רגשי', sub: 'הכרת תודה, פרגון וחוסן', doing: 'מילה טובה, מכתב הערכה וטלפון לבן הזוג.' },
+    { name: 'פיזי', sub: 'תנועה, מנוחה וניהול אנרגיה', doing: 'לעודד מנוחה, התחדשות ואיזון.' },
+    { name: 'חברתי', sub: 'קשרים, אמון, שייכות וקהילה', doing: 'צוות מגובש, מפגשים וקהילות מקצועיות.' }
+  ];
+  /* [נקבה, זכר, לשון הצוות כשלא יודעים] */
+  var T = [
+    ['בעבודה שלי מתייחסים לקושי כאתגר שאפשר להתמודד איתו.'],
+    ['יש לי מקום להציע רעיון ולהוביל אותו.'],
+    ['אני מרגישה שמשתמשים כאן בחוזקות שלי.', 'אני מרגיש שמשתמשים כאן בחוזקות שלי.', 'אני מרגיש/ה שמשתמשים כאן בחוזקות שלי.'],
+    ['כשאני עושה עבודה טובה, רואים את זה ואומרים לי.'],
+    ['אכפת לאנשים כאן ממני, לא רק מהעבודה שלי.'],
+    ['בתקופות קשות אני מקבלת כאן תמיכה.', 'בתקופות קשות אני מקבל כאן תמיכה.', 'בתקופות קשות אני מקבל/ת כאן תמיכה.'],
+    ['העומס בעבודה מאפשר לי לשמור על אנרגיה לאורך השבוע.'],
+    ['מעודדים כאן מנוחה והתחדשות.'],
+    ['יש לי מקום לאזן בין העבודה לחיים שמחוצה לה.'],
+    ['יש לי בעבודה אנשים שאני סומכת עליהם.', 'יש לי בעבודה אנשים שאני סומך עליהם.', 'יש לי בעבודה אנשים שאני סומך/ת עליהם.'],
+    ['אני מרגישה שייכת לצוות.', 'אני מרגיש שייך לצוות.', 'אני מרגיש/ה שייך/ת לצוות.'],
+    ['יש לנו מפגשים שמחברים בינינו, לא רק ישיבות עבודה.']
+  ];
+  var LEN = { menahel: 24, mara: 12, tsevet: 12 };
+
+  /* ===== מצב ===== */
+  var S = load() || fresh();
+  function fresh() { return { role: '', g: '', stage: 'intro', idx: 0, ans: { menahel: [], mara: [], tsevet: [] }, open: '', tomorrow: '', saved: {}, avg: null }; }
+  function load() { try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+  if (/[?&]v=tsevet\b/.test(location.search) && S.stage === 'intro') S.role = 'tsevet';
+
+  var app = document.getElementById('app');
+  function g(f, m) { return S.g === 'm' ? m : f; }
+  function txt(item, kind) {
+    if (kind === 'mara') return item[2] || item[0];
+    return item.length > 1 && S.g === 'm' ? item[1] : item[0];
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(x) { return x == null ? '–' : (Math.round(x * 10) / 10).toFixed(1); }
+  function mean(a) { var s = 0, n = 0; a.forEach(function (v) { if (v != null) { s += v; n++; } }); return n ? s / n : null; }
+  function groups(arr, size) { var out = []; for (var i = 0; i < arr.length; i += size) out.push(mean(arr.slice(i, i + size))); return out; }
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 2200); }
+  function top() { window.scrollTo(0, 0); }
+
+  /* ===== איור המצפן והגלים (מהמצגת) ===== */
+  function drawArt(box, full) {
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 1000 490');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    box.innerHTML = ''; box.appendChild(svg);
+    var C = 245;
+    function add(tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+    var gid = 'ag' + Math.random().toString(36).slice(2);
+    add('defs', {}).innerHTML = '<radialGradient id="' + gid + '"><stop offset="0" stop-color="#e2b886" stop-opacity=".45"/><stop offset="1" stop-color="#e2b886" stop-opacity="0"/></radialGradient>';
+    add('circle', { cx: 500, cy: C, r: 210, fill: 'url(#' + gid + ')' });
+    for (var i = 0; i < 13; i++) {
+      var a = 34 + i * 9, k = .0058 + i * .0007, ph = i * .75, d = '';
+      for (var x = -10; x <= 1010; x += 6) { var env = .12 + .88 * Math.abs(x - 500) / 500; d += (x > -10 ? 'L' : 'M') + x + ' ' + (C + a * env * Math.sin(x * k + ph)).toFixed(1); }
+      add('path', { d: d, fill: 'none', stroke: i % 3 === 0 ? '#2b5a7a' : (i % 3 === 1 ? '#c8955a' : '#e2b886'), 'stroke-width': i % 3 === 2 ? 1.6 : 1.2, opacity: .6, 'class': 'wv' });
+    }
+    var sp = add('g', { 'class': 'spin' });
+    [62, 96, 130].forEach(function (r, j) { add('circle', { cx: 500, cy: C, r: r, fill: 'none', stroke: '#c8955a', 'stroke-width': j ? .8 : 1.2, opacity: j ? .32 : .55, 'stroke-dasharray': j === 2 ? '3 7' : '' }, sp); });
+    add('line', { x1: 500, y1: C - 200, x2: 500, y2: C + 200, stroke: '#c8955a', 'stroke-width': .8, opacity: .45 });
+    add('line', { x1: 330, y1: C, x2: 670, y2: C, stroke: '#c8955a', 'stroke-width': .8, opacity: .45 });
+    var gg = add('g', { transform: 'translate(500,' + C + ') scale(1.35) translate(-500,-110)' });
+    gg.innerHTML = '<g class="needle"><polygon points="500,42 511,110 500,110" fill="#0f2f52"/><polygon points="500,42 489,110 500,110" fill="#2b5a7a"/>' +
+      '<polygon points="500,178 489,110 500,110" fill="#c8955a"/><polygon points="500,178 511,110 500,110" fill="#e2b886"/>' +
+      '<polygon points="568,110 500,99 500,110" fill="#2b5a7a"/><polygon points="568,110 500,121 500,110" fill="#0f2f52"/>' +
+      '<polygon points="432,110 500,121 500,110" fill="#2b5a7a"/><polygon points="432,110 500,99 500,110" fill="#0f2f52"/>' +
+      '<g opacity=".75"><polygon points="536,74 504,106 500,110" fill="#c8955a"/><polygon points="464,146 496,114 500,110" fill="#c8955a"/>' +
+      '<polygon points="464,74 496,106 500,110" fill="#c8955a"/><polygon points="536,146 504,114 500,110" fill="#c8955a"/></g>' +
+      '<circle cx="500" cy="110" r="4" fill="#fff" stroke="#0f2f52" stroke-width="1.5"/></g>';
+    if (!full) return;
+    [[60, C + 18, .95, '#c8955a'], [128, C + 2, 1.15, '#2b5a7a'], [200, C - 8, 1.45, '#c8955a'], [272, C + 6, 1.15, '#2b5a7a'], [333, C + 22, .9, '#c8955a']].forEach(function (p) {
+      add('g', { transform: 'translate(' + p[0] + ',' + p[1] + ') scale(' + p[2] + ')' }).innerHTML =
+        '<g class="ppl" style="--d:' + (-p[0] / 90).toFixed(2) + 's"><circle cx="0" cy="-30" r="15" fill="none" stroke="' + p[3] + '" stroke-width="2.4"/>' +
+        '<path d="M-28 18 C-28 -6 28 -6 28 18" fill="none" stroke="' + p[3] + '" stroke-width="2.4" stroke-linecap="round"/></g>';
+    });
+    var cols = ['#0f2f52', '#2b5a7a', '#5fb3a6', '#c8955a', '#9fb6c8'], seed = 11;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (i = 0; i < 46; i++) {
+      var nx = 655 + rnd() * 335, ny = C - 190 + rnd() * 380, nr = 2.5 + rnd() * 6, c = cols[Math.floor(rnd() * cols.length)];
+      var nd = add('g', { 'class': 'node' });
+      nd.style.cssText = '--d:' + (-rnd() * 7).toFixed(2) + 's;--dx:' + (rnd() * 16 - 8).toFixed(1) + 'px;--dy:' + (rnd() * 14 - 7).toFixed(1) + 'px;--t:' + (5 + rnd() * 4).toFixed(1) + 's';
+      if (rnd() > .4) { var len = Math.min(30 + rnd() * 80, 995 - nx); add('path', { d: 'M' + nx + ' ' + ny + ' L' + (nx + len) + ' ' + (ny - len * .6 * (rnd() > .5 ? 1 : 0)), stroke: c, 'stroke-width': 1, opacity: .45, fill: 'none' }, nd); }
+      if (rnd() > .75) add('circle', { cx: nx, cy: ny, r: nr * 2.2, fill: c, opacity: .15, 'class': 'halo' }, nd);
+      add('circle', { cx: nx, cy: ny, r: nr, fill: c }, nd);
+    }
+  }
+  drawArt(document.getElementById('strip'), true);
+
+  /* ===== שושנת הרוחות: כל עיקרון הוא חוד של מחוג, האורך לפי הדירוג ===== */
+  function rose(names, mine, avg, mark) {
+    var n = names.length, cx = 340, cy = 300, R = 172, L = 222, W = 22;
+    function ang(i) { return (-90 + i * 360 / n) * Math.PI / 180; }
+    function P(i, r) { return [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r]; }
+    function rr(v) { return 22 + (R - 22) * (v - 1) / 4; } /* 1 → 22, 5 → R */
+    var uid = Math.random().toString(36).slice(2);
+    var s = '<svg viewBox="0 -12 680 624" role="img" aria-label="שושנת הרוחות שלך">' +
+      '<defs><radialGradient id="gl' + uid + '"><stop offset="0" stop-color="#e2b886" stop-opacity=".55"/><stop offset="1" stop-color="#e2b886" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="hi' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb3a6"/><stop offset="1" stop-color="#3a8f86"/></linearGradient></defs>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="250" fill="url(#gl' + uid + ')"/>';
+    /* חוגה: טבעות, שנתות וטבעת מקווקוות מסתובבת */
+    s += '<g class="ring-spin"><circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 18) + '" fill="none" stroke="#c8955a" stroke-width="1" stroke-dasharray="3 7" opacity=".55"/></g>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 30) + '" fill="none" stroke="#c8955a" stroke-width="1.4" opacity=".6"/>';
+    for (var t = 0; t < 72; t++) {
+      var a = t * 5 * Math.PI / 180, big = t % 6 === 0, r1 = R + 30, r2 = R + (big ? 42 : 36);
+      s += '<line x1="' + (cx + Math.cos(a) * r1).toFixed(1) + '" y1="' + (cy + Math.sin(a) * r1).toFixed(1) + '" x2="' + (cx + Math.cos(a) * r2).toFixed(1) + '" y2="' + (cy + Math.sin(a) * r2).toFixed(1) + '" stroke="#c8955a" stroke-width="' + (big ? 1.6 : .8) + '" opacity="' + (big ? .8 : .45) + '"/>';
+    }
+    for (var v = 1; v <= 5; v++) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rr(v).toFixed(1) + '" fill="none" stroke="#2b5a7a" stroke-width=".8" opacity="' + (v === 5 ? .3 : .14) + '"' + (v < 5 ? ' stroke-dasharray="2 5"' : '') + '/>';
+    for (var i = 0; i < n; i++) { var e = P(i, R + 30); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#2b5a7a" stroke-width=".8" opacity=".22"/>'; }
+
+    /* ממוצע: קו זהב מקווקו */
+    if (avg) {
+      var ap = avg.map(function (x, i) { return P(i, rr(x)).map(function (q) { return q.toFixed(1); }).join(','); });
+      s += '<polygon class="avgl" points="' + ap.join(' ') + '" fill="rgba(200,149,90,.06)" stroke="#c8955a" stroke-width="2.2" stroke-dasharray="7 6" stroke-linejoin="round"/>';
+    }
+
+    /* החודים */
+    s += '<g class="rose">';
+    /* חודים קטנים בין הכיוונים, כמו במצפן של המצגת */
+    for (i = 0; i < n; i++) {
+      var am = (-90 + (i + .5) * 360 / n) * Math.PI / 180, tip = [cx + Math.cos(am) * 46, cy + Math.sin(am) * 46];
+      var pp = [Math.cos(am + Math.PI / 2) * 6, Math.sin(am + Math.PI / 2) * 6];
+      s += '<polygon points="' + tip[0].toFixed(1) + ',' + tip[1].toFixed(1) + ' ' + (cx + pp[0]).toFixed(1) + ',' + (cy + pp[1]).toFixed(1) + ' ' + cx + ',' + cy + '" fill="#c8955a" opacity=".7"/>';
+      s += '<polygon points="' + tip[0].toFixed(1) + ',' + tip[1].toFixed(1) + ' ' + (cx - pp[0]).toFixed(1) + ',' + (cy - pp[1]).toFixed(1) + ' ' + cx + ',' + cy + '" fill="#e2b886" opacity=".7"/>';
+    }
+    var tips = [];
+    mine.forEach(function (x, i) {
+      var tp = P(i, rr(x)), a = ang(i), px = Math.cos(a + Math.PI / 2) * W, py = Math.sin(a + Math.PI / 2) * W;
+      tips.push(tp[0].toFixed(1) + ',' + tp[1].toFixed(1));
+      var isHi = mark && i === mark.hi, isLo = mark && i === mark.lo;
+      var c1 = isHi ? 'url(#hi' + uid + ')' : (isLo ? '#c8955a' : '#0f2f52');
+      var c2 = isHi ? '#2f7a72' : (isLo ? '#e2b886' : '#2b5a7a');
+      s += '<g class="petal" style="--k:' + i + '">' +
+        '<polygon points="' + tp[0].toFixed(1) + ',' + tp[1].toFixed(1) + ' ' + (cx + px).toFixed(1) + ',' + (cy + py).toFixed(1) + ' ' + cx + ',' + cy + '" fill="' + c1 + '"/>' +
+        '<polygon points="' + tp[0].toFixed(1) + ',' + tp[1].toFixed(1) + ' ' + (cx - px).toFixed(1) + ',' + (cy - py).toFixed(1) + ' ' + cx + ',' + cy + '" fill="' + c2 + '"/>';
+      if (isHi) s += '<circle class="halo2" cx="' + tp[0].toFixed(1) + '" cy="' + tp[1].toFixed(1) + '" r="10" fill="#5fb3a6"/>';
+      s += '<circle cx="' + tp[0].toFixed(1) + '" cy="' + tp[1].toFixed(1) + '" r="5.5" fill="#fff" stroke="' + (isLo ? '#c8955a' : (isHi ? '#3a8f86' : '#0f2f52')) + '" stroke-width="2.2"><title>' + esc(names[i]) + ': ' + fmt(x) + (avg ? ' · ממוצע ' + fmt(avg[i]) : '') + '</title></circle></g>';
+    });
+    s += '<polygon class="outline" pathLength="1" points="' + tips.join(' ') + '" fill="none" stroke="#5fb3a6" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#fff" stroke="#0f2f52" stroke-width="2.5"/></g>';
+
+    /* שמות וציונים מחוץ לחוגה */
+    names.forEach(function (nm, i) {
+      var p = P(i, L + 18), c = Math.cos(ang(i)), anchor = Math.abs(c) < .2 ? 'middle' : (c > 0 ? 'start' : 'end');
+      var dy = Math.sin(ang(i)) < -.5 ? -14 : (Math.sin(ang(i)) > .5 ? 14 : 0);
+      var isLo = mark && i === mark.lo;
+      s += '<g class="txt" style="--k:' + i + '"><text class="lab" x="' + p[0].toFixed(1) + '" y="' + (p[1] + dy - 6).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(nm) + '</text>' +
+        '<text class="val' + (isLo ? ' lo' : '') + '" x="' + p[0].toFixed(1) + '" y="' + (p[1] + dy + 22).toFixed(1) + '" text-anchor="' + anchor + '" data-to="' + fmt(mine[i]) + '">0.0</text></g>';
+    });
+    return s + '</svg>';
+  }
+  function countUp(root) {
+    root.querySelectorAll('[data-to]').forEach(function (el, i) {
+      var to = parseFloat(el.getAttribute('data-to')); if (isNaN(to)) { el.textContent = '–'; return; }
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to.toFixed(1); return; }
+      var t0 = performance.now() + 600 + i * 130, D = 1100;
+      (function f(now) { var p = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(1); if (p < 1) requestAnimationFrame(f); })(performance.now());
+    });
+  }
+
+  /* מצפן קטן במסך השאלה: המחוג פונה לעיקרון הנוכחי */
+  function mini(n, sec) {
+    var deg = sec * 360 / n, s = '<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<circle cx="50" cy="50" r="46" fill="#fff" stroke="#e2b886" stroke-width="1.5"/>' +
+      '<circle cx="50" cy="50" r="38" fill="none" stroke="#c8955a" stroke-width=".8" stroke-dasharray="2 4" opacity=".7"/>';
+    for (var i = 0; i < n; i++) {
+      var a = (-90 + i * 360 / n) * Math.PI / 180;
+      s += '<circle cx="' + (50 + Math.cos(a) * 38).toFixed(1) + '" cy="' + (50 + Math.sin(a) * 38).toFixed(1) + '" r="' + (i === sec ? 4 : 2.4) + '" fill="' + (i === sec ? '#c8955a' : (i < sec ? '#5fb3a6' : '#cfd8e0')) + '"/>';
+    }
+    return s + '<g class="ndl" style="transform:rotate(' + deg + 'deg)"><polygon points="50,16 56,50 50,50" fill="#0f2f52"/><polygon points="50,16 44,50 50,50" fill="#2b5a7a"/>' +
+      '<polygon points="50,84 44,50 50,50" fill="#c8955a"/><polygon points="50,84 56,50 50,50" fill="#e2b886"/><circle cx="50" cy="50" r="3.5" fill="#fff" stroke="#0f2f52" stroke-width="1.4"/></g></svg>';
+  }
+
+  /* ===== שרת ===== */
+  function call(opts) {
+    return ApiRoute.url(API + (opts && opts.qs || '')).then(function (u) {
+      return fetch(u, opts && opts.body ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(opts.body) } : { cache: 'no-store' });
+    }).then(function (r) { return r.json(); }).catch(function (e) { ApiRoute.failed(); throw e; });
+  }
+  function submit(kind) {
+    if (S.saved[kind]) return Promise.resolve();
+    var body = { kind: kind, scores: S.ans[kind] };
+    if (kind === 'tsevet') body.open = S.open;
+    return call({ body: body }).then(function (j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || 'server');
+      S.saved[kind] = true; S.avg = j.avg; save();
+    });
+  }
+  function fetchAvg() { return call({ qs: '?a=avg' }).then(function (j) { if (j && j.ok) { S.avg = j.avg; save(); } }); }
+  function avgOf(kind) { var a = S.avg && S.avg[kind]; return (!a || a.n < MIN_N) ? null : a; }
+
+  /* ===== מסכים ===== */
+  function render() {
+    save();
+    if (S.stage === 'intro') return intro();
+    if (S.stage === 'q') return question();
+    if (S.stage === 'open') return openQ();
+    if (S.stage === 'res-menahel') return resMenahel();
+    if (S.stage === 'res-mara') return resMara();
+    if (S.stage === 'res-tsevet') return resTsevet();
+  }
+
+  function intro() {
+    app.innerHTML =
+      '<div class="lbl in">רויטל אמיר · אושר הוא לא במקרה</div>' +
+      '<h1 class="in" style="--i:1">המצפן <em>שלי</em></h1>' +
+      '<div class="tag in" style="--i:2"><i></i><span>לראות את הטוב<em>.</em> ליצור את האפשרי<em>.</em></span></div>' +
+      '<div class="art in" style="--i:3" id="hero" aria-hidden="true"></div>' +
+      '<p class="in" style="--i:4">כלי קצר לחשיבה עצמית על שישה עקרונות של מנהיגות מחברת ועל ארבעה ממדים של אושר ארגוני. אין תשובות נכונות, והכלי לא נועד להערכה.</p>' +
+      '<p class="muted in" style="--i:5;font-size:.92rem">לא נשמרים שמות ולא פרטים מזהים. כל היגד מדורגים מ-1 (כלל לא) עד 5 (במידה רבה מאוד).</p>' +
+      '<div class="card in" style="--i:6;margin-top:18px">' +
+        '<p class="q-label">מי ממלא?</p>' +
+        '<div class="pick" role="group" aria-label="מי ממלא">' +
+          '<button type="button" data-role="menahel" aria-pressed="' + (S.role === 'menahel') + '"><b>מנהל/ת</b><span>24 היגדים · כ-5 דקות</span></button>' +
+          '<button type="button" data-role="tsevet" aria-pressed="' + (S.role === 'tsevet') + '"><b>איש/אשת צוות</b><span>12 היגדים · כ-3 דקות</span></button>' +
+        '</div>' +
+        '<p class="q-label">לפנות אליי בלשון</p>' +
+        '<div class="pick" role="group" aria-label="לשון פנייה" style="margin-bottom:6px">' +
+          '<button type="button" data-g="f" aria-pressed="' + (S.g === 'f') + '"><b>נקבה</b></button>' +
+          '<button type="button" data-g="m" aria-pressed="' + (S.g === 'm') + '"><b>זכר</b></button>' +
+        '</div>' +
+        '<div class="actions"><button class="btn" id="go"' + (S.role && S.g ? '' : ' disabled') + '>יוצאים לדרך</button></div>' +
+      '</div>';
+    drawArt(document.getElementById('hero'), true);
+    function upd() {
+      app.querySelectorAll('[data-role]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-role') === S.role); });
+      app.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-g') === S.g); });
+      document.getElementById('go').disabled = !(S.role && S.g);
+      save();
+    }
+    app.querySelectorAll('[data-role]').forEach(function (b) { b.onclick = function () { S.role = b.getAttribute('data-role'); upd(); }; });
+    app.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { S.g = b.getAttribute('data-g'); upd(); }; });
+    document.getElementById('go').onclick = function () {
+      S.kind = S.role === 'menahel' ? 'menahel' : 'tsevet';
+      S.idx = 0; S.stage = 'q'; render(); top();
+    };
+  }
+
+  function question() {
+    var kind = S.kind, n = LEN[kind], i = S.idx, per = kind === 'menahel' ? 4 : 3, secs = kind === 'menahel' ? PRINCIPLES : DIMS;
+    var item = kind === 'menahel' ? M[i] : T[i], sec = Math.floor(i / per);
+    var cur = S.ans[kind][i];
+    var dots = ''; for (var d = 0; d < n; d++) dots += '<i class="' + (d < i ? 'done' : (d === i ? 'on' : '')) + '"></i>';
+    var pre = kind === 'mara' ? '<p class="q-pre">איך לדעתך הצוות שלך היה מדרג:</p>' : '';
+    var h = '<div class="qhead">' + mini(secs.length, sec) +
+      '<div class="qmeta"><div class="sec">' + esc(secs[sec].name) + '</div><div class="cnt">היגד ' + (i + 1) + ' מתוך ' + n + '</div><div class="pdots" aria-hidden="true">' + dots + '</div></div></div>' +
+      '<div class="stmt in">' + pre + '<p class="q-text" id="qt">' + esc(txt(item, kind)) + '</p></div>' +
+      '<div class="scale in" style="--i:1" role="group" aria-labelledby="qt">';
+    for (var v = 1; v <= 5; v++) h += '<button type="button" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + v + '</button>';
+    h += '</div><div class="ends"><span>כלל לא</span><span>במידה רבה מאוד</span></div>' +
+      '<div class="actions"><button class="btn link" id="back">' + (i > 0 ? 'להיגד הקודם' : 'חזרה להתחלה') + '</button></div>';
+    app.innerHTML = h;
+    app.querySelectorAll('[data-v]').forEach(function (b) {
+      b.onclick = function () {
+        S.ans[kind][i] = +b.getAttribute('data-v');
+        app.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        setTimeout(next, 260);
+      };
+    });
+    document.getElementById('back').onclick = function () {
+      if (i > 0) { S.idx--; render(); }
+      else { S.stage = kind === 'mara' ? 'res-menahel' : 'intro'; render(); }
+      top();
+    };
+    function next() {
+      if (i < n - 1) { S.idx++; render(); return; }
+      S.ans[kind] = S.ans[kind].slice(0, n);
+      if (kind === 'tsevet') { S.stage = 'open'; render(); top(); return; }
+      S.stage = kind === 'menahel' ? 'res-menahel' : 'res-mara';
+      finish(kind);
+    }
+  }
+
+  function openQ() {
+    app.innerHTML =
+      '<div class="qhead">' + mini(4, 4) + '<div class="qmeta"><div class="sec">שאלה אחרונה</div><div class="cnt">בלי דירוג · אפשר לדלג</div></div></div>' +
+      '<div class="stmt in"><p class="q-text" id="oq" style="min-height:0">דבר אחד שהיה עושה לך טוב יותר כאן:</p></div>' +
+      '<textarea id="open" maxlength="500" aria-labelledby="oq">' + esc(S.open || '') + '</textarea>' +
+      '<p class="note">התשובה נשמרת בלי שם.</p>' +
+      '<div class="actions"><button class="btn" id="done">לתוצאה שלי</button><button class="btn link" id="back">להיגד הקודם</button></div>';
+    var ta = document.getElementById('open');
+    ta.oninput = function () { S.open = ta.value; save(); };
+    document.getElementById('back').onclick = function () { S.stage = 'q'; S.idx = 11; render(); top(); };
+    document.getElementById('done').onclick = function () { S.open = ta.value; S.stage = 'res-tsevet'; finish('tsevet'); };
+  }
+
+  function finish(kind) {
+    app.innerHTML = '<div style="display:grid;place-items:center;min-height:50vh">' + mini(6, 0).replace('class="mini"', 'class="mini" style="width:110px;height:110px;animation:spin 2.4s linear infinite"') + '<p class="muted">המצפן מתכייל...</p></div>';
+    top();
+    var t0 = Date.now();
+    submit(kind).catch(function () {}).then(function () {
+      if (!S.avg) return fetchAvg().catch(function () {});
+    }).then(function () { setTimeout(render, Math.max(0, 900 - (Date.now() - t0))); });
+  }
+
+  function saveFail(kind) {
+    if (S.saved[kind]) return '';
+    return '<p class="note">התשובות לא נשמרו בשרת, כנראה בגלל בעיית חיבור. התוצאה שלך מוצגת בכל זאת. <button class="btn link" id="retry">לנסות לשמור שוב</button></p>';
+  }
+  function bindRetry(kind) { var b = document.getElementById('retry'); if (b) b.onclick = function () { finish(kind); }; }
+
+  function extremes(vals) {
+    var hi = 0, lo = 0;
+    vals.forEach(function (v, i) { if (v > vals[hi]) hi = i; if (v < vals[lo]) lo = i; });
+    return vals[hi] === vals[lo] ? null : { hi: hi, lo: lo };
+  }
+  function legend(meLabel, avgLabel) {
+    return '<div class="legend"><span><i class="sw"></i>' + meLabel + '</span>' + (avgLabel ? '<span><i class="sw avg"></i>' + avgLabel + '</span>' : '') + '</div>';
+  }
+
+  function resMenahel() {
+    var mine = groups(S.ans.menahel, 4);
+    var A = avgOf('menahel'), avg = A ? groups(A.items, 4) : null;
+    var ex = extremes(mine);
+    var h = '<div class="lbl in">התוצאה שלך</div><h2 class="in" style="--i:1">שושנת <em>הרוחות</em> שלך</h2>' + saveFail('menahel') +
+      legend(g('את', 'אתה'), avg ? 'ממוצע כל המנהלים שמילאו (' + A.n + ')' : '') +
+      '<div class="dial">' + rose(PRINCIPLES.map(function (p) { return p.name; }), mine, avg, ex) + '</div>' +
+      (avg ? '' : '<p class="note" style="text-align:center">הממוצע של כל המשיבים יוצג כשימלאו לפחות ' + MIN_N + ' מנהלים.</p>');
+    if (ex) {
+      h += '<div class="anchors"><div class="anchor in" style="--i:2"><div class="t">העוגן החזק שלך</div><h3>' + esc(PRINCIPLES[ex.hi].name) + '</h3><p>' + esc(PRINCIPLES[ex.hi].quote) + '</p></div>' +
+        '<div class="anchor lo in" style="--i:3"><div class="t">עוגן אחד לחיזוק</div><h3>' + esc(PRINCIPLES[ex.lo].name) + '</h3><p><b>בפועל:</b> ' + esc(PRINCIPLES[ex.lo].doing) + '</p></div></div>';
+    }
+    h += '<ul class="rows">' + PRINCIPLES.map(function (p, i) {
+        return '<li><span class="nm">' + esc(p.name) + '</span><span class="v">' + fmt(mine[i]) + '</span><span class="sub">' + esc(p.quote) + (avg ? ' · ממוצע: ' + fmt(avg[i]) : '') + '</span></li>';
+      }).join('') + '</ul>' +
+      '<span class="rule"></span><h3>מה אעשה אחרת ממחר בבוקר?</h3>' +
+      '<p class="muted" style="font-size:.9rem">פעולה אחת קטנה. נשארת רק במכשיר שלך, ולא נשלחת לשום מקום.</p>' +
+      '<textarea id="tomorrow" maxlength="400">' + esc(S.tomorrow || '') + '</textarea>' +
+      '<div class="actions"><button class="btn ghost" id="print">הדפסה או שמירה כ-PDF</button></div>' +
+      '<div class="share"><div class="lbl" style="color:var(--gold2)">ממדי האושר</div><h3>איך הצוות שלך מרגיש?</h3>' +
+      '<p>' + g('שלחי', 'שלח') + ' לצוות את הקישור לגרסה שלהם (12 היגדים, בעילום שם). ' + g('את יכולה', 'אתה יכול') + ' גם לדרג איך לדעתך הם היו עונים, ולהשוות לתשובות של אנשי צוות.</p>' +
+      '<div class="actions"><button class="btn teal" id="mara">' + (S.ans.mara.length === 12 ? 'להשוואה שלי' : 'איך לדעתי הצוות היה עונה') + '</button>' +
+      '<button class="btn ghost" id="copy">העתקת הקישור לצוות</button></div></div>' +
+      '<div class="actions"><button class="btn link" id="reset">להתחיל מחדש</button></div>';
+    app.innerHTML = h;
+    countUp(app);
+    bindRetry('menahel');
+    var ta = document.getElementById('tomorrow');
+    ta.oninput = function () { S.tomorrow = ta.value; save(); };
+    document.getElementById('print').onclick = function () { window.print(); };
+    document.getElementById('mara').onclick = function () {
+      if (S.ans.mara.length === 12) { S.stage = 'res-mara'; render(); top(); return; }
+      S.kind = 'mara'; S.idx = 0; S.stage = 'q'; render(); top();
+    };
+    document.getElementById('copy').onclick = copyLink;
+    document.getElementById('reset').onclick = reset;
+  }
+
+  function copyLink() {
+    var u = location.origin + location.pathname + '?v=tsevet';
+    if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+      navigator.share({ title: 'המצפן שלי · גרסת הצוות', url: u }).catch(function () {});
+      return;
+    }
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('הקישור הועתק'); }, function () { prompt('הקישור לצוות:', u); });
+  }
+
+  function dimRows(mine, avg) {
+    return '<ul class="rows">' + DIMS.map(function (d, i) {
+      return '<li><span class="nm">' + d.name + '</span><span class="v">' + fmt(mine[i]) + '</span><span class="sub">' + d.sub + (avg ? ' · ' + (S.stage === 'res-mara' ? 'אנשי צוות' : 'כל המשיבים') + ': ' + fmt(avg[i]) : '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  function resMara() {
+    var mine = groups(S.ans.mara, 3);
+    var A = avgOf('tsevet'), avg = A ? groups(A.items, 3) : null;
+    var h = '<div class="lbl in">ההשוואה</div><h2 class="in" style="--i:1">מה חשבת <em>מול</em> מה שענו</h2>' + saveFail('mara') +
+      legend('ההערכה שלך', avg ? 'אנשי צוות (' + A.n + ')' : '') +
+      '<div class="dial">' + rose(DIMS.map(function (d) { return d.name; }), mine, avg, null) + '</div>';
+    if (avg) {
+      var gap = 0, gi = 0;
+      mine.forEach(function (v, i) { if (v - avg[i] > gap) { gap = v - avg[i]; gi = i; } });
+      if (gap >= 0.5) h += '<div class="anchors"><div class="anchor lo wide in" style="--i:2"><div class="t">כדאי לשים לב</div><h3>' + DIMS[gi].name + '</h3><p>הערכת גבוה יותר ממה שאנשי צוות ענו. <b>בפועל:</b> ' + DIMS[gi].doing + '</p></div></div>';
+      h += dimRows(mine, avg) + '<p class="note">"אנשי צוות" הם כל אנשי הצוות שמילאו את הכלי, לא רק הצוות שלך. ארבעת הממדים בהשראת אורן אפל וחברת PLUS.</p>';
+    } else {
+      h += dimRows(mine, null) + '<p class="note">ההשוואה תוצג כשימלאו לפחות ' + MIN_N + ' אנשי צוות. ' + g('שלחי', 'שלח') + ' להם את הקישור.</p>';
+    }
+    h += '<div class="actions"><button class="btn" id="copy">העתקת הקישור לצוות</button><button class="btn ghost" id="backres">חזרה לשושנה שלי</button>' +
+      '<button class="btn link" id="redo">לדרג שוב</button></div>';
+    app.innerHTML = h;
+    countUp(app);
+    bindRetry('mara');
+    document.getElementById('copy').onclick = copyLink;
+    document.getElementById('backres').onclick = function () { S.stage = 'res-menahel'; render(); top(); };
+    document.getElementById('redo').onclick = function () { S.ans.mara = []; S.saved.mara = false; S.kind = 'mara'; S.idx = 0; S.stage = 'q'; render(); top(); };
+  }
+
+  function resTsevet() {
+    var mine = groups(S.ans.tsevet, 3);
+    var A = avgOf('tsevet'), avg = A ? groups(A.items, 3) : null;
+    var ex = extremes(mine);
+    var h = '<div class="lbl in">תודה!</div><h2 class="in" style="--i:1">ממדי <em>האושר</em> שלך</h2>' + saveFail('tsevet') +
+      legend(g('את', 'אתה'), avg ? 'כל אנשי הצוות שמילאו (' + A.n + ')' : '') +
+      '<div class="dial">' + rose(DIMS.map(function (d) { return d.name; }), mine, avg, ex) + '</div>' +
+      dimRows(mine, avg) +
+      '<p class="note">ארבעת הממדים בהשראת אורן אפל וחברת PLUS.' + (avg ? '' : ' הממוצע של כל המשיבים יוצג כשימלאו לפחות ' + MIN_N + ' אנשי צוות.') + '</p>' +
+      '<div class="actions"><button class="btn link" id="reset">להתחיל מחדש</button></div>';
+    app.innerHTML = h;
+    countUp(app);
+    bindRetry('tsevet');
+    document.getElementById('reset').onclick = reset;
+  }
+
+  function reset() {
+    if (!confirm('להתחיל מחדש? התוצאה שעל המסך תימחק מהמכשיר.')) return;
+    S = fresh(); save(); render(); top();
+  }
+
+  if (S.stage === 'res-menahel' || S.stage === 'res-mara' || S.stage === 'res-tsevet') fetchAvg().catch(function () {}).then(render);
+  render();
+})();
+</script>
+</body>
+</html>

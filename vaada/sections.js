@@ -21,6 +21,8 @@ var VAADA = (function () {
       { k: 'needs', t: 'area', l: 'צרכים ייחודיים' },
       { k: 'grad', t: 'area', l: 'דמות הבוגר הרצוי' },
       { k: 'principal', t: 'text', l: 'שם המנהל/ת' },
+      { k: 'apptDate', t: 'text', l: 'מועד מינוי המנהל/ת', h: 'חודש ושנה' },
+      { k: 'founded', t: 'num', l: 'שנת הקמת בית הספר' },
       { k: 'sup', t: 'text', l: 'שם המפקח/ת' },
       { k: 'therapy', t: 'text', l: 'מפקחת מערך טיפולי' },
       { k: 'network', t: 'text', l: 'מנהל.ת אזור' },
