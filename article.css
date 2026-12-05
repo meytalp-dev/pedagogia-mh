@@ -1048,6 +1048,10 @@ html.sr-on .sd-doc .sr.in{opacity:1!important;animation:none!important;transform
 .sd-gen h3.mini,
 .sd-gen .sd-sec h3.sub-sec{font-size:14px;font-weight:500;color:var(--gold-ink);letter-spacing:.03em;margin:28px 0 8px}
 .sd-gen .sd-sec h3:not(.mini):not(.sub-sec){font-weight:500;color:var(--navy)}
+/* 5.12.26 סקירה: כותרות לבנות על פסים כחולים */
+.sd-gen .sd-sec .cb-head>:is(h3,h4):not(.mini):not(.sub-sec),.sd-gen .sd-sec .og-panel>h3:not(.mini):not(.sub-sec){color:#fff}
+.sd-gen .sd-sec .og-panel>h3:not(.mini):not(.sub-sec) small{color:#BFDFF3}
+.cb-head .c{color:var(--gold2)}
 .sd-gen .sd-sec>h2.sub-sec{flex-wrap:wrap}
 .sd-gen .sd-sec>h2.sub-sec small{font-size:15px;font-weight:300;color:var(--ink-3)}
 .sd-gen ol.ed>li{border-bottom:1px solid var(--line);padding:10px 40px 10px 0}
@@ -1061,7 +1065,7 @@ html.sr-on .sd-doc .sr.in{opacity:1!important;animation:none!important;transform
 .sd-gen .callout.amber{border-inline-start-color:var(--gold);background:none}
 .sd-gen .callout.petrol{border-inline-start-color:var(--teal)}
 .sd-gen .callout.red{border-inline-start-color:#b34a3c}
-.sd-gen .callout .ttl{display:block;font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--teal);margin-bottom:5px}
+.sd-gen .callout .ttl{display:block;font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--accent);margin-bottom:5px}
 .sd-gen .callout.amber .ttl{color:var(--gold-ink)}
 .sd-gen .callout.red .ttl{color:#9a3d30}
 .sd-gen .callout p{margin:0 0 .6em;max-width:none}
@@ -1071,11 +1075,14 @@ html.sr-on .sd-doc .sr.in{opacity:1!important;animation:none!important;transform
 /* טבלאות: קלות, קווים דקים, תוויות זהב קטנות */
 .sd-gen .tbl-scroll{margin:22px 0;border:1px solid var(--card-b);border-radius:20px;background:var(--card)}
 .sd-gen .tbl-scroll:has(>table.shift){border:0;background:none}
-.sd-gen table.doc:not(.shift){border:0;border-radius:0;background:none;box-shadow:none;font-size:15px;line-height:1.6;min-width:520px}
+.sd-gen table.doc:not(.shift){border:0;border-radius:0;background:none;box-shadow:none;font-size:15px;line-height:1.6;min-width:0}
 .sd-gen table.doc:not(.shift) caption{font-size:13px;font-weight:500;color:var(--gold-ink);letter-spacing:.03em;padding:16px 18px 6px;caption-side:top;text-align:right}
 .sd-gen table.doc:not(.shift) caption::after{display:none}
 .sd-gen table.doc:not(.shift) th{background:none;color:var(--gold-ink);font-size:12.5px;font-weight:500;letter-spacing:.03em;padding:14px 18px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .sd-gen table.doc:not(.shift) td{padding:12px 18px;border-bottom:1px solid var(--line);color:var(--ink)}
+/* 5.12.26: טבלאות של 2-3 עמודות נכנסות בטלפון בלי גלילה */
+.sd-gen table.doc:not(.shift):has(tr>:nth-child(4)){min-width:520px}
+@media (max-width:700px){.sd-gen table.doc:not(.shift) th{white-space:normal}.sd-gen table.doc:not(.shift) th,.sd-gen table.doc:not(.shift) td{padding:10px 12px}}
 .sd-gen table.doc:not(.shift) tr:nth-child(even) td:not(.k){background:none}
 .sd-gen table.doc:not(.shift) td.k{background:none;border-inline-start:0;font-weight:500;color:var(--navy);font-size:15px}
 .sd-gen table.doc:not(.shift) tr:last-child td{border-bottom:0}
