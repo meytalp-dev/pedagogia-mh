@@ -234,7 +234,7 @@
         '<div id="pmh-err" role="alert"></div>' +
         '<div id="pmh-note">צריכים גישה ועוד אין לכם?<br>' +
           '<a href="mailto:merhav@pedagogiamh.co.il?subject=' +
-          encodeURIComponent('בקשת הרשאה — ' + label) + '">פנייה לקבלת הרשאה</a></div>' +
+          encodeURIComponent('בקשת הרשאה — ' + label) + '&body=' + encodeURIComponent('שלום רב,\n\nאבקש הרשאת גישה ל' + label + '.\nשם מלא:\nתפקיד ובית ספר:\n') + '">פנייה לקבלת הרשאה</a></div>' +
         (optional ? CANCEL : '') +
       '</div>';
     document.body.appendChild(g);

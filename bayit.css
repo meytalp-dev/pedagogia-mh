@@ -278,6 +278,26 @@ html.pmh-widgets body.bt-home .ogenw-launcher-label:hover{transform:translateY(-
   .bt-panel:not([hidden]) .bt-plist li{opacity:1;transform:none}
   html.pmh-widgets body.bt-home .ogenw-launcher::after{display:none}
 }
+/* מסך מחשב רחב: הכול גדול יותר. המצפן גדל לפי גובה המסך, כדי שהדף עדיין ייכנס בלי גלילה */
+@media(min-width:1200px){
+  .bt-wheel-box{max-width:min(560px,calc(100vh - 275px),calc(100svh - 275px))}
+  .bt-home h1.bt-h1{font-size:clamp(48px,5.4vw,86px)}
+  .bt-eyebrow{font-size:14px;padding:6px 15px}
+  .bt-lead{font-size:19.5px}
+  .bt-search,.bt-live,.bt-facts{width:min(620px,100%)}
+  .bt-search{height:60px}
+  .bt-search input{font-size:17.5px}
+  .bt-search .bt-go{width:46px;height:46px}
+  .bt-lv{padding:13px 16px 14px}
+  .bt-lv-k{font-size:15.5px}
+  .bt-lv-t{font-size:14.5px}
+  .bt-lv-tag{font-size:12.5px}
+  .bt-facts{font-size:14.5px}
+  .bt-facts b{font-size:34px}
+  .bt-now{font-size:15.5px}
+  .bt-now-n,.bt-now-go{font-size:14px}
+  .bt-home .govbar{font-size:.86rem}
+}
 @media print{
   body.bt-home{display:block}
   .bt-wheel-box{display:none}

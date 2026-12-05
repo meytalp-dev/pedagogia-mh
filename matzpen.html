@@ -270,9 +270,9 @@ select,input[type=text],input[type=date]{border:1px solid var(--line-2);border-r
 @media (max-width:1080px){ .levels{grid-template-columns:repeat(2,1fr)} .dashgrid{grid-template-columns:1fr} }
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
-  .side{position:fixed;top:0;bottom:0;inset-inline-end:0;width:274px;transform:translateX(100%);z-index:60;
-    transition:transform .28s var(--ease)}
-  .side.open{transform:none}
+  .side{position:fixed;top:0;bottom:0;inset-inline-end:0;width:274px;transform:translateX(100%);z-index:60;visibility:hidden;
+    transition:transform .28s var(--ease),visibility 0s .28s}
+  .side.open{transform:none;visibility:visible;transition:transform .28s var(--ease)}
   .topbar{display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:40;background:var(--surface);
     border-bottom:1px solid var(--line);padding:11px 16px;font-weight:800;color:var(--navy)}
   .topbar button{width:34px;height:34px;border-radius:9px;background:var(--blue-soft);color:var(--navy);
