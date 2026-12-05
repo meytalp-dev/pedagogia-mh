@@ -10,7 +10,7 @@
   'use strict';
 
   /* ===== לאחר פריסת "פיד ציבורי" ב-Apps Script — להדביק כאן את הכתובת ===== */
-  var FEED_URL = 'https://script.google.com/macros/s/AKfycby8x1GYzIxMjHUsqnAItJ2AAQgCl4rqM16GeE11CJVBIRrf9rLV9iKkNYr-MTJSp2UVYw/exec';
+  var FEED_URL = 'https://script.google.com/macros/s/AKfycbxYgeQLlgv4p9VsKQSXFPy_7XIZb9QjSzff5mXrhoF1_XQof-IarHtIIV-53wqyrati/exec';
 
   var list  = document.getElementById('hlist');   // עמוד ההודעות המלא
   var strip = document.getElementById('hstrip');  // פס בשער המרחב הפדגוגי

@@ -475,7 +475,7 @@ var ACTIVE = [
     icon:"survey", title:"סקר צרכים טכנולוגיים והזנת מורים",
     sub:"מנהל.ת ורכז.ת תקשוב ממלאים",
     desc:"שני מילויים שנעים יחד: מיפוי צורכי הציוד, החומרה והתשתיות בבית הספר, ולצידו מיפוי המורים לקהילות המקצוע ולהדרכות.",
-    api:GAS+"AKfycbySOgh6OJG1uLR7BSF24u08aZTXiKFzn2p-6zXvy49yOElQYgaZ77TrGU1nv7GkLfda/exec",
+    api:GAS+"AKfycbzj8CTNAOLgJgDZHDdm1ukW7XaxGKziiQwoDrd8cATs7QIcKnLA4cdX3rWf4NRB58uKHA/exec",
     stats:[
       {pick:function(j){ return j ? uniqSchools(j.survey) : null; },
        base:SCHOOLS_TOTAL, lbl:"בתי ספר השיבו לסקר הצרכים"},
@@ -548,7 +548,7 @@ var CLOSED = [
     icon:"chart", title:"מצבת תלמידים תשפ״ז",
     sub:"האיסוף הסתיים", badge:"הטופס נסגר",
     desc:"מצבת התלמידים שדיווחו המנהלים. שני דפי מעקב: פירוט מלא לפי מוסד, וסיכום מרוכז לפי פיקוח.",
-    api:GAS+"AKfycbyozBbEf78cLV61ODLyzhzLSyI2auAUMd8YVgp0qZLGs3O4MYAFhAQuVG7NIxjX0Mq7Lw/exec?mode=count",
+    api:GAS+"AKfycbwcB3aD6xeuToMUZ_guNqwRdE4G2SQd499MyAf7QiGoWP2teg-aDpskgFuFmNvfp_GPMw/exec?mode=count",
     stats:[{pick:function(j){ return j && j.ok ? j.count : null; }, base:0, lbl:"מוסדות דיווחו",
             extra:function(j){ return j && j.students ? j.students.toLocaleString("he-IL") + " תלמידים" : ""; }}],
     links:[
@@ -573,7 +573,7 @@ var CLOSED = [
     icon:"door", title:"רישום נתוני יום הפתיחה",
     sub:"מנהל.ת ממלא.ת · תחילת שנה", badge:"בארכיון",
     desc:"נוכחות תלמידים ביום הראשון, חוסרים במצבת המורים ואיוש בעלי תפקידים מרכזיים, אתגרים וצרכים.",
-    api:GAS+"AKfycbzjSWmA0Kdwvd3rp8MyogOufC-fewFkEfcQojq8ekzHQj2BI6omYi2411RIERjHeU3a/exec?mode=count",
+    api:GAS+"AKfycbyWmYEvfgCjnKD_PH1YdZN14wBhDcuPHEjrMw4HQ5N22hcKna9erlDSKzfGGKy035ft/exec?mode=count",
     stats:[{pick:function(j){ return j && j.ok ? j.count : null; },
             base:SCHOOLS_TOTAL, lbl:"בתי ספר דיווחו"}],
     links:[
