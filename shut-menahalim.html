@@ -303,7 +303,7 @@ $("copyWA").addEventListener("click", function(){
   }).filter(Boolean);
   var txt = "*שאלות ותשובות — מפגש מנהלים תשפ\"ז*\n\n" + groups.join("\n———\n\n");
   navigator.clipboard.writeText(txt).then(function(){
-    toast("הועתק! אפשר להדביק בוואטסאפ<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-start:7px"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>");
+    toast("הועתק! אפשר להדביק בוואטסאפ");
   }).catch(function(){
     toast("ההעתקה נחסמה — נסי שוב");
   });
