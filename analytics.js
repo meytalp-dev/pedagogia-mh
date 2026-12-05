@@ -122,17 +122,17 @@
     var css = document.createElement('style');
     css.textContent =
       '#pmh-cookies{position:fixed;inset-inline:0;bottom:0;z-index:9000;display:flex;justify-content:center;' +
-      'padding:0 14px 14px;pointer-events:none;font-family:"Assistant","Noto Sans Hebrew",sans-serif}' +
+      'padding:0 14px 14px;pointer-events:none;font-family:"IBM Plex Sans Hebrew","Assistant","Noto Sans Hebrew",sans-serif}' +
       '#pmh-cookies .pmh-c-box{pointer-events:auto;direction:rtl;text-align:right;width:100%;max-width:760px;' +
-      'background:#fff;color:#102A43;border:1px solid #D8E6F2;border-radius:16px;' +
-      'box-shadow:0 20px 60px rgba(13,59,102,.14);padding:16px 18px;' +
+      'background:#fffdf8;color:#0f2f52;border:1px solid #e6dccb;border-radius:18px;' +
+      'box-shadow:0 20px 60px rgba(15,47,82,.14);padding:16px 18px;' +
       'display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;' +
       'transform:translateY(120%);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s ease}' +
       '#pmh-cookies.on .pmh-c-box{transform:none;opacity:1}' +
-      '#pmh-cookies .pmh-c-ico{flex:none;color:#0F62D8;margin-top:2px}' +
-      '#pmh-cookies .pmh-c-txt{flex:1 1 320px;min-width:240px;font-size:.95rem;line-height:1.6;color:#52687A}' +
-      '#pmh-cookies .pmh-c-txt b{color:#0D3B66;font-weight:800}' +
-      '#pmh-cookies .pmh-c-more{display:none;margin-top:8px;font-size:.88rem;color:#5B6F80}' +
+      '#pmh-cookies .pmh-c-ico{flex:none;color:#2b5a7a;margin-top:2px}' +
+      '#pmh-cookies .pmh-c-txt{flex:1 1 320px;min-width:240px;font-size:.95rem;line-height:1.6;color:#5a6b7c}' +
+      '#pmh-cookies .pmh-c-txt b{color:#0f2f52;font-weight:800}' +
+      '#pmh-cookies .pmh-c-more{display:none;margin-top:8px;font-size:.88rem;color:#5a6b7c}' +
       '#pmh-cookies.open .pmh-c-more{display:block}' +
       '#pmh-cookies .pmh-c-act{flex:none;display:flex;align-items:center;gap:10px;' +
       'margin-inline-start:auto;flex-wrap:wrap}' +
@@ -140,18 +140,27 @@
       'font-size:.95rem;font-family:inherit;line-height:1.2;' +
       'transition:transform .2s,box-shadow .2s,background .2s}' +
       '#pmh-cookies .pmh-c-ok{border:1.5px solid transparent;color:#fff;' +
-      'background:linear-gradient(135deg,#124D7A,#087B9C)}' +
-      '#pmh-cookies .pmh-c-ok:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(13,59,102,.22)}' +
-      '#pmh-cookies .pmh-c-no{border:1.5px solid #7FA6C6;color:#0D3B66;background:#fff}' +
-      '#pmh-cookies .pmh-c-no:hover{transform:translateY(-1px);background:#F1F7FC;' +
-      'box-shadow:0 10px 24px rgba(13,59,102,.12)}' +
+      'background:linear-gradient(#0f2f52,#0f2f52)}' +
+      '#pmh-cookies .pmh-c-ok:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(15,47,82,.22)}' +
+      '#pmh-cookies .pmh-c-no{border:1.5px solid #5fb3a6;color:#0f2f52;background:#fff}' +
+      '#pmh-cookies .pmh-c-no:hover{transform:translateY(-1px);background:#fffdf8;' +
+      'box-shadow:0 10px 24px rgba(15,47,82,.12)}' +
       '#pmh-cookies .pmh-c-link{background:none;border:none;cursor:pointer;font-family:inherit;font-size:.9rem;' +
-      'font-weight:700;color:#0F62D8;text-decoration:underline;padding:2px 4px;border-radius:6px}' +
+      'font-weight:700;color:#2b5a7a;text-decoration:underline;padding:2px 4px;border-radius:6px}' +
       '#pmh-cookies .pmh-c-btn:focus-visible,#pmh-cookies .pmh-c-link:focus-visible{' +
-      'outline:3px solid #0F62D8;outline-offset:2px}' +
-      '@media(max-width:560px){#pmh-cookies .pmh-c-act{width:100%;margin-top:4px}' +
-      '#pmh-cookies .pmh-c-btn{flex:1 1 45%;padding:10px 14px}' +
-      '#pmh-cookies .pmh-c-link{flex:1 1 100%;text-align:center;order:3}}' +
+      'outline:3px solid #2b5a7a;outline-offset:2px}' +
+      /* בנייד: באנר קומפקטי — בלי אייקון, טקסט קטן, הכפתורים והקישור בשורה אחת (גל 5, 5.12.26) */
+      '@media(max-width:560px){#pmh-cookies{padding:0 8px 8px}' +
+      '#pmh-cookies .pmh-c-box{padding:12px 14px;gap:8px;border-radius:16px}' +
+      '#pmh-cookies .pmh-c-ico{display:none}' +
+      '#pmh-cookies .pmh-c-txt{flex:1 1 100%;min-width:0;font-size:.8rem;line-height:1.5}' +
+      '#pmh-cookies .pmh-c-more{font-size:.78rem}' +
+      '#pmh-cookies .pmh-c-act{width:100%;gap:8px;flex-wrap:nowrap}' +
+      '#pmh-cookies .pmh-c-btn{flex:1 1 0;width:auto;min-width:0;margin:0;padding:8px 10px;font-size:.88rem}' +
+      '#pmh-cookies .pmh-c-link{flex:none;width:auto;margin:0;font-size:.8rem}' +
+      /* עוגן הצף וכפתור המשוב יושבים בפינה התחתונה ומכסים את "אישור" — מוסתרים רק כל עוד הבאנר פתוח */
+      'body.pmh-c-open .ogenw-launcher,body.pmh-c-open .ogenw-launcher-label,body.pmh-c-open .fb-btn{' +
+      'opacity:0 !important;visibility:hidden !important;pointer-events:none !important}}' +
       '@media(prefers-reduced-motion:reduce){#pmh-cookies .pmh-c-box{transition:none;transform:none;opacity:1}' +
       '#pmh-cookies .pmh-c-btn:hover{transform:none}}';
     document.head.appendChild(css);
@@ -161,6 +170,7 @@
     if (!wrap) return;
     var w = wrap; wrap = null;
     w.classList.remove('on');
+    document.body.classList.remove('pmh-c-open');
     setTimeout(function () { if (w.parentNode) w.remove(); }, 500);
   }
 
@@ -199,6 +209,7 @@
         '</div>' +
       '</div>';
     document.body.appendChild(wrap);
+    document.body.classList.add('pmh-c-open');
 
     var box = wrap;
     box.querySelector('.pmh-c-link').addEventListener('click', function () {
