@@ -206,9 +206,9 @@ footer .credit{margin-top:10px;font-size:13px;opacity:.9}
 
     <div class="card">
       <h2>הנספחים לפי בית ספר</h2>
-      <p class="sub">אפשר לחפש בית ספר או מנהל.ת, ולסנן לפי מפקח.ת או סטטוס</p>
+      <p class="sub">אפשר לחפש בית ספר, ולסנן לפי מפקח.ת או סטטוס</p>
       <div class="tools">
-        <input type="search" id="q" placeholder="חיפוש בית ספר או מנהל.ת…" aria-label="חיפוש">
+        <input type="search" id="q" placeholder="חיפוש בית ספר…" aria-label="חיפוש">
         <select id="fInsp" aria-label="סינון לפי מפקח.ת"><option value="">כל המפקחים.ות</option></select>
         <select id="fStat" aria-label="סינון לפי סטטוס">
           <option value="">כל הסטטוסים</option>
@@ -220,7 +220,7 @@ footer .credit{margin-top:10px;font-size:13px;opacity:.9}
       <div class="tscroll">
         <table>
           <thead><tr>
-            <th>בית הספר</th><th>מפקח.ת</th><th>מנהל.ת</th><th>כיתות</th>
+            <th>בית הספר</th><th>מפקח.ת</th><th>כיתות</th>
             <th>בעלי תפקידים</th><th>טרם אוישו</th><th>4 תפקידי 6%</th><th>מולא בתאריך</th>
           </tr></thead>
           <tbody id="tbody"></tbody>
@@ -344,7 +344,6 @@ function build(rows){
     return {
       school:    s[0],
       inspector: r.inspector || s[1],
-      principal: r.principal || "",
       classes:   r.classes || 0,
       filled:    r.filled || 0,
       vacantN:   vacant.length,
@@ -419,14 +418,14 @@ function render(){
     if (stat === "done" && !r.done) return false;
     if (stat === "miss" && r.done)  return false;
     if (stat === "vac"  && !(r.done && r.vacantN > 0)) return false;
-    if (q && (r.school + " " + (r.principal || "")).indexOf(q) === -1) return false;
+    if (q && r.school.indexOf(q) === -1) return false;
     return true;
   });
 
   $("tbody").innerHTML = list.map(function(r){
     if (!r.done){
       return '<tr><td class="school">' + esc(r.school) + '</td><td>' + esc(r.inspector) + '</td>' +
-             '<td colspan="6"><span class="tag miss">טרם מילא.ה את הנספח</span></td></tr>';
+             '<td colspan="5"><span class="tag miss">טרם מילא.ה את הנספח</span></td></tr>';
     }
     var vac = r.vacantN
       ? '<span class="tag vac">' + r.vacantN + ' תפקידים</span><div style="font-size:13.6px;color:var(--muted);margin-top:5px">' + esc(r.vacantTxt) + '</div>'
@@ -434,7 +433,6 @@ function render(){
     return '<tr>' +
       '<td class="school">' + esc(r.school) + '</td>' +
       '<td>' + esc(r.inspector) + '</td>' +
-      '<td>' + esc(r.principal) + '</td>' +
       '<td class="c">' + (r.classes || "—") + '</td>' +
       '<td class="c">' + r.filled + '</td>' +
       '<td>' + vac + '</td>' +
