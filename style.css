@@ -1429,6 +1429,16 @@ html body #pmh-cookies .pmh-c-link{color:var(--navy2)}
 }
 /* מסך מחשב רחב (5.12.26): דפי מאמר ודפי תחום דעת גדלים יחד עם המסך, באותו יחס, כדי שלא יישאר רווח ריק בצדדים
    (zoom מגדיל את הטקסט, הצורות והרווחים יחד; עמודת הקריאה נשארת באותו אורך שורה) */
-@media(min-width:1500px){main.sd-doc,main.sj{zoom:1.1}}
-@media(min-width:1700px){main.sd-doc,main.sj{zoom:1.2}}
-@media(min-width:2100px){main.sd-doc,main.sj{zoom:1.3}}
+/* דפי קטגוריות (כרטיסי "בחרו קטגוריה") במסך רחב: עמודה רחבה יותר, לא 760px של מאמר */
+@media(min-width:1200px){
+  .sd-doc.sd-notoc:has(.cat-grid){grid-template-columns:minmax(0,1120px)}
+  main.sd-shapes .article{max-width:1180px}
+  main:has(.cat-grid) .callout{max-width:none}
+  main.sd-shapes .hero h1{font-weight:200;font-size:clamp(44px,4.4vw,72px);line-height:1.05;letter-spacing:-.03em;max-width:none}
+  main:has(.cat-grid) .catcard{padding:20px 22px}
+  main:has(.cat-grid) .catcard .cttl{font-size:1.12rem}
+  main:has(.cat-grid) .catcard .csub{font-size:.92rem}
+}
+@media(min-width:1500px){main.sd-doc,main.sj,main.sd-shapes{zoom:1.1}}
+@media(min-width:1700px){main.sd-doc,main.sj,main.sd-shapes{zoom:1.2}}
+@media(min-width:2100px){main.sd-doc,main.sj,main.sd-shapes{zoom:1.3}}
