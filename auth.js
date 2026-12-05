@@ -16,7 +16,7 @@
   'use strict';
 
   /* ===== הגדרות — לעדכן אחרי הפריסה ===== */
-  var API       = 'https://script.google.com/macros/s/AKfycbynKp-eTNj7pY5lTaSD5_S_qhBH2RgEeLWOPW5ZeF2dTQ5hifL3Q7Lb4KDdQYJ_4Vz9/exec';   /* כתובת ה-exec של סקריפט ההרשאות */
+  var API       = 'https://script.google.com/macros/s/AKfycbywIY6p7ZaAqABYVDfZi7lWXJavv0OLa0ocyU3V4Cc6ZTnc1lTVmHRe1bJmQ0a8F359/exec';   /* כתובת ה-exec של סקריפט ההרשאות */
   var CLIENT_ID = '770511902858-0nf2b0i4fge0jmp9jovccl2nokgovhq5.apps.googleusercontent.com';  /* OAuth Client ID מ-Google Cloud  */
 
   var KEY   = 'pmh_auth';
