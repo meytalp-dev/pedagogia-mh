@@ -126,3 +126,8 @@ footer .credit{font-size:.72rem;margin-top:2px}
 #tpl .t-f b{font-family:"Fredoka",sans-serif;display:block;margin-bottom:2mm}
 #tpl .t-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
 #tpl .lines{height:var(--h);background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.5mm,#bbb 7.5mm,#bbb 7.8mm)}
+/* מחולל פעילות (7.12.26) */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{background:var(--bg);border-radius:99px;padding:3px 11px;font-size:.84rem}
+.mcwrap{--mc-acc:var(--pink);background:#fff;border-radius:28px;padding:26px clamp(16px,4vw,34px) 30px;max-width:720px;box-shadow:0 30px 50px -36px rgba(36,22,77,.7)}
+.mcwrap h2{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.5rem}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:.92rem;z-index:9600;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}

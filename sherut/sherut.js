@@ -40,7 +40,7 @@
       var m = parseInt(a.duration, 10) || 0;
       if (D === 999 && m <= 45) return false; if (D && D !== 999 && (!m || m > D)) return false;
       if (T && a.topic !== T) return false;
-      if (Q) { var hay = [a.title, a.materials, a.steps, a.school, a.topic, a.tip].join(' '); if (hay.indexOf(Q) < 0) return false; }
+      if (Q) { var hay = [a.title, a.summary, a.topicFree, a.goal, a.materials, a.steps, a.school, a.topic, a.tip].join(' '); if (hay.indexOf(Q) < 0) return false; }
       return true;
     }
     function draw() {
@@ -48,20 +48,23 @@
       if (!ALL.length) { sh.innerHTML = '<div class="empty"><b>הדף עוד ריק</b>' + (API ? 'הפעילויות שבני ובנות השירות בונים בכנס יופיעו כאן אחרי אישור.' : 'המאגר ייפתח אחרי הכנס.') + '</div>'; return; }
       sh.innerHTML = l.length ? l.map(function (a, i) {
         var c = col(a.topic);
-        return '<button class="st s' + (i % 4) + (c[1] ? ' dark' : '') + '" style="background:' + c[0] + ';--r:' + ROT[i % 6] + 'deg" data-id="' + esc(a.id) + '"><b>' + esc(a.title) + '</b><small>' + (a.duration ? esc(a.duration) + ' דק׳' : esc(a.topic)) + (a.ages ? ' · ' + esc(a.ages) : '') + '</small><span class="peel"></span></button>';
+        return '<button class="st s' + (i % 4) + (c[1] ? ' dark' : '') + '" style="background:' + c[0] + ';--r:' + ROT[i % 6] + 'deg" data-id="' + esc(a.id) + '"><b>' + esc(a.title) + '</b><small>' + (a.duration ? esc(a.duration) + ' דק׳' : esc(a.topicFree || a.topic)) + (a.ages ? ' · ' + esc(a.ages) : '') + '</small><span class="peel"></span></button>';
       }).join('') : '<div class="empty"><b>אין מדבקה כזו</b>נסו נושא אחר או זמן אחר.</div>';
     }
     $('sheet').onclick = function (e) {
       var b = e.target.closest('.st'); if (!b) return;
       var a = ALL.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0], c = col(a.topic);
       $('panel').innerHTML = '<div class="hd"><div class="badge" style="background:' + c[0] + (c[1] ? ';color:var(--ink)' : '') + '">' + (a.duration ? esc(a.duration) + '<span>דקות</span>' : '<span>' + esc(a.topic) + '</span>') + '</div><div><h2 id="pt">' + esc(a.title) + '</h2><div class="tp">' + esc(a.topic) + (a.ages ? ' · ' + esc(a.ages) : '') + '</div></div></div>' +
+        (a.summary ? '<p style="margin:18px 0 0;font-size:1.05rem">' + esc(a.summary) + '</p>' : '') +
+        (a.goal || a.participants || a.place ? '<div class="tags">' + [a.topicFree, a.goal, a.participants, a.place].filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
         (a.materials ? '<h4>מה צריך</h4><p style="margin:0">' + esc(a.materials) + '</p>' : '') +
-        '<h4>איך עושים</h4><ol class="steps">' + steps(a.steps).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+        (a.steps ? '<h4>איך עושים</h4><ol class="steps">' + steps(a.steps).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
         (a.tip ? '<div class="tip"><b>טיפ:</b> ' + esc(a.tip) + '</div>' : '') +
         '<div class="by">' + esc([a.authors && ('כתבו: ' + a.authors), a.school].filter(Boolean).join(', ')) + '</div>' +
-        '<div class="acts"><button class="btn" id="pp">הדפסה</button><button class="btn ghost" id="pc">סגירה</button></div>';
+        '<div class="acts">' + (/^https:\/\/\S+$/.test(a.link || '') ? '<a class="btn" href="' + esc(a.link) + '" target="_blank" rel="noopener">לפעילות המלאה</a>' : '') + (a.prompt ? '<button class="btn ghost" id="cpp">העתיקו את הפרומפט</button>' : '') + '<button class="btn ghost" id="pp">הדפסה</button><button class="btn ghost" id="pc">סגירה</button></div>';
       $('ov').classList.add('on'); $('pc').focus();
       $('pc').onclick = close;
+      if ($('cpp')) $('cpp').onclick = function () { var b = this, ok = function () { b.textContent = 'הועתק'; }; if (navigator.clipboard) navigator.clipboard.writeText(a.prompt).then(ok); };
       $('pp').onclick = function () { document.body.classList.add('print-one'); window.print(); setTimeout(function () { document.body.classList.remove('print-one'); }, 500); };
     };
     function close() { $('ov').classList.remove('on'); }
@@ -99,6 +102,17 @@
         .catch(function () { btn.disabled = false; btn.textContent = 'שליחה'; $('e_send').textContent = 'הפעילות לא נשלחה. בדקו את החיבור ונסו שוב.'; });
     };
     $('again').onclick = function () { f.reset(); $('ow').hidden = true; f.hidden = false; $('done').hidden = true; var b = f.querySelector('button[type=submit]'); b.disabled = false; b.textContent = 'שליחה'; $('title').focus(); };
+  }
+
+  /* ---------- מחולל ---------- */
+  if (page === 'machollel') {
+    var mc = $('mc');
+    if (!API || !window.MACH) { mc.innerHTML = '<div class="notice">המחולל ייפתח בקרוב.</div>'; }
+    else window.MACH.mount(mc, {
+      askSchool: true, schools: SCHOOLS,
+      post: function (o) { return fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); },
+      toast: function (m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 2400); }
+    });
   }
 
   /* ---------- חומרים ---------- */
