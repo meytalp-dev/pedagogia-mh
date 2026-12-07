@@ -1540,7 +1540,8 @@
     if (e === 'recs') return V.caps.rec ? '#v/' + id + '/recs' : '';
     return VAADA.section(V.v.stage, e) && V.caps.edit.indexOf(e) > -1 ? '#v/' + id + '/e/' + e : '';
   }
-  var SIDE_HIDE = false;
+  /* בכניסה למצגת התפריט וההערות לדיון מקופלים, והשקף מקבל את כל הרוחב (מיטל, 7.12.26; מחליף את 24.11 "התפריט נשאר") */
+  var SIDE_HIDE = true, MENU_HIDE = true;
   /* שמות שתי המצגות, בתפריט ובשקף (מיטל, 24.11.26) */
   var KIND_ALL = 'מצגת האב · המצגת המלאה', KIND_LIVE = 'מצגת הוועדה המלווה עם התחנות';
   function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -1646,6 +1647,23 @@
   window.addEventListener('resize', fitSoon);
   document.addEventListener('fullscreenchange', fitSoon);
   document.addEventListener('webkitfullscreenchange', fitSoon);
+  /* חלון מעל השקף עם השקפים שהוצאו מהרצף (נתוני גמר ובגרות). נסגר ב-Esc, בכפתור או בלחיצה מחוץ לשקפים */
+  function moreOpen(m, all) {
+    if (!m) return;
+    var old = $('#dkMore'); if (old) old.remove();
+    var d = document.createElement('div');
+    d.id = 'dkMore'; d.className = 'dk-over'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', m.label);
+    d.innerHTML = '<div class="dk-over-in"><div class="dk-over-bar"><b>' + esc(m.label) + '</b><button type="button" class="btn small" id="dkMoreX">סגירה וחזרה לשקף</button></div>' +
+      m.slides.map(function (s, i) { return '<div class="slidewrap"><div class="slide">' + VAADA_DECK.toHtml(s, { n: i + 1, of: m.slides.length, kind: m.label }) + '</div></div>'; }).join('') + '</div>';
+    document.body.appendChild(d);
+    var keys = document.onkeydown;
+    function close() { d.remove(); document.onkeydown = keys; }
+    $('#dkMoreX').onclick = close;
+    d.onclick = function (e) { if (e.target === d) close(); };
+    document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+    $('#dkMoreX').focus();
+    $$('#dkMore .dk-main').forEach(function (main) { if (getComputedStyle(main).overflowY === 'auto') shrink(main, fitBox(main)); });
+  }
   function viewLive(n, all) {
     var V = S.V, v = V.v, out = collectSlides(all), slides = out.slides, base = '#v/' + v.id + (all ? '/all/' : '/live/');
     n = Math.max(0, Math.min(n, slides.length - 1));
@@ -1653,13 +1671,24 @@
     BACK = null;
     var prevN = n > 0 ? '<a class="btn small" href="' + base + (n - 1) + '" id="sPrev">→ הקודם</a>' : '';
     var nextN = n < slides.length - 1 ? '<a class="btn small" href="' + base + (n + 1) + '" id="sNext">הבא ←</a>' : (focusOn() ? '<a class="btn small primary" href="#v/' + v.id + '/deck">חזרה למצגת</a>' : '<a class="btn small primary" href="#v/' + v.id + '/sign">לפרוטוקול ←</a>');
-    var side = secId ? '<aside class="lside" id="lside">' + (all ? preCard() : '') + notesCard() + decideCard() + (prevList(secId).length ? '<details class="card" style="margin:0"><summary><b>מה סיכמנו בפעם הקודמת</b></summary>' + prevBox(secId) + '</details>' : '') + '</aside>' : '';
+    var side = secId ? '<aside class="lside" id="lside">' + (all ? preCard() : '') + notesCard() + decideCard() + (prevList(secId).length ? '<details class="card" style="margin:0"><summary><b>סיכום מהוועדה הקודמת</b></summary>' + prevBox(secId) + '</details>' : '') + '</aside>' : '';
     shell(vHead() + '<div class="lnav">' + prevN + '<select id="lsel" aria-label="מעבר לשקף">' + slides.map(function (s, i) { return '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(s.cover ? 'פתיחה' : s.title) + '</option>'; }).join('') + '</select>' + nextN +
       (edit ? '<a class="btn small" href="' + edit + '" id="editBtn">עריכה</a>' : '') +
-      (side ? '<button type="button" class="btn small" id="sideBtn" aria-pressed="' + !SIDE_HIDE + '">' + (SIDE_HIDE ? 'הצגת הרישום' : 'הסתרת הרישום') + '</button>' : '') +
+      '<button type="button" class="btn small" id="menuBtn" aria-pressed="' + !MENU_HIDE + '">' + (MENU_HIDE ? 'תפריט' : 'הסתרת התפריט') + '</button>' +
+      (side ? '<button type="button" class="btn small" id="sideBtn" aria-pressed="' + !SIDE_HIDE + '">' + (SIDE_HIDE ? 'הערות לדיון' : 'הסתרת ההערות') + '</button>' : '') +
       '<button type="button" class="btn small" id="fsBtn">' + (fsOn() ? 'יציאה ממסך מלא' : 'מסך מלא') + '</button>' +
       '<button type="button" class="btn small" id="pdfBtn">הורדה ל-PDF</button></div>' +
-      '<div class="live' + (secId && !SIDE_HIDE ? '' : ' solo') + '"><div class="lmain"><div class="slidewrap" id="slidewrap"><div class="slide' + (sl.cover ? ' is-cover' : '') + '">' + VAADA_DECK.toHtml(sl, { n: n + 1, of: slides.length, kind: all ? KIND_ALL : KIND_LIVE }) + '</div></div></div>' + side + '</div>');
+      '<div class="live' + (secId && !SIDE_HIDE ? '' : ' solo') + '"><div class="lmain"><div class="slidewrap" id="slidewrap"><div class="slide' + (sl.cover ? ' is-cover' : '') + '">' + VAADA_DECK.toHtml(sl, { n: n + 1, of: slides.length, kind: all ? KIND_ALL : KIND_LIVE, live: true }) + '</div></div></div>' + side + '</div>');
+    document.body.classList.toggle('menu-off', MENU_HIDE);
+    $('#menuBtn').onclick = function () {
+      MENU_HIDE = !MENU_HIDE;
+      document.body.classList.toggle('menu-off', MENU_HIDE);
+      this.textContent = MENU_HIDE ? 'תפריט' : 'הסתרת התפריט';
+      this.setAttribute('aria-pressed', String(!MENU_HIDE));
+      fitSoon();
+    };
+    /* "נתוני גמר ובגרות" ועוד: השקפים שהוצאו מהרצף נפתחים בחלון מעל השקף */
+    $$('.dk-morebtn').forEach(function (b) { b.onclick = function () { moreOpen(sl.more[+b.getAttribute('data-more')], all); }; });
     $('#lsel').onchange = function () { go(base + this.value); };
     if (edit) $('#editBtn').onclick = function () { BACK = { to: edit, from: base + n }; };
     $('#pdfBtn').onclick = function () { deckPdf(all); };
@@ -1672,7 +1701,7 @@
     if (side) $('#sideBtn').onclick = function () {
       SIDE_HIDE = !SIDE_HIDE;
       $('.live').classList.toggle('solo', SIDE_HIDE);
-      this.textContent = SIDE_HIDE ? 'הצגת הרישום' : 'הסתרת הרישום';
+      this.textContent = SIDE_HIDE ? 'הערות לדיון' : 'הסתרת ההערות';
       this.setAttribute('aria-pressed', String(!SIDE_HIDE));
       fitSoon();
     };

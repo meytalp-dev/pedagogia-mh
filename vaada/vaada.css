@@ -195,6 +195,77 @@ ul.plain li{margin:3px 0}
 .dk-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.4cqw 1.4cqw;font-size:1.8cqw}
 .dk-legend i{display:inline-block;width:1.2cqw;height:1.2cqw;border-radius:.25cqw;margin-inline-end:.4cqw;vertical-align:-.1cqw}
 .dk-img{display:block;max-width:100%;max-height:37cqw;margin:0 auto;border-radius:.6cqw;box-shadow:0 .6cqw 1.8cqw -1.2cqw rgba(53,32,60,.6)}
+/* ===== בלוקים חזותיים (7.12.26): יעד, מגמה, עוגנים, צמד, מספרים ===== */
+.dk-ic{width:2.2cqw;height:2.2cqw;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dk-goal{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.9cqw;overflow:hidden;box-shadow:0 .5cqw 1.6cqw -1.1cqw rgba(74,47,82,.45)}
+.dk-goal header{display:flex;align-items:baseline;gap:1cqw;padding:1cqw 1.4cqw;background:var(--ac,var(--plum));color:#fff}
+.dk-goal .gn{flex:none;font:700 1.5cqw Rubik,sans-serif;background:rgba(255,255,255,.2);border-radius:3cqw;padding:.15cqw .9cqw}
+.dk-goal h3{margin:0;font:800 2.5cqw/1.25 Rubik,Assistant,sans-serif;white-space:pre-wrap;color:#fff}
+.dk-goal .gb{display:grid;grid-template-columns:1.5fr 1fr;gap:1.6cqw;padding:1.1cqw 1.4cqw .4cqw}
+.dk-goal .gb.one{grid-template-columns:1fr}
+.dk-goal h4{margin:0 0 .4cqw;font:700 1.55cqw Rubik,sans-serif;color:var(--sl-muted)}
+.dk-goal ul{margin:0;padding-inline-start:2cqw}
+.dk-goal li{margin:0 0 .3cqw;white-space:pre-wrap}
+.dk-goal li::marker{color:var(--ac,var(--plum))}
+.chips{display:flex;flex-wrap:wrap;gap:.5cqw}
+.chips span{background:#F0E9F1;color:var(--plum);border-radius:.6cqw;padding:.25cqw .9cqw;font-weight:600;white-space:pre-wrap}
+.dk-goal .gm{display:flex;align-items:flex-start;gap:.8cqw;margin:.8cqw 1.4cqw 1.1cqw;padding:.8cqw 1.1cqw;background:#F7EEDD;border-inline-start:.4cqw solid var(--gold);border-radius:.6cqw;color:#5A3D0E}
+.dk-goal .gm b{flex:none;font-family:Rubik,sans-serif}
+.dk-goal .gm ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3cqw 1.6cqw}
+.dk-goal .gm .dk-ic{color:var(--gold)}
+.dk-goals{display:grid;gap:1.2cqw;align-items:stretch}
+.dk-goals.n2{grid-template-columns:1fr 1fr}.dk-goals.n3{grid-template-columns:1fr 1fr 1fr}
+.dk-goals .dk-goal{display:flex;flex-direction:column}
+.dk-goals .dk-goal .gb{grid-template-columns:1fr;gap:.9cqw}
+.dk-goals .dk-goal .gm{margin-top:auto;flex-direction:column;gap:.3cqw}
+.dk-goals .dk-goal .gm ul{flex-direction:column}
+.dk-goals.n3 .dk-goal h3{font-size:2.1cqw}
+.dk-goals .dk-goal header{align-items:flex-start;flex-direction:column;gap:.4cqw}
+.dk-mg .mg-lead{margin:-.4cqw 0 1cqw;color:var(--sl-muted)}
+.dk-mg .mg-lead b{color:var(--plum)}
+.mg-chal{display:flex;gap:1cqw;align-items:flex-start;background:#F7EEDD;border:1px solid #E8D3AE;border-inline-start:.5cqw solid var(--gold);border-radius:.8cqw;padding:1cqw 1.4cqw;margin-bottom:1.3cqw;color:#5A3D0E}
+.mg-chal .dk-ic{color:var(--gold);width:2.6cqw;height:2.6cqw}
+.mg-chal b{font:800 1.9cqw Rubik,sans-serif;color:var(--gold)}
+.mg-chal p{margin:.2cqw 0 0;white-space:pre-wrap}
+.mg-z{display:grid;gap:1.4cqw}
+.mg-z.n2{grid-template-columns:1fr 1fr}
+.mg-zone{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.9cqw;padding:1cqw 1.4cqw;border-top:.4cqw solid var(--ac,var(--plum))}
+.mg-zone h3,.dk-pil h3{margin:0 0 .6cqw;font:800 2.1cqw Rubik,sans-serif;color:var(--plum)}
+.dk-body dl{margin:0}
+.dk-body dl>div{padding:.45cqw 0;border-top:1px solid #EEE7D8}
+.dk-body dl>div:first-child{border-top:0;padding-top:0}
+.dk-body dt{font:700 1.55cqw Rubik,sans-serif;color:var(--ac,var(--plum))}
+.dk-body dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dk-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.dk-pair section{display:flex;gap:1cqw;align-items:flex-start;background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.9cqw;padding:1cqw 1.4cqw}
+.dk-pair .pr .dk-ic{color:var(--gold)}.dk-pair .ch .dk-ic{color:var(--plum)}
+.dk-pair h3{margin:0;font:800 1.9cqw Rubik,sans-serif;color:var(--plum)}
+.dk-pair p{margin:.2cqw 0 0;white-space:pre-wrap}
+.dk-pil{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.2cqw;align-items:stretch}
+.dk-pil .pil{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.9cqw;padding:1cqw 1.2cqw;border-top:.4cqw solid var(--ac,var(--plum))}
+.dk-pil h3{font-size:1.9cqw;line-height:1.2}
+.dk-pil.has-focus .pil:not(.on){opacity:.72;font-size:.9em}
+.dk-pil .pil.on{border:.25cqw solid var(--gold);background:#FFF9EC;box-shadow:0 .8cqw 2cqw -1.2cqw rgba(184,121,28,.7)}
+.dk-pil .fb{display:block;width:max-content;font:700 1.3cqw Rubik,sans-serif;color:#fff;background:var(--gold);border-radius:3cqw;padding:.1cqw .8cqw;margin-bottom:.4cqw}
+.dk-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.4cqw}
+.dk-stats .st{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.9cqw;padding:1.4cqw;display:flex;flex-direction:column;gap:.5cqw;border-top:.4cqw solid var(--ac,var(--plum))}
+.dk-stats b.big{font:800 4.4cqw/1.05 Rubik,sans-serif;color:var(--plum)}
+.dk-stats b.txt{font-weight:600;white-space:pre-wrap}
+.dk-stats span{font:700 1.6cqw Rubik,sans-serif;color:var(--sl-muted)}
+.dk-more{display:flex;justify-content:flex-start;gap:1cqw}
+.dk-morebtn{display:inline-flex;align-items:center;gap:.7cqw;font:700 1.6cqw Rubik,sans-serif;color:var(--plum);background:#fff;border:1px solid #CDBFD1;border-radius:3cqw;padding:.5cqw 1.4cqw;cursor:pointer}
+.dk-morebtn:hover{background:#F0E9F1}
+.dk-morebtn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+/* החלון של "נתוני גמר ובגרות" */
+.dk-over{position:fixed;inset:0;z-index:80;background:rgba(30,18,34,.9);overflow:auto;padding:20px}
+.dk-over-in{max-width:min(1400px,calc((100vh - 110px) * 16 / 9));margin:0 auto;display:grid;gap:16px}
+.dk-over-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font:700 1.15rem Rubik,sans-serif}
+.dk-over-bar .btn{background:#fff}
+/* מצגת: התפריט מקופל (כפתור "תפריט" בסרגל) */
+body.on-live.menu-off .shell,body.on-live.menu-off .shell.wide{grid-template-columns:minmax(0,1fr)}
+body.on-live.menu-off .vmenu{display:none}
+/* ההערות לדיון מקופלות עד שלוחצים "הערות לדיון" (קודם ירדו מתחת לשקף) */
+.live.solo .lside{display:none}
 /* שער: סגול עמוק, הלוגו על לוח לבן, והטבעת של מעגל */
 .dk-cover{position:relative;flex:1;color:#fff;background:radial-gradient(70cqw 48cqw at 18% 58%,#5C3D66 0%,var(--plum) 45%,var(--plum-deep) 100%);overflow:hidden}
 .dk-cover .dk-ring{position:absolute;left:-5.5cqw;top:50%;width:50cqw;height:50cqw;margin-top:-25cqw;color:#fff;opacity:.95}
@@ -330,6 +401,19 @@ table.grid.short td.rowlbl,table.grid.short thead th:first-child{width:2.6em;min
   .dk-chart figcaption{font-size:15px}
   .dk-legend{gap:4px 12px;font-size:.85rem}.dk-legend i{width:10px;height:10px;margin-inline-end:4px}
   .dk-img{max-height:none}
+  .dk-ic{width:20px;height:20px}
+  .dk-goal header{padding:10px 12px;gap:8px}.dk-goal .gn{font-size:13px;padding:2px 9px}.dk-goal h3{font-size:18px}
+  .dk-goals.n2,.dk-goals.n3{grid-template-columns:1fr;gap:12px}.dk-goals.n3 .dk-goal h3{font-size:18px}
+  .dk-goal .gb,.mg-z.n2,.dk-pair,.dk-pil,.dk-stats{grid-template-columns:1fr;grid-auto-flow:row;grid-auto-columns:auto}
+  .dk-goal .gb{padding:10px 12px 4px;gap:10px}.dk-goal h4{font-size:13px}.dk-goal ul{padding-inline-start:18px}
+  .chips{gap:6px}.chips span{padding:3px 9px;border-radius:7px}
+  .dk-goal .gm{margin:8px 12px 12px;padding:8px 10px;gap:8px;flex-wrap:wrap;border-inline-start-width:4px}
+  .mg-chal,.mg-zone,.dk-pair section,.dk-pil .pil,.dk-stats .st{padding:10px 12px;border-radius:9px}
+  .mg-chal b{font-size:16px}.mg-zone h3,.dk-pil h3,.dk-pair h3{font-size:17px}
+  .dk-body dt{font-size:13px}.dk-pil .fb{font-size:12px;padding:1px 8px}
+  .dk-stats b.big{font-size:30px}.dk-stats span{font-size:13px}
+  .dk-morebtn{font-size:15px;padding:7px 14px;border-radius:30px;gap:6px}
+  .dk-over{padding:10px}
   .dk-cover{min-height:420px;background:radial-gradient(520px 420px at 15% 70%,#5C3D66 0%,#4A2F52 45%,#35203C 100%)}
   .dk-cover .dk-ring{width:300px;height:300px;left:-110px;top:auto;bottom:-90px;margin:0;opacity:.35}
   .dk-plate{top:14px;right:14px;padding:6px 10px;border-radius:8px}.dk-plate img{height:30px}

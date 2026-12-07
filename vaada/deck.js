@@ -64,6 +64,20 @@ var VAADA_DECK = (function () {
     return this;
   };
   Slide.prototype.image = function (im) { this.blocks.push({ type: 'image', im: im }); return this; };
+  /* בלוקים חזותיים להצגה (7.12.26): כרטיס יעד, אזורי מגמה, עוגנים, מספרים, צמד.
+     alt = אותו תוכן כטבלאות, בשביל PowerPoint */
+  Slide.prototype.vis = function (b, alt) { b.alt = alt || []; this.blocks.push(b); return this; };
+  function tb(colW, head, rows, opts) { return { type: 'table', colW: colW, head: head, rows: rows.map(function (r) { return r.map(txt); }), opts: opts || {} }; }
+  /* יעד מתוכנית עבודה: היעד בגדול, הפעולות ברשימה, המשאבים כתגיות, המדדים בפס "איך נדע שהצלחנו" */
+  function goalBlock(g, n, heads) {
+    var rows = (g.rows || []).filter(filled);
+    function colOf(i) { return rows.map(function (r) { return txt(r[i]); }).filter(Boolean); }
+    return { type: 'goal', n: n, title: txt(g.g), acts: colOf(0), res: colOf(1), meas: colOf(2), heads: heads };
+  }
+  function goalAlt(g, label, heads) {
+    var rows = (g.rows || []).filter(filled);
+    return [tb([1, 1, 1], heads, rows.length ? rows : [['', '', '']], { heading: label + ': ' + txt(g.g) })];
+  }
   Slide.prototype.set = function (o) { for (var k in o) this[k] = o[k]; return this; };
 
   function collect(o) {
@@ -100,11 +114,10 @@ var VAADA_DECK = (function () {
       if (txt(p.pride)) kv.push(['הגאווה הבית ספרית שלנו בתחום', txt(p.pride)]);
       if (txt(p.chal)) kv.push(['אתגרים מרכזיים', txt(p.chal)]);
       if (kv.length) sl.table([3, 9], null, kv, { labelFirst: true });
+      var heads = ['פעולות מרכזיות', 'משאבים / תכניות / מענים / יוזמות', 'מדדי הצלחה (איך נדע שהשגנו את היעד)'];
       (p.goals || []).forEach(function (g, i) {
         if (!filled(g)) return;
-        var rows = (g.rows || []).filter(filled);
-        sl.table([1, 1, 1], ['פעולות מרכזיות', 'משאבים / תכניות / מענים / יוזמות', 'מדדי הצלחה (איך נדע שהשגנו את היעד)'],
-          rows.length ? rows : [['', '', '']], { heading: 'יעד מרכזי ' + (i + 1) + ': ' + txt(g.g) });
+        sl.vis(goalBlock(g, 'יעד ' + (i + 1), ['פעולות מרכזיות', 'משאבים ותוכניות', 'איך נדע שהצלחנו']), goalAlt(g, 'יעד מרכזי ' + (i + 1), heads));
       });
     }
 
@@ -112,11 +125,11 @@ var VAADA_DECK = (function () {
     var cover = S('', C.gold, '');
     cover.cover = { year: v.year, school: txt(v.school), date: dmy(v.date), rec: txt(v.recName) };
 
-    /* מה סיכמנו בפעם הקודמת */
+    /* סיכום מהוועדה הקודמת (השם מ-7.12.26, קודם "מה סיכמנו") */
     var prev = (V.prev && V.prev.tasks) || [];
     var prevDone = prev.filter(function (t) { return t.draft !== 'כן' || t.refStatus; });
     if (prevDone.length) {
-      S('מה סיכמנו ב' + V.prev.label).set({ kick: 'הוועדה הקודמת' }).table([5, 1.5, 4.2, 1.1], ['משימה', 'סטטוס', 'מה למדנו', 'ממשיכים'],
+      S('סיכום מהוועדה הקודמת').set({ kick: txt(V.prev.label) || 'הוועדה הקודמת' }).table([5, 1.5, 4.2, 1.1], ['משימה', 'סטטוס', 'מה למדנו', 'ממשיכים'],
         prevDone.map(function (t) { return [t.text + (t.owner ? ' (' + t.owner + ')' : ''), t.refStatus, t.refNote, t.refCont]; }));
     }
     var prevGaps = ((V.prev && V.prev.recs) || []).filter(function (r) { return r.ref; });
@@ -169,6 +182,7 @@ var VAADA_DECK = (function () {
         return;
       }
       if (sec.id === 'gmar') {
+        /* נתוני גמר ובגרות לא מוצגים ברצף של הוועדה; כפתור בשקף שלפניהם פותח אותם (מיטל, 7.12.26). ראו fold() */
         var el = get('elig'), er = tableRows(el.f, el.v);
         if (er.length) {
           addFormTable(sl, el.f, el.v, { fs: 14 });
@@ -210,10 +224,52 @@ var VAADA_DECK = (function () {
       if (sec.id === 'mgamot') {
         slides.pop();
         var list = get('list'), fs0 = sec.fields[0].fields;
+        /* שקף מגמה בשלושה אזורים: המצב היום · מה עושים · האתגר (מיטל: "עמוס ולא מובן", 7.12.26).
+           שם קצר לכל שדה, כי הכותרת של האזור כבר אומרת את ההקשר. מגמה ארוכה מתפצלת לשני שקפים */
+        var SHORT = { teachers: 'מורים', workshop: 'הסדנה', employ: 'תעסוקה', certs: 'תעודות מקצוע', partners: 'עסק בית ספרי', collab: 'שיתופי פעולה', tours: 'סיורים', projects: 'פרויקטים', multi: 'ריבוי תעודות' };
+        var NOW = ['teachers', 'workshop', 'employ', 'certs'], DO = ['partners', 'collab', 'tours', 'projects', 'multi'];
         (list.v || []).filter(function (it) { return fs0.some(function (x) { return x.k !== 'name' && txt(it[x.k]); }); }).forEach(function (it) {
-          S('מקצוע ומגמה · ' + (txt(it.name) || 'מגמה'), color, sec.id).table([3, 9], null,
-            fs0.filter(function (x) { return x.k !== 'name' && txt(it[x.k]); }).map(function (x) { return [x.l, txt(it[x.k])]; }), { labelFirst: true });
+          var name = txt(it.name) || 'מגמה';
+          function items(keys) { return keys.filter(function (k) { return txt(it[k]); }).map(function (k) { return [SHORT[k], txt(it[k])]; }); }
+          var now = items(NOW), act = items(DO), chal = txt(it.chal), lead = txt(it.lead);
+          var alt = [tb([3, 9], null, fs0.filter(function (x) { return x.k !== 'name' && txt(it[x.k]); }).map(function (x) { return [x.l, txt(it[x.k])]; }), { labelFirst: true })];
+          var len = now.concat(act).reduce(function (a, r) { return a + r[1].length; }, 0) + chal.length;
+          var zNow = { t: 'המצב היום', items: now }, zDo = { t: 'מה עושים', items: act };
+          if (len <= 1100 || !now.length || !act.length) {
+            S('מקצוע ומגמה · ' + name, color, sec.id).vis({ type: 'zones', lead: lead, zones: [zNow, zDo].filter(function (z) { return z.items.length; }), chal: chal }, alt);
+          } else {
+            S('מקצוע ומגמה · ' + name + ' · המצב היום', color, sec.id).vis({ type: 'zones', lead: lead, zones: [zNow], chal: chal }, alt);
+            S('מקצוע ומגמה · ' + name + ' · מה עושים', color, sec.id).vis({ type: 'zones', lead: lead, zones: [zDo], chal: '' }, []);
+          }
         });
+        return;
+      }
+      if (sec.id === 'chevrati') {
+        /* ארבעה כרטיסי עוגן: בכל אחד ערך ← מיומנות ← פעולה. עוגן שסומן "מוקד השנה" מודגש.
+           מעל: הגאווה והאתגר. תמונת עתיד בשקף משלה כמספרים גדולים (מיטל, 7.12.26) */
+        var pr = txt(get('pride').v), ch = txt(get('chal').v), gr = get('grid'), gv = gr.v || [], fc = get('focus'), fv = fc.v || [];
+        var pairAlt = [], pairs = [];
+        if (pr) pairs.push(['הגאווה שלנו בתחום', pr]);
+        if (ch) pairs.push(['האתגר המרכזי', ch]);
+        if (pairs.length) { sl.vis({ type: 'pair', items: pairs }, [tb([3, 9], null, pairs, { labelFirst: true })]); }
+        if (gr.f && hasValue(gr.f, gv)) {
+          /* שורות הטבלה בטופס: 0 מיומנויות, 1 ערכים, 2 פעולות. בכרטיס: ערך, מיומנות, פעולה */
+          var ORDER = [[1, 'ערכים'], [0, 'מיומנויות'], [2, 'פעולות']];
+          var pillars = gr.f.cols.map(function (c, j) {
+            return { name: c.l, focus: txt((fv[j] || [])[0]) === 'כן', rows: ORDER.map(function (o) { return [o[1], txt((gv[o[0]] || [])[j])]; }).filter(function (r) { return r[1]; }) };
+          }).filter(function (p) { return p.rows.length; });
+          if (pillars.length) {
+            var gsl = sl;   /* הגאווה והאתגר באותו שקף, מעל העוגנים */
+            gsl.vis({ type: 'pillars', items: pillars }, [] );
+            addFormTable({ table: function (cw, h, r, op) { gsl.blocks[gsl.blocks.length - 1].alt.push(tb(cw, h, r, op)); } }, gr.f, gv);
+          }
+        }
+        var fu = get('future'), fr = tableRows(fu.f, fu.v);
+        if (fr.length) {
+          var fsl = sl.blocks.length ? S(sec.title + ' · תמונת עתיד', color, sec.id) : sl;
+          fsl.vis({ type: 'stats', items: fr.map(function (r) { return [r[0], r[1]]; }) }, [tb([3, 9], null, fr, { labelFirst: true, heading: fu.f.l })]);
+        }
+        if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
         return;
       }
       if (sec.id === 'hatmada') {
@@ -271,7 +327,28 @@ var VAADA_DECK = (function () {
           ts.map(function (t) { return [t.text, t.owner, t.res, t.measure, dmy(t.follow)]; }), { heading: d[1], fs: 14 });
       });
     }
-    return { slides: slides, missing: missing };
+    return { slides: fold(slides), missing: missing };
+  }
+
+  /* נתוני גמר ובגרות יוצאים מהרצף של שתי המצגות ונפתחים מכפתור בשקף שלפניהם (מיטל, 7.12.26).
+     השקף שמקבל את הכפתור: האחרון שלפניהם שאינו פתיחה ואינו "טרם מולא", כדי שיופיע גם בשקפים הנבחרים */
+  var ASIDE = { gmar: 'נתוני גמר ובגרות' };
+  function fold(slides) {
+    var out = [];
+    slides.forEach(function (s) {
+      if (!ASIDE[s.sec]) { out.push(s); return; }
+      if (s.empty) return;
+      for (var i = out.length - 1; i >= 0; i--) {
+        var p = out[i];
+        if (p.cover || p.empty) continue;
+        p.more = p.more || [];
+        var m = p.more.filter(function (x) { return x.sec === s.sec; })[0];
+        if (!m) p.more.push(m = { sec: s.sec, label: ASIDE[s.sec], slides: [] });
+        m.slides.push(s);
+        return;
+      }
+    });
+    return out;
   }
 
   /* שדה ציוני האקלים: שקף לכל קהל, עם טבלה רב-שנתית וגרף.
@@ -344,8 +421,7 @@ var VAADA_DECK = (function () {
       var plan = planF ? VAADA_PREFILL.deckValue(V, sec.id, planF) : null;
       ((plan && plan.goals) || []).forEach(function (g, i) {
         if (!filled(g)) return;
-        var rows = (g.rows || []).filter(filled);
-        s.table([1, 1, 1], ['פעולות', 'משאבים', 'מדדי הצלחה'], rows.length ? rows : [['', '', '']], { heading: 'מטרה ' + (i + 1) + ': ' + txt(g.g) });
+        s.vis(goalBlock(g, 'מטרה ' + (i + 1), ['פעולות', 'משאבים', 'איך נדע שהצלחנו']), goalAlt(g, 'מטרה ' + (i + 1), ['פעולות', 'משאבים', 'מדדי הצלחה']));
       });
       if (txt(st.res)) s.table([3, 9], null, [['משאבים מסל התוכניות', txt(st.res)]], { labelFirst: true });
       secSlides(st.sec);
@@ -454,6 +530,7 @@ var VAADA_DECK = (function () {
       }
       function need(h) { if (!slide || y + h > BOTTOM) open(); }
       sl.blocks.forEach(function (b) {
+        if (b.alt) { b.alt.forEach(addTable); return; }
         if (b.type === 'chart') {
           var h = Math.max(2.3, Math.min(b.h, BOTTOM - TOP));
           if (slide && BOTTOM - y >= 2.3) h = Math.min(h, BOTTOM - y - 0.1);
@@ -565,7 +642,67 @@ var VAADA_DECK = (function () {
     }).join('') + '</tbody></table>';
     return h;
   }
-  /* meta: { n, of, kind } — מספר השקף ושם המצגת, בפס העליון */
+  /* ===== בלוקים חזותיים (7.12.26) ===== */
+  var IC = {
+    target: '<svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>',
+    flag: '<svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
+    chart: '<svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/></svg>',
+    star: '<svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>'
+  };
+  function lines(t) { return esc(t); }
+  function goalHtml(b) {
+    var h = '<section class="dk-goal"><header><span class="gn">' + esc(b.n) + '</span><h3>' + lines(b.title || 'טרם נכתב') + '</h3></header>';
+    if (b.acts.length || b.res.length) {
+      h += '<div class="gb' + (b.acts.length && b.res.length ? '' : ' one') + '">';
+      if (b.acts.length) h += '<div class="gc"><h4>' + esc(b.heads[0]) + '</h4><ul>' + b.acts.map(function (t) { return '<li>' + lines(t) + '</li>'; }).join('') + '</ul></div>';
+      if (b.res.length) h += '<div class="gc"><h4>' + esc(b.heads[1]) + '</h4><div class="chips">' + b.res.map(function (t) { return '<span>' + lines(t) + '</span>'; }).join('') + '</div></div>';
+      h += '</div>';
+    }
+    if (b.meas.length) h += '<div class="gm">' + IC.target + '<b>' + esc(b.heads[2]) + '</b><ul>' + b.meas.map(function (t) { return '<li>' + lines(t) + '</li>'; }).join('') + '</ul></div>';
+    return h + '</section>';
+  }
+  function dl(items) { return '<dl>' + items.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + lines(r[1]) + '</dd></div>'; }).join('') + '</dl>'; }
+  function zonesHtml(b) {
+    var h = '<div class="dk-mg">' + (b.lead ? '<p class="mg-lead">רכז.ת המגמה / מורה מוביל: <b>' + esc(b.lead) + '</b></p>' : '');
+    if (b.chal) h += '<div class="mg-chal">' + IC.flag + '<div><b>האתגר המרכזי לתשפ"ז</b><p>' + lines(b.chal) + '</p></div></div>';
+    if (b.zones.length) h += '<div class="mg-z n' + b.zones.length + '">' + b.zones.map(function (z) { return '<section class="mg-zone"><h3>' + esc(z.t) + '</h3>' + dl(z.items) + '</section>'; }).join('') + '</div>';
+    return h + '</div>';
+  }
+  function pairHtml(b) {
+    return '<div class="dk-pair">' + b.items.map(function (r, i) { return '<section class="' + (i ? 'ch' : 'pr') + '">' + (i ? IC.flag : IC.star) + '<div><h3>' + esc(r[0]) + '</h3><p>' + lines(r[1]) + '</p></div></section>'; }).join('') + '</div>';
+  }
+  function pillarsHtml(b) {
+    var any = b.items.some(function (p) { return p.focus; });
+    return '<div class="dk-pil' + (any ? ' has-focus' : '') + '" style="--n:' + b.items.length + '">' + b.items.map(function (p) {
+      return '<section class="pil' + (p.focus ? ' on' : '') + '"><h3>' + (p.focus ? '<span class="fb">מוקד השנה</span>' : '') + esc(p.name) + '</h3>' + dl(p.rows) + '</section>';
+    }).join('') + '</div>';
+  }
+  function statsHtml(b) {
+    return '<div class="dk-stats">' + b.items.map(function (r) {
+      var v = txt(r[1]), big = v.length <= 14;
+      return '<div class="st"><span>' + esc(r[0]) + '</span><b class="' + (big ? 'big' : 'txt') + '">' + lines(v || '—') + '</b></div>';
+    }).join('') + '</div>';
+  }
+  function groupGoals(blocks) {
+    var out = [];
+    blocks.forEach(function (b) {
+      var last = out[out.length - 1];
+      if (b.type === 'goal') { if (Array.isArray(last)) last.push(b); else out.push([b]); }
+      else out.push(b);
+    });
+    return out;
+  }
+  function blockHtml(b, accent) {
+    if (b.type === 'table') return tableHtml(b, accent);
+    if (b.type === 'chart') return chartHtml(b);
+    if (b.type === 'goal') return goalHtml(b);
+    if (b.type === 'zones') return zonesHtml(b);
+    if (b.type === 'pair') return pairHtml(b);
+    if (b.type === 'pillars') return pillarsHtml(b);
+    if (b.type === 'stats') return statsHtml(b);
+    return '<img class="dk-img" data-img="' + esc(b.im.id) + '" alt="' + esc(b.im.name) + '">';
+  }
+  /* meta: { n, of, kind, live } — מספר השקף ושם המצגת, בפס העליון. live: בהצגה (לא ב-PDF) מופיעים כפתורי "נתונים נוספים" */
   function toHtml(sl, meta) {
     meta = meta || {};
     if (sl.cover) {
@@ -577,11 +714,13 @@ var VAADA_DECK = (function () {
     var accent = hc(sl.color);
     return '<div class="dk-bar"><img src="logo-minhal.png" alt=""><span class="sep"></span><span class="dk-lock">' + RING + '<b>מעגל</b><small>הוועדה המלווה</small></span>' +
       (meta.of ? '<span class="dk-cnt">' + esc(meta.kind || '') + ' · ' + meta.n + ' מתוך ' + meta.of + '</span>' : '') + '</div>' +
-      '<div class="dk-main" style="--ac:#' + accent + '">' + (sl.kick ? '<div class="dk-kick">' + esc(sl.kick) + '</div>' : '') + '<h2 class="dk-title">' + esc(sl.title) + '</h2><div class="dk-body">' + sl.blocks.map(function (b) {
-        if (b.type === 'table') return tableHtml(b, accent);
-        if (b.type === 'chart') return chartHtml(b);
-        return '<img class="dk-img" data-img="' + esc(b.im.id) + '" alt="' + esc(b.im.name) + '">';
-      }).join('') + '</div></div>';
+      '<div class="dk-main" style="--ac:#' + accent + '">' + (sl.kick ? '<div class="dk-kick">' + esc(sl.kick) + '</div>' : '') + '<h2 class="dk-title">' + esc(sl.title) + '</h2><div class="dk-body">' + groupGoals(sl.blocks).map(function (b) {
+        /* יעדים רצופים זה לצד זה, עד שלושה בשורה: בשקף רחב זה נקרא יותר טוב מערימה */
+        return Array.isArray(b) ? '<div class="dk-goals n' + Math.min(b.length, 3) + '">' + b.map(goalHtml).join('') + '</div>' : blockHtml(b, accent);
+      }).join('') +
+      (meta.live && sl.more && sl.more.length ? '<div class="dk-more">' + sl.more.map(function (m, i) {
+        return '<button type="button" class="dk-morebtn" data-more="' + i + '">' + IC.chart + esc(m.label) + '<span aria-hidden="true">←</span></button>';
+      }).join('') + '</div>' : '') + '</div></div>';
   }
 
   return { collect: collect, agenda: agenda, toPptx: toPptx, toHtml: toHtml, filled: filled };
