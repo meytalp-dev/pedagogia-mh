@@ -37,7 +37,7 @@
   var ERR = {
     network: 'אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב.', server: 'משהו השתבש בשרת. מנסים שוב בעוד רגע.',
     forbidden: 'אין לחשבון הזה הרשאה לפעולה.', notfound: 'הוועדה לא נמצאה.', closed: 'הוועדה סגורה. המנהל.ת יכול.ה לפתוח אותה מחדש.', notclosed: 'חותמים אחרי שסוגרים את הוועדה.', nofile: 'המסמך עדיין לא זמין במערכת החדשה.',
-    toolong: 'התחום ארוך מדי לשמירה. כדאי לקצר או להעביר חלק לקובץ.', toolarge: 'הקובץ גדול מ-8MB.', toolargeNet: 'מהרשת הזאת אפשר להעלות תמונה עד 3MB. מקטינים את התמונה או מעלים מרשת אחרת (למשל מהטלפון).',toomany: 'כבר יש 10 תמונות בוועדה הזו. כדי להוסיף, מוחקים תמונה אחרת.', badmail: 'כתובת המייל לא תקינה.', otherschool: 'המייל הזה רשום בנספח בעלי התפקידים בבית ספר אחר, ולכן אי אפשר לשייך אותו לכאן. אם זו טעות, פנו למרחב הפדגוגי.',empty: 'לא נכתב טקסט.',
+    toolong: 'התחום ארוך מדי לשמירה. כדאי לקצר או להעביר חלק לקובץ.', toolarge: 'הקובץ גדול מ-8MB.', toolargeNet: 'מהרשת הזאת אפשר להעלות תמונה עד 3MB. מקטינים את התמונה או מעלים מרשת אחרת (למשל מהטלפון).',imgmax: 'כבר יש 20 תמונות בוועדה הזו. כדי להוסיף, מוחקים תמונה אחרת.', badmail: 'כתובת המייל לא תקינה.', otherschool: 'המייל הזה רשום בנספח בעלי התפקידים בבית ספר אחר, ולכן אי אפשר לשייך אותו לכאן. אם זו טעות, פנו למרחב הפדגוגי.',empty: 'לא נכתב טקסט.',
     notlisted: 'המייל הזה לא ברשימה. אפשר לנסות מייל אחר שלך, או ללחוץ "נתקלתם בבעיה?" למטה.',
     cooldown: 'קוד נשלח לפני פחות מדקה. בודקים במייל (גם בספאם).', quota: 'הגענו למכסת המיילים של היום. מנסים שוב מחר.',
     nothing: 'אין מה לשלוח: הכול כבר נשלח.', noprincipal: 'אין לבית הספר מנהל.ת עם מייל ברשימה. פנו למרחב הפדגוגי.',
@@ -804,7 +804,7 @@
     return h + '<button type="button" class="link danger" data-delrep>מחיקת ה' + esc(f.item) + '</button></div></details>';
   }
   /* תמונות לשקפים: בכל תחום, אחרי השדות. כל תמונה = שקף במצגת האב, אחרי התחום (מיטל, 8.11.26) */
-  var IMG_MAX = 10, IMG_MB = 5;
+  var IMG_MAX = 20, IMG_MB = 5;
   var IMG_FIELD = { k: 'img', img: true, l: 'תמונות לשקפים (רשות)', h: 'כל תמונה נכנסת כשקף נפרד במצגת האב, אחרי התחום. PNG או JPG, עד ' + IMG_MB + 'MB לתמונה ועד ' + IMG_MAX + ' תמונות לוועדה.' };
   /* x: קובץ מהשרת (mime) או קובץ שנבחר בדפדפן (type) */
   function isImg(x) { return /^image\/(png|jpe?g|gif)$/.test(x.mime || x.type || ''); }
@@ -1386,12 +1386,12 @@
       inp.value = '';
       if (!isImg(file)) return toast('אפשר להוסיף תמונה מסוג PNG או JPG בלבד.');
       if (file.size > IMG_MB * 1024 * 1024) return toast('התמונה גדולה מ-' + IMG_MB + 'MB. אפשר להקטין אותה ולנסות שוב.');
-      if (S.V.files.filter(isImg).length >= IMG_MAX) return toast(ERR.toomany);
+      if (S.V.files.filter(isImg).length >= IMG_MAX) return toast(ERR.imgmax);
     } else if (file.size > 8 * 1024 * 1024) return toast(ERR.toolarge);
     setSaved('מעלה קובץ…');
     r.onload = function () {
       api('upload', { id: S.V.v.id, sec: secId, field: field, name: file.name, mime: file.type, b64: String(r.result).split(',')[1] }).then(function (x) {
-        if (!x.ok) { setSaved('הקובץ לא עלה: ' + errText(x.error), true); return; }
+        if (!x.ok) { setSaved('הקובץ לא עלה: ' + errText(x.error === 'toomany' ? 'imgmax' : x.error), true); return; }
         S.V.files.push(x.file);
         var block = $('[data-fileblock="' + field + '"]');
         block.querySelector('label').insertAdjacentHTML('beforebegin', filesList([x.file], true));
