@@ -20,6 +20,10 @@
   var SITE = 'https://pedagogiamh.co.il/vaada/';
   var S = { token: '', me: null, board: null, V: null };
   var pollT = null, liveId = 0;
+  /* מטמון בין דף לדף (8.12.26, "הטעינה איטית"): בתוך אותה ועדה מציגים מיד את מה שכבר נטען ומרעננים ברקע.
+     WR סופר כתיבות לשרת: תשובת רענון שהתחילה לפני כתיבה, או בזמן כתיבה, נזרקת — כדי לא לדרוס את מה שנשמר עכשיו */
+  var READ_ACTIONS = ['board', 'vaada', 'live', 'school', 'file', 'past', 'pastFile', 'supPrep', 'help'];
+  var WR = { seq: 0, live: 0 }, VRAW = '', V_AT = 0, SCH_AT = 0;
 
   /* ===== עזרים ===== */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -47,6 +51,11 @@
 
   function api(action, data) {
     var body = Object.assign({ action: action, token: S.token }, data || {});
+    var write = READ_ACTIONS.indexOf(action) < 0;
+    /* כל כתיבה (חוץ משמירת שדה בתחום, שמעדכנת את S.V בעצמה) מבטלת את המטמון: אחריה טוענים מהשרת כמו קודם */
+    var drop = write && action !== 'save';
+    if (write) { WR.seq++; WR.live++; S.SCH = null; }
+    if (drop) V_AT = 0;
     /* ApiRoute (../api-route.js): ברשת שחוסמת את גוגל (משרד העבודה) עוברים דרך api.pedagogiamh.co.il */
     var route = window.ApiRoute ? window.ApiRoute.url(API) : Promise.resolve(API);
     return route.then(function (u) {
@@ -58,6 +67,8 @@
       .then(function (r) { return r.json(); })
       .catch(function () { if (window.ApiRoute) window.ApiRoute.failed(); return { ok: false, error: 'network' }; })
       .then(function (r) {
+        if (write) { WR.live--; WR.seq++; S.SCH = null; }
+        if (drop) V_AT = 0;
         if (r && r.error === 'toolarge' && window.ApiRoute && window.ApiRoute.mode() === 'proxy') r.error = 'toolargeNet';
         if (r && r.error === 'badsession') { logout(true); throw new Error('session'); }
         return r;
@@ -315,11 +326,12 @@
   function vaadaGroup(id, cur) { return menuGroup('ועדת תחילת שנה ' + VAADA.YEAR, VAADA_PAGES, '#v/' + id, cur); }
 
   function withSchool(semel, then) {
-    if (S.SCH && S.SCH.school.semel === semel) return then(S.SCH);
+    /* בית הספר נשמר דקה (קודם כל כניסה לוועדה מחקה אותו); כל כתיבה לשרת מוחקת אותו */
+    if (S.SCH && S.SCH.school.semel === semel && Date.now() - SCH_AT < 60000) return then(S.SCH);
     loading();
     api('school', { semel: semel }).then(function (r) {
       if (!r.ok) return failed(r.error);
-      S.SCH = r; S.me = r.me; S.board = null; header();
+      S.SCH = r; SCH_AT = Date.now(); S.me = r.me; S.board = null; header();
       then(r);
     }).catch(function () {});
   }
@@ -428,12 +440,46 @@
   /* ===== טעינת ועדה ===== */
   function withVaada(id, then) {
     if (S.V && S.V.v.id === id && withVaada.keep) { withVaada.keep = false; return then(); }
+    withVaada.keep = false;
+    /* אותה ועדה כבר טעונה (לפני פחות משתי דקות): מציגים מיד, ומרעננים ברקע לכל היותר פעם ב-20 שניות */
+    if (S.V && S.V.v.id === id && Date.now() - V_AT < 120000) {
+      /* קודם מנקים את הדף הקודם, כמו בטעינה רגילה: שדה שנסגר עכשיו נשמר לתחום שלו, לפני שהתור עובר לתחום הבא */
+      loading();
+      then();
+      if (Date.now() - V_AT > 20000) vaadaRefresh(id);
+      return;
+    }
     loading();
     api('vaada', { id: id }).then(function (r) {
       if (!r.ok) return failed(r.error);
-      S.V = r; S.me = r.me; S.SCH = null; header();
+      S.V = r; S.me = r.me; VRAW = JSON.stringify(r); V_AT = Date.now(); header();
       then();
     }).catch(function () {});
+  }
+  /* רענון ברקע. מחליפים את הנתונים רק אם הם השתנו, ורק אם בטוח לצייר מחדש:
+     בלי כתיבה שהתחילה בינתיים, בלי שמירה שממתינה, אותו דף, ואף שדה לא בעריכה. אחרת משאירים — והרענון הבא יביא */
+  var CALM_PAGES = ['', 'deck', 'live', 'all'];
+  function savesPending() {
+    return Object.keys(QUEUES).some(function (k) { var q = QUEUES[k]; return q.busy || Object.keys(q.patch).length; }) || (Q.busy || Object.keys(Q.patch).length > 0);
+  }
+  function vaadaRefresh(id) {
+    if (vaadaRefresh.on) return;
+    var seq = WR.seq, busy = WR.live, tok = S.token;
+    vaadaRefresh.on = true;
+    api('vaada', { id: id }).then(function (r) {
+      vaadaRefresh.on = false;
+      if (!r || !r.ok || busy || WR.live || WR.seq !== seq || S.token !== tok || !S.V || S.V.v.id !== id || savesPending()) return;
+      var raw = JSON.stringify(r);
+      V_AT = Date.now();
+      if (raw === VRAW) return;
+      var h = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+      var a = document.activeElement;
+      if (h[0] !== 'v' || h[1] !== id || CALM_PAGES.indexOf(h[2] || '') < 0 || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) { V_AT = Date.now() - 20001; return; }
+      S.V = r; S.me = r.me; VRAW = raw; header();
+      var y = window.scrollY;
+      withVaada.keep = true; route();
+      window.scrollTo(0, y);
+    }).catch(function () { vaadaRefresh.on = false; });
   }
   function go(hash) { withVaada.keep = true; if (location.hash === hash) route(); else location.hash = hash; }
   function secs() { return VAADA.sections(S.V.v.stage); }
