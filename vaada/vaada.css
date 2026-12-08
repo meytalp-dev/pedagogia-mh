@@ -364,9 +364,12 @@ table.grid.short td.rowlbl,table.grid.short thead th:first-child{width:2.6em;min
 @media (max-width:980px){
   .shell,.shell.wide{grid-template-columns:minmax(0,1fr)}
   .vmenu{display:none}
+  /* חלון צר במחשב: הרישום נשאר בצד השקף, בעמודה צרה (8.12.26). רק בטלפון הוא יורד מתחת לשקף */
+  .live,.shell.wide .live{grid-template-columns:minmax(0,1fr) 260px;gap:12px}
+}
+@media (max-width:640px){
   .live,.shell.wide .live{grid-template-columns:minmax(0,1fr)}
   .lside{position:static;max-height:none;overflow:visible}
-  .lmain{order:2}
 }
 @media (max-width:640px){
   body{font-size:16.5px}

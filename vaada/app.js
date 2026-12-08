@@ -1544,6 +1544,8 @@
   }
   /* בכניסה למצגת התפריט וההערות לדיון מקופלים, והשקף מקבל את כל הרוחב (מיטל, 7.12.26; מחליף את 24.11 "התפריט נשאר") */
   var SIDE_HIDE = true, MENU_HIDE = true;
+  /* מפקח.ת במצגת האב: הרישום פתוח בכניסה, כדי לכתוב הערות לפני הוועדה. במצגת שמציגים בוועדה הוא נשאר מקופל (מיטל, 8.12.26) */
+  var SIDE_HIDE_PRE = false;
   /* שמות שתי המצגות, בתפריט ובשקף (מיטל, 24.11.26) */
   var KIND_ALL = 'מצגת האב · המצגת המלאה', KIND_LIVE = 'מצגת הוועדה המלווה עם התחנות';
   function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -1704,14 +1706,15 @@
     BACK = null;
     var prevN = n > 0 ? '<a class="btn small" href="' + base + (n - 1) + '" id="sPrev">→ הקודם</a>' : '';
     var nextN = n < slides.length - 1 ? '<a class="btn small" href="' + base + (n + 1) + '" id="sNext">הבא ←</a>' : (focusOn() ? '<a class="btn small primary" href="#v/' + v.id + '/deck">חזרה למצגת</a>' : '<a class="btn small primary" href="#v/' + v.id + '/sign">לפרוטוקול ←</a>');
+    var preMode = all && !!V.caps.preNote, hide = preMode ? SIDE_HIDE_PRE : SIDE_HIDE, sideLbl = preMode ? 'הערות הפיקוח' : 'הערות לדיון';
     var side = secId ? '<aside class="lside" id="lside">' + (all ? preCard() : '') + notesCard() + decideCard() + (prevList(secId).length ? '<details class="card" style="margin:0"><summary><b>סיכום מהוועדה הקודמת</b></summary>' + prevBox(secId) + '</details>' : '') + '</aside>' : '';
     shell(vHead() + '<div class="lnav">' + prevN + '<select id="lsel" aria-label="מעבר לשקף">' + slides.map(function (s, i) { return '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(s.cover ? 'פתיחה' : s.title) + '</option>'; }).join('') + '</select>' + nextN +
       (edit ? '<a class="btn small" href="' + edit + '" id="editBtn">עריכה</a>' : '') +
       '<button type="button" class="btn small" id="menuBtn" aria-pressed="' + !MENU_HIDE + '">' + (MENU_HIDE ? 'תפריט' : 'הסתרת התפריט') + '</button>' +
-      (side ? '<button type="button" class="btn small" id="sideBtn" aria-pressed="' + !SIDE_HIDE + '">' + (SIDE_HIDE ? 'הערות לדיון' : 'הסתרת ההערות') + '</button>' : '') +
+      (side ? '<button type="button" class="btn small" id="sideBtn" aria-pressed="' + !hide + '">' + (hide ? sideLbl : 'הסתרת ההערות') + '</button>' : '') +
       '<button type="button" class="btn small" id="fsBtn">' + (fsOn() ? 'יציאה ממסך מלא' : 'מסך מלא') + '</button>' +
       '<button type="button" class="btn small" id="pdfBtn">הורדה ל-PDF</button></div>' +
-      '<div class="live' + (secId && !SIDE_HIDE ? '' : ' solo') + '"><div class="lmain"><div class="slidewrap" id="slidewrap"><div class="slide' + (sl.cover ? ' is-cover' : '') + '">' + VAADA_DECK.toHtml(sl, { n: n + 1, of: slides.length, kind: all ? KIND_ALL : KIND_LIVE, live: true }) + '</div></div></div>' + side + '</div>');
+      '<div class="live' + (secId && !hide ? '' : ' solo') + '"><div class="lmain"><div class="slidewrap" id="slidewrap"><div class="slide' + (sl.cover ? ' is-cover' : '') + '">' + VAADA_DECK.toHtml(sl, { n: n + 1, of: slides.length, kind: all ? KIND_ALL : KIND_LIVE, live: true }) + '</div></div></div>' + side + '</div>');
     document.body.classList.toggle('menu-off', MENU_HIDE);
     $('#menuBtn').onclick = function () {
       MENU_HIDE = !MENU_HIDE;
@@ -1732,10 +1735,11 @@
       else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
     };
     if (side) $('#sideBtn').onclick = function () {
-      SIDE_HIDE = !SIDE_HIDE;
-      $('.live').classList.toggle('solo', SIDE_HIDE);
-      this.textContent = SIDE_HIDE ? 'הערות לדיון' : 'הסתרת ההערות';
-      this.setAttribute('aria-pressed', String(!SIDE_HIDE));
+      hide = !hide;
+      if (preMode) SIDE_HIDE_PRE = hide; else SIDE_HIDE = hide;
+      $('.live').classList.toggle('solo', hide);
+      this.textContent = hide ? sideLbl : 'הסתרת ההערות';
+      this.setAttribute('aria-pressed', String(!hide));
       fitSoon();
     };
     fitSlide();
