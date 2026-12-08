@@ -184,7 +184,10 @@ var VAADA_DECK = (function () {
       if (sec.id === 'gmar') {
         var el = get('elig'), er = tableRows(el.f, el.v);
         if (er.length) {
-          addFormTable(sl, el.f, el.v, { fs: 14 });
+          /* אחוז זכאות = זכאים לתעודת מקצוע מתוך הבוגרים, מחושב (מיטל, 8.12.26) */
+          sl.table([1.5, 1, 1, 1], [''].concat(el.f.cols.map(function (c) { return c.l; })).concat(['אחוז זכאות']),
+            er.map(function (r) { var p = pct(numOf(r[2]), numOf(r[1])); return r.concat([p == null ? '' : p + '%']); }),
+            { heading: el.f.l, labelFirst: true, fs: 14 });
           var ok = er.filter(function (r) { return r.slice(1, 3).some(function (x) { return numOf(x) != null; }); });
           if (ok.length >= 2) {
             var labs = ok.map(function (r) { return r[0]; });
@@ -364,10 +367,26 @@ var VAADA_DECK = (function () {
       var list = groups[g], s = new Slide('אקלים' + (g ? ' · ' + g : ''), C.purple, secId);
       var has = function (i) { return list.some(function (r) { return txt(r[i]); }); };
       var cols = [2, 3, 4, 5].filter(has), labels = list.map(function (r) { return txt(r[1]); });
-      s.table([4].concat(cols.map(function () { return 1; })), [f.cols[1].l].concat(cols.map(function (i) { return f.cols[i].l; })),
-        list.map(function (r) { return [txt(r[1])].concat(cols.map(function (i) { return txt(r[i]); })); }), { labelFirst: true, fs: list.length > 9 ? 12 : 14 });
-      if (list.length <= 7) s.chart([3, 4].map(function (i) { return series(labels, list, i, f.cols[i].l); }), { title: 'אקלים' + (g ? ' ' + g : '') + ' לאורך השנים', colors: [C.purple, C.green], max100: true, dec: true }, 2.5);
+      /* חץ עלייה/ירידה מול השנה הקודמת (מיטל, 8.12.26). כיוון בלבד, בלי "טוב/רע": במצוקה עלייה היא רעה */
+      function trend(r) {
+        var v = [2, 3, 4].map(function (i) { return numOf(r[i]); }).filter(function (x) { return x != null; });
+        if (v.length < 2) return '';
+        var d = Math.round((v[v.length - 1] - v[v.length - 2]) * 10) / 10;
+        return d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + Math.abs(d) : '=';
+      }
+      var years = cols.filter(function (i) { return i < 5; }), rest = cols.filter(function (i) { return i === 5; });
+      var withT = list.some(function (r) { return trend(r); });
+      s.table([4].concat(years.map(function () { return 1; }), withT ? [1] : [], rest.map(function () { return 1; })),
+        [f.cols[1].l].concat(years.map(function (i) { return f.cols[i].l; }), withT ? ['שינוי'] : [], rest.map(function (i) { return f.cols[i].l; })),
+        list.map(function (r) { return [txt(r[1])].concat(years.map(function (i) { return txt(r[i]); }), withT ? [trend(r)] : [], rest.map(function (i) { return txt(r[i]); })); }),
+        { labelFirst: true, fs: list.length > 9 ? 12 : 14, trendCol: withT ? 1 + years.length : -1 });
       out.push(s);
+      /* הגרף בשקף משלו וגדול, עם כל השנים שיש להן נתון (מיטל, 8.12.26: "יוצא קטן ולא ברור") */
+      if (list.length <= 10) {
+        var cs = new Slide('אקלים' + (g ? ' · ' + g : '') + ' · לאורך השנים', C.purple, secId);
+        cs.chart([2, 3, 4].map(function (i) { return series(labels, list, i, f.cols[i].l); }), { title: 'אקלים' + (g ? ' ' + g : '') + ' לאורך השנים', colors: ['D9A441', C.purple, C.green], max100: true, dec: true, big: true }, 4.6);
+        if (cs.blocks.length) out.push(cs);
+      }
     });
     return out;
   }
@@ -610,7 +629,7 @@ var VAADA_DECK = (function () {
     var data = b.series, O = b.opts, labels = data[0].labels, colors = O.colors.map(hc);
     var maxV = O.percent || O.max100 ? 100 : Math.max.apply(null, data.map(function (d) { return Math.max.apply(null, d.values.concat([1])); }));
     var W0 = 720, H0 = 230, base = 195, top = 22, group = W0 / labels.length, bar = Math.min(62, (group * 0.72) / data.length);
-    var h = '<figure class="dk-chart">' + (O.title ? '<figcaption>' + esc(O.title) + '</figcaption>' : '') + '<svg viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + esc(O.title || 'גרף') + '">';
+    var h = '<figure class="dk-chart' + (O.big ? ' big' : '') + '">' + (O.title && !O.big ? '<figcaption>' + esc(O.title) + '</figcaption>' : '') + '<svg viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + esc(O.title || 'גרף') + '">';
     labels.forEach(function (l, i) {
       /* השנה הראשונה בצד ימין */
       var gx = W0 - group * (i + 1), start = gx + (group - bar * data.length) / 2;
@@ -637,7 +656,8 @@ var VAADA_DECK = (function () {
     h += '<tbody>' + b.rows.map(function (r) {
       return '<tr>' + r.map(function (t, i) {
         var lab = O.labelFirst && i === 0, l = b.head && b.head[i] ? ' data-l="' + esc(b.head[i]) + '"' : '';
-        return '<td' + l + (lab ? ' class="lab"' : '') + '>' + esc(t) + '</td>';
+        var cls = lab ? 'lab' : O.trendCol === i && t ? 'trend' + (t.charAt(0) === '▲' ? ' up' : t.charAt(0) === '▼' ? ' down' : '') : '';
+        return '<td' + l + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</tbody></table>';
     return h;

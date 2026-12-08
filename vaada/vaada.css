@@ -187,10 +187,14 @@ ul.plain li{margin:3px 0}
 .dk-tb th{font:700 2cqw/1.3 Rubik,Assistant,sans-serif;color:var(--plum)}
 .dk-tb th.hd{color:#fff;font-size:2.1cqw}
 .dk-tb td.lab{font-weight:700;background:#F9F7F2;color:var(--plum)}
+/* אקלים: חץ שינוי מול השנה הקודמת. כיוון בלבד, צבע ניטרלי */
+.dk-tb td.trend{font-weight:700;color:var(--sl-muted);white-space:nowrap}
+.dk-tb td.trend.up,.dk-tb td.trend.down{color:var(--plum)}
 .dk-chart{margin:0;max-width:72%;background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.8cqw;padding:1cqw 1.4cqw}
 .dk-chart figcaption{font:700 1.9cqw Rubik,sans-serif;color:var(--plum);margin-bottom:.4cqw}
 .dk-chart svg{width:100%;height:auto;display:block;font-family:Assistant,sans-serif;fill:var(--sl-ink)}
-.slide .dk-chart svg{max-height:17cqw}   /* גרף לא תופס חצי שקף; השקף כולו נכנס בלי גלילה (17.11.26) */
+.slide .dk-chart svg{max-height:17cqw}
+.slide .dk-chart.big{max-width:100%;padding:1.6cqw 2cqw}.slide .dk-chart.big svg{max-height:33cqw}   /* אקלים לאורך השנים בשקף משלו (8.12.26) */   /* גרף לא תופס חצי שקף; השקף כולו נכנס בלי גלילה (17.11.26) */
 .dk-chart svg .lab{fill:var(--sl-muted);font-weight:600}
 .dk-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.4cqw 1.4cqw;font-size:1.8cqw}
 .dk-legend i{display:inline-block;width:1.2cqw;height:1.2cqw;border-radius:.25cqw;margin-inline-end:.4cqw;vertical-align:-.1cqw}
