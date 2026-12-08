@@ -1637,12 +1637,43 @@
         if (!shrink(main, box)) { fitBox(main); main.closest('.slidewrap').classList.add('grow'); }
       });
       var go = d.getElementById('pgo');
-      d.getElementById('pmsg').textContent = 'בחלון שנפתח בוחרים "שמירה כ-PDF" (Save as PDF) ושומרים';
-      go.disabled = false;
-      go.onclick = function () { w.print(); };
+      go.onclick = function () { pdfBuild(w, title); };
       d.body.setAttribute('data-ready', '1');
-      if (!isMobile()) setTimeout(function () { w.print(); }, 150);
+      pdfBuild(w, title);
     });
+  }
+  /* קובץ PDF אמיתי בלי חלון ההדפסה (מיטל, 8.12.26): ב-Edge ובדפדפנים אחרים ההדפסה התעלמה מגודל העמוד,
+     סובבה את הדף, הוסיפה תאריך וכתובת והגדילה את הכול. כאן כל שקף מצולם כתמונה ונכנס לעמוד משלו בגודל שקף.
+     החיסרון: הטקסט ב-PDF הוא תמונה. שקף ארוך (grow) מקבל עמוד גבוה יותר, לא נחתך */
+  function pdfBuild(w, title) {
+    var d = w.document, go = d.getElementById('pgo'), msg = d.getElementById('pmsg');
+    var H2I = w.htmlToImage, J = w.jspdf && w.jspdf.jsPDF;
+    if (!H2I || !J) { msg.textContent = 'הכלי להורדה לא נטען. כדאי לרענן ולנסות שוב'; go.disabled = false; return; }
+    var nodes = Array.prototype.slice.call(d.querySelectorAll('.pdeck .slidewrap')), doc = null, i = 0;
+    go.disabled = true;
+    function page() {
+      if (i >= nodes.length) {
+        doc.save(title.replace(/[\\/:*?"<>|]/g, '_') + '.pdf');
+        msg.textContent = 'הקובץ ירד. אפשר לסגור את החלון';
+        go.textContent = 'הורדה שוב'; go.disabled = false;
+        d.body.setAttribute('data-done', String(nodes.length));
+        return;
+      }
+      /* 1280 פיקסלים = 960 נקודות (13.333 אינץ'), כמו שקף רחב של PowerPoint */
+      var n = nodes[i], h = n.offsetHeight, ptH = 960 * h / 1280, ori = ptH > 960 ? 'portrait' : 'landscape';
+      msg.textContent = 'מכינים את הקובץ… שקף ' + (i + 1) + ' מתוך ' + nodes.length;
+      H2I.toJpeg(n, { quality: 0.9, pixelRatio: 2, backgroundColor: '#F6F2E9', width: 1280, height: h }).then(function (url) {
+        if (!doc) doc = new J({ orientation: ori, unit: 'pt', format: [960, ptH], compress: true });
+        else doc.addPage([960, ptH], ori);
+        doc.addImage(url, 'JPEG', 0, 0, 960, ptH);
+        i++; setTimeout(page, 0);
+      }).catch(function (e) {
+        msg.textContent = 'ההורדה נכשלה בשקף ' + (i + 1) + '. כדאי לנסות שוב';
+        go.disabled = false;
+        d.body.setAttribute('data-error', String(e && e.message || e));
+      });
+    }
+    page();
   }
   var fitT;
   function fitSoon() { clearTimeout(fitT); fitT = setTimeout(fitSlide, 60); }

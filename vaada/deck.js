@@ -182,7 +182,6 @@ var VAADA_DECK = (function () {
         return;
       }
       if (sec.id === 'gmar') {
-        /* נתוני גמר ובגרות לא מוצגים ברצף של הוועדה; כפתור בשקף שלפניהם פותח אותם (מיטל, 7.12.26). ראו fold() */
         var el = get('elig'), er = tableRows(el.f, el.v);
         if (er.length) {
           addFormTable(sl, el.f, el.v, { fs: 14 });
@@ -194,7 +193,9 @@ var VAADA_DECK = (function () {
         }
         /* בגרות ותכנון בשקף משלהם: הכול בשקף אחד לא נכנס בלי גלילה (מיטל, 17.11.26) */
         var sl2 = er.length ? null : sl;
-        function bsl() { return sl2 || (sl2 = S(sec.title + ' · בגרות ותכנון', color, sec.id)); }
+        /* הסיכום (בוגרים וזכאים לאורך השנים) נשאר ברצף; הפירוט — בגרות לפי מקצוע ותכנון — נפתח מכפתור (מיטל, 8.12.26) */
+        function bsl() { return sl2 || (sl2 = S(sec.title + ' · בגרות ותכנון', color, sec.id).set({ aside: 'פירוט: בגרות ותכנון' })); }
+        if (!er.length) sl.aside = 'פירוט: בגרות ותכנון';
         var bg = get('bagrut');
         if (txt(bg.v)) bsl().table([3, 9], null, [['זכאות לבגרות', txt(bg.v)]], { labelFirst: true });
         ['bsubj', 'tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
@@ -330,20 +331,19 @@ var VAADA_DECK = (function () {
     return { slides: fold(slides), missing: missing };
   }
 
-  /* נתוני גמר ובגרות יוצאים מהרצף של שתי המצגות ונפתחים מכפתור בשקף שלפניהם (מיטל, 7.12.26).
-     השקף שמקבל את הכפתור: האחרון שלפניהם שאינו פתיחה ואינו "טרם מולא", כדי שיופיע גם בשקפים הנבחרים */
-  var ASIDE = { gmar: 'נתוני גמר ובגרות' };
+  /* שקף עם aside (שם הכפתור) יוצא מהרצף של שתי המצגות ונפתח מכפתור בשקף שלפניו.
+     היום: פירוט הבגרות והתכנון שבנתוני גמר ובגרות (מיטל, 8.12.26; הסיכום נשאר ברצף).
+     השקף שמקבל את הכפתור: האחרון שלפניו שאינו פתיחה ואינו "טרם מולא", כדי שיופיע גם בשקפים הנבחרים */
   function fold(slides) {
     var out = [];
     slides.forEach(function (s) {
-      if (!ASIDE[s.sec]) { out.push(s); return; }
-      if (s.empty) return;
+      if (!s.aside) { out.push(s); return; }
       for (var i = out.length - 1; i >= 0; i--) {
         var p = out[i];
         if (p.cover || p.empty) continue;
         p.more = p.more || [];
-        var m = p.more.filter(function (x) { return x.sec === s.sec; })[0];
-        if (!m) p.more.push(m = { sec: s.sec, label: ASIDE[s.sec], slides: [] });
+        var m = p.more.filter(function (x) { return x.label === s.aside; })[0];
+        if (!m) p.more.push(m = { sec: s.sec, label: s.aside, slides: [] });
         m.slides.push(s);
         return;
       }
