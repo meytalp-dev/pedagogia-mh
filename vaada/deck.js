@@ -716,7 +716,11 @@ var VAADA_DECK = (function () {
       (meta.of ? '<span class="dk-cnt">' + esc(meta.kind || '') + ' · ' + meta.n + ' מתוך ' + meta.of + '</span>' : '') + '</div>' +
       '<div class="dk-main" style="--ac:#' + accent + '">' + (sl.kick ? '<div class="dk-kick">' + esc(sl.kick) + '</div>' : '') + '<h2 class="dk-title">' + esc(sl.title) + '</h2><div class="dk-body">' + groupGoals(sl.blocks).map(function (b) {
         /* יעדים רצופים זה לצד זה, עד שלושה בשורה: בשקף רחב זה נקרא יותר טוב מערימה */
-        return Array.isArray(b) ? '<div class="dk-goals n' + Math.min(b.length, 3) + '">' + b.map(goalHtml).join('') + '</div>' : blockHtml(b, accent);
+        if (!Array.isArray(b)) return blockHtml(b, accent);
+        /* יעד ארוך בעמודה צרה מכריח הקטנה של כל השקף: מעל 220 תווים ליעד שתי עמודות, מעל 400 אחד מתחת לשני */
+        var avg = b.reduce(function (a, g) { return a + [g.title].concat(g.acts, g.res, g.meas).join('').length; }, 0) / b.length;
+        var cols = Math.min(b.length, avg > 400 ? 1 : avg > 220 ? 2 : 3);
+        return '<div class="dk-goals n' + cols + '">' + b.map(goalHtml).join('') + '</div>';
       }).join('') +
       (meta.live && sl.more && sl.more.length ? '<div class="dk-more">' + sl.more.map(function (m, i) {
         return '<button type="button" class="dk-morebtn" data-more="' + i + '">' + IC.chart + esc(m.label) + '<span aria-hidden="true">←</span></button>';

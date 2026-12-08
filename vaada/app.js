@@ -512,6 +512,8 @@
     var V = S.V;
     inner = backToSlide() + inner;
     document.body.classList.toggle('on-live', /^(live|all)$/.test(location.hash.split('/')[2] || ''));
+    /* חלון "נתוני גמר ובגרות" לא נשאר פתוח מעל מסך אחר (למשל אחרי "חזרה" בדפדפן) */
+    var over = document.getElementById('dkMore'); if (over) over.remove();
     if (!V.caps.full) { APP.innerHTML = inner; wireBack(); return; }
     if (focusOn()) { APP.innerHTML = focusBar(viewName()) + inner; wireBack(); return; }
     var cur = viewName(), groups = [schoolGroup(V.v.semel, cur === 'prev' ? 'prev' : null), vaadaGroup(V.v.id, cur), supGroup(V.v.id, cur)].filter(Boolean);
