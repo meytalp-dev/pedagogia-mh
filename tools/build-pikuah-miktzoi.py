@@ -16,10 +16,13 @@ import io, os, re, html, json
 import openpyxl
 
 DL    = r'C:/Users/meyta/Downloads'
-SITE  = os.path.join(DL, 'pedagogia-mh')
+SITE  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # שורש האתר (עובד גם בעותק עבודה)
 XLSX  = os.path.join(DL, 'עותק של עותק של סופי - טבלת שליטה פיקוח מקצועי  7 בספטמבר (003).xlsx')
 OUT   = os.path.join(SITE, 'pikuah-miktzoi.html')
 SHELL = os.path.join(SITE, 'prisat-pikuah.html')
+# עדכון מעל הטבלה (מיטל, 9.12.26): פריסת הפיקוח של 3.12.26 — מגמות עיצוב שיער, איפור וקוסמטיקה
+# עברו לאירית גיחז ולאומימה עאמר. רק שם מפקח.ת אמיתי דורס; שאלה בעמודה ("האם...", "לבדיקה...", "נא...") נכנסת כהערה.
+OVERRIDE = os.path.join(DL, 'פרישת פיקוח-בתי ספר לנוער-אומימה ואירית-3.12.26.xlsx')
 
 
 # ── 1. קריאת האקסל ────────────────────────────────────────────────────────────
@@ -68,6 +71,39 @@ def split_sup(s):
         return [], (s + (' · ' + note if note else '')).strip(' ·')
     return [n.strip() for n in s.split('+') if n.strip()], note
 
+
+def mkey(semel, raw):
+    return semel + '|' + re.sub(r'[\s"\'׳״]+', '', raw)
+over, over_raw, used = {}, {}, set()
+if os.path.exists(OVERRIDE):
+    cur_semel = None
+    for r in openpyxl.load_workbook(OVERRIDE, data_only=True).worksheets[0].iter_rows(min_row=2, max_col=12, values_only=True):
+        if val(r[0]):
+            cur_semel = val(r[0])
+        if cur_semel and val(r[9]) and val(r[10]):
+            over[mkey(cur_semel, val(r[9]))] = val(r[10])
+            over_raw[mkey(cur_semel, val(r[9]))] = val(r[9])
+for sc in schools:
+    for mg in sc['megamot']:
+        k = mkey(sc['semel'], mg['raw'])
+        if k in over:
+            used.add(k)
+            o = over[k]
+            if re.match(r'^(האם|לבדיקה|נא )', o):
+                mg['note'] = (mg['note'] + ' · ' if mg['note'] else '') + o
+            else:
+                mg['sup_raw'] = o
+# מגמה שמופיעה רק בקובץ החדש, עם שם מפקח.ת (למשל עיצוב שיער בסכנין תל שבע) — נוספת למוסד
+by_semel = {sc['semel']: sc for sc in schools}
+for k, o in over.items():
+    if k in used or re.match(r'^(האם|לבדיקה|נא )', o):
+        continue
+    semel, raw = k.split('|', 1)
+    sc = by_semel.get(semel)
+    if sc and not any(mkey(semel, m['raw']) == k for m in sc['megamot']):
+        sc['megamot'].append({'raw': over_raw[k], 'sup_raw': o, 'note': 'נוסף מפריסת הפיקוח 3.12.26'})
+        used.add(k)
+print('עדכון 3.12.26: %d שורות, לא הותאמו: %s' % (len(used), [k for k in over if k not in used]))
 
 for sc in schools:
     for mg in sc['megamot']:
