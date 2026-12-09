@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>התייחסות למורים — סיכום השליש · מנור</title>
+<link rel="stylesheet" href="../assets/fonts-local.css?v=20260924">
+<link rel="stylesheet" href="../assets/styles.css?v=20260924g">
+<link rel="icon" type="image/svg+xml" href="../assets/menor-mark.svg">
+<style>
+  /* נפתח מהמייל של סיכום השליש הראשון (9.12.26). הקישור נושא טוקן חתום לתחום אחד:
+     מדריך/ה (g:) או בית ספר (p:), ומעקב למטה (a:all). פתיחת הדף לא משנה כלום —
+     כל סימון נשמר רק בבחירה. */
+  [hidden] { display: none !important; }
+  body { background: var(--bg, #F4F7F8); }
+  .sh { max-width: 760px; margin: 0 auto; padding: 22px 14px 10px; }
+  .card { background: #fff; border: 1px solid var(--border, #dfe6ec); border-radius: 18px; padding: 20px 18px; box-shadow: var(--shadow-card); }
+  .eyebrow { font-size: 12px; font-weight: 700; color: #B35400; margin-bottom: 4px; }
+  h1 { font-family: 'Fredoka', 'Heebo', sans-serif; font-size: 23px; line-height: 1.3; margin: 0 0 6px; color: #16325C; }
+  .sub { font-size: 14.5px; color: var(--text-2, #33475b); line-height: 1.65; margin: 0; }
+  .dl { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: #FFF4E0; color: #7a4300; font-weight: 700; font-size: 14px; border: 1px solid #E0A030; }
+  .prog { margin-top: 14px; }
+  .prog-bar { height: 10px; background: #eef2f5; border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: #1f7a5c; width: 0; transition: width .3s; }
+  .prog-txt { font-size: 13.5px; color: var(--text-2, #33475b); margin-top: 6px; font-weight: 600; }
+  .school { margin-top: 16px; background: #fff; border: 1px solid var(--border, #dfe6ec); border-radius: 14px; overflow: hidden; }
+  .school > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .school > summary::-webkit-details-marker { display: none; }
+  .s-name { font-weight: 700; font-size: 16px; color: #16325C; }
+  .s-meta { display: block; font-size: 12.5px; color: var(--text-muted, #6b7b8b); font-weight: 400; margin-top: 2px; }
+  .s-count { font-size: 13px; font-weight: 700; white-space: nowrap; padding: 4px 10px; border-radius: 99px; background: #FBECE8; color: #a4442f; }
+  .s-count.done { background: #E9F5EF; color: #1f7a5c; }
+  .row { border-top: 1px solid var(--border, #e3e8ee); padding: 12px 16px 14px; }
+  .row.ok { background: #FAFDFB; }
+  .r-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .r-name { font-weight: 700; font-size: 15.5px; }
+  .r-subj { font-size: 13px; color: var(--text-muted, #6b7b8b); font-weight: 400; }
+  .chip { font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .c-never { background: #FBECE8; color: #a4442f; }
+  .c-part { background: #FBF3E2; color: #9A5B00; }
+  .c-pend { background: #eef2f5; color: #5b6b7b; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .opt { font-family: inherit; font-size: 13.5px; padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid #cfd8e0; background: #fff; color: #1b2a3a; cursor: pointer; }
+  .opt[aria-pressed="true"] { background: #16325C; border-color: #16325C; color: #fff; font-weight: 700; }
+  .note { width: 100%; box-sizing: border-box; margin-top: 8px; font-family: inherit; font-size: 14px; padding: 9px 11px; border: 1px solid #cfd8e0; border-radius: 10px; min-height: 42px; resize: vertical; }
+  .note.req { border-color: #E0A030; background: #FFFBF3; }
+  .st { font-size: 12.5px; margin-top: 6px; min-height: 16px; color: var(--text-muted, #6b7b8b); }
+  .st.saved { color: #1f7a5c; font-weight: 700; }
+  .st.err { color: #a4442f; font-weight: 700; }
+  .other { margin-top: 8px; font-size: 13px; color: #33475b; background: #F4F7F8; border-radius: 9px; padding: 7px 10px; line-height: 1.55; }
+  .state { text-align: center; padding: 18px 0 6px; }
+  .state h2 { font-size: 20px; color: #8f2f1c; margin: 0 0 6px; }
+  .state p { color: var(--text-2, #33475b); line-height: 1.7; margin: 0; }
+  /* מעקב */
+  .trk h2 { font-size: 18px; color: #16325C; margin: 20px 0 8px; }
+  .trk table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 12px; overflow: hidden; }
+  .trk th, .trk td { text-align: right; padding: 8px 10px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  .trk th { background: #f1f5f9; font-size: 13px; }
+  .trk .miss { color: #a4442f; font-weight: 700; }
+  .trk .full { color: #1f7a5c; font-weight: 700; }
+  .copy { font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; min-height: 40px; border-radius: 10px; border: 1px solid #16325C; background: #fff; color: #16325C; cursor: pointer; }
+  .foot { text-align: center; padding: 22px 16px 30px; color: var(--text-3, #8a97a6); font-size: 12.5px; line-height: 1.7; }
+  .foot a { color: inherit; }
+  @media (max-width: 520px) { h1 { font-size: 20px; } .row { padding: 12px 12px 14px; } .opt { flex: 1 1 calc(50% - 6px); } }
+</style>
+</head>
+<body>
+  <main class="sh">
+    <section class="card">
+      <div class="eyebrow">מנור · סיכום השליש הראשון</div>
+      <h1 id="h1">התייחסות למורים שלא השתתפו בהדרכות</h1>
+      <p class="sub" id="sub"></p>
+      <span class="dl" id="dl" hidden></span>
+      <div class="prog" id="prog" hidden><div class="prog-bar"><div class="prog-fill" id="pf"></div></div><div class="prog-txt" id="pt"></div></div>
+      <div class="state" id="st-loading"><p>טוען…</p></div>
+      <div class="state" id="st-bad" hidden><h2>הקישור אינו תקין</h2><p>פותחים את הקישור מהמייל כמו שהוא. אם זה לא עוזר, אפשר להשיב למייל.</p></div>
+      <div class="state" id="st-empty" hidden><p>אין מורים שנדרשת לגביהם התייחסות. תודה!</p></div>
+    </section>
+    <div id="list"></div>
+    <div id="trk" class="trk" hidden></div>
+  </main>
+  <footer class="foot">
+    יחידת הנוער · המנהל להכשרה מקצועית · משרד העבודה
+    <div style="margin-top:4px;font-size:.72rem">נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos · impactos.co.il</a></div>
+  </footer>
+
+<script src="../assets/app.js?v=20260929r"></script>
+<script>
+(function () {
+  const S = TS.urlParam('s', ''), T = TS.urlParam('t', '');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  let D = null;
+  const me = () => D.role === 'g' ? 'g' : 'p';
+  const other = () => D.role === 'g' ? 'p' : 'g';
+  const otherLabel = () => D.role === 'g' ? 'המנהל/ת' : 'המדריך/ה';
+
+  function show(n) { ['loading', 'bad', 'empty'].forEach(x => { $('st-' + x).hidden = x !== n; }); }
+  function chip(r) {
+    if (r.cat === 'never') return '<span class="chip c-never">לא הגיע/ה אף פעם</span>';
+    if (r.cat === 'unreg') return '<span class="chip c-never">אף פעם · לא רשום/ה במנור</span>';
+    if (r.cat === 'pending') return '<span class="chip c-pend">ממתין/ה לאישור</span>';
+    return '<span class="chip c-part">השתתף/ה ' + r.inN + ' מתוך ' + r.had + ' חודשים</span>';
+  }
+  function filled(r) { return !!r[me()].a; }
+
+  function progress() {
+    const n = D.rows.length, d = D.rows.filter(filled).length;
+    $('prog').hidden = false;
+    $('pf').style.width = (n ? Math.round(d * 100 / n) : 0) + '%';
+    $('pt').textContent = d === n ? 'מילאת את כל ' + n + ' המורים. תודה!' : 'מילאת ' + d + ' מתוך ' + n + ' מורים';
+    document.querySelectorAll('.school').forEach(el => {
+      const rs = D.rows.filter(r => r.sid === el.dataset.sid);
+      const left = rs.filter(r => !filled(r)).length;
+      const c = el.querySelector('.s-count');
+      c.textContent = left ? 'נשארו ' + left : 'הושלם';
+      c.classList.toggle('done', !left);
+    });
+  }
+
+  function rowHtml(r) {
+    const mine = r[me()], o = r[other()];
+    const opts = Object.keys(D.options).map(k =>
+      '<button type="button" class="opt" data-a="' + k + '" aria-pressed="' + (mine.a === k) + '">' + esc(D.options[k]) + '</button>').join('');
+    const oTxt = o.a ? '<div class="other"><b>' + otherLabel() + ':</b> ' + esc(D.options[o.a] || o.a) + (o.n ? ' · ' + esc(o.n) : '') + '</div>' : '';
+    return '<div class="row' + (mine.a ? ' ok' : '') + '" data-k="' + esc(r.k) + '">' +
+      '<div class="r-top"><span class="r-name">' + esc(r.n) + ' <span class="r-subj">· ' + esc(r.s) + (D.role === 'p' && r.gn ? ' · מדריך/ה: ' + esc(r.gn) : '') + '</span></span>' + chip(r) + '</div>' +
+      '<div class="opts">' + opts + '</div>' +
+      '<textarea class="note' + (mine.a === 'other' && !mine.n ? ' req' : '') + '" rows="1" maxlength="500" placeholder="' + (mine.a === 'other' ? 'הסבר (חובה ב״אחר״)' : 'הערה (לא חובה)') + '">' + esc(mine.n) + '</textarea>' +
+      '<div class="st"></div>' + oTxt + '</div>';
+  }
+
+  function draw() {
+    const by = {};
+    D.rows.forEach(r => { (by[r.sid] = by[r.sid] || { sn: r.sn, list: [] }).list.push(r); });
+    const order = Object.keys(by).sort((a, b) => by[a].sn.localeCompare(by[b].sn, 'he'));
+    $('list').innerHTML = order.map(sid => {
+      const b = by[sid];
+      b.list.sort((x, y) => x.n.localeCompare(y.n, 'he'));
+      const meta = D.role === 'g' && D.principals[sid] ? '<span class="s-meta">מנהל/ת: ' + esc(D.principals[sid]) + '</span>' : '<span class="s-meta">' + b.list.length + ' מורים</span>';
+      const open = order.length <= 3 || b.list.some(r => !filled(r));
+      return '<details class="school" data-sid="' + esc(sid) + '"' + (open ? ' open' : '') + '><summary><span><span class="s-name">' + esc(b.sn) + '</span>' + meta + '</span><span class="s-count"></span></summary>' +
+        b.list.map(rowHtml).join('') + '</details>';
+    }).join('');
+    progress();
+  }
+
+  async function save(rowEl, a, note) {
+    const k = rowEl.dataset.k, r = D.rows.find(x => x.k === k);
+    const st = rowEl.querySelector('.st');
+    if (a === 'other' && !note) { st.className = 'st err'; st.textContent = 'ב״אחר״ צריך לכתוב הסבר קצר, ואז הסימון יישמר.'; rowEl.querySelector('.note').classList.add('req'); rowEl.querySelector('.note').focus(); return; }
+    if (D.demo) {   // קישור מהדוגמה — מציגים, לא שומרים
+      r[me()] = { a: a, n: note, at: '' };
+      st.className = 'st saved'; st.textContent = 'דוגמה בלבד: הסימון לא נשמר';
+      rowEl.classList.toggle('ok', !!a); progress(); return;
+    }
+    st.className = 'st'; st.textContent = 'שומר…';
+    let res = await TS.apiPost('trim.save', { s: S, t: T, key: k, a: a, note: note });
+    if (!(res && res.ok)) {
+      // תשובת POST נופלת לפעמים גם כשהשמירה עברה — בודקים בשרת
+      const chk = await TS.api('trim.view', { s: S, t: T }, { cache: 'no' });
+      const cur = chk && chk.ok && chk.data.rows.find(x => x.k === k);
+      if (cur && cur[me()].a === a && cur[me()].n === note) res = { ok: true };
+    }
+    if (res && res.ok) {
+      r[me()] = { a: a, n: note, at: new Date().toISOString() };
+      st.className = 'st saved'; st.textContent = 'נשמר ✓';
+      rowEl.classList.toggle('ok', !!a);
+      rowEl.querySelector('.note').classList.remove('req');
+      progress();
+    } else {
+      st.className = 'st err';
+      st.textContent = res && res.error === 'note_required' ? 'ב״אחר״ צריך לכתוב הסבר קצר.' : 'לא נשמר. אפשר לנסות שוב.';
+    }
+  }
+
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return;
+    const rowEl = b.closest('.row');
+    rowEl.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const ta = rowEl.querySelector('.note');
+    ta.placeholder = b.dataset.a === 'other' ? 'הסבר (חובה ב״אחר״)' : 'הערה (לא חובה)';
+    save(rowEl, b.dataset.a, ta.value.trim());
+  });
+  $('list').addEventListener('change', e => {
+    if (!e.target.classList.contains('note')) return;
+    const rowEl = e.target.closest('.row');
+    const sel = rowEl.querySelector('.opt[aria-pressed="true"]');
+    if (!sel) { const st = rowEl.querySelector('.st'); st.className = 'st err'; st.textContent = 'בוחרים קודם אחת מהאפשרויות.'; return; }
+    save(rowEl, sel.dataset.a, e.target.value.trim());
+  });
+
+  function tracking() {
+    const tr = (list, who) => list.sort((a, b) => (a.done / a.n) - (b.done / b.n) || a.name.localeCompare(b.name, 'he')).map(x =>
+      '<tr><td>' + esc(x.name) + (x.principal ? '<div style="font-size:12.5px;color:#6b7b8b">' + esc(x.principal) + '</div>' : '') + '</td>' +
+      '<td class="' + (x.done === x.n ? 'full' : 'miss') + '">' + x.done + ' מתוך ' + x.n + '</td></tr>').join('');
+    const gMiss = D.guides.filter(x => x.done < x.n), pMiss = D.schools.filter(x => x.done < x.n);
+    $('trk').innerHTML =
+      '<h2>מדריכים · טרם השלימו ' + gMiss.length + ' מתוך ' + D.guides.length + '</h2>' +
+      '<button type="button" class="copy" data-c="g">העתקת רשימת מי שטרם השלים</button>' +
+      '<table style="margin-top:8px"><tr><th>מדריך/ה</th><th>מולאו</th></tr>' + tr(D.guides) + '</table>' +
+      '<h2>מנהלים · טרם השלימו ' + pMiss.length + ' מתוך ' + D.schools.length + '</h2>' +
+      '<button type="button" class="copy" data-c="p">העתקת רשימת מי שטרם השלים</button>' +
+      '<table style="margin-top:8px"><tr><th>בית ספר · מנהל/ת</th><th>מולאו</th></tr>' + tr(D.schools) + '</table>';
+    $('trk').hidden = false;
+    $('trk').addEventListener('click', async e => {
+      const b = e.target.closest('.copy'); if (!b) return;
+      const txt = b.dataset.c === 'g'
+        ? gMiss.map(x => x.name + ' — ' + (x.n - x.done) + ' חסרים').join('\n')
+        : pMiss.map(x => x.name + (x.principal ? ' (' + x.principal + ')' : '') + ' — ' + (x.n - x.done) + ' חסרים').join('\n');
+      try { await navigator.clipboard.writeText(txt); b.textContent = 'הועתק ✓'; } catch (err) { prompt('להעתקה:', txt); }
+    });
+  }
+
+  async function load() {
+    if (!S || !T) { show('bad'); return; }
+    const res = await TS.api('trim.view', { s: S, t: T }, { cache: 'no' });
+    if (!res || !res.ok) {
+      if (res && res.error === 'bad_link') { show('bad'); return; }
+      $('st-loading').innerHTML = '<p>אין חיבור כרגע. <a href="" onclick="location.reload();return false;">לנסות שוב</a></p>';
+      return;
+    }
+    D = res.data;
+    show('none');
+    if (D.demo) { const b = document.createElement('div'); b.className = 'dl'; b.style.cssText = 'display:block;margin:12px 0 0;background:#EEF5F8;border-color:#256A8A;color:#16325C'; b.textContent = 'דף לדוגמה: אפשר ללחוץ ולנסות, שום סימון לא נשמר.'; $('sub').after(b); }
+    if (D.deadline) { $('dl').textContent = 'למלא עד ' + D.deadline; $('dl').hidden = false; }
+    if (D.role === 'a') {
+      $('h1').textContent = 'מעקב: מי טרם מילא התייחסות';
+      $('sub').textContent = 'לכל מורה שלא השתתף/ה או השתתף/ה חלקית בשליש הראשון — גם המדריך/ה וגם המנהל/ת ממלאים.';
+      tracking();
+      return;
+    }
+    $('h1').textContent = (D.title ? D.title + ' · ' : '') + 'התייחסות למורים';
+    $('sub').textContent = 'אלה המורים שלא הגיעו להדרכה או הגיעו רק לחלק מהחודשים בשליש הראשון (ספטמבר–נובמבר). לכל מורה בוחרים אחת מהאפשרויות. כל סימון נשמר מיד, ואפשר לחזור ולשנות.';
+    if (!D.rows.length) { show('empty'); return; }
+    draw();
+  }
+  load();
+})();
+</script>
+</body>
+</html>
