@@ -128,7 +128,7 @@
     return '<div class="row' + (mine.a ? ' ok' : '') + '" data-k="' + esc(r.k) + '">' +
       '<div class="r-top"><span class="r-name">' + esc(r.n) + ' <span class="r-subj">· ' + esc(r.s) + (D.role === 'p' && r.gn ? ' · מדריך/ה: ' + esc(r.gn) : '') + '</span></span>' + chip(r) + '</div>' +
       '<div class="opts">' + opts + '</div>' +
-      '<textarea class="note' + (mine.a === 'other' && !mine.n ? ' req' : '') + '" rows="1" maxlength="500" placeholder="' + (mine.a === 'other' ? 'הסבר (חובה ב״אחר״)' : 'הערה (לא חובה)') + '">' + esc(mine.n) + '</textarea>' +
+      '<textarea class="note" rows="1" maxlength="500" aria-label="מה ידוע על המורה">' + esc(mine.n) + '</textarea>' +
       '<div class="st"></div>' + oTxt + '</div>';
   }
 
@@ -150,7 +150,8 @@
   async function save(rowEl, a, note) {
     const k = rowEl.dataset.k, r = D.rows.find(x => x.k === k);
     const st = rowEl.querySelector('.st');
-    if (a === 'other' && !note) { st.className = 'st err'; st.textContent = 'ב״אחר״ צריך לכתוב הסבר קצר, ואז הסימון יישמר.'; rowEl.querySelector('.note').classList.add('req'); rowEl.querySelector('.note').focus(); return; }
+    // מיטל, 9.12.26: בלי טקסט בתיבה — אבל אי אפשר לשמור בלי שכתבו משהו על המורה
+    if (!note) { st.className = 'st err'; st.textContent = 'כדי לשמור, צריך לכתוב בתיבה משהו על המורה.'; rowEl.querySelector('.note').classList.add('req'); rowEl.querySelector('.note').focus(); return; }
     if (D.demo) {   // קישור מהדוגמה — מציגים, לא שומרים
       r[me()] = { a: a, n: note, at: '' };
       st.className = 'st saved'; st.textContent = 'דוגמה בלבד: הסימון לא נשמר';
@@ -172,7 +173,7 @@
       progress();
     } else {
       st.className = 'st err';
-      st.textContent = res && res.error === 'note_required' ? 'ב״אחר״ צריך לכתוב הסבר קצר.' : 'לא נשמר. אפשר לנסות שוב.';
+      st.textContent = res && res.error === 'note_required' ? 'כדי לשמור, צריך לכתוב בתיבה משהו על המורה.' : 'לא נשמר. אפשר לנסות שוב.';
     }
   }
 
@@ -181,7 +182,6 @@
     const rowEl = b.closest('.row');
     rowEl.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const ta = rowEl.querySelector('.note');
-    ta.placeholder = b.dataset.a === 'other' ? 'הסבר (חובה ב״אחר״)' : 'הערה (לא חובה)';
     save(rowEl, b.dataset.a, ta.value.trim());
   });
   $('list').addEventListener('change', e => {
@@ -233,7 +233,7 @@
       return;
     }
     $('h1').textContent = (D.title ? D.title + ' · ' : '') + 'התייחסות למורים';
-    $('sub').textContent = 'אלה המורים שלא הגיעו להדרכה או הגיעו רק לחלק מהחודשים בשליש הראשון (ספטמבר–נובמבר). לכל מורה בוחרים אחת מהאפשרויות. כל סימון נשמר מיד, ואפשר לחזור ולשנות.';
+    $('sub').textContent = 'אלה המורים שלא הגיעו להדרכה או הגיעו רק לחלק מהחודשים בשליש הראשון (ספטמבר–נובמבר). לכל מורה בוחרים אחת מהאפשרויות וכותבים בתיבה מה ידוע על המורה. הסימון נשמר רק אחרי שכתבתם, ואפשר לחזור ולשנות.';
     if (!D.rows.length) { show('empty'); return; }
     draw();
   }
