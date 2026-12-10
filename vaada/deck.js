@@ -312,7 +312,32 @@ var VAADA_DECK = (function () {
       flushKv();
       if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
     }
-    o.sections.forEach(function (sec) { oneSec(sec); imgSlides(sec); });
+    /* מדדי צמיחה והתמדה מהמנהל (V.metrics מהשרת, oz6r1). שקף לקריאה בלבד אחרי נתוני ביה"ס; sec=netunim כדי שייכנס גם לשקפים הנבחרים.
+       יחס הצמיחה מוצג כערך מוחלט, כמו במערכת התכנון (מיטל: "המינוס בטעות"). 0 לומדים / 0 מתחילים = בית הספר עוד לא פעל, תא ריק (מיטל, 10.12.26) */
+    function metricsSlide() {
+      var M = V.metrics;
+      if (!M || (!M.g && !M.p)) return;
+      function n0(x) { return x == null || x === 0 ? '' : String(x); }
+      function pc(x) { return x == null || x === '' ? '' : Math.round(Math.abs(Number(x)) * 100) + '%'; }
+      var ms = S('מדדי צמיחה והתמדה', C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '' });
+      if (M.g) {
+        var g = M.g;
+        ms.table([1.4, 1, 1, 1, 1, 1.4, 1.4], ['', 'תשפ"ד', 'תשפ"ה', 'תשפ"ו', 'תשפ"ז', 'ממוצע 3 שנים שקדמו', 'יחס צמיחה / יציבות'],
+          [['מספר לומדים', n0(g[3]), n0(g[2]), n0(g[1]), n0(g[0]), n0(g[4]), g[4] ? pc(g[5]) : '']], { heading: 'מדד צמיחה / יציבות', labelFirst: true, fs: 14 });
+      }
+      if (M.p) {
+        var p = M.p, rows = [];
+        if (p[0]) rows.push(['מחזור תשפ"ג (מסיימים תשפ"ה)', String(p[0]), String(p[1]), pc(p[2])]);
+        if (p[3]) rows.push(['מחזור תשפ"ד (מסיימים תשפ"ו)', String(p[3]), String(p[4]), pc(p[5])]);
+        if (rows.length) {
+          ms.table([2.2, 1, 1, 1], ['', 'מספר מתחילים', 'מספר מסיימים', 'שיעור התמדה'], rows, { heading: 'מדד התמדה', labelFirst: true, fs: 14 });
+          /* בית ספר צומח עם מחזור אחד: בקובץ היחס הוא ממוצע עם שנה ריקה, ולכן לא מוצג (מיטל, 10.12.26) */
+          if (rows.length === 2) ms.table([3, 9], null, [['יחס התמדה', pc(p[6])]], { labelFirst: true });
+        }
+      }
+      if (!ms.blocks.length) slides.pop();
+    }
+    o.sections.forEach(function (sec) { oneSec(sec); imgSlides(sec); if (sec.id === 'netunim') metricsSlide(); });
 
     /* המלצות המפקח.ת */
     var recs = V.recs || [];
