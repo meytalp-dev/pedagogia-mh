@@ -61,6 +61,19 @@
   .trk .miss { color: #a4442f; font-weight: 700; }
   .trk .full { color: #1f7a5c; font-weight: 700; }
   .copy { font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; min-height: 40px; border-radius: 10px; border: 1px solid #16325C; background: #fff; color: #16325C; cursor: pointer; }
+  /* עדכונים למנור — ממתינים לאישור (11.12.26) */
+  .pq { background: #fff; border: 1px solid var(--border, #dfe6ec); border-radius: 14px; padding: 14px 16px; margin-top: 10px; }
+  .pq .who { font-size: 13.5px; color: #33475b; margin-top: 6px; line-height: 1.6; }
+  .pq .act { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #FFF4E0; color: #4a3410; font-size: 14px; line-height: 1.55; }
+  .pq .warn { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #FBECE8; color: #8f2f1c; font-size: 13.5px; }
+  .pq label { display: block; font-size: 13.5px; font-weight: 700; margin-top: 10px; }
+  .pq select, .pq input[type=date], .pq input[type=text] { font-family: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #cfd8e0; border-radius: 10px; min-height: 40px; margin-top: 4px; width: 100%; box-sizing: border-box; }
+  .pq .pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pq .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .ok-btn { font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 16px; min-height: 42px; border-radius: 10px; border: 0; background: #1f7a5c; color: #fff; cursor: pointer; }
+  .no-btn { font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 16px; min-height: 42px; border-radius: 10px; border: 1px solid #a4442f; background: #fff; color: #a4442f; cursor: pointer; }
+  .ok-btn:disabled { opacity: .45; cursor: default; }
+  .pq.done { background: #FAFDFB; }
   .foot { text-align: center; padding: 22px 16px 30px; color: var(--text-3, #8a97a6); font-size: 12.5px; line-height: 1.7; }
   .foot a { color: inherit; }
   @media (max-width: 520px) { h1 { font-size: 20px; } .row { padding: 12px 12px 14px; } .opt { flex: 1 1 calc(50% - 6px); } }
@@ -192,12 +205,79 @@
     save(rowEl, sel.dataset.a, e.target.value.trim());
   });
 
+  /* עדכונים למנור (מיטל, 11.12.26): תשובה שמשנה משהו במנור מחכה כאן לאישור. באישור — מנור מתעדכן לבד. */
+  function in2Months() { const d = new Date(); d.setMonth(d.getMonth() + 2); return d.toISOString().slice(0, 10); }
+  function extraHtml(a) {
+    if (a === 'moved') return '<label>לאיזה בית ספר?<select class="x-school"><option value="">בחרי בית ספר</option>' +
+      (D.schoolList || []).map(s => '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>').join('') + '</select></label>';
+    if (a === 'otherSubject') return '<label>איזה מקצוע?<input type="text" class="x-subj" list="subjList" autocomplete="off"></label>';
+    if (a === 'leave' || a === 'miluim') return '<label>תאריך חזרה (הסימון יוסר לבד ביום הזה)<input type="date" class="x-until" value="' + in2Months() + '"></label>';
+    return '';
+  }
+  function pendingHtml() {
+    const P = D.pending || [];
+    const subjList = '<datalist id="subjList">' + (D.subjectList || []).map(s => '<option value="' + esc(s) + '">').join('') + '</datalist>';
+    if (!P.length) return '<h2>עדכונים למנור · אין ממתינים לאישור</h2>' + subjList;
+    return '<h2>עדכונים למנור · ממתינים לאישור ' + P.length + '</h2>' + subjList +
+      '<p style="margin:0 0 4px;font-size:13.5px;color:#33475b">מנהלים ומדריכים דיווחו על שינוי. באישור, מנור מתעדכן לבד. בדחייה לא משתנה כלום.</p>' +
+      P.map(x => {
+        const acts = [];
+        if (D.actions[x.g.a]) acts.push({ a: x.g.a, who: 'g' });
+        if (D.actions[x.p.a] && x.p.a !== x.g.a) acts.push({ a: x.p.a, who: 'p' });
+        const a0 = acts[0].a;
+        const line = (lbl, o) => o.a ? '<div><b>' + lbl + ':</b> ' + esc(D.options[o.a] || o.a) + (o.n ? ' · ' + esc(o.n) : '') + '</div>' : '';
+        const pick = acts.length > 1 ? '<div class="pick">' + acts.map((c, i) =>
+          '<label style="font-weight:400;margin:0"><input type="radio" name="pa_' + esc(x.k) + '" value="' + c.a + '"' + (i ? '' : ' checked') + '> ' +
+          (c.who === 'g' ? 'לפי המדריך/ה' : 'לפי המנהל/ת') + ': ' + esc(D.options[c.a]) + '</label>').join('') + '</div>' : '';
+        const warn = x.found === 1 ? (x.onLeave ? '<div class="warn">כבר מסומן/ת במנור: ' + esc(x.onLeave) + '</div>' : '')
+          : '<div class="warn">' + (x.found ? 'נמצאו ' + x.found + ' כרטיסים במנור לאותו מורה ומקצוע, ולכן אי אפשר לעדכן מכאן. צריך לתקן ידנית במנור.' : 'לא נמצא כרטיס במנור למורה הזה במקצוע הזה, ולכן אין מה לעדכן. אפשר לסמן "לא לשנות".') + '</div>';
+        return '<div class="pq" data-k="' + esc(x.k) + '" data-a="' + a0 + '">' +
+          '<div class="r-top"><span class="r-name">' + esc(x.n) + ' <span class="r-subj">· ' + esc(x.s) + ' · ' + esc(x.sn) + '</span></span>' +
+          (x.prev ? '<span class="chip c-pend">דיווח חדש אחרי החלטה קודמת</span>' : '') + '</div>' +
+          '<div class="who">' + line('המדריך/ה' + (x.gn ? ' (' + esc(x.gn) + ')' : ''), x.g) + line('המנהל/ת', x.p) + '</div>' +
+          pick + '<div class="act">אם תאשרי: ' + esc(D.actions[a0]) + '</div>' + warn +
+          '<div class="extra">' + extraHtml(a0) + '</div>' +
+          '<div class="btns"><button type="button" class="ok-btn"' + (x.found === 1 ? '' : ' disabled') + '>אישור ועדכון במנור</button>' +
+          '<button type="button" class="no-btn">לא לשנות</button></div><div class="st"></div></div>';
+      }).join('');
+  }
+  async function decide(box, d, btn) {
+    const st = box.querySelector('.st'), a = box.dataset.a;
+    const body = { s: S, t: T, key: box.dataset.k, d: d, a: d === 'approve' ? a : '' };
+    if (d === 'approve') {
+      const sc = box.querySelector('.x-school'), sj = box.querySelector('.x-subj'), un = box.querySelector('.x-until');
+      if (sc) { if (!sc.value) { st.className = 'st err'; st.textContent = 'בוחרים בית ספר.'; return; } body.school = sc.value; }
+      if (sj) { if (!sj.value.trim()) { st.className = 'st err'; st.textContent = 'כותבים את המקצוע החדש.'; return; } body.subject = sj.value.trim(); }
+      if (un) { if (!un.value) { st.className = 'st err'; st.textContent = 'בוחרים תאריך חזרה.'; return; } body.until = un.value; }
+    }
+    if (D.demo) { st.className = 'st saved'; st.textContent = 'דוגמה בלבד: לא נשמר'; return; }
+    box.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    st.className = 'st'; st.textContent = 'מעדכן…';
+    const res = await TS.apiPost('trim.decide', body);
+    let ok = res && res.ok, detail = ok ? res.data.detail : '';
+    if (!ok) {   // תשובת POST נופלת לפעמים גם כשהעדכון עבר — בודקים אם השורה כבר לא ממתינה
+      const chk = await TS.api('trim.view', { s: S, t: T }, { cache: 'no' });
+      if (chk && chk.ok && !(chk.data.pending || []).some(x => x.k === box.dataset.k)) ok = true;
+    }
+    if (ok) {
+      box.classList.add('done');
+      box.querySelectorAll('.btns, .extra, .pick, .act, .warn').forEach(el => el.remove());
+      st.className = 'st saved';
+      st.textContent = d === 'approve' ? 'עודכן במנור ✓' + (detail ? ' · ' + detail : '') : 'סומן: לא לשנות ✓';
+    } else {
+      box.querySelectorAll('button').forEach(b => { b.disabled = false; });
+      const E = { no_card: 'לא נמצא כרטיס במנור.', many_cards: 'יש כמה כרטיסים לאותו מורה — לתקן ידנית במנור.', until_required: 'בוחרים תאריך חזרה.',
+        school_required: 'בוחרים בית ספר.', subject_required: 'כותבים את המקצוע החדש.' };
+      st.className = 'st err'; st.textContent = (res && E[res.error]) || 'לא עודכן. אפשר לנסות שוב.';
+    }
+  }
+
   function tracking() {
     const tr = (list, who) => list.sort((a, b) => (a.done / a.n) - (b.done / b.n) || a.name.localeCompare(b.name, 'he')).map(x =>
       '<tr><td>' + esc(x.name) + (x.principal ? '<div style="font-size:12.5px;color:#6b7b8b">' + esc(x.principal) + '</div>' : '') + '</td>' +
       '<td class="' + (x.done === x.n ? 'full' : 'miss') + '">' + x.done + ' מתוך ' + x.n + '</td></tr>').join('');
     const gMiss = D.guides.filter(x => x.done < x.n), pMiss = D.schools.filter(x => x.done < x.n);
-    $('trk').innerHTML =
+    $('trk').innerHTML = pendingHtml() +
       '<h2>מדריכים · טרם השלימו ' + gMiss.length + ' מתוך ' + D.guides.length + '</h2>' +
       '<button type="button" class="copy" data-c="g">העתקת רשימת מי שטרם השלים</button>' +
       '<table style="margin-top:8px"><tr><th>מדריך/ה</th><th>מולאו</th></tr>' + tr(D.guides) + '</table>' +
@@ -205,7 +285,17 @@
       '<button type="button" class="copy" data-c="p">העתקת רשימת מי שטרם השלים</button>' +
       '<table style="margin-top:8px"><tr><th>בית ספר · מנהל/ת</th><th>מולאו</th></tr>' + tr(D.schools) + '</table>';
     $('trk').hidden = false;
+    $('trk').addEventListener('change', e => {
+      if (e.target.name && e.target.name.indexOf('pa_') === 0) {   // בחירה בין דיווח המדריך/ה לדיווח המנהל/ת
+        const box = e.target.closest('.pq');
+        box.dataset.a = e.target.value;
+        box.querySelector('.act').textContent = 'אם תאשרי: ' + D.actions[e.target.value];
+        box.querySelector('.extra').innerHTML = extraHtml(e.target.value);
+      }
+    });
     $('trk').addEventListener('click', async e => {
+      const pb = e.target.closest('.ok-btn, .no-btn');
+      if (pb) { decide(pb.closest('.pq'), pb.classList.contains('ok-btn') ? 'approve' : 'reject', pb); return; }
       const b = e.target.closest('.copy'); if (!b) return;
       const txt = b.dataset.c === 'g'
         ? gMiss.map(x => x.name + ' — ' + (x.n - x.done) + ' חסרים').join('\n')
