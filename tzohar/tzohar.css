@@ -457,3 +457,18 @@ footer a{color:var(--muted)}
 .who li small,.who-list li small{color:var(--muted)}
 .who .btn{margin:0 0 12px}
 .who-wait{margin-top:8px}
+/* חניכות וגמר לאורך השנים · נתוני המשרד (11.12.26). אותו עיצוב בתובה (revital/home.css) */
+.rsm-tw{overflow-x:auto;margin:6px 0 2px}
+.rsm{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.rsm th{font-weight:700;color:var(--muted);font-size:12px;line-height:1.25;text-align:center;padding:6px 4px;border-bottom:2px solid var(--line);vertical-align:bottom}
+.rsm td{text-align:center;padding:7px 4px;border-top:1px solid var(--line)}
+.rsm tbody th{text-align:right;white-space:nowrap;font-size:13.5px;color:var(--navy);border-bottom:0;border-top:1px solid var(--line);vertical-align:middle;padding-inline-end:8px}
+.rsm thead th:first-child{text-align:right}
+.rsm tbody th.mg{white-space:normal;font-weight:600;color:var(--ink);min-width:120px}
+.rsm td.na{color:var(--muted)}
+.rsm-meg{margin-top:8px}
+.rsm-meg summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--navy);min-height:32px;display:flex;align-items:center}
+.rsm-ys{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.rsm-ys button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer;min-height:36px}
+.rsm-ys button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (max-width:520px){.rsm{font-size:13px}.rsm th{font-size:11px;padding:5px 2px}.rsm td{padding:7px 2px}}

@@ -643,6 +643,9 @@
     /* אקלים */
     h += aklimSec();
 
+    /* חניכות וגמר לאורך השנים · נתוני המשרד (11.12.26) */
+    h += rasmiSec();
+
     /* ועדה מלווה (מיטל, 10.10.26): המנהל/ת — הכול + המסמכים; הרכז/ת — החלקים הפדגוגיים */
     h += vaadSec();
 
@@ -725,6 +728,68 @@
     }).join('');
     var got = AKL_AUD.filter(function (a) { return keys.some(function (k) { return k.split('|')[0] === a; }); });
     return sec('akl', I.chart, 'שאלון אקלים תשפ״ו', 'התקבלו: ' + esc(got.join(' · ')), body);
+  }
+
+  /* ===== חניכות וגמר לאורך השנים · נתוני המשרד (מיטל, 11.12.26) =====
+     tzohar-data → rasmi: לשונית "נתוני המשרד" בנוער, רק בית הספר של המחובר/ת (השער מסנן). מספרים בלבד.
+     pct ו-p60 כבר באחוזים שלמים. פירוט המגמות מאחורי בחירת שנה — בלי גלילה ארוכה.
+     אותו קוד בתובה (tfasim/revital/app.js) — לשנות בשניהם */
+  var RSM_HE = { '5782': 'תשפ״ב', '5783': 'תשפ״ג', '5784': 'תשפ״ד', '5785': 'תשפ״ה', '5786': 'תשפ״ו' };
+  var RSM_NO_CH = { '64103': 1, '42925': 1, '64101': 1 };   /* לא בחניכות: כפר עקב, אור דניאל, סור באהר */
+  var RSM_CH_Y = ['5783', '5784', '5785', '5786'], RSM_GM_Y = ['5782', '5783', '5784', '5785', '5786'];
+  var RSM_Y = '', RSM_OPEN = false;   /* השנה שנבחרה בפירוט המגמות והאם הפירוט פתוח — נשמרים בין רינדורים */
+  function rsmTd(v, suf) { return typeof v === 'number' ? '<td>' + v + (suf || '') + '</td>' : '<td class="na">—</td>'; }
+  function rsmTable(head, rows) {
+    return '<div class="rsm-tw"><table class="rsm"><thead><tr>' + head.map(function (x) { return '<th scope="col">' + x + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+  }
+  function rasmiSec() {
+    var T = 'חניכות וגמר לאורך השנים · נתוני המשרד', z = D.rasmi;
+    if (z === undefined) return '';   /* שער שלפני 11.12.26 */
+    if (!z) return sec('rasmi', I.chart, T, 'לא נטען', failed());
+    var semel = String(D.school.semel), ch = z.chanichut || {}, zk = z.zakaut || {}, gr = z.grades || {}, sum = [], h = '';
+    h += '<h4 style="margin:0 0 4px">חניכות · ממוצע חודשי</h4>';
+    if (RSM_NO_CH[semel]) { h += '<div class="empty">בית הספר לא בחניכות.</div>'; sum.push('לא בחניכות'); }
+    else if (!RSM_CH_Y.some(function (y) { return ch[y]; })) h += '<div class="empty">אין נתוני חניכות מהמשרד.</div>';
+    else {
+      h += rsmTable(['שנה', 'לומדים', 'מועסקים', '% מועסקים', 'בתוך ביה״ס', 'מחוץ לביה״ס'], RSM_CH_Y.map(function (y) {
+        var c = ch[y] || {};
+        return '<tr><th scope="row">' + RSM_HE[y] + '</th>' + rsmTd(c.learners) + rsmTd(c.emp) + rsmTd(c.pct, '%') + rsmTd(c['in']) + rsmTd(c.out) + '</tr>';
+      }));
+      var my = RSM_CH_Y.filter(function (y) { return ch[y] && ch[y].megamot && ch[y].megamot.length; });
+      if (my.length) {
+        var sel = my.indexOf(RSM_Y) > -1 ? RSM_Y : my[my.length - 1];
+        h += '<details class="rsm-meg"' + (RSM_OPEN ? ' open' : '') + '><summary>פירוט לפי מגמה</summary>' +
+          '<div class="rsm-ys" role="group" aria-label="שנה">' + my.map(function (y) {
+            return '<button type="button" data-rsmy="' + y + '" aria-pressed="' + (y === sel) + '">' + RSM_HE[y] + '</button>';
+          }).join('') + '</div>' + my.map(function (y) {
+            return '<div data-rsmp="' + y + '"' + (y === sel ? '' : ' hidden') + '>' + rsmTable(['מגמה', 'לומדים', 'מועסקים', '% מועסקים'], ch[y].megamot.map(function (m) {
+              return '<tr><th scope="row" class="mg">' + esc(m[0]) + '</th>' + rsmTd(m[2]) + rsmTd(m[3]) + rsmTd(m[4], '%') + '</tr>';
+            })) + '</div>';
+          }).join('') + '</details>';
+      }
+      var lc = RSM_CH_Y.filter(function (y) { return ch[y] && typeof ch[y].pct === 'number'; }).pop();
+      if (lc) sum.push('חניכות ' + RSM_HE[lc] + ': ' + ch[lc].pct + '% מועסקים');
+    }
+    h += '<h4 style="margin:16px 0 4px">גמר · זכאות וציונים</h4>';
+    if (!RSM_GM_Y.some(function (y) { return zk[y] || gr[y]; })) h += '<div class="empty">אין נתוני גמר מהמשרד.</div>';
+    else {
+      h += rsmTable(['שנה', 'לומדים', 'נבחנים', 'זכאים', '% זכאות', 'ממוצע ציונים', 'ציון <bdi dir="ltr">60+</bdi>'], RSM_GM_Y.map(function (y) {
+        var a = zk[y] || {}, g = gr[y] || {};
+        return '<tr><th scope="row">' + RSM_HE[y] + '</th>' + rsmTd(a.lomdim) + rsmTd(a.nivchanim) + rsmTd(a.zakaim) + rsmTd(a.pct, '%') + rsmTd(g.avg) + rsmTd(g.p60, '%') + '</tr>';
+      }));
+      var lz = RSM_GM_Y.filter(function (y) { return zk[y] && typeof zk[y].pct === 'number'; }).pop();
+      if (lz) sum.push('זכאות ' + RSM_HE[lz] + ': ' + zk[lz].pct + '%');
+    }
+    h += '<div class="small" style="margin-top:10px">המקור: נתוני המשרד · חניכות — ממוצע חודשי אוקטובר–יוני · גמר — זכאות במבחני הגמר וממוצע הציונים.</div>';
+    return sec('rasmi', I.chart, T, esc(sum.join(' · ')) || 'אין נתונים', h);
+  }
+  function rsmPick(b) {
+    var y = b.getAttribute('data-rsmy'), box = b.closest('.rsm-meg');
+    RSM_Y = y;
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-rsmy]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-rsmp]'), function (p) { p.hidden = p.getAttribute('data-rsmp') !== y; });
   }
 
   /* ===== מנור ===== */
@@ -1050,9 +1115,10 @@
 
   /* ===== אירועים ===== */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-page],[data-go],[data-copy],[data-copywho],[data-gmail],[data-saldoc],[data-vdoc],[data-tip],#tpGo');
+    var t = e.target.closest('[data-page],[data-go],[data-copy],[data-copywho],[data-gmail],[data-saldoc],[data-vdoc],[data-tip],[data-rsmy],#tpGo');
     if (!t) return;
-    if (t.hasAttribute('data-page')) go(t.getAttribute('data-page'));
+    if (t.hasAttribute('data-rsmy')) rsmPick(t);
+    else if (t.hasAttribute('data-page')) go(t.getAttribute('data-page'));
     else if (t.hasAttribute('data-go')) go(t.getAttribute('data-go'));
     else if (t.hasAttribute('data-copy')) { var cp = t.getAttribute('data-copy'); copyText(cp === 'link' ? LINK.teacher : cp === 'rg' ? LINK.rg : menorMsg()); }
     else if (t.hasAttribute('data-copywho')) { if (WHO[t.getAttribute('data-copywho')]) copyText(WHO[t.getAttribute('data-copywho')]); }
@@ -1065,6 +1131,7 @@
   document.addEventListener('toggle', function (e) {
     var d = e.target; if (d && d.getAttribute && d.getAttribute('data-sec')) OPEN[d.getAttribute('data-sec')] = d.open;
     if (d && d.getAttribute && d.getAttribute('data-who')) WHO_OPEN[d.getAttribute('data-who')] = d.open;
+    if (d && d.classList && d.classList.contains('rsm-meg')) RSM_OPEN = d.open;
   }, true);
   window.addEventListener('hashchange', function () { if (D && D.school) { PAGE = fromHash(); side(); render(); } });
   $('burger').onclick = function () { document.body.classList.toggle('drawer'); };
