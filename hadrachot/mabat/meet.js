@@ -12,7 +12,8 @@
   const personByTeacher = {};
 
   window.MEET_load = async function () {
-    const guides = (state && state.guides) || [];
+    // 11.12.26: גם המדריכים של בתי הספר שבפיקוחי — לנוכחות לפי בית ספר
+    const guides = (state && state.allGuides && state.allGuides.length) ? state.allGuides : ((state && state.guides) || []);
     if (!guides.length) return;
     const res = await TS.api('meet.report', { guides: guides.map(g => g.slug).join(',') }, { cache: 'no' });
     if (res && res.ok && res.data) { report = res.data; failed = false; }
@@ -107,7 +108,48 @@
       </div>`;
   }
 
+  /* נוכחות לפי בית ספר (11.12.26) — כל המורים בבתי הספר שבפיקוחי, מול כל המדריכים שלהם.
+     האחוז של בית ספר = סך ההשתתפויות / סך המפגשים שנמדדו, כמו האחוז של מדריכ/ה. */
+  const personBySchoolTeacher = {};
+  function computeSchools() {
+    if (!report || !state.schoolTeachers || !state.allGuides) return;
+    const st = window.TS_meetStats({
+      today: report.today, meetings: report.meetings, rows: report.rows,
+      teachers: state.schoolTeachers, guides: state.allGuides,
+      hours: (state.ws && state.ws.hours) || null
+    });
+    const sidOf = {};
+    state.schoolTeachers.forEach(t => { sidOf[String(t.id)] = t.mySchoolId; });
+    const agg = {};
+    Object.keys(personBySchoolTeacher).forEach(k => delete personBySchoolTeacher[k]);
+    st.persons.forEach(p => {
+      p.ids.forEach(id => { (personBySchoolTeacher[id] = personBySchoolTeacher[id] || []).push(p); });
+      const sid = sidOf[p.ids[0]];
+      if (!sid) return;
+      const a = agg[sid] || (agg[sid] = { present: 0, held: 0, never: [] });
+      a.present += p.present || 0; a.held += p.held || 0;
+      if (p.held > 0 && !p.participated) a.never.push(p);
+    });
+    Object.keys(agg).forEach(sid => {
+      const a = agg[sid];
+      a.rate = a.held ? Math.round(a.present / a.held * 100) : null;
+      // אותו מורה בשתי קבוצות — פעם אחת ברשימה
+      const seen = {};
+      a.never = a.never.filter(p => { const k = p.name.trim(); if (seen[k]) return false; seen[k] = 1; return true; });
+    });
+    state.schoolAtt = agg;
+    // מפגשים שעברו בלי רישום נוכחות — אצל המדריכים שבאחריותי
+    const mine = {};
+    (state.guides || []).forEach(g => { mine[g.slug] = 1; });
+    state.unrecorded = st.guides.filter(g => mine[g.slug]).reduce((n, g) => n + g.unrecorded.length, 0);
+  }
+  window.MEET_schoolCell = function (teacherId) {
+    if (!report) return '<span class="mv-chip none">…</span>';
+    return window.TS_meetRateChips(personBySchoolTeacher[teacherId]);
+  };
+
   window.MEET_render = function () {
+    if (report) { computeSchools(); if (window.INSP_refresh) window.INSP_refresh(); }
     if (!state.guides.length) return;
     const grid = document.getElementById('guides-grid');
     if (!grid) return;

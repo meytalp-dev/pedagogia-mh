@@ -41,6 +41,8 @@ function reportSeen() {
   } catch (e) { /* לא שובר את הדף */ }
 }
 
+function setStat(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
+
 async function loadData() {
   if (!TS.getAppsScriptUrl()) { renderNoInspector(); return; }
 
@@ -131,6 +133,12 @@ async function loadData() {
       state.guides = Object.keys(all).map(k => Object.assign({ slug: k }, all[k])).filter(g =>
         teachers.some(t => window.TS_guideTeaches(g, t.subject) && (!(g.sectors || []).length || g.sectors.indexOf(t.sector) >= 0) && window.TS_guideHasSchool(g, t)));
     }
+    /* כל המדריכים של המורים בבתי הספר שבפיקוחי (לנוכחות לפי בית ספר) + המדריכים שבאחריותי */
+    const allG = window.TS_GUIDES || {};
+    const extra = Object.keys(allG).map(k => Object.assign({ slug: k }, allG[k])).filter(g =>
+      schoolTeachers.some(t => window.TS_guideTeaches(g, t.subject) && (!(g.sectors || []).length || g.sectors.indexOf(t.sector) >= 0) && window.TS_guideHasSchool(g, t)));
+    const seenG = {};
+    state.allGuides = state.guides.concat(extra).filter(g => seenG[g.slug] ? false : (seenG[g.slug] = true));
     renderAll();
     // שאלת ההשתלמות המקצועית (28.9.26) — מקטע מקופל מתחת למדריכות
     const trn = document.getElementById('training-card');
@@ -149,13 +157,15 @@ async function loadData() {
   renderGuides();
   if (window.MEET_render) window.MEET_render();
   if (state.teachers.length) renderTeachers();
-  if (state.schools) renderSchools();
+  if (window.INSP_refresh) window.INSP_refresh();
 }
 
 // cache:'no' — קובץ שהועלה או הודעה שנשלחה חייבים להופיע מיד, לא אחרי TTL
 async function loadWorkspace() {
-  if (!state.guides.length) return;
-  const slugs = state.guides.map(g => g.slug).join(',');
+  // גם המדריכים של בתי הספר — השעות הפרטניות נספרות בנוכחות לפי בית ספר
+  const gs = (state.allGuides && state.allGuides.length) ? state.allGuides : state.guides;
+  if (!gs.length) return;
+  const slugs = gs.map(g => g.slug).join(',');
   const res = await TS.api('guide.workspace', { guides: slugs }, { cache: 'no' });
   if (res && res.ok && res.data) state.ws = res.data;
 }
@@ -185,8 +195,7 @@ function renderNoInspector() {
         לא קיבלת קישור? פנו למיטל פלג.
       </div>
     </div>`;
-  ['stat-teachers', 'stat-schools', 'stat-subjects', 'stat-guides']
-    .forEach(id => document.getElementById(id).textContent = '0');
+  ['stat-teachers', 'stat-schools', 'stat-subjects', 'stat-guides'].forEach(id => setStat(id, '0'));
 }
 
 function renderApiError() {
@@ -203,9 +212,9 @@ function renderApiError() {
     </div>`;
   const sc = document.getElementById('schools-container');
   if (sc) { sc.innerHTML = document.getElementById('teachers-container').innerHTML; document.getElementById('schools-card').hidden = false; }
-  ['stat-teachers', 'stat-schools'].forEach(id => document.getElementById(id).textContent = '—');
-  document.getElementById('stat-subjects').textContent = INSP.subjects.length;
-  document.getElementById('stat-guides').textContent = state.guides.length;
+  ['stat-teachers', 'stat-schools'].forEach(id => setStat(id, '—'));
+  setStat('stat-subjects', INSP.subjects.length);
+  setStat('stat-guides', state.guides.length);
   // כרטיסי המדריכות עולים גם כשרשימת המורים נפלה — הקבצים, ההודעות
   // והשעות הפרטניות אינם תלויים בה, ואין סיבה לחסום אותם בגלל תקלה רגעית.
   renderGuides();
@@ -224,21 +233,89 @@ function renderAll() {
     (INSP.bySchool ? '' : INSP.subjects.join(' · ') + ' (' + INSP.society + ') · ') +
     state.teachers.length + (INSP.bySchool ? ' מורים' : ' מורים במקצועות שלי') + ' (' + bagrutN + ' בגרות · ' + gemerN + ' גמר)';
 
-  document.getElementById('stat-teachers').textContent = state.teachers.length;
-  document.getElementById('stat-schools').textContent = schools;
-  document.getElementById('stat-subjects').textContent = INSP.subjects.length;
-  document.getElementById('stat-guides').textContent = state.guides.length;
+  setStat('stat-teachers', state.teachers.length);
+  setStat('stat-schools', schools);
+  setStat('stat-subjects', INSP.subjects.length);
+  setStat('stat-guides', state.guides.length);
 
   const st = document.getElementById('subjects-title');
   if (st && INSP.bySchool) st.textContent = 'כל המורים לפי מקצוע';
-  renderSchools();
+  if (window.INSP_refresh) window.INSP_refresh();
   renderGuides();
   if (window.MEET_render) window.MEET_render();
   renderTeachers();
 }
 
 /* בתי הספר שבפיקוחי (10.12.26) — המקטע הראשון בדף. שורה מקופלת לכל בית ספר
-   מהפריסה, גם כשעוד אין בו מורים במנור. בפתיחה: כל המורים בבית הספר, בכל המקצועות. */
+   מהפריסה, גם כשעוד אין בו מורים במנור.
+   11.12.26 (מיטל): בכל שורה גם נוכחות, טרם נרשמו, לא השתתפו כלל, השתלמות — ומייל למנהל/ת.
+   הסדר: הנוכחות הנמוכה למעלה, כדי שמה שדורש טיפול יופיע ראשון. */
+const MAIL_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+  !!(window.matchMedia && matchMedia('(pointer:coarse)').matches && innerWidth < 900);
+let schoolMail = [];   // נוסחי המייל לפי אינדקס הכפתור (מחשב)
+
+function schoolInfo(s) {
+  const rows = (state.schoolTeachers || []).filter(t => t.mySchoolId === s.id).sort((a, b) =>
+    a.subject.localeCompare(b.subject, 'he') || a.name.localeCompare(b.name, 'he'));
+  const att = (state.schoolAtt || {})[s.id] || null;
+  const reg = (window.INSP_REG && window.INSP_REG.schools[s.id]) || null;
+  // השתלמות: לפי אדם (מורה בשני מקצועות נספר/ת פעם אחת), "לא נרשם/ה" + "לא ענה/תה"
+  const tr = {};
+  rows.forEach(t => {
+    const k = t.name.trim(); const st = t.trainingStatus || 'missing';
+    if (!tr[k] || st === 'passed' || st === 'registered') tr[k] = { name: t.name, subject: t.subject, st: st };
+  });
+  const noTraining = Object.keys(tr).map(k => tr[k]).filter(x => x.st === 'none' || x.st === 'missing');
+  return { rows, att, reg, noTraining };
+}
+
+function rateChip(rate) {
+  if (rate === null || rate === undefined) return '<span class="mv-chip none">—</span>';
+  return `<span class="mv-chip ${window.TS_rateClass(rate)}">${rate}%</span>`;
+}
+
+function mailContent(s, x) {
+  const reg = x.reg || {};
+  const to = reg.principalEmail || '';
+  const hello = 'שלום' + (reg.principalName ? ' ' + reg.principalName : '') + ',';
+  const lines = [], htmlParts = [];
+  const sec = (title, items) => {
+    if (!items.length) return;
+    lines.push('', title, ...items.map(i => '• ' + i));
+    // בלי <ul>: בהעתקה Chrome משמיט את הכיוון, ותבליטים של רשימה היו קופצים לשמאל
+    htmlParts.push(`<p style="margin:14px 0 4px;text-align:right;direction:rtl"><b>${escapeHtml(title)}</b></p>` +
+      items.map(i => `<div style="text-align:right;direction:rtl">• ${escapeHtml(i)}</div>`).join(''));
+  };
+  const attLine = x.att && x.att.rate !== null ? `הנוכחות של מורי בית הספר בהדרכות מנור עומדת על ${x.att.rate}%.` : '';
+  sec('מורים שטרם נרשמו למנור', (reg.list || []).map(p => p.name + ' — ' + p.subjects.join(', ')));
+  sec('מורים רשומים שלא השתתפו עדיין באף הדרכה', (x.att ? x.att.never : []).map(p => p.name + (p.subjects.length ? ' — ' + p.subjects.join(', ') : '')));
+  sec('מורים שלא נרשמו להשתלמות מקצועית (או שלא ענו על השאלה בהרשמה)', x.noTraining.map(p => p.name + ' — ' + p.subject));
+  const url = window.INSP_REG_URL || (location.origin + '/hadrachot/teacher/');
+  const sign = [INSP.name, 'מפקח.ת', 'המנהל להכשרה מקצועית · משרד העבודה'];
+  const subject = 'מנור — ' + s.name + ': רישום ונוכחות המורים בהדרכות';
+  const text = [hello, '', 'ריכזתי עבורך את מצב המורים של ' + s.name + ' במנור, מערכת ההדרכות המקצועיות.' + (attLine ? ' ' + attLine : '')]
+    .concat(lines, ['', 'אשמח שתעבירו את הרשימה למורים. ההרשמה למנור לוקחת דקה: ' + url, '', 'תודה,'], sign).join('\n');
+  const html = `<div dir="rtl" style="text-align:right;font-family:Arial,sans-serif;font-size:14px;line-height:1.6">` +
+    `<p>${escapeHtml(hello)}</p><p>ריכזתי עבורך את מצב המורים של ${escapeHtml(s.name)} במנור, מערכת ההדרכות המקצועיות.${attLine ? ' ' + escapeHtml(attLine) : ''}</p>` +
+    htmlParts.join('') +
+    `<p style="margin-top:14px">אשמח שתעבירו את הרשימה למורים. ההרשמה למנור לוקחת דקה: <a href="${escapeAttr(url)}">להרשמה למנור</a></p>` +
+    `<p>תודה,<br>${sign.map(escapeHtml).join('<br>')}</p></div>`;
+  return { to, subject, text, html };
+}
+
+function mailButton(s, x) {
+  const m = mailContent(s, x);
+  if (!m.to) return '<span class="sch-note">אין מייל של המנהל/ת במערכת</span>';
+  const label = 'מייל למנהל/ת' + ((x.reg || {}).principalName ? ' · ' + escapeHtml(x.reg.principalName) : '');
+  if (MAIL_MOBILE) {
+    const href = 'mailto:' + encodeURIComponent(m.to).replace(/%40/g, '@') +
+      '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.text);
+    return `<a class="btn btn-primary sch-mail" href="${escapeAttr(href)}">${label}</a>`;
+  }
+  schoolMail.push(m);
+  return `<button type="button" class="btn btn-primary sch-mail" data-sch-mail="${schoolMail.length - 1}">${label}</button>`;
+}
+
 function renderSchools() {
   const box = document.getElementById('schools-container');
   const card = document.getElementById('schools-card');
@@ -256,17 +333,32 @@ function renderSchools() {
   box.querySelectorAll('details.sch-row[open]').forEach(d => { open[d.dataset.school] = 1; });
   const sumEl = document.getElementById('schools-summary');
   if (sumEl) sumEl.textContent = state.schools.length + ' בתי ספר · ' + state.schoolTeachers.length + ' מורים במנור';
-  box.innerHTML = state.schools.map(s => {
-    const rows = state.schoolTeachers.filter(t => t.mySchoolId === s.id).sort((a, b) =>
-      a.subject.localeCompare(b.subject, 'he') || a.name.localeCompare(b.name, 'he'));
-    const bagrutN = rows.filter(t => t.type !== 'gemer').length;
-    const subjects = new Set(rows.map(t => t.subject)).size;
-    const meta = rows.length
-      ? `${rows.length} מורים · ${subjects} מקצועות · <span class="track-chip bagrut">בגרות ${bagrutN}</span> <span class="track-chip gemer">גמר ${rows.length - bagrutN}</span>`
-      : 'עדיין אין מורים רשומים במנור';
+  schoolMail = [];
+  const list = state.schools.map(s => ({ s, x: schoolInfo(s) }));
+  if (state.schoolAtt) list.sort((a, b) => {
+    const ra = a.x.att && a.x.att.rate !== null ? a.x.att.rate : 999, rb = b.x.att && b.x.att.rate !== null ? b.x.att.rate : 999;
+    return ra - rb || a.s.name.localeCompare(b.s.name, 'he');
+  });
+  box.innerHTML = list.map(({ s, x }) => {
+    const rows = x.rows;
+    const regMiss = x.reg ? x.reg.list.length : 0;
+    const never = x.att ? x.att.never : [];
+    const flags = [];
+    if (regMiss) flags.push(`<span class="sch-flag warn">${regMiss} טרם נרשמו</span>`);
+    if (never.length) flags.push(`<span class="sch-flag">${never.length} לא השתתפו</span>`);
+    if (x.noTraining.length) flags.push(`<span class="sch-flag">${x.noTraining.length} בלי השתלמות</span>`);
+    const meta = rows.length ? `${rows.length} מורים · ${new Set(rows.map(t => t.subject)).size} מקצועות` : 'עדיין אין מורים רשומים במנור';
+    const people = (title, arr, fmt) => arr.length ? `
+      <div class="sch-sub"><div class="sch-sub-h">${title} (${arr.length})</div>
+        <div class="mv-people">${arr.map(fmt).join('')}</div></div>` : '';
     return `
       <details class="sch-row" data-school="${escapeAttr(s.id)}"${open[s.id] ? ' open' : ''}>
-        <summary><span class="sch-name">${escapeHtml(s.name)}</span><span class="sch-meta">${meta}</span></summary>
+        <summary>
+          <span class="sch-name">${escapeHtml(s.name)}</span>
+          <span class="sch-rate" title="נוכחות בהדרכות">${state.schoolAtt ? rateChip(x.att ? x.att.rate : null) : '<span class="mv-chip none">…</span>'}</span>
+          <span class="sch-meta">${meta}${flags.length ? ' ' + flags.join(' ') : ''}</span>
+        </summary>
+        <div class="sch-body">
         ${rows.length ? `<div class="table-wrap" style="border:none;">
           <table class="t-grid">
             <thead><tr><th>שם המורה</th><th>מקצוע</th><th>מסלול</th><th title="מפגשים שהשתתף בהם מתוך המפגשים שהתקיימו">נוכחות</th></tr></thead>
@@ -276,13 +368,101 @@ function renderSchools() {
                   <td class="school-row-name">${escapeHtml(t.name)}</td>
                   <td>${escapeHtml(t.subject)}</td>
                   <td><span class="track-chip ${t.type}">${t.type === 'gemer' ? 'גמר' : 'בגרות'}</span></td>
-                  <td>${window.MEET_cell ? window.MEET_cell(t.id) : ''}</td>
+                  <td>${window.MEET_schoolCell ? window.MEET_schoolCell(t.id) : ''}</td>
                 </tr>`).join('')}
             </tbody>
           </table>
         </div>` : ''}
+        ${people('טרם נרשמו למנור', x.reg ? x.reg.list : [], p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.subjects.join(' · '))}${p.started ? ' · קיבל/ה קוד ולא סיים/ה' : ''}</span></div>`)}
+        ${people('רשומים ולא השתתפו באף הדרכה', never, p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml((p.subjects || []).join(' · '))}</span></div>`)}
+        ${people('לא נרשמו להשתלמות מקצועית', x.noTraining, p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.subject)} · ${p.st === 'none' ? 'לא נרשם/ה' : 'לא ענה/תה'}</span></div>`)}
+        ${(regMiss || never.length || x.noTraining.length) ? `<div class="sch-actions">${mailButton(s, x)}</div>` : ''}
+        </div>
       </details>`;
   }).join('');
+}
+
+/* שורת הדשבורד (11.12.26) — נוכחות כללית, הגבוה, הנמוך, טרם נרשמו + התראות */
+function renderDashboard() {
+  const set = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
+  const att = state.schoolAtt;
+  const schools = state.schools || [];
+  if (att) {
+    let p = 0, h = 0;
+    const rated = schools.map(s => ({ s, a: att[s.id] })).filter(o => o.a && o.a.rate !== null);
+    rated.forEach(o => { p += o.a.present; h += o.a.held; });
+    const all = h ? Math.round(p / h * 100) : null;
+    set('dash-att', all === null ? '—' : `<span class="dash-${window.TS_rateClass(all)}">${all}%</span>`);
+    set('dash-att-sub', rated.length ? `ב-${rated.length} מתוך ${schools.length} בתי ספר שנמדדו` : 'עוד לא נמדדה נוכחות');
+    if (rated.length) {
+      rated.sort((a, b) => b.a.rate - a.a.rate);
+      const hi = rated[0], lo = rated[rated.length - 1];
+      set('dash-high', `<span class="dash-${window.TS_rateClass(hi.a.rate)}">${hi.a.rate}%</span>`);
+      set('dash-high-sub', escapeHtml(hi.s.name));
+      set('dash-low', `<span class="dash-${window.TS_rateClass(lo.a.rate)}">${lo.a.rate}%</span>`);
+      set('dash-low-sub', escapeHtml(lo.s.name));
+    }
+  }
+  const reg = window.INSP_REG;
+  if (reg) {
+    set('dash-reg', String(reg.miss));
+    set('dash-reg-sub', reg.miss ? `מתוך ${reg.total} מורים · פירוט בכל בית ספר` : `כל ${reg.total} המורים נרשמו`);
+  }
+  // התראות: מפגשים בלי רישום · לא השתתפו · בלי השתלמות
+  const alerts = [];
+  if (state.unrecorded) alerts.push(`<b>${state.unrecorded}</b> ${state.unrecorded === 1 ? 'מפגש שעבר' : 'מפגשים שעברו'} בלי רישום נוכחות אצל המדריכים שבאחריותך`);
+  if (att) {
+    const nv = schools.reduce((n, s) => n + ((att[s.id] || {}).never || []).length, 0);
+    if (nv) alerts.push(`<b>${nv}</b> מורים רשומים לא השתתפו עדיין באף הדרכה`);
+  }
+  if (state.schoolTeachers) {
+    const nt = schools.reduce((n, s) => n + schoolInfo(s).noTraining.length, 0);
+    if (nt) alerts.push(`<b>${nt}</b> מורים בלי השתלמות מקצועית (לא נרשמו או לא ענו)`);
+  }
+  const al = document.getElementById('dash-alerts');
+  if (al) { al.hidden = !alerts.length; al.innerHTML = alerts.map(a => `<div>${window.TS_meetAlertIcon || ''}<span>${a}</span></div>`).join(''); }
+}
+
+window.INSP_refresh = function () {
+  if (!state.schools) return;
+  renderSchools();
+  renderDashboard();
+};
+
+/* מחשב: העתקת הנוסח מעוצב (ימין לשמאל) — סינכרוני, לפני שחלון Gmail לוקח את הפוקוס.
+   הטיוטה נפתחת בחשבון של המפקח.ת עצמו/ה (המייל שנכנס/ה איתו). */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-sch-mail]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const m = schoolMail[Number(b.dataset.schMail)];
+  if (!m) return;
+  const tmp = document.createElement('div');
+  // עטיפה נוספת — כדי שה-div עם dir="rtl" עצמו ייכנס להעתקה ולא רק התוכן שלו
+  tmp.contentEditable = 'true'; tmp.innerHTML = '<div>' + m.html + '</div>';
+  tmp.style.cssText = 'position:fixed;left:-9999px;top:0;';
+  document.body.appendChild(tmp);
+  const r = document.createRange(); r.selectNodeContents(tmp);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  let copied = false;
+  try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+  sel.removeAllRanges(); tmp.remove();
+  const me = ((window.TS_staff && TS_staff.get()) || {}).email || '';
+  window.open(TS.gmailCompose({ to: m.to, subject: m.subject, body: copied ? '' : m.text, authuser: me }), '_blank', 'noopener');
+  schoolToast(copied
+    ? 'הנוסח הועתק. בחלון Gmail שנפתח — לחצו בגוף המייל ואז <b>Ctrl+V</b>. הוא יודבק מיושר לימין.'
+    : 'לא הצלחתי להעתיק מעוצב — הנוסח הוכנס לטיוטה כטקסט רגיל.');
+}, true);
+function schoolToast(html) {
+  let el = document.getElementById('sch-toast');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'sch-toast';
+    el.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;max-width:92vw;background:#143E4C;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.2);';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  el.innerHTML = html; el.hidden = false;
+  clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 9000);
 }
 
 const ICON_FILE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
