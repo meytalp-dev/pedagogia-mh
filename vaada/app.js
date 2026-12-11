@@ -884,8 +884,11 @@
       return '<div class="task"><button type="button" class="link" data-file="' + esc(x.id) + '">' + esc(x.name) + '</button>' + (del ? ' <button type="button" class="link danger" data-filedel="' + esc(x.id) + '">מחיקה</button>' : '') + '</div>';
     }).join('');
   }
+  /* שדה במבנה הקודם (old=true, מ-11.12.26): מוצג רק אם כבר מולא, כדי שלא יאבד. ריק — לא מוצג, וגם לא נשמר (נקרא רק מה שעל המסך) */
+  function anyVal(x) { return Array.isArray(x) ? x.some(anyVal) : x && typeof x === 'object' ? Object.keys(x).some(function (k) { return anyVal(x[k]); }) : String(x == null ? '' : x).trim() !== ''; }
   function fieldHtml(sec, f) {
     var val = initial(sec.id, f), tag = srcTag(sec.id, f), top = tag ? '<div class="pretop">' + tag + '</div>' : '';
+    if (f.old && !anyVal(val)) return '';
     if (f.t === 'table') return tableHtml(f, val, tag, VAADA_PREFILL.official(S.V, sec.id, f));
     if (f.t === 'plan') return top + planHtml(f, val);
     if (f.t === 'repeat') return top + repeatHtml(f, val);
@@ -1511,6 +1514,7 @@
   }
   function roField(sec, f) {
     var val = initial(sec.id, f), h = '<div class="f"><span class="lbl">' + esc(f.l) + srcTag(sec.id, f) + '</span>';
+    if (f.old && !anyVal(val)) return '';
     if (f.t === 'table') h += roTable(f, val, sec.id);
     else if (f.t === 'file') {
       var list = S.V.files.filter(function (x) { return x.sec === sec.id && x.field === f.k; });
