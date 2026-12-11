@@ -259,14 +259,16 @@ function schoolInfo(s) {
     a.subject.localeCompare(b.subject, 'he') || a.name.localeCompare(b.name, 'he'));
   const att = (state.schoolAtt || {})[s.id] || null;
   const reg = (window.INSP_REG && window.INSP_REG.schools[s.id]) || null;
-  // השתלמות: לפי אדם (מורה בשני מקצועות נספר/ת פעם אחת), "לא נרשם/ה" + "לא ענה/תה"
+  // השתלמות: לפי אדם (מורה בשני מקצועות נספר/ת פעם אחת).
+  // 11.12.26 (מיטל): "בלי השתלמות" = רק מי שענה "לא נרשמתי"; מי שלא ענה = "חסר", בנפרד
   const tr = {};
   rows.forEach(t => {
     const k = t.name.trim(); const st = t.trainingStatus || 'missing';
     if (!tr[k] || st === 'passed' || st === 'registered') tr[k] = { name: t.name, subject: t.subject, st: st };
   });
-  const noTraining = Object.keys(tr).map(k => tr[k]).filter(x => x.st === 'none' || x.st === 'missing');
-  return { rows, att, reg, noTraining };
+  const noTraining = Object.keys(tr).map(k => tr[k]).filter(x => x.st === 'none');
+  const trMissing = Object.keys(tr).map(k => tr[k]).filter(x => x.st === 'missing');
+  return { rows, att, reg, noTraining, trMissing };
 }
 
 function rateChip(rate) {
@@ -289,7 +291,8 @@ function mailContent(s, x) {
   const attLine = x.att && x.att.rate !== null ? `הנוכחות של מורי בית הספר בהדרכות מנור עומדת על ${x.att.rate}%.` : '';
   sec('מורים שטרם נרשמו למנור', (reg.list || []).map(p => p.name + ' — ' + p.subjects.join(', ')));
   sec('מורים רשומים שלא השתתפו עדיין באף הדרכה', (x.att ? x.att.never : []).map(p => p.name + (p.subjects.length ? ' — ' + p.subjects.join(', ') : '')));
-  sec('מורים שלא נרשמו להשתלמות מקצועית (או שלא ענו על השאלה בהרשמה)', x.noTraining.map(p => p.name + ' — ' + p.subject));
+  sec('מורים שלא נרשמו להשתלמות מקצועית', x.noTraining.map(p => p.name + ' — ' + p.subject));
+  sec('חסר — מורים שלא ענו על שאלת ההשתלמות המקצועית בהרשמה', x.trMissing.map(p => p.name + ' — ' + p.subject));
   const url = window.INSP_REG_URL || (location.origin + '/hadrachot/teacher/');
   const sign = [INSP.name, 'מפקח.ת', 'המנהל להכשרה מקצועית · משרד העבודה'];
   const subject = 'מנור — ' + s.name + ': רישום ונוכחות המורים בהדרכות';
@@ -347,6 +350,7 @@ function renderSchools() {
     if (regMiss) flags.push(`<span class="sch-flag warn">${regMiss} טרם נרשמו</span>`);
     if (never.length) flags.push(`<span class="sch-flag">${never.length} לא השתתפו</span>`);
     if (x.noTraining.length) flags.push(`<span class="sch-flag">${x.noTraining.length} בלי השתלמות</span>`);
+    if (x.trMissing.length) flags.push(`<span class="sch-flag">השתלמות: ${x.trMissing.length} חסר</span>`);
     const meta = rows.length ? `${rows.length} מורים · ${new Set(rows.map(t => t.subject)).size} מקצועות` : 'עדיין אין מורים רשומים במנור';
     const people = (title, arr, fmt) => arr.length ? `
       <div class="sch-sub"><div class="sch-sub-h">${title} (${arr.length})</div>
@@ -375,8 +379,9 @@ function renderSchools() {
         </div>` : ''}
         ${people('טרם נרשמו למנור', x.reg ? x.reg.list : [], p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.subjects.join(' · '))}${p.started ? ' · קיבל/ה קוד ולא סיים/ה' : ''}</span></div>`)}
         ${people('רשומים ולא השתתפו באף הדרכה', never, p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml((p.subjects || []).join(' · '))}</span></div>`)}
-        ${people('לא נרשמו להשתלמות מקצועית', x.noTraining, p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.subject)} · ${p.st === 'none' ? 'לא נרשם/ה' : 'לא ענה/תה'}</span></div>`)}
-        ${(regMiss || never.length || x.noTraining.length) ? `<div class="sch-actions">${mailButton(s, x)}</div>` : ''}
+        ${people('לא נרשמו להשתלמות מקצועית', x.noTraining, p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.subject)}</span></div>`)}
+        ${people('השתלמות מקצועית — חסר (לא ענו בהרשמה)', x.trMissing, p => `<div><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.subject)} · חסר</span></div>`)}
+        ${(regMiss || never.length || x.noTraining.length || x.trMissing.length) ? `<div class="sch-actions">${mailButton(s, x)}</div>` : ''}
         </div>
       </details>`;
   }).join('');
@@ -416,8 +421,10 @@ function renderDashboard() {
     if (nv) alerts.push(`<b>${nv}</b> מורים רשומים לא השתתפו עדיין באף הדרכה`);
   }
   if (state.schoolTeachers) {
-    const nt = schools.reduce((n, s) => n + schoolInfo(s).noTraining.length, 0);
-    if (nt) alerts.push(`<b>${nt}</b> מורים בלי השתלמות מקצועית (לא נרשמו או לא ענו)`);
+    let nt = 0, nm = 0;
+    schools.forEach(s => { const i = schoolInfo(s); nt += i.noTraining.length; nm += i.trMissing.length; });
+    if (nt || nm) alerts.push((nt ? `<b>${nt}</b> מורים לא נרשמו להשתלמות מקצועית` : '') +
+      (nm ? (nt ? ' · ' : 'השתלמות מקצועית: ') + `<b>${nm}</b> חסר (לא ענו בהרשמה)` : ''));
   }
   const al = document.getElementById('dash-alerts');
   if (al) { al.hidden = !alerts.length; al.innerHTML = alerts.map(a => `<div>${window.TS_meetAlertIcon || ''}<span>${a}</span></div>`).join(''); }
