@@ -200,14 +200,13 @@ var VAADA_DECK = (function () {
             sl.chart([series(labs, ok, 1, 'מספר בוגרים'), series(labs, ok, 2, 'זכאים לתעודת מקצוע')], { title: 'בוגרים וזכאות לתעודת מקצוע לאורך השנים' }, 2.9);
           }
         }
-        /* בגרות ותכנון בשקף משלהם: הכול בשקף אחד לא נכנס בלי גלילה (מיטל, 17.11.26) */
+        /* תכנון בשקף משלו: הכול בשקף אחד לא נכנס בלי גלילה (מיטל, 17.11.26) */
         var sl2 = er.length ? null : sl;
-        /* הסיכום (בוגרים וזכאים לאורך השנים) נשאר ברצף; הפירוט — בגרות לפי מקצוע ותכנון — נפתח מכפתור (מיטל, 8.12.26) */
-        function bsl() { return sl2 || (sl2 = S(sec.title + ' · בגרות ותכנון', color, sec.id).set({ aside: 'פירוט: בגרות ותכנון' })); }
-        if (!er.length) sl.aside = 'פירוט: בגרות ותכנון';
-        var bg = get('bagrut');
-        if (txt(bg.v)) bsl().table([3, 9], null, [['זכאות לבגרות', txt(bg.v)]], { labelFirst: true });
-        ['bsubj', 'tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
+        /* הסיכום (בוגרים וזכאים לאורך השנים) נשאר ברצף; תכנון תשפ"ז נפתח מכפתור (מיטל, 8.12.26).
+           הבגרות ירדה מהתחום — רק גמר (מיטל, 11.12.26) */
+        function bsl() { return sl2 || (sl2 = S(sec.title + ' · תכנון', color, sec.id).set({ aside: 'פירוט: תכנון תשפ"ז' })); }
+        if (!er.length) sl.aside = 'פירוט: תכנון תשפ"ז';
+        ['tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
         return;
       }
       if (sec.id === 'taasuka') {
