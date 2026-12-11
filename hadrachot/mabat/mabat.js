@@ -1,7 +1,8 @@
 /* ============================================================
-   מבט מקצועי למפקח.ת — קריאה בלבד
+   מבט המפקח.ת — קריאה בלבד
    נטען לפי mabat/?i=<slug> מתוך window.TS_INSPECTORS.
-   מציג אך ורק את המורים במקצועות ובמגזרים שבאחריות המפקח.ת:
+   הסדר (10.12.26): בתי הספר שבפיקוחי → המדריכים שבאחריותי (מקופל) →
+   תחומי הדעת שבאחריותי (מקופל). מציג רק את בתי הספר והמקצועות של המפקח.ת:
    אין כאן נתוני מפקחים אחרים, אין עריכה ואין מחיקה.
    ============================================================ */
 
@@ -58,18 +59,25 @@ async function loadData() {
     }
   }, 6000);
 
-  /* מפקח.ת פדגוגי.ת בלי מקצוע (bySchool, 8.10.26): המורים של בתי הספר שבפיקוחו.ה,
-     לפי פריסת הפיקוח באתר — לפי מזהה בית הספר, ולגיבוי לפי השם */
+  /* בתי הספר שבפיקוחי (10.12.26, מיטל): כל מפקח.ת פדגוגי.ת אחראי.ת קודם כל על
+     בתי ספר — לפי פריסת הפיקוח באתר. בתי הספר הם המקטע הראשון בדף, לכל המפקחים.
+     ההתאמה לפי מזהה בית הספר, ולגיבוי לפי השם.
+     רביב ושרונה (bySchool, 8.10.26) בלי מקצוע: אצלם גם "המורים שלי" = מורי בתי הספר. */
   let mySchools = null;
-  if (INSP.bySchool) {
-    try {
-      const m = await (await fetch('../_data/inspector-map-2027.json', { cache: 'no-cache' })).json();
-      mySchools = { ids: {}, names: {} };
-      (m.schools || []).filter(s => s.inspector === INSP.name).forEach(s => {
-        mySchools.ids[s.id] = 1; mySchools.names[String(s.name || '').trim()] = 1;
-      });
-    } catch (e) { clearTimeout(hint); renderApiError(); return; }
+  try {
+    const m = await (await fetch('../_data/inspector-map-2027.json', { cache: 'no-cache' })).json();
+    mySchools = { ids: {}, names: {}, list: [] };
+    (m.schools || []).filter(s => s.inspector === INSP.name).forEach(s => {
+      const name = String(s.name || '').trim();
+      mySchools.ids[s.id] = s.id; mySchools.names[name] = s.id;
+      mySchools.list.push({ id: s.id, name: name });
+    });
+    mySchools.list.sort((a, b) => a.name.localeCompare(b.name, 'he'));
+  } catch (e) {
+    if (INSP.bySchool) { clearTimeout(hint); renderApiError(); return; }
+    mySchools = null;   // מפקח.ת עם מקצועות — המבט המקצועי ממשיך לעבוד גם בלי הפריסה
   }
+  state.schools = mySchools ? mySchools.list : null;
 
   const res = await TS.api('teachers.list', {});
   clearTimeout(hint);
@@ -77,18 +85,19 @@ async function loadData() {
   if (!res || !res.ok) {
     renderApiError();
   } else {
-    const teachers = [];
+    const teachers = [];        // "המורים שלי": במקצועות שבאחריותי (או בבתי הספר — רביב ושרונה)
+    const schoolTeachers = [];  // כל המורים בבתי הספר שבפיקוחי, בכל המקצועות
     (res.data || []).forEach(t => {
       const sector = t.sector || 'kelali';
-      if (mySchools) {
-        if (!mySchools.ids[t.school] && !mySchools.names[String(t.schoolName || '').trim()]) return;
-      }
+      const schoolId = mySchools
+        ? (mySchools.ids[t.school] || mySchools.names[String(t.schoolName || '').trim()] || '') : '';
       /* הצלבה של subjects×sectors לא מספיקה מאז 9.9.26: יששכר הוא תנ"ך ארצי
          ובנוסף רבי המלל במגזר החרדי בלבד, וליאת ארצית באנגלית ובספרות אבל לא
          בעברית לדוברי ערבית. TS_inspectorCovers היא הבדיקה היחידה הנכונה. */
-      else if (!window.TS_inspectorCovers(INSP, t.subject, sector)) return;
+      const mine = INSP.bySchool ? !!schoolId : window.TS_inspectorCovers(INSP, t.subject, sector);
+      if (!mine && !schoolId) return;
       const netKey = (t.network || '').toString().replace(/^net_/, '');
-      teachers.push({
+      const row = ({
         id: t.id,
         name: t.name || '',
         subject: t.subject,
@@ -100,9 +109,13 @@ async function loadData() {
         // לחישוב הנוכחות: שיוך לקבוצת המדריכ/ה לפי יח"ל (שירה/גל), כמו בדשבורד המדריכ/ה
         units: (t.units || '').toString().trim(),
         school: t.school || '',
-        trainingStatus: String(t.trainingStatus || '')
+        trainingStatus: String(t.trainingStatus || ''),
+        mySchoolId: schoolId
       });
+      if (mine) teachers.push(row);
+      if (schoolId) schoolTeachers.push(row);
     });
+    state.schoolTeachers = schoolTeachers;
 
     teachers.sort((a, b) => {
       if (a.subject !== b.subject) return a.subject.localeCompare(b.subject, 'he');
@@ -110,8 +123,9 @@ async function loadData() {
       return a.name.localeCompare(b.name, 'he');
     });
     state.teachers = teachers;
-    if (mySchools) {
-      /* המקצועות והמדריכים נגזרים מהמורים שבבתי הספר */
+    if (INSP.bySchool && mySchools) {
+      /* רביב ושרונה: המקצועות והמדריכים נגזרים מהמורים שבבתי הספר.
+         שאר המפקחים: המקצועות מ-coverage והמדריכים מ-TS_guidesOfInspector — לא משתנים. */
       INSP.subjects = Array.from(new Set(teachers.map(t => t.subject))).sort((a, b) => a.localeCompare(b, 'he'));
       const all = window.TS_GUIDES || {};
       state.guides = Object.keys(all).map(k => Object.assign({ slug: k }, all[k])).filter(g =>
@@ -135,6 +149,7 @@ async function loadData() {
   renderGuides();
   if (window.MEET_render) window.MEET_render();
   if (state.teachers.length) renderTeachers();
+  if (state.schools) renderSchools();
 }
 
 // cache:'no' — קובץ שהועלה או הודעה שנשלחה חייבים להופיע מיד, לא אחרי TTL
@@ -150,6 +165,9 @@ function renderNoInspector() {
      החשופה), לעומת קישור עם slug שכבר אינו בפריסה — למשל מפקח.ת שיצא.ה
      מהפריסה. להגיד לו "הקישור חסר זיהוי" זה פשוט לא נכון, והוא ינסה שוב. */
   const stale = !!inspectorSlug;
+  // ההודעה נכתבת ל-teachers-container, שנמצא בתוך המקטע המקופל — פותחים אותו
+  const subjCard = document.getElementById('subjects-card');
+  if (subjCard) subjCard.open = true;
   document.getElementById('page-title').textContent = stale ? 'המבט אינו פעיל' : 'לא זוהה מפקח.ת';
   document.getElementById('page-subtitle').textContent = 'המבט נפתח רק דרך הקישור האישי';
   document.getElementById('teachers-container').innerHTML = stale ? `
@@ -183,6 +201,8 @@ function renderApiError() {
         אם זה חוזר — פנו למיטל פלג.
       </div>
     </div>`;
+  const sc = document.getElementById('schools-container');
+  if (sc) { sc.innerHTML = document.getElementById('teachers-container').innerHTML; document.getElementById('schools-card').hidden = false; }
   ['stat-teachers', 'stat-schools'].forEach(id => document.getElementById(id).textContent = '—');
   document.getElementById('stat-subjects').textContent = INSP.subjects.length;
   document.getElementById('stat-guides').textContent = state.guides.length;
@@ -194,22 +214,75 @@ function renderApiError() {
 function renderAll() {
   const bagrutN = state.teachers.filter(t => t.type !== 'gemer').length;
   const gemerN = state.teachers.length - bagrutN;
-  const schools = new Set(state.teachers.map(t => t.schoolName)).size;
+  // בתי הספר שבפיקוחי — מהפריסה (גם בית ספר שעוד אין בו מורים רשומים נספר)
+  const schools = state.schools ? state.schools.length : new Set(state.teachers.map(t => t.schoolName)).size;
 
   document.getElementById('user-name').textContent = INSP.name;
   document.getElementById('page-title').textContent = INSP.name;
   document.getElementById('page-subtitle').textContent =
-    (INSP.bySchool ? '' : INSP.subjects.join(' · ') + ' · ') + INSP.society + ' — ' +
-    state.teachers.length + ' מורים (' + bagrutN + ' בגרות · ' + gemerN + ' גמר) ב-' + schools + ' בתי ספר';
+    schools + ' בתי ספר בפיקוחי · ' +
+    (INSP.bySchool ? '' : INSP.subjects.join(' · ') + ' (' + INSP.society + ') · ') +
+    state.teachers.length + (INSP.bySchool ? ' מורים' : ' מורים במקצועות שלי') + ' (' + bagrutN + ' בגרות · ' + gemerN + ' גמר)';
 
   document.getElementById('stat-teachers').textContent = state.teachers.length;
   document.getElementById('stat-schools').textContent = schools;
   document.getElementById('stat-subjects').textContent = INSP.subjects.length;
   document.getElementById('stat-guides').textContent = state.guides.length;
 
+  const st = document.getElementById('subjects-title');
+  if (st && INSP.bySchool) st.textContent = 'כל המורים לפי מקצוע';
+  renderSchools();
   renderGuides();
   if (window.MEET_render) window.MEET_render();
   renderTeachers();
+}
+
+/* בתי הספר שבפיקוחי (10.12.26) — המקטע הראשון בדף. שורה מקופלת לכל בית ספר
+   מהפריסה, גם כשעוד אין בו מורים במנור. בפתיחה: כל המורים בבית הספר, בכל המקצועות. */
+function renderSchools() {
+  const box = document.getElementById('schools-container');
+  const card = document.getElementById('schools-card');
+  if (!box || !card) return;
+  card.hidden = false;
+  if (!state.schools) {
+    box.innerHTML = '<div class="empty" style="padding:20px;">פריסת בתי הספר לא נטענה — רעננו את העמוד בעוד רגע.</div>';
+    return;
+  }
+  if (!state.schools.length) {
+    box.innerHTML = '<div class="empty" style="padding:20px;">לא נמצאו בתי ספר בפריסת הפיקוח שלך.</div>';
+    return;
+  }
+  const open = {};
+  box.querySelectorAll('details.sch-row[open]').forEach(d => { open[d.dataset.school] = 1; });
+  const sumEl = document.getElementById('schools-summary');
+  if (sumEl) sumEl.textContent = state.schools.length + ' בתי ספר · ' + state.schoolTeachers.length + ' מורים במנור';
+  box.innerHTML = state.schools.map(s => {
+    const rows = state.schoolTeachers.filter(t => t.mySchoolId === s.id).sort((a, b) =>
+      a.subject.localeCompare(b.subject, 'he') || a.name.localeCompare(b.name, 'he'));
+    const bagrutN = rows.filter(t => t.type !== 'gemer').length;
+    const subjects = new Set(rows.map(t => t.subject)).size;
+    const meta = rows.length
+      ? `${rows.length} מורים · ${subjects} מקצועות · <span class="track-chip bagrut">בגרות ${bagrutN}</span> <span class="track-chip gemer">גמר ${rows.length - bagrutN}</span>`
+      : 'עדיין אין מורים רשומים במנור';
+    return `
+      <details class="sch-row" data-school="${escapeAttr(s.id)}"${open[s.id] ? ' open' : ''}>
+        <summary><span class="sch-name">${escapeHtml(s.name)}</span><span class="sch-meta">${meta}</span></summary>
+        ${rows.length ? `<div class="table-wrap" style="border:none;">
+          <table class="t-grid">
+            <thead><tr><th>שם המורה</th><th>מקצוע</th><th>מסלול</th><th title="מפגשים שהשתתף בהם מתוך המפגשים שהתקיימו">נוכחות</th></tr></thead>
+            <tbody>
+              ${rows.map(t => `
+                <tr>
+                  <td class="school-row-name">${escapeHtml(t.name)}</td>
+                  <td>${escapeHtml(t.subject)}</td>
+                  <td><span class="track-chip ${t.type}">${t.type === 'gemer' ? 'גמר' : 'בגרות'}</span></td>
+                  <td>${window.MEET_cell ? window.MEET_cell(t.id) : ''}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>` : ''}
+      </details>`;
+  }).join('');
 }
 
 const ICON_FILE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
