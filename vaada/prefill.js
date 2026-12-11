@@ -64,12 +64,45 @@ window.VAADA_PREFILL = (function () {
     var e = seedOf(V, secId, f);
     return e ? e.v : known(V, secId, f);
   }
+  /* נתוני המשרד (V.rasmi מהשרת, Rasmi.js) גוברים על מה שבית הספר הקליד (מיטל, 11.12.26: "אלו הנתונים הרשמיים").
+     היום: נתוני גמר — מספר בוגרים = לומדים בפעולות מסיימות, זכאים = זכאים לתעודת גמר, בכל שנה שיש לה נתון.
+     מחזיר מטריצה כמו הטבלה, null בתא בלי נתון רשמי (שם בית הספר ממלא). מה שבית הספר שמר נשאר בשמירה, רק לא מוצג.
+     ועדה סגורה לא מקבלת: הפרוטוקול קפוא */
+  var RASMI_LABEL = 'נתון רשמי · משרד העבודה';
+  var YEAR_NUM = { 'תשפ"ב': '5782', 'תשפ"ג': '5783', 'תשפ"ד': '5784', 'תשפ"ה': '5785', 'תשפ"ו': '5786' };
+  function official(V, secId, f) {
+    var R = V.rasmi;
+    if (!R || !R.z || (V.v && V.v.status === 'closed') || secId !== 'gmar' || f.k !== 'elig' || !f.rows) return null;
+    var any = false, out = f.rows.map(function (l) {
+      var z = R.z[YEAR_NUM[l]];
+      if (!z) return null;
+      var r = [z.lomdim, z.zakaim].map(function (x) { return x == null || x === '' ? null : String(x); });
+      if (r[0] != null || r[1] != null) { any = true; return r; }
+      return null;
+    });
+    return any ? out : null;
+  }
   /* למצגת: מה שמתאים להציג כנתון של השנה. שדה בלי שורת שנה (צוות, שילוב, בעלי תפקידים) עובר רק אחרי אישור בית הספר */
   var DECK_SEED = { netunim: { students: 1, classes: 1 }, gmar: { elig: 1 }, taasuka: { yod_a: 1, yod_b: 1 }, sipur: { principal: 1 }, aklim: { scores: 1 } };
   function deckValue(V, secId, f) {
-    if (isSaved(V, secId, f)) return savedData(V, secId)[f.k];
-    var e = seedOf(V, secId, f);
-    return e && (DECK_SEED[secId] || {})[f.k] ? e.v : known(V, secId, f);
+    var base;
+    if (isSaved(V, secId, f)) base = savedData(V, secId)[f.k];
+    else {
+      var e = seedOf(V, secId, f);
+      base = e && (DECK_SEED[secId] || {})[f.k] ? e.v : known(V, secId, f);
+    }
+    return withOfficial(V, secId, f, base);
+  }
+  /* הערך עם נתוני המשרד במקומם. בשימוש במצגת, ב-PDF ובתצוגה לקריאה */
+  function withOfficial(V, secId, f, base) {
+    var O = official(V, secId, f);
+    if (!O) return base;
+    return O.map(function (o, i) {
+      var r = ((base || [])[i] || []).slice();
+      while (r.length < f.cols.length) r.push('');
+      if (o) o.forEach(function (x, j) { if (x != null) r[j] = x; });
+      return r;
+    });
   }
   /* מאיפה הגיע ערך שעוד לא נשמר. ריק: אין מה לסמן */
   function source(V, secId, f) {
@@ -84,5 +117,5 @@ window.VAADA_PREFILL = (function () {
     return !!sec && sec.fields.some(function (f) { return source(V, secId, f) !== ''; });
   }
 
-  return { value: value, deckValue: deckValue, source: source, hasAny: hasAny };
+  return { value: value, deckValue: deckValue, source: source, hasAny: hasAny, official: official, withOfficial: withOfficial, RASMI_LABEL: RASMI_LABEL };
 })();

@@ -159,7 +159,10 @@ var VAADA_DECK = (function () {
       var aklimT = scoresF ? aklimSlides(val(sec, scoresF), scoresF, sec.id) : [];
       aklimT.forEach(function (s) { s.kick = domName[sec.dom] || ''; slides.push(s); });
       var has = sec.fields.some(function (f) { return f !== scoresF && hasValue(f, val(sec, f)); });
-      if (!has && !hasFile) {
+      /* נתוני התעסוקה של המשרד נכנסים גם כשבית הספר עוד לא מילא */
+      var megOff = sec.id === 'taasuka' && V.rasmi && !(v && v.status === 'closed') ? V.rasmi : null;
+      if (megOff && !megOff.noCh && !(megOff.meg || []).length) megOff = null;
+      if (!has && !hasFile && !megOff) {
         /* תחום חובה ריק: שקף עם הודעה במצגת האב, כדי שהוועדה תראה שהוא קיים ולא מולא (מיטל, 22.11.26).
            empty=true: בשקפים הנבחרים הוא לא נכנס, שם יש שקף מרוכז "תחומים שטרם מולאו" */
         if (!sec.opt && !aklimT.length) {
@@ -183,6 +186,9 @@ var VAADA_DECK = (function () {
       }
       if (sec.id === 'gmar') {
         var el = get('elig'), er = tableRows(el.f, el.v);
+        /* בשנים שיש להן נתון רשמי, הערך כבר מוחלף ב-deckValue (prefill.js); כאן רק התווית (מיטל, 11.12.26) */
+        var elOff = VAADA_PREFILL.official(V, sec.id, el.f);
+        if (elOff) sl.src = el.f.rows.filter(function (l, i) { return elOff[i]; }).join(', ') + ': ' + VAADA_PREFILL.RASMI_LABEL;
         if (er.length) {
           /* אחוז זכאות = זכאים לתעודת מקצוע מתוך הבוגרים, מחושב (מיטל, 8.12.26) */
           sl.table([1.5, 1, 1, 1], [''].concat(el.f.cols.map(function (c) { return c.l; })).concat(['אחוז זכאות']),
@@ -205,8 +211,19 @@ var VAADA_DECK = (function () {
         return;
       }
       if (sec.id === 'taasuka') {
-        /* שקף לכל שכבה (17.11.26) */
+        /* קודם נתוני המשרד לתשפ"ו, לכל מגמה (י"א+י"ב יחד: המשרד לא מפרק לפי שכבה), ואחריהם שקף לכל שכבה
+           ממה שבית הספר מילא (מיטל, 11.12.26). התאמת השמות לשורות הטופס לא חד-חד-ערכית, ולכן שני הבלוקים נפרדים */
         var usedT = false;
+        if (megOff) {
+          usedT = true;
+          sl.title = sec.title + ' · תשפ"ו · נתוני המשרד';
+          sl.src = VAADA_PREFILL.RASMI_LABEL;
+          if (megOff.noCh) sl.table([12], null, [['בית הספר לא בחניכות']]);
+          else {
+            sl.table([3.4, 1, 1, 1], ['מגמה', 'לומדים', 'מועסקים', '% מועסקים'], megOff.meg.map(function (m) { return [m[0], String(m[1]), String(m[2]), m[3] + '%']; }),
+              { heading: 'תשפ"ו · ממוצע חודשי (אוקטובר–יוני) · י"א+י"ב יחד', labelFirst: true, fs: megOff.meg.length > 7 ? 12 : 14 });
+          }
+        }
         ['yod_a', 'yod_b'].forEach(function (k) {
           var x = get(k), rows = tableRows(x.f, x.v);
           if (!hasValue(x.f, x.v)) return;
@@ -340,7 +357,34 @@ var VAADA_DECK = (function () {
       }
       if (!ms.blocks.length) slides.pop();
     }
-    o.sections.forEach(function (sec) { oneSec(sec); imgSlides(sec); if (sec.id === 'netunim') metricsSlide(); });
+    /* חניכות וגמר לאורך השנים מנתוני המשרד (V.rasmi, Rasmi.js). אחרי המדדים, sec=netunim כדי שייכנס גם לשקפים הנבחרים.
+       תא בלי נתון = "—". בית ספר שלא בחניכות: "לא בחניכות". הגרף בשקף משלו, כמו אקלים לאורך השנים (מיטל, 11.12.26) */
+    var YH = { 5782: 'תשפ"ב', 5783: 'תשפ"ג', 5784: 'תשפ"ד', 5785: 'תשפ"ה', 5786: 'תשפ"ו' };
+    function rasmiSlide() {
+      var R = V.rasmi;
+      if (!R || (v && v.status === 'closed')) return;
+      var title = 'חניכות וגמר לאורך השנים · נתוני המשרד';
+      var rs = S(title, C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '', src: VAADA_PREFILL.RASMI_LABEL });
+      if (R.noCh) { rs.table([12], null, [['לא בחניכות']]); return; }
+      function d(x) { return x == null || x === '' ? '—' : String(x); }
+      function pc(x) { return x == null || x === '' ? '—' : x + '%'; }
+      var ch = R.ch || {}, z = R.z || {}, gr = R.gr || {};
+      rs.table([1.2, 1, 1, 1, 1.2, 1.2], ['', 'לומדים', 'מועסקים', '% מועסקים', 'מועסקים בתוך ביה"ס', 'מועסקים מחוץ לביה"ס'],
+        [5783, 5784, 5785, 5786].map(function (y) { var c = ch[y] || {}; return [YH[y], d(c.learners), d(c.emp), pc(c.pct), d(c['in']), d(c.out)]; }),
+        { heading: 'חניכות · ממוצע חודשי (אוקטובר–יוני)', labelFirst: true, fs: 14 });
+      rs.table([1.2, 1, 1, 1, 1, 1.1, 1], ['', 'לומדים', 'נבחנים', 'זכאים', '% זכאות', 'ממוצע ציונים', '% 60 ומעלה'],
+        [5782, 5783, 5784, 5785, 5786].map(function (y) { var a = z[y] || {}, g = gr[y] || {}; return [YH[y], d(a.lomdim), d(a.nivchanim), d(a.zakaim), pc(a.pct), d(g.avg), pc(g.p60)]; }),
+        { heading: 'גמר · תעודת מקצוע וציונים', labelFirst: true, fs: 14 });
+      /* גרף אחוזים בלבד: % מועסקים בחניכות ו-% זכאות, לאורך כל השנים */
+      var ys = [5782, 5783, 5784, 5785, 5786];
+      var cs = S(title + ' · גרף', C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '', src: VAADA_PREFILL.RASMI_LABEL });
+      cs.chart([
+        { name: '% מועסקים בחניכות', labels: ys.map(function (y) { return YH[y]; }), values: ys.map(function (y) { return ch[y] && ch[y].pct != null ? ch[y].pct : null; }) },
+        { name: '% זכאות לתעודת מקצוע', labels: ys.map(function (y) { return YH[y]; }), values: ys.map(function (y) { return z[y] && z[y].pct != null ? z[y].pct : null; }) }
+      ], { title: 'חניכות וגמר לאורך השנים', percent: true, colors: [C.purple, 'D9A441'], big: true }, 4.6);
+      if (!cs.blocks.length) slides.pop();
+    }
+    o.sections.forEach(function (sec) { oneSec(sec); imgSlides(sec); if (sec.id === 'netunim') { metricsSlide(); rasmiSlide(); } });
 
     /* המלצות המפקח.ת */
     var recs = V.recs || [];
@@ -767,7 +811,7 @@ var VAADA_DECK = (function () {
     var accent = hc(sl.color);
     return '<div class="dk-bar"><img src="logo-minhal.png" alt=""><span class="sep"></span><span class="dk-lock">' + RING + '<b>מעגל</b><small>הוועדה המלווה</small></span>' +
       (meta.of ? '<span class="dk-cnt">' + esc(meta.kind || '') + ' · ' + meta.n + ' מתוך ' + meta.of + '</span>' : '') + '</div>' +
-      '<div class="dk-main" style="--ac:#' + accent + '">' + (sl.kick ? '<div class="dk-kick">' + esc(sl.kick) + '</div>' : '') + '<h2 class="dk-title">' + esc(sl.title) + '</h2><div class="dk-body">' + groupGoals(sl.blocks).map(function (b) {
+      '<div class="dk-main" style="--ac:#' + accent + '">' + (sl.kick ? '<div class="dk-kick">' + esc(sl.kick) + '</div>' : '') + '<h2 class="dk-title">' + esc(sl.title) + '</h2>' + (sl.src ? '<p class="dk-src">' + esc(sl.src) + '</p>' : '') + '<div class="dk-body">' + groupGoals(sl.blocks).map(function (b) {
         /* יעדים רצופים זה לצד זה, עד שלושה בשורה: בשקף רחב זה נקרא יותר טוב מערימה */
         if (!Array.isArray(b)) return blockHtml(b, accent);
         /* יעד ארוך בעמודה צרה מכריח הקטנה של כל השקף: מעל 220 תווים ליעד שתי עמודות, מעל 400 אחד מתחת לשני */

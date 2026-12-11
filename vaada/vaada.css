@@ -130,6 +130,16 @@ table.grid td.n.down{color:var(--warn);font-weight:700}
 .chk input{width:20px;height:20px;flex:none;margin-top:3px}
 input:disabled,textarea:disabled,select:disabled{background:var(--paper);color:var(--ink)}
 .tuvabox{background:var(--blue-soft);border-color:#c9dfe4}
+/* נתוני המשרד (11.12.26): תא רשמי לקריאה בלבד, עם תווית קטנה */
+table.grid td.rasmi{background:#F7F1F8;vertical-align:middle}
+table.grid td.rasmi .rv{display:block;font-size:1.05rem;color:var(--navy);font-variant-numeric:tabular-nums;padding:4px 8px 0}
+.rl{display:block;font-size:.74rem;font-weight:600;line-height:1.35;color:var(--amber)}
+table.grid td.rasmi .rl{padding:0 8px 4px}
+.rasmi-hint{color:var(--navy)}
+.rasmibox{background:#FBF8FC;border-color:#DCCDE0}
+.rasmibox .rb-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:4px}
+.rasmibox .rb-h b{font-family:Rubik,Assistant,sans-serif;color:var(--navy)}
+.rasmibox table.grid td.n{text-align:center}
 
 /* תפריט הוועדה */
 .shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
@@ -178,6 +188,7 @@ ul.plain li{margin:3px 0}
 .dk-fit{transform-origin:top right}
 .dk-main.fitted{overflow:hidden}
 .dk-kick{font:700 1.9cqw Rubik,sans-serif;color:var(--gold);margin-bottom:.2cqw}
+.dk-src{display:inline-block;font:600 1.35cqw/1.3 Assistant,sans-serif;color:var(--plum);background:#F0E9F1;border-radius:3cqw;padding:.25cqw 1cqw;margin:-.6cqw 0 1cqw}   /* נתון רשמי · משרד העבודה (11.12.26) */
 .dk-title{font:800 3.1cqw/1.15 Rubik,Assistant,sans-serif;color:var(--plum);margin:0 0 1.2cqw;padding-inline-start:1cqw;border-inline-start:.45cqw solid var(--ac,var(--plum))}
 .dk-body>*{margin-bottom:1.3cqw}
 .dk-tb{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.8cqw;overflow:hidden;box-shadow:0 .5cqw 1.6cqw -1.1cqw rgba(74,47,82,.45)}
@@ -394,6 +405,7 @@ table.grid.short td.rowlbl,table.grid.short thead th:first-child{width:2.6em;min
   .dk-cnt{font-size:12px;padding:3px 9px;border-radius:20px}
   .dk-main{padding:14px 12px 16px;overflow:visible}
   .dk-kick{font-size:14px}
+  .dk-src{font-size:12px;padding:2px 9px;margin:-4px 0 10px}
   .dk-title{font-size:21px;margin-bottom:10px;padding-inline-start:10px;border-inline-start-width:4px}
   .dk-body>*{margin-bottom:12px}
   .dk-tb{border:0;background:none;box-shadow:none;border-radius:0}

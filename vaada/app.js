@@ -789,6 +789,20 @@
     return h ? '<details class="card tuvabox"><summary><b>לעיון, לא נכנס לטופס</b></summary><div style="margin-top:8px">' + h + '</div></details>' : '';
   }
 
+  /* נתוני תעסוקה תשפ"ו מהמשרד (דוח החניכות, ממוצע חודשי), לכל מגמה — י"א ו-י"ב יחד, כי המשרד לא מפרק לפי שכבה.
+     לקריאה בלבד, מעל הטבלאות לפי שכבה, שנשארות של בית הספר (מיטל, 11.12.26) */
+  function rasmiBox(secId) {
+    var R = S.V.rasmi;
+    if (secId !== 'taasuka' || !R || S.V.v.status === 'closed') return '';
+    var head = '<div class="card rasmibox"><div class="rb-h"><b>נתוני תעסוקה תשפ"ו · נתוני המשרד (י"א+י"ב יחד)</b><small class="rl">' + esc(VAADA_PREFILL.RASMI_LABEL) + '</small></div>';
+    if (R.noCh) return head + '<p class="rs">בית הספר לא בחניכות.</p></div>';
+    if (!(R.meg || []).length) return '';
+    return head + '<p class="rs">ממוצע חודשי, אוקטובר–יוני, מדוח החניכות. לקריאה בלבד; הטבלאות לפי שכבה למטה נשארות למילוי בית הספר.</p>' +
+      '<div class="tblw"><table class="grid rtb"><thead><tr><th>מגמה</th><th>לומדים</th><th>מועסקים</th><th>% מועסקים</th></tr></thead><tbody>' +
+      R.meg.map(function (m) { return '<tr><td data-l="מגמה" class="rowlbl">' + esc(m[0]) + '</td><td data-l="לומדים" class="n">' + esc(m[1]) + '</td><td data-l="מועסקים" class="n">' + esc(m[2]) + '</td><td data-l="% מועסקים" class="n">' + esc(m[3]) + '%</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+  }
+
   function cellInput(col, val, fk, r, c) {
     var a = ' data-cell="' + fk + '" data-r="' + r + '" data-c="' + c + '"';
     if (col.t === 'yn') return '<select' + a + ' aria-label="' + esc(col.l) + '"><option value=""></option><option' + (val === 'כן' ? ' selected' : '') + '>כן</option><option' + (val === 'לא' ? ' selected' : '') + '>לא</option></select>';
@@ -796,24 +810,32 @@
     if (col.t === 'area') return '<textarea rows="3"' + a + ' aria-label="' + esc(col.l) + '">' + esc(val) + '</textarea>';
     return '<textarea rows="1" style="min-height:42px"' + a + ' aria-label="' + esc(col.l) + '">' + esc(val) + '</textarea>';
   }
-  function tableHtml(f, val, tag) {
+  /* off: נתוני המשרד (VAADA_PREFILL.official). תא רשמי מוצג לקריאה בלבד (מיטל, 11.12.26) */
+  function tableHtml(f, val, tag, off) {
     var rows = f.rows || null, n = rows ? rows.length : Math.max((val || []).length, f.minRows || (f.add ? 1 : 0));
     /* טור מספרים אחד: בטלפון התווית והמספר באותה שורה */
     var tight = rows && f.cols.length === 1 && f.cols[0].t === 'num';
     /* שורות ממוספרות (1, 2, 3): עמודת התווית צרה, כדי שלא תיראה כמו שדה (מיטל, 5.11.26) */
     var short = rows && rows.every(function (l) { return l.length <= 2; });
-    var h = '<div class="f"><span class="lbl">' + esc(f.l) + (tag || '') + '</span>' + (f.h ? '<span class="hint">' + esc(f.h) + '</span>' : '') + '<div class="tblw"><table class="grid' + (tight ? ' tight' : '') + (short ? ' short' : '') + '" data-table="' + f.k + '"><thead><tr>' + (rows ? '<th></th>' : '');
+    var h = '<div class="f"><span class="lbl">' + esc(f.l) + (tag || '') + '</span>' + (f.h ? '<span class="hint">' + esc(f.h) + '</span>' : '') +
+      (off ? '<span class="hint rasmi-hint">תא שמסומן "' + esc(VAADA_PREFILL.RASMI_LABEL) + '" לא נערך. ממלאים רק את מה שחסר.</span>' : '') + '<div class="tblw"><table class="grid' + (tight ? ' tight' : '') + (short ? ' short' : '') + '" data-table="' + f.k + '"><thead><tr>' + (rows ? '<th></th>' : '');
     f.cols.forEach(function (c) { h += '<th scope="col">' + esc(c.l) + '</th>'; });
     h += (f.add ? '<th aria-label="מחיקה"></th>' : '') + '</tr></thead><tbody>';
-    for (var r = 0; r < n; r++) h += tableRow(f, val, r);
+    for (var r = 0; r < n; r++) h += tableRow(f, val, r, off);
     h += '</tbody></table></div>' + (f.add ? '<button type="button" class="link" data-addrow="' + f.k + '">+ הוספת שורה</button>' : '') + '</div>';
     return h;
   }
-  function tableRow(f, val, r) {
+  function tableRow(f, val, r, off) {
     var h = '<tr>' + (f.rows ? '<td class="rowlbl">' + esc(f.rows[r]) + '</td>' : '');
     f.cols.forEach(function (c, i) {
-      var v = val && val[r] ? val[r][i] : '';
-      h += '<td data-l="' + esc(c.l) + '"' + (c.t === 'area' ? ' class="wide"' : '') + '>' + cellInput(c, v == null ? '' : v, f.k, r, i) + '</td>';
+      var v = val && val[r] ? val[r][i] : '', o = off && off[r] ? off[r][i] : null;
+      /* תא רשמי: הנתון לקריאה בלבד, ובשדה מוסתר מה שבית הספר שמר, כדי ששמירה של שאר הטבלה לא תמחק אותו */
+      if (o != null) {
+        h += '<td data-l="' + esc(c.l) + '" class="rasmi"><b class="rv">' + esc(o) + '</b><small class="rl">' + esc(VAADA_PREFILL.RASMI_LABEL) + '</small>' +
+          '<input type="hidden" data-cell="' + f.k + '" data-r="' + r + '" data-c="' + i + '" value="' + esc(v == null ? '' : v) + '"></td>';
+        return;
+      }
+      h +='<td data-l="' + esc(c.l) + '"' + (c.t === 'area' ? ' class="wide"' : '') + '>' + cellInput(c, v == null ? '' : v, f.k, r, i) + '</td>';
     });
     if (f.add) h += '<td><button type="button" class="rowdel" data-delrow="' + f.k + '" aria-label="מחיקת שורה">×</button></td>';
     return h + '</tr>';
@@ -864,7 +886,7 @@
   }
   function fieldHtml(sec, f) {
     var val = initial(sec.id, f), tag = srcTag(sec.id, f), top = tag ? '<div class="pretop">' + tag + '</div>' : '';
-    if (f.t === 'table') return tableHtml(f, val, tag);
+    if (f.t === 'table') return tableHtml(f, val, tag, VAADA_PREFILL.official(S.V, sec.id, f));
     if (f.t === 'plan') return top + planHtml(f, val);
     if (f.t === 'repeat') return top + repeatHtml(f, val);
     if (f.t === 'file') return fileHtml(f, sec.id);
@@ -1070,7 +1092,7 @@
     }
     var h = '<a class="crumb" href="' + (V.caps.full ? '#v/' + v.id + '/fill' : '#') + '">→ ' + (V.caps.full ? 'כל התחומים' : 'התחומים שלי') + '</a>' +
       '<div class="head stephead"><h1>' + esc(sec.title) + '</h1><p>' + esc(v.school) + ' · בלי שמות תלמידים</p></div>';
-    h += preBox(secId) + prevLine(secId) + tuvaBox(secId);
+    h += preBox(secId) + prevLine(secId) + tuvaBox(secId) + rasmiBox(secId);
     h += '<form class="card" id="sf" onsubmit="return false">' + sec.fields.map(function (f) { return fieldHtml(sec, f); }).join('') + fileHtml(IMG_FIELD, secId) + '</form>';
     var isDone = secStatus(secId) === 'done';
     h += stepBar(isDone ? '<a class="btn small primary" id="sEnd" href="' + nextSecHash(secId) + '">' + (nextSec(secId) ? 'לתחום הבא ←' : 'לכל התחומים ←') + '</a>' : '<button type="button" class="btn small primary" id="doneBtn">סיימתי את התחום</button>', '<span class="saved" id="saved">הכול נשמר אוטומטית</span>');
@@ -1471,18 +1493,25 @@
 
   /* ===== תצוגה לקריאה ===== */
   function noneVal() { return '<span class="none">לא מולא</span>'; }
-  function roTable(f, val) {
+  /* secId: לנתוני המשרד, שמוצגים במקום מה שבית הספר הקליד */
+  function roTable(f, val, secId) {
+    var off = secId ? VAADA_PREFILL.official(S.V, secId, f) : null;
+    if (off) val = VAADA_PREFILL.withOfficial(S.V, secId, f, val);
     var rows = f.rows ? f.rows.map(function (l, i) { return { l: l, c: (val && val[i]) || [] }; }) : (val || []).map(function (c) { return { c: c }; });
     if (!rows.some(function (r) { return r.c.some(Boolean); })) return noneVal();
     var h = '<div class="tblw"><table class="grid"><thead><tr>' + (f.rows ? '<th></th>' : '') + f.cols.map(function (c) { return '<th>' + esc(c.l) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    rows.forEach(function (r) {
-      h += '<tr>' + (f.rows ? '<td class="rowlbl">' + esc(r.l) + '</td>' : '') + f.cols.map(function (c, i) { return '<td data-l="' + esc(c.l) + '" class="val">' + (r.c[i] ? esc(r.c[i]) : '') + '</td>'; }).join('') + '</tr>';
+    rows.forEach(function (r, ri) {
+      var o = off && off[ri];
+      h += '<tr>' + (f.rows ? '<td class="rowlbl">' + esc(r.l) + '</td>' : '') + f.cols.map(function (c, i) {
+        var ra = o && o[i] != null;
+        return '<td data-l="' + esc(c.l) + '" class="val' + (ra ? ' rasmi' : '') + '">' + (r.c[i] ? esc(r.c[i]) : '') + (ra ? '<small class="rl">' + esc(VAADA_PREFILL.RASMI_LABEL) + '</small>' : '') + '</td>';
+      }).join('') + '</tr>';
     });
     return h + '</tbody></table></div>';
   }
   function roField(sec, f) {
     var val = initial(sec.id, f), h = '<div class="f"><span class="lbl">' + esc(f.l) + srcTag(sec.id, f) + '</span>';
-    if (f.t === 'table') h += roTable(f, val);
+    if (f.t === 'table') h += roTable(f, val, sec.id);
     else if (f.t === 'file') {
       var list = S.V.files.filter(function (x) { return x.sec === sec.id && x.field === f.k; });
       h += list.length ? filesList(list, false) : noneVal();
@@ -1503,7 +1532,7 @@
   }
   function viewRead(secId) {
     var V = S.V, sec = VAADA.section(V.v.stage, secId);
-    var h = '<a class="crumb" href="' + (V.caps.full ? '#v/' + V.v.id + '/fill' : '#') + '">→ כל התחומים</a><div class="head"><h1>' + esc(sec.title) + '</h1><p>' + esc(V.v.school) + '</p></div>' + preBox(secId) + prevLine(secId) +
+    var h = '<a class="crumb" href="' + (V.caps.full ? '#v/' + V.v.id + '/fill' : '#') + '">→ כל התחומים</a><div class="head"><h1>' + esc(sec.title) + '</h1><p>' + esc(V.v.school) + '</p></div>' + preBox(secId) + prevLine(secId) + rasmiBox(secId) +
       '<div class="card ro">' + sec.fields.map(function (f) { return roField(sec, f); }).join('') + '</div>';
     shell(h);
     wirePrev(secId);
