@@ -1,10 +1,10 @@
 /* ועדה מלווה — הדף (4.11.26). השרת: רויטל\vaada-gas\Code.js. כל הנתונים נשלפים אחרי כניסה; אין כאן שום נתון אישי.
    ניתוב לפי hash:
    #                 מסך הבית (מנהל.ת: בית הספר · מפקח.ת ומטה: רשימה · בעל.ת תפקיד: התחומים שלי)
-   #m  ·  #m/<סמל>   מסלול המנהל.ת: מילוי מצגת האב, ואז בחירת תחנות. בלי התפריט המלא. הנתונים הם אותם נתונים
+   #m  ·  #m/<סמל>   מסלול המנהל.ת: מילוי מצגת האב, ואז המצגת (בחירת התחנות ירדה 11.12.26). בלי התפריט המלא. הנתונים הם אותם נתונים
    #s/<סמל>          דף בית הספר: אנשים, תמונת מצב, הוועדה הקודמת, משימות פתוחות, הוועדות (הוועדה של השנה נפתחת לבד)
    #v/<id>           ראשי של הוועדה: סיכום וכרטיס לכל פריט בתפריט
-   #v/<id>/prep      הכנה: תחנות וסוגיית ליבה
+   #v/<id>/prep      ירד (11.12.26) — מפנה למילוי
    #v/<id>/fill      מילוי מצגת האב  ·  #v/<id>/e/<תחום>  מילוי תחום
    #v/<id>/deck      מצגת הוועדה: בחירה בין הצגה דיגיטלית ל-PowerPoint  ·  #v/<id>/live/<מספר שקף>
    #v/<id>/recs      המלצות המפקח.ת
@@ -178,7 +178,9 @@
       if (h[2] === 'sign' || h[2] === 'sum') return viewSign();
       if (h[2] === 'prev') return viewPrevPage();
       if (h[2] === 'past') return location.replace('#v/' + S.V.v.id + '/prev');
-      if (h[2] === 'prep') return viewPrepare();
+      /* בחירת התחנות ועמוד ההכנה ירדו מהאתר (מיטל, 11.12.26). סוגיית הליבה הוחלפה ב"נושא לדיון" בטופס גאווה וכיוון השנה.
+         תחנות שכבר נשמרו נשארות בגיליון וממשיכות להופיע במצגת של הוועדה שלהן. viewPrepare נשאר בקוד, בלי קישור */
+      if (h[2] === 'prep') return location.replace('#v/' + S.V.v.id + '/fill');
       if (h[2] === 'brief' && S.V.caps.brief) return viewBrief();
       if (h[2] === 'hivui' && S.V.caps.hivui) return viewHivui();
       if (h[2] === 'sup' && S.V.caps.supPaper) return viewSup();
@@ -269,10 +271,6 @@
   }
 
   /* ===== מסלול המנהל.ת: הקישור שנשלח למנהלים. אותם עמודים ואותם נתונים, בלי התפריט המלא (מיטל, 5.11.26) ===== */
-  /* תחנה נספרת רק כשמילאו בה משהו מעבר לכותרת: הכותרות המוצעות הן רק הצעה */
-  function realStations(V) {
-    return ((V.docs.prep || {}).stations || []).filter(function (st) { return st.title && Object.keys(st).some(function (k) { return k !== 'title' && k !== 'sec' && String(st[k] || '').trim(); }); }).length;
-  }
   var FOCUS_PAGES = ['prev', 'prep', 'fill', 'holders', 'e', 'deck', 'live', 'all', 'pre'];
   var FOCUS_KEY = 'vaada_focus';
   function focusOn() { try { return sessionStorage.getItem(FOCUS_KEY) === '1'; } catch (e) { return false; } }
@@ -281,7 +279,7 @@
     var base = '#v/' + S.V.v.id;
     /* בתוך הצעדים בטלפון הסרגל מוסתר: המסך נשאר למה שממלאים עכשיו */
     var inStep = /\/(e|prep)(\/|$)/.test(location.hash);
-    return '<nav class="fbar' + (inStep ? ' instep' : '') + '" aria-label="השלבים"><a href="' + base + '/fill"' + (cur === 'fill' ? ' aria-current="page"' : '') + '>1. מילוי מצגת האב</a><a href="' + base + '/prep"' + (cur === 'prep' ? ' aria-current="page"' : '') + '>2. בחירת תחנות</a><a href="' + base + '/deck"' + (cur === 'deck' ? ' aria-current="page"' : '') + '>3. המצגת</a></nav>';
+    return '<nav class="fbar' + (inStep ? ' instep' : '') + '" aria-label="השלבים"><a href="' + base + '/fill"' + (cur === 'fill' ? ' aria-current="page"' : '') + '>1. מילוי מצגת האב</a><a href="' + base + '/deck"' + (cur === 'deck' ? ' aria-current="page"' : '') + '>2. המצגת</a></nav>';
   }
   /* הקישור למנהלים פותח ישר את מילוי מצגת האב. אחריה בוחרים תחנות (מיטל, 5.11.26) */
   function viewFocus(semel) {
@@ -307,7 +305,7 @@
      #s/<סמל>/open   משימות פתוחות לאורך השנה
      הנתונים נטענים פעם אחת (פעולה school, שגם פותחת את הוועדה של השנה) ונשמרים ב-S.SCH */
   var SCHOOL_PAGES = [['', 'ראשי'], ['pic', 'תמונת מצב'], ['roles', 'בעלי תפקידים'], ['prev', 'ועדת תשפ"ו'], ['open', 'משימות פתוחות']];
-  var VAADA_PAGES = [['', 'ראשי הוועדה'], ['prep', 'הכנה'], ['fill', 'מילוי מצגת האב'], ['deck', 'מצגת הוועדה'], ['pre', 'הערות הפיקוח'], ['recs', 'המלצות המפקח.ת'], ['tasks', 'החלטות ומשימות'], ['sign', 'פרוטוקול וחתימות']];
+  var VAADA_PAGES = [['', 'ראשי הוועדה'], ['fill', 'מילוי מצגת האב'], ['deck', 'מצגת הוועדה'], ['pre', 'הערות הפיקוח'], ['recs', 'המלצות המפקח.ת'], ['tasks', 'החלטות ומשימות'], ['sign', 'פרוטוקול וחתימות']];
   var SUP_PAGES = [['brief', 'שיחה מצומצמת'], ['hivui', 'חיווי להנהלת המינהל'], ['sup', 'הכנת מפקח.ת']];
 
   /* תפריט צד מקובץ: קבוצה לבית הספר, קבוצה לוועדה (ולפיקוח). רק הקבוצה הנוכחית פתוחה */
@@ -384,7 +382,7 @@
     ]);
     var nSeed = a && a.status === 'closed' ? 0 : (r.seedSecs || []).length;
     h += '<h2 class="sh">ועדת תחילת שנה ' + esc(VAADA.YEAR) + '</h2>' + tilesOf([
-      [base + '/prep', 'הכנה', 'תחנות וסוגיית ליבה'], [base + '/fill', 'מילוי מצגת האב', (a ? a.done : 0) + ' מתוך ' + (a ? a.total : 18) + ' תחומים' + (nSeed ? ' · ' + count(nSeed, 'תחום אחד מוכן לבדיקה', 'תחומים מוכנים לבדיקה') : '')], [base + '/deck', 'מצגת הוועדה', 'מצגת הוועדה המלווה עם התחנות, או מצגת האב המלאה'],
+      [base + '/fill', 'מילוי מצגת האב', (a ? a.done : 0) + ' מתוך ' + (a ? a.total : 18) + ' תחומים' + (nSeed ? ' · ' + count(nSeed, 'תחום אחד מוכן לבדיקה', 'תחומים מוכנים לבדיקה') : '')], [base + '/deck', 'מצגת הוועדה', 'מצגת הוועדה המלווה, או מצגת האב המלאה'],
       [base + '/pre', 'הערות הפיקוח', preSub(r.pre)], [base + '/recs', 'המלצות המפקח.ת', 'של המפקח.ת הפדגוגי.ת'], [base + '/tasks', 'החלטות ומשימות', 'ההחלטות מהוועדה והסטטוס שלהן'], [base + '/sign', 'פרוטוקול וחתימות', 'אחרי סגירת הוועדה']
     ]);
     h += '<div class="tl future"><h3>ועדת סיכום שנה</h3><div class="rs">' + (r.dateB ? 'מועד: ' + fmtDate(r.dateB) + ' · ' : 'אפריל–יוני · זימונים עד 15.5. ') + 'תיפתח כאן בהמשך השנה, עם המשימות של ועדת תחילת השנה.</div></div>';
@@ -546,7 +544,7 @@
     var d = S.V.v.date;
     if (!d) return '<div class="card"><b>עוד לא נקבע תאריך לוועדה.</b> <a href="#v/' + S.V.v.id + '/fill">קביעת התאריך ב"פרטי הוועדה"</a>. לפיו יופיע כאן לוח ההכנה.</div>';
     function back(n) { var x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - n); return fmtDate(x.toISOString().slice(0, 10)); }
-    var rows = [[21, 'שיחה מקדימה: בחירת תחנות וסוגיית ליבה'], [14, 'מצגת האב נשלחת למפקחים'], [7, 'סנכרון בין המפקחים, לפי הצורך, ושיח עם בעלי התפקידים'], [0, 'הוועדה']];
+    var rows = [[21, 'שיחה מקדימה: נושא לדיון'], [14, 'מצגת האב נשלחת למפקחים'], [7, 'סנכרון בין המפקחים, לפי הצורך, ושיח עם בעלי התפקידים'], [0, 'הוועדה']];
     return '<div class="card"><b>לוח ההכנה</b><div class="tline">' + rows.map(function (r) { return '<div><b>' + (r[0] ? back(r[0]) : fmtDate(d)) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div></div>';
   }
   function viewVaadaHome() {
@@ -554,11 +552,9 @@
     var doneT = V.tasks.filter(function (t) { return t.st === 'עמידה בתכנון' || t.st === 'בוטל'; }).length;
     var need = signSlots();
     var signed = need.filter(function (n) { return n.done; }).length;
-    var nSt = realStations(V);
     var tiles = [
-      ['prep', 'הכנה', nSt ? 'נבחרו ' + count(nSt, 'תחנה אחת', 'תחנות') : 'בחירת 3–4 תחנות וסוגיית ליבה'],
       ['fill', 'מילוי מצגת האב', 'הושלמו ' + d.done + ' מתוך ' + d.total + ' תחומים'],
-      ['deck', 'מצגת הוועדה', 'מצגת הוועדה המלווה עם התחנות, או מצגת האב המלאה'],
+      ['deck', 'מצגת הוועדה', 'מצגת הוועדה המלווה, או מצגת האב המלאה'],
       ['pre', 'הערות הפיקוח', (V.preNotes || []).length ? preSub({ n: V.preNotes.length, done: V.preNotes.filter(function (n) { return n.reply || n.mark; }).length }) : 'הערות המפקחים על מצגת האב'],
       ['recs', 'המלצות המפקח.ת', V.recs.length ? count(V.recs.length, 'המלצה אחת', 'המלצות') : 'עדיין אין המלצות'],
       ['tasks', 'החלטות ומשימות', V.tasks.length ? 'בוצעו ' + doneT + ' מתוך ' + V.tasks.length : 'עדיין אין החלטות'],
@@ -604,7 +600,7 @@
         '<a class="btn small" href="#v/' + v.id + '/holders">' + (manage ? 'מי ממלא מה · הוספה ועדכון' : 'מי ממלא מה') + ' ←</a></div>';
     }
     if (nx && v.status !== 'closed' && V.caps.edit.indexOf(nx.id) > -1) h += '<a class="btn primary fnext" href="#v/' + v.id + '/e/' + nx.id + '">להמשיך: ' + esc(nx.title) + ' ←</a>';
-    else if (!nx && focusOn()) h += '<a class="btn primary fnext" href="#v/' + v.id + '/prep">כל התחומים הושלמו. לבחירת התחנות ←</a>';
+    else if (!nx && focusOn()) h += '<a class="btn primary fnext" href="#v/' + v.id + '/deck">כל התחומים הושלמו. למצגת ←</a>';
     vis.forEach(function (s, i) {
       if (s.g !== g) {
         if (g) h += '</details>';
@@ -1524,11 +1520,10 @@
   }
   function viewDeck() {
     var V = S.V, out = collectSlides(true);
-    var nSt = realStations(V);
-    var hint = nSt ? '' : '<div class="card">עוד לא נבחרו תחנות, ולכן במצגת הוועדה המלווה לא יהיו שקפי תחנות. כל הנתונים והגרפים שמולאו נכנסים בכל מקרה. <a href="#v/' + V.v.id + '/prep">בחירת תחנות</a></div>';
+    var hint = '';
     var miss = out.missing.length ? '<details class="card"><summary><b>' + (out.missing.length === 1 ? 'תחום אחד עוד לא מולא. במצגת האב הוא מופיע עם ההודעה "טרם מולא"' : out.missing.length + ' תחומים עוד לא מולאו. במצגת האב הם מופיעים עם ההודעה "טרם מולא"') + '</b></summary><div class="val" style="margin-top:8px">' + esc(out.missing.join('\n')) + '</div></details>' : '';
     shell(vHead() + hint + miss + '<div class="tiles">' +
-      '<a class="tile big" href="#v/' + V.v.id + '/live/0"><b>מצגת הוועדה המלווה עם התחנות</b><span>מה שמציגים בוועדה: הצלחות, התחנות, כל הנתונים והגרפים שמולאו, היוועצות וסיכום. לצד כל שקף רושמים הערות והחלטות.</span></a>' +
+      '<a class="tile big" href="#v/' + V.v.id + '/live/0"><b>מצגת הוועדה המלווה</b><span>מה שמציגים בוועדה: הצלחות, הנתונים והגרפים שמולאו, נושא לדיון וסיכום. לצד כל שקף רושמים הערות והחלטות.</span></a>' +
       '<a class="tile big" href="#v/' + V.v.id + '/all/0"><b>מצגת האב · המצגת המלאה</b><span>כל מה שמולא. המפקחים רואים אותה כאן כשבועיים לפני הוועדה, לרקע ולא להצגה, וכותבים הערות לכל תחום. ההערות מופיעות לממלאים בטופס התחום.</span></a></div>' +
       '<p class="rs">בכל שקף אפשר ללחוץ "עריכה", לתקן בטופס של התחום ולחזור לשקף המעודכן.</p>');
   }
@@ -1538,7 +1533,7 @@
   function editHref(sl) {
     var V = S.V, id = V.v.id, e = sl.edit;
     if (!e) return '';
-    if (e === 'prep') return V.caps.prepEdit ? '#v/' + id + '/prep' : '';
+    if (e === 'prep') return '';   /* עמוד ההכנה ירד (11.12.26): לשקפי תחנות ישנים אין עריכה */
     if (e === 'recs') return V.caps.rec ? '#v/' + id + '/recs' : '';
     return VAADA.section(V.v.stage, e) && V.caps.edit.indexOf(e) > -1 ? '#v/' + id + '/e/' + e : '';
   }
@@ -1547,7 +1542,7 @@
   /* מפקח.ת במצגת האב: הרישום פתוח בכניסה, כדי לכתוב הערות לפני הוועדה. במצגת שמציגים בוועדה הוא נשאר מקופל (מיטל, 8.12.26) */
   var SIDE_HIDE_PRE = false;
   /* שמות שתי המצגות, בתפריט ובשקף (מיטל, 24.11.26) */
-  var KIND_ALL = 'מצגת האב · המצגת המלאה', KIND_LIVE = 'מצגת הוועדה המלווה עם התחנות';
+  var KIND_ALL = 'מצגת האב · המצגת המלאה', KIND_LIVE = 'מצגת הוועדה המלווה';
   function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   /* במסך מלא הדף נראה כמו מצגת: בלי הכותרת, התפריט והשלבים. הכפתור מתעדכן גם כשיוצאים ב-Esc */
   function fsSync() {

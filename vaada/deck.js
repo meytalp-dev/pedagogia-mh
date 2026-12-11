@@ -296,7 +296,7 @@ var VAADA_DECK = (function () {
       var pending = [];
       function flushKv() { if (pending.length) { sl.table([3, 9], null, pending, { labelFirst: true, labelFill: sec.id === 'sipur' ? 'C5E8F7' : null }); pending = []; } }
       sec.fields.forEach(function (f) {
-        if (f === scoresF) return;
+        if (f === scoresF || f.k === 'diyun') return;
         var value = val(sec, f);
         if (f.t === 'text' || f.t === 'num' || f.t === 'area') { if (txt(value)) pending.push([f.l, txt(value)]); return; }
         flushKv();
@@ -311,6 +311,9 @@ var VAADA_DECK = (function () {
       });
       flushKv();
       if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
+      /* נושא לדיון (מיטל, 11.12.26): שקף משלו. בשקפים הנבחרים הוא עובר לפני הסיכום (diyun=true) */
+      var dyF = fieldOf(sec, 'diyun'), dyV = dyF ? txt(val(sec, dyF)) : '';
+      if (dyV) S('נושא לדיון', C.gold, sec.id).set({ diyun: true }).table([12], null, [[dyV]]);
     }
     /* מדדי צמיחה והתמדה מהמנהל (V.metrics מהשרת, oz6r1). שקף לקריאה בלבד אחרי נתוני ביה"ס; sec=netunim כדי שייכנס גם לשקפים הנבחרים.
        יחס הצמיחה מוצג כערך מוחלט, כמו במערכת התכנון (מיטל: "המינוס בטעות"). 0 לומדים / 0 מתחילים = בית הספר עוד לא פעל, תא ריק (מיטל, 10.12.26) */
@@ -443,7 +446,7 @@ var VAADA_DECK = (function () {
     function secSlides(id) {
       if (!id || id === 'shkafim' || used[id]) return;
       used[id] = true;
-      master.slides.filter(function (s) { return s.sec === id && !s.empty; }).forEach(function (s) { slides.push(s); });
+      master.slides.filter(function (s) { return s.sec === id && !s.empty && !s.diyun; }).forEach(function (s) { slides.push(s); });
     }
 
     /* רקע לפני התחנות: השקפים הראשונים של מצגת האב, בסדר שלה — נתוני בית הספר (סיפור, נתונים, כוח אדם, פיתוח מקצועי)
@@ -480,9 +483,14 @@ var VAADA_DECK = (function () {
     /* שקפים של בית הספר שסומנו לשקפים הנבחרים, ואחריהם התמונות שהועלו אליהם */
     master.slides.filter(function (s) { return s.sec === 'shkafim' && (s.own || s.blocks.some(function (b) { return b.type === 'image'; })); }).forEach(function (s) { slides.push(s); });
 
-    /* במת היוועצות */
+    /* נושא לדיון מהטופס (מיטל, 11.12.26: מחליף את סוגיית הליבה). ועדה ישנה עם סוגיית ליבה שמורה — במת היוועצות כמו קודם */
+    var STEPS = [['שאלות בהרה', 'שאלות להבנה בלבד, בלי הצעות ובלי שיפוט.'], ['רעיונות וכיוונים', 'הצעות, ניסיון ומשאבים. המנהל מקשיב ורושם, בלי להגיב ובלי להצדיק.'], ['שיקוף', 'מה אני לוקח מכאן, ומה הצעד הראשון.']];
+    var dy = master.slides.filter(function (s) { return s.diyun; })[0];
     var iss = prep.issue || {};
-    if (filled(iss.data) || filled(iss.price) || filled(iss.question)) {
+    if (dy) {
+      S('נושא לדיון', C.gold, dy.sec).set({ kick: 'סדר היום · נושא לדיון' }).set({ blocks: dy.blocks.slice() })
+        .table([1.6, 10.4], ['שלב', 'מה קורה'], STEPS, { labelFirst: true });
+    } else if (filled(iss.data) || filled(iss.price) || filled(iss.question)) {
       S('במת היוועצות', C.gold, 'consult').set({ kick: 'סדר היום · היוועצות', edit: 'prep' }).table([3, 9], null, [['הנתונים והבעיה', txt(iss.data)], ['המחירים', txt(iss.price)], ['שאלת ההיוועצות', txt(iss.question)]].filter(function (r) { return r[1]; }), { labelFirst: true })
         .table([1.6, 10.4], ['שלב', 'מה קורה'], [['שאלות בהרה', 'שאלות להבנה בלבד, בלי הצעות ובלי שיפוט.'], ['רעיונות וכיוונים', 'הצעות, ניסיון ומשאבים. המנהל מקשיב ורושם, בלי להגיב ובלי להצדיק.'], ['שיקוף', 'מה אני לוקח מכאן, ומה הצעד הראשון.']], { labelFirst: true });
     }
