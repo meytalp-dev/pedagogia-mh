@@ -27,6 +27,7 @@ const MAX_TEXT = 2600; // תווי טקסט לעמוד — מספיק להתאמ
 const SKIP = new Set([
   "rishum-mekav.html",
   "tochniyot-megamot.html", // מוסתר מ-7.10.26 — הטופס הפך לאנגלית ומתמטיקה, פריט 05 חזר ל"בקרוב"
+  "chomrei-megamot.html", "milon-megamot.html", // חומרים ומילון מהמפקחים המקצועיים (11.12.26) — מוסתרים עד שמיטל תחליט לקשר
   "sikum-rishum-hishtalmuyot.html", // מעקב הרישום לפי בתי ספר — לא מקושר מהאתר   // מעקב הרישום להשתלמויות — פנימי, מאחורי השער
   "_doc-template.html",
   "ogdan-megama.html",   // תבנית מגמה בודדת — נטענת עם ?m=<סמל>
