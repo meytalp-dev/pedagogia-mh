@@ -665,7 +665,8 @@ var VAADA_DECK = (function () {
      מגמות ← ייעוצי (התמדה, תחום ייעוצי, שילוב) ← תוכנית פדגוגית ← נושא לדיון ← סיכום.
      סיכום הוועדה הקודמת: שורה בראש השקף הראשון של כל חלק. יורדים ממצגת הוועדה (נשארים במצגת האב): נתוני הגמר שבית הספר ממלא,
      שקפי האקלים המפורטים, עבודה רגשית, ליווי בוגרים, אחר, פירוט סלי השילוב */
-  var DROP_NEW = { rigshi: 1, bogrim: 1, acher: 1, gmar: 1 };
+  /* ליווי בוגרים חוזר למצגת הוועדה, בתוך החינוך החברתי (מיטל, 13.12.26) */
+  var DROP_NEW = { rigshi: 1, acher: 1, gmar: 1 };
   var SIPUR_DROP = { stones: 1, pop: 1, needs: 1, grad: 1 };
   var PREV_PART = { dualit: 'dualit', gmar: 'dualit', pedagogit: 'dualit', chevrati: 'chevrati', bogrim: 'chevrati', chanichut: 'chanichut', taasuka: 'chanichut', mgamot: 'mgamot', hatmada: 'yeutz', yeutz: 'yeutz', rigshi: 'yeutz', shiluv: 'yeutz', aklim: 'yeutz' };
   /* שורות בטבלת בעלי התפקידים (koach.roles) לפי מי שמציג.ה */
@@ -710,8 +711,9 @@ var VAADA_DECK = (function () {
       ['15', 'פדגוגיה דואלית', who('ped', 'הרכז.ת הפדגוגי.ת')],
       ['20', 'חניכות ותעסוקה', who('chan', 'רכז.ת החניכות')]];
     (megs.length ? megs : [{}]).forEach(function (m) { lz.push(['20', 'מגמה' + (m.name ? ': ' + txt(m.name) : ' (לכל מגמה)'), txt(m.lead) ? txt(m.lead) + ' · רכז.ת המגמה' : 'רכז.ת המגמה']); });
+    /* החינוך החברתי לפני הייעוצי, כמו בשקפים (מיטל, 13.12.26) */
+    lz.push(['15', 'חינוך חברתי ערכי וליווי בוגרים', who('chev', 'הרכז.ת החברתי.ת')]);
     lz.push(['30', 'תחום ייעוצי טיפולי', who('yeutz', 'היועץ.ת')]);
-    lz.push(['15', 'חינוך חברתי ערכי', who('chev', 'הרכז.ת החברתי.ת')]);
     lz.push(['', 'נושא לדיון וסיכום במליאה', 'כל המשתתפים']);
     S('לוח הזמנים של הוועדה', C.gold, '').set({ kick: 'סדר היום', edit: '' })
       .vis({ type: 'agenda', items: lz }, [tb([1.4, 7, 3], ['דקות', 'מה', 'מציג.ה'], lz, { fs: lz.length > 9 ? 13 : 15 })]);
@@ -770,15 +772,24 @@ var VAADA_DECK = (function () {
     addAll(ofSec('mgamot'));
     flush('מקצוע ומגמה');
     /* ייעוצי: התמדה (הנתונים קודם), התחום הייעוצי, מספר הזכאים לסלי שילוב. בלי שקפי האקלים — הסיכום כבר הוצג (מיטל) */
+    /* חינוך חברתי ערכי וליווי בוגרים: לפני התמדה ונשירה (מיטל, 13.12.26) */
+    part('chevrati');
+    addAll(ofSec('chevrati').filter(function (s) { return !s.future; }));
+    addAll(ofSec('bogrim'));
+    flush('חינוך חברתי ערכי');
     part('yeutz');
+    var yeutzFrom = slides.length;
     var ht = ofSec('hatmada');
     addAll(ht.filter(function (s) { return / · נתונים$/.test(s.title); }).concat(ht.filter(function (s) { return !/ · נתונים$/.test(s.title); })));
-    /* חינוך חברתי ערכי: אחרי התמדה ונשירה (מיטל, 13.12.26) */
-    var chv = ofSec('chevrati').filter(function (s) { return !s.future; });
-    if (chv.length) { var keepY = pending; part('chevrati'); addAll(chv); flush('חינוך חברתי ערכי'); pending = keepY; }
     addAll(ofSec('yeutz'));
     var shT = txt(sval('shiluv', 'total'));
-    if (shT) { var sh = new Slide('תלמידים זכאים לסלי שילוב', SEC_COLOR.shiluv, 'shiluv').set({ kick: 'ייעוץ־טיפול' }); sh.vis({ type: 'stats', items: [['מספר התלמידים הזכאים', shT]] }, [tb([3, 9], null, [['מספר התלמידים הזכאים', shT]], { labelFirst: true })]); add(sh); }
+    if (shT) {
+      var sh = new Slide('תלמידים זכאים לסלי שילוב', SEC_COLOR.shiluv, 'shiluv').set({ kick: 'ייעוץ־טיפול' });
+      sh.vis({ type: 'stats', items: [['מספר התלמידים הזכאים לסלי שילוב', shT]] }, [tb([3, 9], null, [['מספר התלמידים הזכאים לסלי שילוב', shT]], { labelFirst: true })]);
+      /* בתוך השקף שלפניו (האחרון של חלק הייעוץ־טיפול), לא בשקף משלו (מיטל, 13.12.26) */
+      if (slides.length > yeutzFrom) slides[slides.length - 1].blocks = slides[slides.length - 1].blocks.concat(sh.blocks);
+      else add(sh);
+    }
     flush('ייעוץ־טיפול');
 
     /* בסוף: התוכנית הפדגוגית ושקפים של בית הספר שסומנו */
