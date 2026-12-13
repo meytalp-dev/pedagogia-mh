@@ -13,7 +13,7 @@ var VAADA_DECK = (function () {
   var FONT = 'David';
   var C = { blue: '3088C9', green: '359937', red: 'EB5859', purple: '9481BB', gold: 'A2752C', ink: '1A1A1A', muted: '595959', line: '8C8C8C', dark: '156082' };
   var TINT = { '3088C9': 'A6CAEC', '359937': 'B4E5A2', 'EB5859': 'FBD5D1', '9481BB': 'DDD3EC', '156082': 'A6CAEC' };
-  var SEC_COLOR = { dualit: C.green, gmar: C.green, chanichut: C.green, taasuka: C.green, mgamot: C.green, hatmada: C.red, chevrati: C.red, yeutz: C.purple, shiluv: C.purple, aklim: C.purple, rigshi: C.purple };
+  var SEC_COLOR = { dualit: C.green, gmar: C.green, chanichut: C.green, taasuka: C.green, mgamot: C.green, hatmada: C.purple, chevrati: C.red, yeutz: C.purple, shiluv: C.purple, aklim: C.purple, rigshi: C.purple };
   /* ממוצעי התמדה (מיטל, 11.12.26): ארצי, רשת ומגזר (יהודי / חרדי / ערבי, לפי מגזר בפריסת הפיקוח; מיטל אישרה את החלוקה).
      סכום המסיימים חלקי סכום המתחילים בכל מחזור, מ-oz6r1 (Metrics.js). בלי 42925, 64101, 64103 — אין להם נתוני התמדה.
      AVG: nat / net:<רשת> / sec:<מגזר> → [מחזור תשפ"ג, מחזור תשפ"ד], כל אחד [שיעור, מספר בתי ספר]. SCH: סמל → [רשת, מגזר].
@@ -93,7 +93,9 @@ var VAADA_DECK = (function () {
     (o.doms || []).forEach(function (d) { domName[d[0]] = d[1]; });
     function S(title, color, sec) {
       var s = new Slide(title, color, sec), def = sec && o.sectionOf ? o.sectionOf(sec) : null;
-      if (def && domName[def.dom]) s.kick = domName[def.dom];
+      /* "כללי" לא אומר כלום בשקף: בתחומים הכלליים כותרת-העל היא הקבוצה ("נתוני בית הספר", "כיוון השנה"), כמו בשקפי הנתונים (13.12.26) */
+      if (def && def.dom === 'general' && def.g) s.kick = def.g;
+      else if (def && domName[def.dom]) s.kick = domName[def.dom];
       slides.push(s); return s;
     }
     function val(sec, f) { return VAADA_PREFILL.deckValue(V, sec.id, f); }
@@ -219,9 +221,11 @@ var VAADA_DECK = (function () {
             if (tr === 'כן') rmk[i + ',3'] = 'good'; else if (tr === 'לא') rmk[i + ',3'] = 'bad';
             return [l, name || 'חסר'].concat(ro.f.cols.slice(1).map(function (c, j) { return txt(r[j + 1]); }));
           });
-          sl.table([1.6, 2, 1, 1.4, 0.9], [''].concat(ro.f.cols.map(function (c) { return c.l; })), rrows, { heading: ro.f.l, labelFirst: true, fs: 13, mk: rmk });
+          /* בעלי התפקידים בשקף משלהם: שתי הטבלאות יחד הקטינו את השקף לחצי מגודל הכתב של שאר השקפים (13.12.26) */
+          var rs = sl.blocks.length ? S(sl.title + ' · בעלי תפקידים', sl.color, sec.id) : sl;
+          rs.table([1.6, 2, 1, 1.4, 0.9], [''].concat(ro.f.cols.map(function (c) { return c.l; })), rrows, { heading: ro.f.l, labelFirst: true, fs: 13, mk: rmk });
         }
-        if (!sl.blocks.length) slides.pop();
+        if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
         return;
       }
       if (sec.id === 'gmar') {
@@ -616,7 +620,7 @@ var VAADA_DECK = (function () {
     /* סיכום: מה, מי, עד מתי */
     var sum = S('סיכום במליאה: החלטות ושיעורי בית', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
     var ts = V.tasks || [];
-    sum.table([6, 3, 2, 1], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
+    sum.table([5.5, 3, 2, 1.5], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
     return { slides: slides, missing: master.missing };
   }
 
@@ -793,7 +797,7 @@ var VAADA_DECK = (function () {
     }
     var sum = S('סיכום במליאה: החלטות ושיעורי בית', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
     var ts = V.tasks || [];
-    sum.table([6, 3, 2, 1], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
+    sum.table([5.5, 3, 2, 1.5], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
     return { slides: slides, missing: miss };
   }
 

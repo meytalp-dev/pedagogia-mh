@@ -1591,7 +1591,10 @@
     var box = main.querySelector('.dk-fit');
     if (!box) {
       box = main.ownerDocument.createElement('div'); box.className = 'dk-fit';
-      while (main.firstChild) box.appendChild(main.firstChild);
+      /* הכותרת (כותרת-על, כותרת ומקור) נשארת מחוץ למה שמוקטן, כדי שתהיה באותו גודל בכל השקפים (מיטל, 13.12.26: "הבדל בעיצוב בין השקפים") */
+      Array.prototype.slice.call(main.childNodes).forEach(function (n) {
+        if (!(n.classList && (n.classList.contains('dk-kick') || n.classList.contains('dk-title') || n.classList.contains('dk-src')))) box.appendChild(n);
+      });
       main.appendChild(box);
     }
     box.style.transform = ''; box.style.width = ''; main.classList.remove('fitted');
@@ -1601,7 +1604,13 @@
      חיפוש בינארי: ההקטנה הגדולה ביותר שעדיין נכנסת. כשהתוכן מתרחב הוא נשבר לפחות שורות,
      ולכן חישוב ישיר הקטין יותר מדי והשאיר שטח ריק מתחת (24.11.26) */
   function shrink(main, box) {
-    var cs = main.ownerDocument.defaultView.getComputedStyle(main), avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var win = main.ownerDocument.defaultView, cs = win.getComputedStyle(main), avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    /* הגובה של הכותרת, שלא מוקטנת */
+    Array.prototype.forEach.call(main.children, function (n) {
+      if (n === box) return;
+      var s = win.getComputedStyle(n);
+      avail -= n.offsetHeight + parseFloat(s.marginTop) + parseFloat(s.marginBottom);
+    });
     function fits(z) {
       box.style.width = z < 1 ? (100 / z) + '%' : '';
       box.style.transform = z < 1 ? 'scale(' + z + ')' : '';
