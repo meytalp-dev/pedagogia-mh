@@ -319,7 +319,8 @@ var VAADA_DECK = (function () {
         /* המבנה החדש (מיטל, 11.12.26): 3 יעדים קבועים — כרטיס יעד עם הפעולות ו"איך נדע שהצלחנו"; ואחריהם 2 מיומנויות ופעולות */
         var g3 = get('goals3'), g3v = g3.v || [];
         if (g3.f && hasValue(g3.f, g3v)) {
-          var gsl3 = sl.blocks.length ? S(sec.title + ' · 3 היעדים', color, sec.id) : sl;
+          /* 13.12.26 (מיטל): בוועדות החדשות כל החינוך החברתי בשקף אחד — גאווה ואתגר, 3 היעדים, 2 המיומנויות ותמונת עתיד */
+          var gsl3 = sl.blocks.length && !NEWD ? S(sec.title + ' · 3 היעדים', color, sec.id) : sl;
           g3.f.rows.forEach(function (l, i) {
             var r = g3v[i] || [];
             if (!txt(r[0]) && !txt(r[1])) return;
@@ -328,7 +329,7 @@ var VAADA_DECK = (function () {
           });
         }
         var sk = get('skills');
-        if (sk.f && hasValue(sk.f, sk.v)) addFormTable(g3.f && hasValue(g3.f, g3v) ? slides[slides.length - 1] : sl, sk.f, sk.v, { colW: [1, 3, 8] });
+        if (sk.f && hasValue(sk.f, sk.v)) addFormTable(g3.f && hasValue(g3.f, g3v) && !NEWD ? slides[slides.length - 1] : sl, sk.f, sk.v, { colW: [1, 3, 8] });
         if (gr.f && hasValue(gr.f, gv)) {
           /* שורות הטבלה בטופס: 0 מיומנויות, 1 ערכים, 2 פעולות. בכרטיס: ערך, מיומנות, פעולה */
           var ORDER = [[1, 'ערכים'], [0, 'מיומנויות'], [2, 'פעולות']];
@@ -343,9 +344,9 @@ var VAADA_DECK = (function () {
         }
         var fu = get('future'), fr = tableRows(fu.f, fu.v);
         if (fr.length) {
-          var fsl = sl.blocks.length ? S(sec.title + ' · תמונת עתיד', color, sec.id) : sl;
-          fsl.future = true;   /* במצגת הוועדה: עם הנתונים הרוחביים בהתחלה (מיטל, 11.12.26) */
-          if (fsl === sl) sl.title = sec.title + ' · תמונת עתיד';
+          var fsl = sl.blocks.length && !NEWD ? S(sec.title + ' · תמונת עתיד', color, sec.id) : sl;
+          fsl.future = !NEWD;   /* במצגת הוועדה: עם הנתונים הרוחביים בהתחלה (מיטל, 11.12.26) */
+          if (fsl === sl && !NEWD) sl.title = sec.title + ' · תמונת עתיד';
           fsl.vis({ type: 'stats', items: fr.map(function (r) { return [r[0], r[1]]; }) }, [tb([3, 9], null, fr, { labelFirst: true, heading: fu.f.l })]);
         }
         if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
@@ -705,10 +706,11 @@ var VAADA_DECK = (function () {
     var megs = (sval('mgamot', 'list') || []).filter(function (it) { return it && txt(it.name); });
     if (!megs.length) megs = (sval('sipur', 'megamot') || []).map(function (r) { return { name: txt((r || [])[0]) }; }).filter(function (x) { return x.name; });
     var lz = [['30', 'פתיחה: הסיפור הבית ספרי ונתוני בית הספר', who('principal', 'המנהל.ת')],
-      ['15', 'פדגוגיה דואלית', who('ped', 'הרכז.ת הפדגוגי.ת')], ['15', 'חינוך חברתי ערכי', who('chev', 'הרכז.ת החברתי.ת')],
+      ['15', 'פדגוגיה דואלית', who('ped', 'הרכז.ת הפדגוגי.ת')],
       ['20', 'חניכות ותעסוקה', who('chan', 'רכז.ת החניכות')]];
     (megs.length ? megs : [{}]).forEach(function (m) { lz.push(['20', 'מגמה' + (m.name ? ': ' + txt(m.name) : ' (לכל מגמה)'), txt(m.lead) ? txt(m.lead) + ' · רכז.ת המגמה' : 'רכז.ת המגמה']); });
     lz.push(['30', 'תחום ייעוצי טיפולי', who('yeutz', 'היועץ.ת')]);
+    lz.push(['15', 'חינוך חברתי ערכי', who('chev', 'הרכז.ת החברתי.ת')]);
     lz.push(['', 'נושא לדיון וסיכום במליאה', 'כל המשתתפים']);
     S('לוח הזמנים של הוועדה', C.gold, '').set({ kick: 'סדר היום', edit: '' })
       .vis({ type: 'agenda', items: lz }, [tb([1.4, 7, 3], ['דקות', 'מה', 'מציג.ה'], lz, { fs: lz.length > 9 ? 13 : 15 })]);
@@ -759,7 +761,6 @@ var VAADA_DECK = (function () {
 
     /* התחומים לפי הלו"ז */
     part('dualit'); addAll(ofSec('dualit')); flush('פדגוגיה דואלית');
-    part('chevrati'); addAll(ofSec('chevrati').filter(function (s) { return !s.future; })); flush('חינוך חברתי ערכי');
     part('chanichut'); addAll(ofSec('chanichut')); addAll(ofSec('taasuka')); flush('חניכות ותעסוקה');
     /* מגמות: רכז.ת המגמה והאתגר הפדגוגי (הפירוט במצגת האב). כל מגמה שמולא בה משהו, ותמונות שהועלו למגמות */
     part('mgamot');
@@ -777,6 +778,9 @@ var VAADA_DECK = (function () {
     part('yeutz');
     var ht = ofSec('hatmada');
     addAll(ht.filter(function (s) { return / · נתונים$/.test(s.title); }).concat(ht.filter(function (s) { return !/ · נתונים$/.test(s.title); })));
+    /* חינוך חברתי ערכי: אחרי התמדה ונשירה (מיטל, 13.12.26) */
+    var chv = ofSec('chevrati').filter(function (s) { return !s.future; });
+    if (chv.length) { var keepY = pending; part('chevrati'); addAll(chv); flush('חינוך חברתי ערכי'); pending = keepY; }
     addAll(ofSec('yeutz'));
     var shT = txt(sval('shiluv', 'total'));
     if (shT) { var sh = new Slide('תלמידים זכאים לסלי שילוב', SEC_COLOR.shiluv, 'shiluv').set({ kick: 'ייעוץ־טיפול' }); sh.vis({ type: 'stats', items: [['מספר התלמידים הזכאים', shT]] }, [tb([3, 9], null, [['מספר התלמידים הזכאים', shT]], { labelFirst: true })]); add(sh); }
