@@ -261,6 +261,7 @@ var VAADA_DECK = (function () {
           usedT = true;
           sl.title = sec.title + ' · תשפ"ו · נתוני המשרד';
           sl.src = VAADA_PREFILL.RASMI_LABEL;
+          sl.megRasmi = true;
           if (megOff.noCh) sl.table([12], null, [['בית הספר לא בחניכות']]);
           else {
             sl.table([3.4, 1, 1, 1], ['מגמה', 'לומדים', 'מועסקים', '% מועסקים'], megOff.meg.map(function (m) { return [m[0], String(m[1]), String(m[2]), m[3] + '%']; }),
@@ -761,7 +762,8 @@ var VAADA_DECK = (function () {
 
     /* התחומים לפי הלו"ז */
     part('dualit'); addAll(ofSec('dualit')); flush('פדגוגיה דואלית');
-    part('chanichut'); addAll(ofSec('chanichut')); addAll(ofSec('taasuka')); flush('חניכות ותעסוקה');
+    /* נתוני התעסוקה של המשרד לפי מגמה יורדים ממצגת הוועדה, נשארים במצגת האב (מיטל, 13.12.26) */
+    part('chanichut'); addAll(ofSec('chanichut')); addAll(ofSec('taasuka').filter(function (s) { return !s.megRasmi; })); flush('חניכות ותעסוקה');
     /* מגמות: רכז.ת המגמה והאתגר הפדגוגי (הפירוט במצגת האב). כל מגמה שמולא בה משהו, ותמונות שהועלו למגמות */
     part('mgamot');
     var mgF = sec('mgamot') ? sec('mgamot').fields[0].fields : [];
