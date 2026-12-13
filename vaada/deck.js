@@ -246,11 +246,13 @@ var VAADA_DECK = (function () {
         }
         /* תכנון בשקף משלו: הכול בשקף אחד לא נכנס בלי גלילה (מיטל, 17.11.26) */
         var sl2 = er.length ? null : sl;
-        /* הסיכום (בוגרים וזכאים לאורך השנים) נשאר ברצף; תכנון תשפ"ז נפתח מכפתור (מיטל, 8.12.26).
-           הבגרות ירדה מהתחום — רק גמר (מיטל, 11.12.26) */
-        function bsl() { return sl2 || (sl2 = S(sec.title + ' · תכנון', color, sec.id).set({ aside: 'פירוט: תכנון תשפ"ז' })); }
-        if (!er.length) sl.aside = 'פירוט: תכנון תשפ"ז';
-        ['tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
+        /* הסיכום (בוגרים וזכאים לאורך השנים) נשאר ברצף; הפירוט — בגרות לפי מקצוע ותכנון — נפתח מכפתור (מיטל, 8.12.26).
+           הבגרות ירדה ב-11.12 וחזרה ב-13.12.26 (מיטל), וגם במצגת הוועדה — כקישור משקף הגמר */
+        function bsl() { return sl2 || (sl2 = S(sec.title + ' · בגרות ותכנון', color, sec.id).set({ aside: 'פירוט: בגרות ותכנון' })); }
+        if (!er.length) sl.aside = 'פירוט: בגרות ותכנון';
+        var bg = get('bagrut');
+        if (txt(bg.v)) bsl().table([3, 9], null, [['זכאות לבגרות', txt(bg.v)]], { labelFirst: true });
+        ['bsubj', 'tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
         return;
       }
       if (sec.id === 'taasuka') {
@@ -691,8 +693,12 @@ var VAADA_DECK = (function () {
     }
     var pending = null;   /* החלק הנוכחי: השורה נכנסת לשקף הראשון שנוסף אחריו */
     function part(p) { pending = prevItems(p); if (!pending.length) pending = null; }
+    /* פירוט הגמר והבגרות (כפתור במצגת האב) — במצגת הוועדה כקישור בשקף "גמר לאורך השנים" (מיטל, 13.12.26) */
+    var gmarMore = [];
+    master.slides.forEach(function (s) { (s.more || []).forEach(function (m) { if (m.sec === 'gmar') gmarMore.push(m); }); });
     function add(s, blocks) {
       var c = clone(s, (blocks || s.blocks).slice());
+      if (c.more) { c.more = c.more.filter(function (m) { return m.sec !== 'gmar'; }); if (!c.more.length) delete c.more; }
       if (pending) { c.blocks.unshift({ type: 'prevline', label: txt(V.prev && V.prev.label) || 'הוועדה הקודמת', items: pending, alt: [tb([6, 2, 4], ['מהוועדה הקודמת', 'סטטוס', 'מה למדנו'], pending, {})] }); pending = null; }
       slides.push(c);
     }
@@ -764,6 +770,10 @@ var VAADA_DECK = (function () {
 
     /* התחומים לפי הלו"ז */
     part('dualit'); addAll(ofSec('dualit')); flush('פדגוגיה דואלית');
+    if (gmarMore.length) {
+      var gTo = slides.filter(function (s) { return /^גמר לאורך השנים/.test(s.title); })[0] || slides[slides.length - 1];
+      gTo.more = (gTo.more || []).concat(gmarMore);
+    }
     /* נתוני התעסוקה של המשרד לפי מגמה יורדים ממצגת הוועדה, נשארים במצגת האב (מיטל, 13.12.26) */
     part('chanichut'); addAll(ofSec('chanichut')); addAll(ofSec('taasuka').filter(function (s) { return !s.megRasmi; })); flush('חניכות ותעסוקה');
     /* מגמות: רכז.ת המגמה והאתגר הפדגוגי (הפירוט במצגת האב). כל מגמה שמולא בה משהו, ותמונות שהועלו למגמות */
