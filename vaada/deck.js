@@ -766,15 +766,8 @@ var VAADA_DECK = (function () {
     part('chanichut'); addAll(ofSec('chanichut')); addAll(ofSec('taasuka').filter(function (s) { return !s.megRasmi; })); flush('חניכות ותעסוקה');
     /* מגמות: רכז.ת המגמה והאתגר הפדגוגי (הפירוט במצגת האב). כל מגמה שמולא בה משהו, ותמונות שהועלו למגמות */
     part('mgamot');
-    var mgF = sec('mgamot') ? sec('mgamot').fields[0].fields : [];
-    (sval('mgamot', 'list') || []).filter(function (it) { return it && mgF.some(function (x) { return x.k !== 'name' && txt(it[x.k]); }); }).forEach(function (it) {
-      var s = new Slide('מקצוע ומגמה · ' + (txt(it.name) || 'מגמה'), SEC_COLOR.mgamot, 'mgamot').set({ kick: 'מקצוע וחניכות' });
-      /* מצב התעסוקה במגמה, מתחת לאתגר (מיטל, 13.12.26: השקף היה חצי ריק) */
-      var emp = txt(it.employ);
-      s.vis({ type: 'zones', lead: txt(it.lead), zones: emp ? [{ t: 'מצב התעסוקה במגמה', items: [['תעסוקה', emp]] }] : [], chal: txt(it.chal) || 'טרם נכתב' },
-        [tb([3, 9], null, [['רכז.ת המגמה', txt(it.lead)], ['האתגר הפדגוגי המרכזי', txt(it.chal)], ['מצב התעסוקה במגמה', emp]].filter(function (r) { return r[1]; }), { labelFirst: true })]);
-      add(s);
-    });
+    /* השקף המלא של מצגת האב: האתגר, המצב היום ומה עושים (מיטל, 13.12.26: "זה ממש דל") */
+    addAll(ofSec('mgamot'));
     flush('מקצוע ומגמה');
     /* ייעוצי: התמדה (הנתונים קודם), התחום הייעוצי, מספר הזכאים לסלי שילוב. בלי שקפי האקלים — הסיכום כבר הוצג (מיטל) */
     part('yeutz');
