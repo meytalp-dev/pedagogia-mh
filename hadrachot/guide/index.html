@@ -782,6 +782,8 @@
         <!-- פעולות מהירות בראש הדף (מיטל, 24.9.26): הדרכה, מורה, שעה פרטנית ודוח למונדיי —
              כל כפתור פותח את הכלי שלו (שנשאר גם ב"כלים נוספים") וגולל אליו -->
         <div class="gq-acts" role="group" aria-label="פעולות מהירות">
+          <!-- פגישה אישית עם מיטל (15.12.26) — הקישור נבנה בסוף הדף; נעלם אחרי 7.1.27 -->
+          <a class="btn btn-primary gq" href="../pgisha/" id="go-pgisha" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>פגישה אישית עם מיטל</span></a>
           <a class="btn btn-primary gq" href="maagar.html" id="go-library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-7l-2-3H5a2 2 0 0 0-2 2z"/></svg><span>מאגר החומרים</span></a>
           <a class="btn btn-primary gq" href="hishtalmut.html" id="go-hishtalmut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>השתלמות מקצועית</span></a>
           <a class="btn btn-secondary gq" href="#mail-card" id="go-alphon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>אלפון המורים</span></a>
@@ -1264,6 +1266,20 @@
 <script src="space.js?v=20261125grp"></script>
 <script src="meetings.js?v=20261118a"></script>
 <script src="slots.js?v=20261025a"></script>
+<script>
+/* פגישה אישית עם מיטל (15.12.26): הכפתור בראש הדף. המפתח עובר מהכתובת או מהמכשיר (meetings.js שומר אותו) */
+(function () {
+  var a = document.getElementById('go-pgisha'), slug = (typeof GUIDE_CFG !== 'undefined' && GUIDE_CFG.slug) || '';
+  // בלי אביגיל ועידית (מיטל 15.12.26) — כמו MSLOT_SKIP בשרת
+  if (!a || !slug || ['avigail', 'idit'].indexOf(slug) >= 0 || new Date() > new Date(2027, 0, 7, 23, 59)) return;
+  var k = TS.urlParam('k', '');
+  try { k = k || localStorage.getItem('ts.meet.k.' + slug) || ''; } catch (e) {}
+  var ge = (typeof guideEmail !== 'undefined' && guideEmail) ? String(guideEmail) : '';
+  if (!k && !ge) return;
+  a.href = '../pgisha/?g=' + encodeURIComponent(slug) + (k ? '&k=' + encodeURIComponent(k) : '&guide=' + encodeURIComponent(ge));
+  a.hidden = false;
+})();
+</script>
 <!-- ערכת מבט המורה לכל המבטים (24.9.26): ניווט דביק, סיור, "שאלה או קושי" -->
 <script src="../assets/tour.js?v=20260924f"></script>
 <script src="view.js?v=20260928c"></script>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>פגישה אישית עם מיטל — מנור</title>
+<link rel="stylesheet" href="../assets/fonts-local.css?v=20260924">
+<link rel="stylesheet" href="../assets/styles.css?v=20260924g">
+<link rel="icon" type="image/svg+xml" href="../assets/menor-mark.svg">
+<style>
+  /* פגישה אישית של 30 דקות עם מיטל (15.12.26). כל מדריכ/ה נכנס/ת עם המפתח האישי
+     של מנור (?g=&k=, או המפתח שכבר שמור במכשיר) ובוחר/ת מועד פנוי אחד.
+     שרת: mslots.guide · mslots.book · mslots.cancel. המעקב: admin-pgishot.html */
+  [hidden] { display: none !important; }
+  body { background: var(--bg, #F4F7F8); }
+  .pg-shell { max-width: 620px; margin: 0 auto; padding: 22px 16px 10px; }
+  .pg-card { background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 18px; padding: 22px 20px; box-shadow: var(--shadow-card); }
+  .pg-eyebrow { font-size: 12px; font-weight: 700; color: #1A5365; margin-bottom: 4px; }
+  .pg-card h1 { font-family: 'Fredoka', 'Heebo', sans-serif; font-size: 23px; line-height: 1.3; margin: 0 0 4px; }
+  .pg-sub { font-size: 14px; color: var(--text-2); line-height: 1.6; margin: 0; }
+  .pg-state { text-align: center; padding: 14px 0 4px; }
+  .pg-state p { font-size: 14.5px; color: var(--text-2); line-height: 1.7; margin: 0; }
+  .pg-day { margin-top: 16px; }
+  .pg-day h2 { font-size: 14px; font-weight: 700; color: var(--text-2); margin: 0 0 8px; }
+  .pg-times { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pg-time { font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 10px;
+    border: 1px solid #B8CDD3; background: #fff; color: #143E4C; cursor: pointer; }
+  .pg-time[aria-pressed="true"] { background: #1A5365; border-color: #1A5365; color: #fff; }
+  .pg-bar { position: sticky; bottom: 0; background: var(--surface, #fff); padding: 14px 0 4px; margin-top: 18px; border-top: 1px solid var(--border); }
+  .pg-btn { width: 100%; min-height: 54px; font-size: 17px; font-weight: 700; border-radius: 14px; border: none; background: #1A5365; color: #fff; font-family: inherit; cursor: pointer; }
+  .pg-btn:disabled { opacity: .5; cursor: default; }
+  .pg-btn.ghost { background: #fff; color: #8f2f1c; border: 1px solid #E5C2BA; min-height: 46px; font-size: 15px; margin-top: 10px; }
+  .pg-err { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #FBE9E5; color: #8f2f1c; font-size: 14px; font-weight: 600; line-height: 1.55; }
+  .pg-mine { text-align: center; padding: 8px 0 2px; }
+  .pg-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 10px; background: #1f7a5c; color: #fff; }
+  .pg-ic svg { width: 30px; height: 30px; }
+  .pg-mine h2 { font-size: 21px; margin: 0 0 4px; color: #14563f; }
+  .pg-when { font-size: 18px; font-weight: 700; margin: 6px 0 14px; color: #143E4C; }
+  .pg-zoom { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 12px; background: #EAF2F4; color: #1A5365; font-weight: 700; text-decoration: none; }
+  .pg-zoom svg { width: 20px; height: 20px; }
+  .pg-note { font-size: 13px; color: var(--text-muted); margin-top: 12px; line-height: 1.6; }
+  .pg-foot { text-align: center; padding: 22px 16px 30px; color: var(--text-3); font-size: 12.5px; line-height: 1.7; }
+  .pg-foot .credit { margin-top: 4px; font-size: .72rem; color: #8A97A6; }
+  .pg-foot .credit a { color: inherit; }
+</style>
+</head>
+<body>
+  <main class="pg-shell">
+    <section class="pg-card">
+      <div class="pg-eyebrow">מנור · פגישה אישית</div>
+      <h1>פגישה אישית עם מיטל · 30 דקות</h1>
+      <p class="pg-sub" id="pg-sub">עבודה על תוכנית הלימודים, בזום. בוחרים מועד אחד שנוח לך.</p>
+
+      <div class="pg-state" id="st-loading"><p>טוען…</p></div>
+
+      <div class="pg-state" id="st-bad" hidden>
+        <p><b>צריך להיכנס מהקישור האישי שלך.</b><br>פותחים את הקישור מהמייל כמו שהוא, או נכנסים קודם למנור מהקישור האישי ומשם לוחצים "פגישה אישית עם מיטל".</p>
+      </div>
+
+      <div id="st-pick" hidden>
+        <div id="pg-days"></div>
+        <div class="pg-state" id="pg-none" hidden><p>כל המועדים נתפסו. אפשר לכתוב למיטל במייל <a href="mailto:merhav@pedagogiamh.co.il?subject=%D7%A4%D7%92%D7%99%D7%A9%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA&amp;body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%98%D7%9C%2C%20%D7%9C%D7%90%20%D7%9E%D7%A6%D7%90%D7%AA%D7%99%20%D7%9E%D7%95%D7%A2%D7%93%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%9C%D7%A4%D7%92%D7%99%D7%A9%D7%94." dir="ltr">merhav@pedagogiamh.co.il</a></p></div>
+        <div class="pg-bar" id="pg-bar">
+          <button type="button" class="pg-btn" id="pg-go" disabled>בוחרים מועד</button>
+          <div class="pg-err" id="pg-err" hidden></div>
+        </div>
+      </div>
+
+      <div id="st-mine" hidden>
+        <div class="pg-mine">
+          <div class="pg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h2 id="mine-h">הפגישה נקבעה</h2>
+          <div class="pg-when" id="mine-when"></div>
+          <a class="pg-zoom" id="mine-zoom" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>כניסה לזום</a>
+          <p class="pg-note" id="mine-note">אישור נשלח אליך במייל. הקישור לזום נמצא גם שם.</p>
+        </div>
+        <button type="button" class="pg-btn ghost" id="pg-cancel">לא אוכל להגיע · ביטול המועד</button>
+        <div class="pg-err" id="mine-err" hidden></div>
+      </div>
+    </section>
+  </main>
+  <footer class="pg-foot">
+    מנור · המרחב הפדגוגי · מינהל הכשרות מקצועיות ופיתוח כוח אדם · משרד העבודה
+    <div class="credit">נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos · impactos.co.il</a></div>
+  </footer>
+<script src="../assets/app.js?v=20260929r"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+  const dayLbl = s => { const p = s.split('-').map(Number); const d = new Date(p[0], p[1] - 1, p[2]); return 'יום ' + DAYS[d.getDay()] + ' · ' + p[2] + '.' + p[1]; };
+  const ERR = {
+    taken: 'המועד הזה נתפס הרגע. בוחרים מועד אחר.',
+    has_booking: 'כבר יש לך מועד. אפשר לבטל אותו ולבחור אחר.',
+    past: 'המועד הזה כבר עבר.',
+    not_found: 'המועד כבר לא קיים. מרעננים את הדף.',
+    busy: 'השרת עמוס כרגע. נסו שוב בעוד רגע.'
+  };
+
+  // המפתח האישי: מהקישור, או זה שכבר שמור במכשיר מהכניסה למנור (ts.meet.k.<slug>)
+  const G = TS.urlParam('g', '');
+  let K = TS.urlParam('k', '');
+  const GE = TS.urlParam('guide', '');
+  try {
+    if (G && K) localStorage.setItem('ts.meet.k.' + G, K);
+    else if (G) K = localStorage.getItem('ts.meet.k.' + G) || '';
+  } catch (e) {}
+  const AUTH = { guide: G, k: K, ge: GE };
+
+  let data = null, pick = '', busy = false;
+  function show(n) { ['loading', 'bad', 'pick', 'mine'].forEach(s => { $('st-' + s).hidden = s !== n; }); }
+
+  function render() {
+    $('pg-sub').textContent = (data.name ? 'שלום ' + data.name + '. ' : '') + 'עבודה על תוכנית הלימודים, בזום.' + (data.mine ? '' : ' בוחרים מועד אחד שנוח לך.');
+    if (data.mine) {
+      const m = data.mine;
+      $('mine-h').textContent = m.past ? 'הפגישה התקיימה' : 'הפגישה נקבעה';
+      $('mine-when').innerHTML = esc(dayLbl(m.date)) + ' · <bdi dir="ltr">' + esc(m.start) + '–' + esc(m.end) + '</bdi>';
+      $('mine-zoom').href = m.zoom || '#';
+      $('mine-zoom').hidden = !m.zoom || m.past;
+      $('pg-cancel').hidden = m.past;
+      $('mine-note').hidden = m.past;
+      show('mine');
+      return;
+    }
+    const g = {};
+    (data.open || []).forEach(s => { (g[s.date] = g[s.date] || []).push(s); });
+    const dates = Object.keys(g).sort();
+    if (pick && !(data.open || []).some(s => s.id === pick)) pick = '';
+    $('pg-days').innerHTML = dates.map(d => `
+      <div class="pg-day"><h2>${esc(dayLbl(d))}</h2><div class="pg-times">${
+        g[d].map(s => `<button type="button" class="pg-time" data-id="${esc(s.id)}" aria-pressed="${s.id === pick}" dir="ltr">${esc(s.start)}–${esc(s.end)}</button>`).join('')
+      }</div></div>`).join('');
+    $('pg-days').querySelectorAll('.pg-time').forEach(b => b.addEventListener('click', () => { pick = b.dataset.id; $('pg-err').hidden = true; render(); }));
+    $('pg-none').hidden = dates.length > 0;
+    $('pg-bar').hidden = !dates.length;
+    const s = (data.open || []).find(x => x.id === pick);
+    $('pg-go').disabled = !s || busy;
+    $('pg-go').textContent = busy ? 'שומר…' : s ? 'קביעת הפגישה · ' + dayLbl(s.date) + ' ' + s.start : 'בוחרים מועד';
+    show('pick');
+  }
+
+  async function load() {
+    if (!G || !(K || GE)) { show('bad'); return false; }
+    const res = await TS.api('mslots.guide', AUTH, { cache: 'no' });
+    if (!res || !res.ok) {
+      if (res && res.error === 'bad_key') { show('bad'); return false; }
+      $('st-loading').innerHTML = '<p>אין חיבור כרגע. <a href="" onclick="location.reload();return false;">לנסות שוב</a></p>';
+      show('loading');
+      return false;
+    }
+    data = res.data;
+    render();
+    return true;
+  }
+
+  async function act(action, id, errBox) {
+    if (busy) return;
+    busy = true; render(); $(errBox).hidden = true;
+    const res = await TS.apiPost(action, Object.assign({ id: id }, AUTH));
+    busy = false;
+    if (res && res.ok && res.data) { data = res.data; render(); return; }
+    // התשובה ל-POST נופלת לפעמים גם כשהשמירה עברה — בודקים מה המצב בשרת
+    const err = res && res.error;
+    await load();
+    const done = action === 'mslots.book' ? (data && data.mine && data.mine.id === id) : (data && !data.mine);
+    if (done) return;
+    $(errBox).textContent = ERR[err] || 'לא נשמר כרגע. אפשר ללחוץ שוב.';
+    $(errBox).hidden = false;
+  }
+
+  $('pg-go').addEventListener('click', () => { if (pick) act('mslots.book', pick, 'pg-err'); });
+  $('pg-cancel').addEventListener('click', () => {
+    if (!data || !data.mine) return;
+    if (!confirm('לבטל את הפגישה? המועד יחזור להיות פנוי לאחרים.')) return;
+    act('mslots.cancel', data.mine.id, 'mine-err');
+  });
+  load();
+})();
+</script>
+</body>
+</html>

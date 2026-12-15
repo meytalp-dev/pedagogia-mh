@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>פגישות אישיות עם המדריכים — מנור</title>
+<link rel="stylesheet" href="assets/fonts-local.css?v=20260924">
+<link rel="stylesheet" href="assets/styles.css?v=20260924g">
+<link rel="icon" type="image/svg+xml" href="assets/menor-mark.svg">
+<!--
+  פגישות אישיות עם המדריכים (15.12.26, מיטל): כל מדריכ/ה קובע/ת לעצמו/ה 30 דקות בדף pgisha/.
+  כאן: מי קבע/ה ומתי, מי טרם קבע/ה (עם העתקה), וקישור אישי לכל מדריכ/ה.
+  שרת: mslots.admin (טוקן אדמין ארצי). המועדים: MSLOTS בקוד השרת.
+-->
+<style>
+  [hidden] { display: none !important; }
+  .pa-note { color: var(--text-2); font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+  .pa-sum { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+  .pa-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; min-width: 120px; }
+  .pa-stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .pa-stat span { font-size: 13px; color: var(--text-2); }
+  .pa-stat.miss { background: #FFF4DE; border-color: #F0D49A; }
+  .pa-stat.ok { background: #E6F4EF; border-color: #A9D8C5; }
+  .pa-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 22px 0 8px; }
+  .pa-h h2 { font-size: 18px; margin: 0; }
+  .pa-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .pa-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; border-top: 1px solid var(--border); font-size: 14px; }
+  .pa-row:first-child { border-top: 0; }
+  .pa-row .nm { flex: 1 1 200px; min-width: 0; }
+  .pa-row .nm small { display: block; color: var(--text-2); font-size: 12px; }
+  .pa-row .when { font-variant-numeric: tabular-nums; color: var(--text-2); }
+  .pa-row.free .nm { color: var(--text-3); }
+  .pa-row.past { opacity: .6; }
+  .pa-btn { font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; white-space: nowrap; }
+  .pa-btn.main { background: #1A5365; border-color: #1A5365; color: #fff; }
+  .pa-empty { color: var(--text-2); font-size: 14px; padding: 12px 14px; }
+  .pa-status { position: sticky; bottom: 12px; margin-top: 16px; text-align: center; }
+  .pa-status span { display: inline-block; background: var(--text, #143E4C); color: #fff; border-radius: 10px; padding: 8px 14px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a href="hayom.html" style="display:flex;align-items:center;color:var(--text-3);text-decoration:none;" title="להיום שלי">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <div class="brand-stack">
+        <span class="ministry">משרד העבודה — אדמין</span>
+        <span class="system-name">פגישות אישיות עם המדריכים</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 style="margin: 24px 0 6px;">פגישות אישיות עם המדריכים</h1>
+    <p class="pa-note">30 דקות בזום, כל מדריכ/ה קובע/ת לעצמו/ה בדף "פגישה אישית עם מיטל" במנור.
+      על כל קביעה וביטול מגיע מייל לתיבת המרחב.</p>
+
+    <div class="pa-sum" id="pa-sum"></div>
+
+    <div class="pa-h"><h2>טרם קבעו</h2><span><button type="button" class="pa-btn" id="copy-names">העתקת השמות</button> <button type="button" class="pa-btn main" id="copy-links">העתקת השמות עם הקישורים</button></span></div>
+    <div class="pa-box" id="pa-miss"><div class="pa-empty">טוען…</div></div>
+
+    <div class="pa-h"><h2>כל המועדים</h2></div>
+    <div class="pa-box" id="pa-slots"><div class="pa-empty">טוען…</div></div>
+
+    <div class="pa-status" aria-live="polite"><span id="pa-status" hidden></span></div>
+  </main>
+
+  <footer style="text-align:center; padding: 32px 16px; color: var(--text-3); font-size: 13px;">
+    מנור · מינהל הכשרות מקצועיות ופיתוח כוח אדם · משרד העבודה
+    <div style="margin-top:4px;font-size:.72rem;color:#8A97A6">נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener" style="color:inherit">impactos · impactos.co.il</a></div>
+  </footer>
+</div>
+
+<script src="assets/app.js?v=20260929r"></script>
+<script src="assets/auth-guard.js" data-roles="ministry_admin"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+  const dayLbl = s => { const p = s.split('-').map(Number); const d = new Date(p[0], p[1] - 1, p[2]); return 'יום ' + DAYS[d.getDay()] + ' ' + p[2] + '.' + p[1]; };
+  let D = null, timer = 0;
+
+  function say(t) {
+    const el = $('pa-status'); el.textContent = t; el.hidden = !t;
+    clearTimeout(timer); timer = setTimeout(() => { el.hidden = true; }, 3000);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); say('הועתק'); }
+    catch (e) { window.prompt('להעתקה:', text); }
+  }
+
+  function render() {
+    const miss = D.guides.filter(g => !g.date);
+    const done = D.guides.length - miss.length;
+    const free = D.slots.filter(s => !s.guideSlug && !s.past).length;
+    $('pa-sum').innerHTML =
+      '<div class="pa-stat ok"><b>' + done + '</b><span>קבעו פגישה</span></div>' +
+      '<div class="pa-stat miss"><b>' + miss.length + '</b><span>טרם קבעו</span></div>' +
+      '<div class="pa-stat"><b>' + free + '</b><span>מועדים פנויים</span></div>';
+    $('pa-miss').innerHTML = miss.length ? miss.map(g =>
+      '<div class="pa-row"><span class="nm">' + esc(g.name) + '<small>' + esc(g.subject) + '</small></span>' +
+      '<button type="button" class="pa-btn" data-link="' + esc(g.link) + '">העתקת הקישור האישי</button></div>').join('')
+      : '<div class="pa-empty">כל המדריכים קבעו פגישה.</div>';
+    $('copy-names').hidden = $('copy-links').hidden = !miss.length;
+    let last = '';
+    $('pa-slots').innerHTML = D.slots.map(s => {
+      const head = s.date !== last ? '<div class="pa-row" style="background:#F4F7F8;font-weight:700">' + esc(dayLbl(s.date)) + '</div>' : '';
+      last = s.date;
+      return head + '<div class="pa-row' + (s.guideSlug ? '' : ' free') + (s.past ? ' past' : '') + '">' +
+        '<span class="when" dir="ltr">' + esc(s.start) + '–' + esc(s.end) + '</span>' +
+        '<span class="nm">' + (s.guideSlug ? esc(s.guideName) : (s.past ? 'לא נקבע' : 'פנוי')) + '</span></div>';
+    }).join('');
+  }
+
+  async function load() {
+    const r = await TS.api('mslots.admin', {}, { cache: 'no' });
+    if (!r || !r.ok || !r.data) {
+      const err = (r && r.error) || '';
+      const msg = /unauthenticated|forbidden/.test(err) ? 'צריך להתחבר כאדמין. <a href="./?next=admin-pgishot.html">כניסה</a>' : 'השרת לא ענה. לרענן בעוד רגע.';
+      $('pa-miss').innerHTML = $('pa-slots').innerHTML = '<div class="pa-empty">' + msg + '</div>';
+      return;
+    }
+    D = r.data;
+    render();
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-link]');
+    if (b) { copy(b.dataset.link); return; }
+    if (!D) return;
+    const miss = D.guides.filter(g => !g.date);
+    if (e.target.id === 'copy-names') copy(miss.map(g => g.name).join('\n'));
+    if (e.target.id === 'copy-links') copy(miss.map(g => g.name + ': ' + g.link).join('\n'));
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
