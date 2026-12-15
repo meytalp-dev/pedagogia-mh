@@ -105,10 +105,16 @@ for k, o in over.items():
         used.add(k)
 print('עדכון 3.12.26: %d שורות, לא הותאמו: %s' % (len(used), [k for k in over if k not in used]))
 
+# מפקחים שכבר לא קיימים (מיטל, 15.12.26) — יוצאים מכל מגמה. מגמה שהיו בה רק הם נשארת בלי מפקח.ת;
+# מגמה משותפת (למשל "עפרה פנטון + ריבה ניצן") נשארת עם השותף.ה בלבד. לא ממציאים מחליף.
+REMOVED = {'נילי מלמוד', 'ריבה ניצן', 'משה אלפי'}
 for sc in schools:
     for mg in sc['megamot']:
         mg['name'], mg['code'], mg['grades'] = split_megama(mg['raw'])
         mg['sups'], mg['sup_note'] = split_sup(mg['sup_raw'])
+        if any(n in REMOVED for n in mg['sups']):
+            mg['sups'] = [n for n in mg['sups'] if n not in REMOVED]
+            mg['sup_raw'] = ' + '.join(mg['sups'])   # גם לא בטקסט החיפוש
         mg['tet'] = mg['raw'].startswith("ט' כללית")
 
 # ── 4. המפקח.ת הפדגוגי.ת — מצטרף מפריסת הפיקוח שכבר באתר ─────────────────────
