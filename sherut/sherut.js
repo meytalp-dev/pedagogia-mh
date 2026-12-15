@@ -53,10 +53,12 @@
     }
     $('sheet').onclick = function (e) {
       var b = e.target.closest('.st'); if (!b) return;
-      var a = ALL.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0], c = col(a.topic);
+      var a = ALL.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0], c = col(a.topic)
+      var lnk = (Array.isArray(a.links) ? a.links : []).filter(function (l) { return l && l.n && /^https:\/\/\S+$/.test(l.u || ''); });
       $('panel').innerHTML = '<div class="hd"><div class="badge" style="background:' + c[0] + (c[1] ? ';color:var(--ink)' : '') + '">' + (a.duration ? esc(a.duration) + '<span>דקות</span>' : '<span>' + esc(a.topic) + '</span>') + '</div><div><h2 id="pt">' + esc(a.title) + '</h2><div class="tp">' + esc(a.topic) + (a.ages ? ' · ' + esc(a.ages) : '') + '</div></div></div>' +
         (a.summary ? '<p style="margin:18px 0 0;font-size:1.05rem">' + esc(a.summary) + '</p>' : '') +
         (a.goal || a.participants || a.place ? '<div class="tags">' + [a.topicFree, a.goal, a.participants, a.place].filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+        (lnk.length ? '<h4>הקישורים לפעילות</h4><div class="lnks">' + lnk.map(function (l) { return '<a class="btn ghost" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.n) + '</a>'; }).join('') + '</div>' : '') +
         (a.materials ? '<h4>מה צריך</h4><p style="margin:0">' + esc(a.materials) + '</p>' : '') +
         (a.steps ? '<h4>איך עושים</h4><ol class="steps">' + steps(a.steps).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
         (a.tip ? '<div class="tip"><b>טיפ:</b> ' + esc(a.tip) + '</div>' : '') +

@@ -75,6 +75,7 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:40px 18px 56px}
 .tip b{font-family:"Fredoka",sans-serif}
 .by{color:var(--mute);font-size:.88rem;margin-top:14px}
 .acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.lnks{display:flex;gap:8px;flex-wrap:wrap}.lnks .btn{flex:0 1 auto}
 /* בית */
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:10px}
 .doors .st{min-height:220px}
