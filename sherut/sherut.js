@@ -43,26 +43,26 @@
       if (Q) { var hay = [a.title, a.summary, a.topicFree, a.goal, a.materials, a.steps, a.school, a.topic, a.tip].join(' '); if (hay.indexOf(Q) < 0) return false; }
       return true;
     }
+    function who(a) { return [a.authors, a.school].filter(Boolean).join(' · '); }
     function draw() {
       var l = ALL.filter(fits), sh = $('sheet');
-      if (!ALL.length) { sh.innerHTML = '<div class="empty"><b>הדף עוד ריק</b>' + (API ? 'הפעילויות שבני ובנות השירות בונים בכנס יופיעו כאן אחרי אישור.' : 'המאגר ייפתח אחרי הכנס.') + '</div>'; return; }
+      if (!ALL.length) { sh.innerHTML = '<div class="empty"><b>הדף עוד ריק</b>' + (API ? 'הפעילויות שבני ובנות השירות בונים בכנס יופיעו כאן.' : 'המאגר ייפתח אחרי הכנס.') + '</div>'; return; }
       sh.innerHTML = l.length ? l.map(function (a, i) {
         var c = col(a.topic);
-        return '<button class="st s' + (i % 4) + (c[1] ? ' dark' : '') + '" style="background:' + c[0] + ';--r:' + ROT[i % 6] + 'deg" data-id="' + esc(a.id) + '"><b>' + esc(a.title) + '</b><small>' + (a.duration ? esc(a.duration) + ' דק׳' : esc(a.topicFree || a.topic)) + (a.ages ? ' · ' + esc(a.ages) : '') + '</small><span class="peel"></span></button>';
+        return '<button class="st s' + (i % 4) + (c[1] ? ' dark' : '') + '" style="background:' + c[0] + ';--r:' + ROT[i % 6] + 'deg" data-id="' + esc(a.id) + '"><b>' + esc(a.title) + '</b><small>' + (a.duration ? esc(a.duration) + ' דק׳' : esc(a.topicFree || a.topic)) + (a.ages ? ' · ' + esc(a.ages) : '') + '</small>' + (who(a) ? '<i class="who">' + esc(who(a)) + '</i>' : '') + '<span class="peel"></span></button>';
       }).join('') : '<div class="empty"><b>אין מדבקה כזו</b>נסו נושא אחר או זמן אחר.</div>';
     }
     $('sheet').onclick = function (e) {
       var b = e.target.closest('.st'); if (!b) return;
       var a = ALL.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0], c = col(a.topic)
       var lnk = (Array.isArray(a.links) ? a.links : []).filter(function (l) { return l && l.n && /^https:\/\/\S+$/.test(l.u || ''); });
-      $('panel').innerHTML = '<div class="hd"><div class="badge" style="background:' + c[0] + (c[1] ? ';color:var(--ink)' : '') + '">' + (a.duration ? esc(a.duration) + '<span>דקות</span>' : '<span>' + esc(a.topic) + '</span>') + '</div><div><h2 id="pt">' + esc(a.title) + '</h2><div class="tp">' + esc(a.topic) + (a.ages ? ' · ' + esc(a.ages) : '') + '</div></div></div>' +
+      $('panel').innerHTML = '<div class="hd"><div class="badge" style="background:' + c[0] + (c[1] ? ';color:var(--ink)' : '') + '">' + (a.duration ? esc(a.duration) + '<span>דקות</span>' : '<span>' + esc(a.topic) + '</span>') + '</div><div><h2 id="pt">' + esc(a.title) + '</h2><div class="tp">' + esc(a.topic) + (a.ages ? ' · ' + esc(a.ages) : '') + '</div>' + (who(a) ? '<div class="whop">' + esc(who(a)) + '</div>' : '') + '</div></div>' +
         (a.summary ? '<p style="margin:18px 0 0;font-size:1.05rem">' + esc(a.summary) + '</p>' : '') +
         (a.goal || a.participants || a.place ? '<div class="tags">' + [a.topicFree, a.goal, a.participants, a.place].filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
         (lnk.length ? '<h4>הקישורים לפעילות</h4><div class="lnks">' + lnk.map(function (l) { return '<a class="btn ghost" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.n) + '</a>'; }).join('') + '</div>' : '') +
         (a.materials ? '<h4>מה צריך</h4><p style="margin:0">' + esc(a.materials) + '</p>' : '') +
         (a.steps ? '<h4>איך עושים</h4><ol class="steps">' + steps(a.steps).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
         (a.tip ? '<div class="tip"><b>טיפ:</b> ' + esc(a.tip) + '</div>' : '') +
-        '<div class="by">' + esc([a.authors && ('כתבו: ' + a.authors), a.school].filter(Boolean).join(', ')) + '</div>' +
         '<div class="acts">' + (/^https:\/\/\S+$/.test(a.link || '') ? '<a class="btn" href="' + esc(a.link) + '" target="_blank" rel="noopener">לפעילות המלאה</a>' : '') + (a.prompt ? '<button class="btn ghost" id="cpp">העתיקו את הפרומפט</button>' : '') + '<button class="btn ghost" id="pp">הדפסה</button><button class="btn ghost" id="pc">סגירה</button></div>';
       $('ov').classList.add('on'); $('pc').focus();
       $('pc').onclick = close;

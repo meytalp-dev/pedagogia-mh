@@ -47,6 +47,8 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:40px 18px 56px}
 .st b{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.32rem;line-height:1.15;overflow-wrap:anywhere}
 .st small{display:block;margin-top:8px;font-weight:500;opacity:.92}
 .st.dark{color:var(--ink)}
+.st .who{display:block;margin-top:6px;font-style:normal;font-size:.8rem;font-weight:500;opacity:.9;overflow-wrap:anywhere}
+.panel .whop{margin-top:6px;font-weight:700;font-size:.95rem}
 .peel{position:absolute;bottom:0;left:0;width:34px;height:34px;background:linear-gradient(225deg,transparent 50%,#fff 50%);border-bottom-left-radius:inherit;opacity:.95}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:26px 10px}
 .empty b{display:block;font-family:"Fredoka",sans-serif;font-size:1.3rem;color:var(--ink);margin-bottom:4px}
