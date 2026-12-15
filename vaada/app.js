@@ -925,18 +925,30 @@
   /* ===== שמירה אוטומטית =====
      שדה שהשתנה נכנס לתור ונשלח אחרי שהמשתמש.ת עצר.ה. אם השליחה נכשלה — נשאר בתור, נשמר במכשיר ומנסים שוב. */
   /* תור נפרד לכל תחום: מעבר לתחום אחר לא מאפס שמירה שעוד לא הסתיימה, והיא נשלחת רק לתחום שלה */
-  function newQueue(id, sec) { return { id: id, sec: sec, patch: {}, sending: null, run: null, timer: null, busy: false, fails: 0 }; }
+  /* base: מה שהיה בכל שדה כשהטופס נפתח (JSON). השרת משווה אליו ולא דורס שמירה של מישהו אחר (15.12.26) */
+  function newQueue(id, sec) { return { id: id, sec: sec, patch: {}, sending: null, run: null, timer: null, busy: false, fails: 0, base: {}, snap: {}, force: false, clash: null }; }
   var QUEUES = {};
   var Q = newQueue(null, null);
   function queueOf(id, sec) { var k = id + '|' + sec; return QUEUES[k] || (QUEUES[k] = newQueue(id, sec)); }
   function draftKey(q) { return 'vaada_draft_' + q.id + '_' + q.sec; }
   /* הטיוטה במכשיר כוללת גם מה שנשלח ועוד לא אושר */
+  function baseKey(q) { return 'vaada_base_' + q.id + '_' + q.sec; }
   function writeDraft(q) {
-    try { localStorage.setItem(draftKey(q), JSON.stringify(Object.assign({}, q.sending, q.patch))); } catch (e) {}
+    try {
+      localStorage.setItem(draftKey(q), JSON.stringify(Object.assign({}, q.sending, q.patch)));
+      localStorage.setItem(baseKey(q), JSON.stringify(q.base));
+    } catch (e) {}
+  }
+  function dropDraft(q) { try { localStorage.removeItem(draftKey(q)); localStorage.removeItem(baseKey(q)); } catch (e) {} }
+  function baseOf(q, k) {
+    if (!Object.prototype.hasOwnProperty.call(q.base, k)) q.base[k] = JSON.stringify(q.snap[k] === undefined ? null : q.snap[k]);
+    return q.base[k];
   }
   function setSaved(t, bad) { var el = $('#saved'); if (el) { el.textContent = t; el.className = 'saved' + (bad ? ' bad' : ''); } }
   function queue(k, val) {
     var q = Q;
+    /* שדה שלא השתנה מאז שנפתח (למשל change ביציאה משדה) לא נשלח — אחרת הוא דורס בשקט שמירה של מישהו אחר */
+    if (!Object.prototype.hasOwnProperty.call(q.patch, k) && JSON.stringify(val === undefined ? null : val) === baseOf(q, k)) return;
     q.patch[k] = val;
     writeDraft(q);
     setSaved('שומר…');
@@ -949,21 +961,34 @@
     clearTimeout(q.timer);
     if (q.busy) return q.run;
     if (!q.id || !Object.keys(q.patch).length) return Promise.resolve(true);
-    var patch = q.patch, id = q.id, sec = q.sec;
+    /* התנגשות שעוד לא הוכרעה: לא שולחים שוב עד שמי שעורכ.ת בוחר.ת בהודעה */
+    if (q.clash && !q.force) { if (q === Q) showClash(q); return Promise.resolve(false); }
+    var patch = q.patch, id = q.id, sec = q.sec, force = q.force;
+    var base = {};
+    Object.keys(patch).forEach(function (k) { base[k] = baseOf(q, k); });
     q.patch = {}; q.sending = patch; q.busy = true;
-    q.run = api('save', { id: id, sec: sec, patch: patch }).then(function (r) {
+    q.run = api('save', { id: id, sec: sec, patch: patch, base: base, force: force || undefined }).then(function (r) {
       q.busy = false; q.sending = null;
       if (r.ok) {
-        q.fails = 0;
-        try { if (Object.keys(q.patch).length) writeDraft(q); else localStorage.removeItem(draftKey(q)); } catch (e) {}
+        q.fails = 0; q.force = false; q.clash = null;
+        /* מה שנשמר עכשיו הוא הבסיס החדש של השדות האלה */
+        Object.keys(patch).forEach(function (k) { q.snap[k] = patch[k]; q.base[k] = JSON.stringify(patch[k] === undefined ? null : patch[k]); });
+        if (Object.keys(q.patch).length) writeDraft(q); else dropDraft(q);
         var x = S.V && S.V.v.id === id ? (S.V.secs[sec] = S.V.secs[sec] || { data: {}, status: 'started' }) : null;
         if (x) { Object.keys(patch).forEach(function (k) { x.data[k] = patch[k]; }); x.status = r.status; }
-        if (q === Q) setSaved('נשמר ' + fmtAt(r.at).split(' ').pop());
+        if (q === Q) { setSaved('נשמר ' + fmtAt(r.at).split(' ').pop()); hideClash(); }
         if (Object.keys(q.patch).length) return flush(q);
         return true;
       }
       q.patch = Object.assign(patch, q.patch);
       writeDraft(q);
+      if (r.error === 'conflict') {
+        q.force = false;
+        q.clash = { by: r.by || '', at: r.at || '', keys: r.keys || [] };
+        if (q === Q) { setSaved('לא נשמר — ראו למעלה', true); showClash(q); var cl = $('#clash'); if (cl) cl.scrollIntoView({ block: 'center' }); }
+        else toast('לא נשמר בתחום הקודם: מישהו אחר עדכן אותו בינתיים. חוזרים לתחום כדי להחליט.');
+        return false;
+      }
       q.fails++;
       if (q === Q) setSaved('לא נשמר: ' + errText(r.error), true);
       else if (q.fails === 1) toast('לא נשמר בתחום הקודם: ' + errText(r.error));
@@ -973,6 +998,43 @@
     return q.run;
   }
   function flushNow() { if (Q.id && Object.keys(Q.patch).length) flush(); }
+  /* ===== אזהרה לפני דריסה ===== */
+  function plainText(v) {
+    if (v == null) return '';
+    if (typeof v !== 'object') return String(v).trim();
+    return (Array.isArray(v) ? v : Object.keys(v).map(function (k) { return v[k]; })).map(plainText).filter(Boolean).join('\n');
+  }
+  function hideClash() { var el = $('#clash'); if (el) el.parentNode.removeChild(el); }
+  function showClash(q) {
+    var form = $('#sf');
+    if (!form || !q.clash) return;
+    hideClash();
+    var c = q.clash, who = c.by ? esc(c.by) : 'מישהו אחר';
+    form.insertAdjacentHTML('beforebegin', '<div class="clash" id="clash" role="alert">' +
+      '<b>' + who + ' שמר.ה שינוי בתחום הזה' + (c.at ? ' ב-' + esc(fmtAt(c.at)) : '') + ', אחרי שהוא נפתח אצלך.</b>' +
+      '<p>כדי לא למחוק את מה ש' + (c.by ? 'נכתב שם' : 'נשמר') + ', מה שכתבת כאן עדיין לא נשמר. הוא לא אבד: הוא נשאר בדף הזה.</p>' +
+      '<div class="clash-btns"><button type="button" class="btn small primary" id="clashLoad">לראות את הגרסה העדכנית</button>' +
+      '<button type="button" class="btn small" id="clashKeep">לשמור את שלי במקומה</button></div>' +
+      '<small>"לראות את הגרסה העדכנית" מעתיק קודם את מה שכתבת, כדי שאפשר יהיה להדביק ולשלב.</small></div>');
+    $('#clashLoad').onclick = function () {
+      var mine = {};
+      Object.keys(q.patch).forEach(function (k) { mine[k] = q.patch[k]; });
+      copyText(plainText(mine));
+      /* השדות שהתנגשו יורדים מהתור; שדות אחרים שנערכו נשארים ונשלחים אחרי הטעינה */
+      (c.keys.length ? c.keys : Object.keys(q.patch)).forEach(function (k) { delete q.patch[k]; delete q.base[k]; });
+      q.clash = null;
+      if (Object.keys(q.patch).length) writeDraft(q); else dropDraft(q);
+      toast('מה שכתבת הועתק. אפשר להדביק אותו בגרסה העדכנית.');
+      V_AT = 0; route();
+    };
+    $('#clashKeep').onclick = function () {
+      if (!confirm('מה ש' + (c.by || 'מישהו אחר') + ' שמר.ה בשדות האלה יימחק ויוחלף במה שכתבת כאן. להמשיך?')) return;
+      q.force = true;
+      hideClash();
+      setSaved('שומר…');
+      flush(q);
+    };
+  }
   window.addEventListener('beforeunload', function (e) {
     var open = Object.keys(QUEUES).map(function (k) { return QUEUES[k]; }).filter(function (q) { return Object.keys(q.patch).length || q.busy; });
     if (!open.length) return;
@@ -1082,10 +1144,15 @@
     var edit = V.caps.edit.indexOf(secId) > -1;
     if (!edit) return viewRead(secId);
     Q = queueOf(v.id, secId);
+    /* מה שהשרת החזיר לתחום, לפני טיוטה מקומית: הבסיס להשוואה בשמירה. שדה שעוד ממתין בתור שומר את הבסיס שלו */
+    Q.snap = JSON.parse(JSON.stringify((V.secs[secId] && V.secs[secId].data) || {}));
+    Object.keys(Q.base).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(Q.patch, k) && !(Q.sending && Object.prototype.hasOwnProperty.call(Q.sending, k))) delete Q.base[k]; });
     /* טיוטה שלא הגיעה לשרת (נפל החיבור) */
-    var pending = null;
-    try { pending = JSON.parse(localStorage.getItem(draftKey(Q)) || 'null'); } catch (e) {}
+    var pending = null, pendBase = null;
+    try { pending = JSON.parse(localStorage.getItem(draftKey(Q)) || 'null'); pendBase = JSON.parse(localStorage.getItem(baseKey(Q)) || 'null'); } catch (e) {}
     if (pending) {
+      /* טיוטה ממכשיר שנסגר: הבסיס שלה הוא מה שהיה כשהוקלדה, לא מה שבשרת עכשיו — כדי שגם היא לא תדרוס */
+      Object.keys(pending).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(Q.base, k) && pendBase && Object.prototype.hasOwnProperty.call(pendBase, k)) Q.base[k] = pendBase[k]; });
       var d = (V.secs[secId] = V.secs[secId] || { data: {}, status: 'started' }).data;
       Object.keys(pending).forEach(function (k) { d[k] = pending[k]; });
       Q.patch = Object.assign(pending, Q.patch);
@@ -1158,10 +1225,13 @@
         fill[k] = readField(form, fieldDef(sec, k));
       });
       flush().then(function () {
+        /* התנגשות פתוחה: קודם מחליטים בהודעה, ורק אז מסמנים שהתחום הושלם */
+        if (Q.clash) return { ok: false, error: 'clash' };
         /* fill: השרת שומר רק שדה שעדיין ריק אצלו, כדי לא לדרוס עריכה ממכשיר אחר */
         return api('save', { id: v.id, sec: secId, patch: {}, fill: fill, done: !wasDone });
       }).then(function (r) {
         b.disabled = false;
+        if (r.error === 'clash') { showClash(Q); var cl = $('#clash'); if (cl) cl.scrollIntoView({ block: 'center' }); return; }
         if (!r.ok) return toast(errText(r.error));
         V.secs[secId] = V.secs[secId] || { data: {} };
         V.secs[secId].status = r.status;
@@ -1173,6 +1243,7 @@
       }).catch(function () {});
     };
     if (pending) { setSaved('שומר טיוטה שלא נשמרה…'); flush(); }
+    else if (Q.clash) showClash(Q);
   }
   function fieldDef(sec, k) {
     var f = sec.fields.filter(function (x) { return x.k === k; })[0];
