@@ -884,8 +884,11 @@
       return '<div class="task"><button type="button" class="link" data-file="' + esc(x.id) + '">' + esc(x.name) + '</button>' + (del ? ' <button type="button" class="link danger" data-filedel="' + esc(x.id) + '">מחיקה</button>' : '') + '</div>';
     }).join('');
   }
+  /* שדה במבנה הקודם (old=true, מ-11.12.26): מוצג רק אם כבר מולא, כדי שלא יאבד. ריק — לא מוצג, וגם לא נשמר (נקרא רק מה שעל המסך) */
+  function anyVal(x) { return Array.isArray(x) ? x.some(anyVal) : x && typeof x === 'object' ? Object.keys(x).some(function (k) { return anyVal(x[k]); }) : String(x == null ? '' : x).trim() !== ''; }
   function fieldHtml(sec, f) {
     var val = initial(sec.id, f), tag = srcTag(sec.id, f), top = tag ? '<div class="pretop">' + tag + '</div>' : '';
+    if (f.old && !anyVal(val)) return '';
     if (f.t === 'table') return tableHtml(f, val, tag, VAADA_PREFILL.official(S.V, sec.id, f));
     if (f.t === 'plan') return top + planHtml(f, val);
     if (f.t === 'repeat') return top + repeatHtml(f, val);
@@ -1582,6 +1585,7 @@
   }
   function roField(sec, f) {
     var val = initial(sec.id, f), h = '<div class="f"><span class="lbl">' + esc(f.l) + srcTag(sec.id, f) + '</span>';
+    if (f.old && !anyVal(val)) return '';
     if (f.t === 'table') h += roTable(f, val, sec.id);
     else if (f.t === 'file') {
       var list = S.V.files.filter(function (x) { return x.sec === sec.id && x.field === f.k; });
@@ -1658,7 +1662,10 @@
     var box = main.querySelector('.dk-fit');
     if (!box) {
       box = main.ownerDocument.createElement('div'); box.className = 'dk-fit';
-      while (main.firstChild) box.appendChild(main.firstChild);
+      /* הכותרת (כותרת-על, כותרת ומקור) נשארת מחוץ למה שמוקטן, כדי שתהיה באותו גודל בכל השקפים (מיטל, 13.12.26: "הבדל בעיצוב בין השקפים") */
+      Array.prototype.slice.call(main.childNodes).forEach(function (n) {
+        if (!(n.classList && (n.classList.contains('dk-kick') || n.classList.contains('dk-title') || n.classList.contains('dk-src')))) box.appendChild(n);
+      });
       main.appendChild(box);
     }
     box.style.transform = ''; box.style.width = ''; main.classList.remove('fitted');
@@ -1668,7 +1675,13 @@
      חיפוש בינארי: ההקטנה הגדולה ביותר שעדיין נכנסת. כשהתוכן מתרחב הוא נשבר לפחות שורות,
      ולכן חישוב ישיר הקטין יותר מדי והשאיר שטח ריק מתחת (24.11.26) */
   function shrink(main, box) {
-    var cs = main.ownerDocument.defaultView.getComputedStyle(main), avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var win = main.ownerDocument.defaultView, cs = win.getComputedStyle(main), avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    /* הגובה של הכותרת, שלא מוקטנת */
+    Array.prototype.forEach.call(main.children, function (n) {
+      if (n === box) return;
+      var s = win.getComputedStyle(n);
+      avail -= n.offsetHeight + parseFloat(s.marginTop) + parseFloat(s.marginBottom);
+    });
     function fits(z) {
       box.style.width = z < 1 ? (100 / z) + '%' : '';
       box.style.transform = z < 1 ? 'scale(' + z + ')' : '';

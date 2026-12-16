@@ -13,7 +13,12 @@ var VAADA_DECK = (function () {
   var FONT = 'David';
   var C = { blue: '3088C9', green: '359937', red: 'EB5859', purple: '9481BB', gold: 'A2752C', ink: '1A1A1A', muted: '595959', line: '8C8C8C', dark: '156082' };
   var TINT = { '3088C9': 'A6CAEC', '359937': 'B4E5A2', 'EB5859': 'FBD5D1', '9481BB': 'DDD3EC', '156082': 'A6CAEC' };
-  var SEC_COLOR = { dualit: C.green, gmar: C.green, chanichut: C.green, taasuka: C.green, mgamot: C.green, hatmada: C.red, chevrati: C.red, yeutz: C.purple, shiluv: C.purple, aklim: C.purple, rigshi: C.purple };
+  var SEC_COLOR = { dualit: C.green, gmar: C.green, chanichut: C.green, taasuka: C.green, mgamot: C.green, hatmada: C.purple, chevrati: C.red, yeutz: C.purple, shiluv: C.purple, aklim: C.purple, rigshi: C.purple };
+  /* ממוצעי התמדה (מיטל, 11.12.26): ארצי, רשת ומגזר (יהודי / חרדי / ערבי, לפי מגזר בפריסת הפיקוח; מיטל אישרה את החלוקה).
+     סכום המסיימים חלקי סכום המתחילים בכל מחזור, מ-oz6r1 (Metrics.js). בלי 42925, 64101, 64103 — אין להם נתוני התמדה.
+     AVG: nat / net:<רשת> / sec:<מגזר> → [מחזור תשפ"ג, מחזור תשפ"ד], כל אחד [שיעור, מספר בתי ספר]. SCH: סמל → [רשת, מגזר].
+     נוצר ב-רויטל\vaada-gas\data\pavg-gen.cjs (לא לערוך ידנית; להריץ שוב כש-Metrics.js מתעדכן). רשת עם בית ספר אחד לא נכנסת — מוצג "—" */
+  var PAVG = {"AVG":{"nat":[[0.703,55],[0.677,61]],"net:סכנין":[[0.758,14],[0.777,15]],"sec:ערבי":[[0.734,20],[0.718,24]],"net:עמל":[[0.732,10],[0.673,10]],"net:אורט":[[0.757,7],[0.745,7]],"net:עתיד":[[0.654,12],[0.604,16]],"sec:יהודי":[[0.723,26],[0.695,27]],"sec:חרדי":[[0.495,9],[0.466,10]],"net:דרור":[[0.614,5],[0.638,6]]},"SCH":{"42919":["עתיד","יהודי"],"42924":["עתיד","חרדי"],"42925":["עתיד","חרדי"],"43403":["דרור","יהודי"],"44008":["עמל","יהודי"],"44011":["עמל","ערבי"],"44050":["עמל","יהודי"],"45001":["אורט","יהודי"],"45002":["אורט","יהודי"],"45005":["אורט","יהודי"],"45007":["אורט","יהודי"],"46101":["נחלים","חרדי"],"51511":["רימונים","יהודי"],"52901":["עתיד","יהודי"],"52909":["עתיד","ערבי"],"52916":["עתיד","ערבי"],"52918":["עתיד","ערבי"],"52919":["עתיד","יהודי"],"52920":["עתיד","יהודי"],"52921":["עתיד","יהודי"],"52922":["עתיד","ערבי"],"52923":["עתיד","חרדי"],"53403":["דרור","יהודי"],"53405":["דרור","יהודי"],"54008":["עמל","ערבי"],"54009":["עמל","חרדי"],"54017":["עמל","יהודי"],"54021":["עמל","יהודי"],"54040":["עמל","יהודי"],"54100":["סכנין","ערבי"],"54101":["סכנין","ערבי"],"54102":["סכנין","ערבי"],"54105":["סכנין","ערבי"],"54106":["סכנין","ערבי"],"54107":["סכנין","ערבי"],"54108":["סכנין","ערבי"],"54109":["סכנין","ערבי"],"54112":["סכנין","ערבי"],"54113":["סכנין","ערבי"],"55003":["אורט","ערבי"],"55400":["ישיבת חנוך לנער","חרדי"],"55501":["כפר זיתים","חרדי"],"55621":["בית אל","יהודי"],"58801":["טל חרמון","חרדי"],"61902":["בית שולמית","חרדי"],"62903":["עתיד","חרדי"],"63401":["דרור","יהודי"],"64001":["עמל","יהודי"],"64100":["סכנין","ערבי"],"64101":["סכנין","ערבי"],"64102":["סכנין","ערבי"],"64103":["סכנין","ערבי"],"65007":["אורט","יהודי"],"65079":["אורט","יהודי"],"82918":["עתיד","יהודי"],"82921":["עתיד","יהודי"],"82922":["עתיד","חרדי"],"82923":["עתיד","יהודי"],"83424":["דרור","יהודי"],"83425":["דרור","ערבי"],"84003":["עמל","ערבי"],"84101":["סכנין","ערבי"],"84102":["סכנין","ערבי"],"84104":["סכנין","ערבי"]}};
 
   function txt(v) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/\r/g, '').trim(); }
   function filled(v) {
@@ -82,11 +87,15 @@ var VAADA_DECK = (function () {
 
   function collect(o) {
     var V = o.V, v = V.v, images = o.images || [], slides = [], missing = [];
+    /* השינויים של 11.12.26 (צבעים, ממוצעים, חסרים, אתגר מודגש) — רק בוועדות מכאן והלאה; ועדה שהתקיימה נשארת כמו שהייתה */
+    var NEWD = isNewDeck(v);
     var domName = {};
     (o.doms || []).forEach(function (d) { domName[d[0]] = d[1]; });
     function S(title, color, sec) {
       var s = new Slide(title, color, sec), def = sec && o.sectionOf ? o.sectionOf(sec) : null;
-      if (def && domName[def.dom]) s.kick = domName[def.dom];
+      /* "כללי" לא אומר כלום בשקף: בתחומים הכלליים כותרת-העל היא הקבוצה ("נתוני בית הספר", "כיוון השנה"), כמו בשקפי הנתונים (13.12.26) */
+      if (def && def.dom === 'general' && def.g) s.kick = def.g;
+      else if (def && domName[def.dom]) s.kick = domName[def.dom];
       slides.push(s); return s;
     }
     function val(sec, f) { return VAADA_PREFILL.deckValue(V, sec.id, f); }
@@ -113,7 +122,9 @@ var VAADA_DECK = (function () {
       var kv = [];
       if (txt(p.pride)) kv.push(['הגאווה הבית ספרית שלנו בתחום', txt(p.pride)]);
       if (txt(p.chal)) kv.push(['אתגרים מרכזיים', txt(p.chal)]);
-      if (kv.length) sl.table([3, 9], null, kv, { labelFirst: true });
+      /* האתגרים מובלטים: מהם נגזרים היעדים והפעולות (מיטל, 11.12.26). pair: הגאווה, ואחריה האתגר בהדגשה */
+      if (kv.length && !NEWD) sl.table([3, 9], null, kv, { labelFirst: true });
+      else if (kv.length) sl.vis({ type: 'pair', items: kv.map(function (r) { return [r[0], r[1], r[0] === 'אתגרים מרכזיים' ? 'ch' : 'pr']; }) }, [tb([3, 9], null, kv, { labelFirst: true })]);
       var heads = ['פעולות מרכזיות', 'משאבים / תכניות / מענים / יוזמות', 'מדדי הצלחה (איך נדע שהשגנו את היעד)'];
       (p.goals || []).forEach(function (g, i) {
         if (!filled(g)) return;
@@ -181,7 +192,40 @@ var VAADA_DECK = (function () {
         if (numeric.length >= 2) sl.chart([{ name: 'מספר תלמידים', labels: numeric.map(function (r) { return r[0]; }), values: numeric.map(function (r) { return numOf(r[1]); }) }], { title: 'מספר תלמידים (נובמבר)', half: true }, 3.0);
         else if (rows.length) addFormTable(sl, st.f, st.v);
         var kv = sec.fields.filter(function (f) { return f.t !== 'table'; }).map(function (f) { return [f.l, txt(val(sec, f))]; }).filter(function (r) { return r[1]; });
-        if (kv.length) sl.table([3, 9], null, kv, { labelFirst: true });
+        if (!NEWD) { if (kv.length) sl.table([3, 9], null, kv, { labelFirst: true }); return; }
+        /* מעוצב (מיטל, 11.12.26): תכנון תשפ"ז מאושר מול הלומדים בנובמבר תשפ"ז, והפער — ירוק מעל התכנון, אדום מתחת, בלי צבע כשדומה (עד 2%).
+           התכנון: V.plan מהשרת (תכנון 22.10). נובמבר: מספר הלומדים בתשפ"ז מקובץ המדדים (oz6r1), ואם אין — מה שבית הספר הקליד */
+        var plan = numOf(V.plan), nov = V.metrics && V.metrics.g && V.metrics.g[0] ? V.metrics.g[0] : numOf(((st.v || [])[st.f.rows.length - 1] || [])[0]);
+        if (plan != null || nov != null) {
+          var gapI = ['הפער', ''], tone = '';
+          if (plan && nov != null) {
+            var dd = nov - plan, rel = Math.abs(dd) / plan;
+            tone = rel <= 0.02 ? '' : dd > 0 ? 'good' : 'bad';
+            gapI = ['הפער מהתכנון', (dd > 0 ? '▲ ' : dd < 0 ? '▼ ' : '') + Math.abs(dd) + (dd ? ' (' + Math.round(rel * 100) + '%)' : ''), tone];
+          }
+          sl.vis({ type: 'stats', items: [['תכנון תשפ"ז מאושר', plan == null ? '' : String(plan)], ['לומדים בנובמבר תשפ"ז', nov == null ? '' : String(nov)], gapI] },
+            [tb([4, 2], null, [['תכנון תשפ"ז מאושר', plan == null ? '' : String(plan)], ['לומדים בנובמבר תשפ"ז', nov == null ? '' : String(nov)], [gapI[0], gapI[1]]], { labelFirst: true })]);
+        }
+        if (kv.length) sl.vis({ type: 'stats', text: true, items: kv }, [tb([3, 9], null, kv, { labelFirst: true })]);
+        return;
+      }
+      if (sec.id === 'koach' && NEWD) {
+        /* כוח אדם (מיטל, 11.12.26): תפקיד בלי שם = "חסר" באדום; משתתף בהכשרה — כן בירוק, לא באדום. כל התפקידים מוצגים, גם החסרים */
+        var stf = get('staff');
+        if (hasValue(stf.f, stf.v)) addFormTable(sl, stf.f, stf.v, { colW: [4, 1] });
+        var ro = get('roles'), rv = ro.v || [];
+        if (hasValue(ro.f, rv)) {
+          var rmk = {}, rrows = ro.f.rows.map(function (l, i) {
+            var r = rv[i] || [], name = txt(r[0]), tr = txt(r[2]);
+            if (!name) rmk[i + ',1'] = 'bad';
+            if (tr === 'כן') rmk[i + ',3'] = 'good'; else if (tr === 'לא') rmk[i + ',3'] = 'bad';
+            return [l, name || 'חסר'].concat(ro.f.cols.slice(1).map(function (c, j) { return txt(r[j + 1]); }));
+          });
+          /* בעלי התפקידים בשקף משלהם: שתי הטבלאות יחד הקטינו את השקף לחצי מגודל הכתב של שאר השקפים (13.12.26) */
+          var rs = sl.blocks.length ? S(sl.title + ' · בעלי תפקידים', sl.color, sec.id) : sl;
+          rs.table([1.6, 2, 1, 1.4, 0.9], [''].concat(ro.f.cols.map(function (c) { return c.l; })), rrows, { heading: ro.f.l, labelFirst: true, fs: 13, mk: rmk });
+        }
+        if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
         return;
       }
       if (sec.id === 'gmar') {
@@ -202,11 +246,13 @@ var VAADA_DECK = (function () {
         }
         /* תכנון בשקף משלו: הכול בשקף אחד לא נכנס בלי גלילה (מיטל, 17.11.26) */
         var sl2 = er.length ? null : sl;
-        /* הסיכום (בוגרים וזכאים לאורך השנים) נשאר ברצף; תכנון תשפ"ז נפתח מכפתור (מיטל, 8.12.26).
-           הבגרות ירדה מהתחום — רק גמר (מיטל, 11.12.26) */
-        function bsl() { return sl2 || (sl2 = S(sec.title + ' · תכנון', color, sec.id).set({ aside: 'פירוט: תכנון תשפ"ז' })); }
-        if (!er.length) sl.aside = 'פירוט: תכנון תשפ"ז';
-        ['tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
+        /* הסיכום (בוגרים וזכאים לאורך השנים) נשאר ברצף; הפירוט — בגרות לפי מקצוע ותכנון — נפתח מכפתור (מיטל, 8.12.26).
+           הבגרות ירדה ב-11.12 וחזרה ב-13.12.26 (מיטל), וגם במצגת הוועדה — כקישור משקף הגמר */
+        function bsl() { return sl2 || (sl2 = S(sec.title + ' · בגרות ותכנון', color, sec.id).set({ aside: 'פירוט: בגרות ותכנון' })); }
+        if (!er.length) sl.aside = 'פירוט: בגרות ותכנון';
+        var bg = get('bagrut');
+        if (txt(bg.v)) bsl().table([3, 9], null, [['זכאות לבגרות', txt(bg.v)]], { labelFirst: true });
+        ['bsubj', 'tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
         return;
       }
       if (sec.id === 'taasuka') {
@@ -217,6 +263,7 @@ var VAADA_DECK = (function () {
           usedT = true;
           sl.title = sec.title + ' · תשפ"ו · נתוני המשרד';
           sl.src = VAADA_PREFILL.RASMI_LABEL;
+          sl.megRasmi = true;
           if (megOff.noCh) sl.table([12], null, [['בית הספר לא בחניכות']]);
           else {
             sl.table([3.4, 1, 1, 1], ['מגמה', 'לומדים', 'מועסקים', '% מועסקים'], megOff.meg.map(function (m) { return [m[0], String(m[1]), String(m[2]), m[3] + '%']; }),
@@ -229,7 +276,7 @@ var VAADA_DECK = (function () {
           var tsl = usedT ? S(sec.title + ' · ' + x.f.l, color, sec.id) : sl;
           if (!usedT) sl.title = sec.title + ' · ' + x.f.l;
           usedT = true;
-          addFormTable(tsl, x.f, x.v, { fs: 14, colW: [2.6, 1, 1, 1, 1] });
+          addFormTable(tsl, x.f, x.v, { fs: 13, colW: [2.6, 1, 1, 1, 1, 1.3].slice(0, x.f.cols.length) });
           var good = rows.filter(function (r) { return numOf(r[1]) > 0 || numOf(r[3]) > 0; });
           if (good.length) {
             var L = good.map(function (r) { return r[0]; });
@@ -271,7 +318,21 @@ var VAADA_DECK = (function () {
         var pairAlt = [], pairs = [];
         if (pr) pairs.push(['הגאווה שלנו בתחום', pr]);
         if (ch) pairs.push(['האתגר המרכזי', ch]);
-        if (pairs.length) { sl.vis({ type: 'pair', items: pairs }, [tb([3, 9], null, pairs, { labelFirst: true })]); }
+        if (pairs.length) { sl.vis({ type: 'pair', items: pairs.map(function (r) { return [r[0], r[1], r[0] === 'האתגר המרכזי' ? 'ch' : 'pr']; }) }, [tb([3, 9], null, pairs, { labelFirst: true })]); }
+        /* המבנה החדש (מיטל, 11.12.26): 3 יעדים קבועים — כרטיס יעד עם הפעולות ו"איך נדע שהצלחנו"; ואחריהם 2 מיומנויות ופעולות */
+        var g3 = get('goals3'), g3v = g3.v || [];
+        if (g3.f && hasValue(g3.f, g3v)) {
+          /* 13.12.26 (מיטל): בוועדות החדשות כל החינוך החברתי בשקף אחד — גאווה ואתגר, 3 היעדים, 2 המיומנויות ותמונת עתיד */
+          var gsl3 = sl.blocks.length && !NEWD ? S(sec.title + ' · 3 היעדים', color, sec.id) : sl;
+          g3.f.rows.forEach(function (l, i) {
+            var r = g3v[i] || [];
+            if (!txt(r[0]) && !txt(r[1])) return;
+            gsl3.vis({ type: 'goal', n: 'יעד ' + (i + 1), title: l, acts: txt(r[0]) ? [txt(r[0])] : [], res: [], meas: txt(r[1]) ? [txt(r[1])] : [], heads: ['מה הפעולות', '', 'איך נדע שהצלחנו'] },
+              [tb([1, 1], ['מה הפעולות', 'איך נדע שהצלחנו'], [[txt(r[0]), txt(r[1])]], { heading: 'יעד ' + (i + 1) + ': ' + l })]);
+          });
+        }
+        var sk = get('skills');
+        if (sk.f && hasValue(sk.f, sk.v)) addFormTable(g3.f && hasValue(g3.f, g3v) && !NEWD ? slides[slides.length - 1] : sl, sk.f, sk.v, { colW: [1, 3, 8] });
         if (gr.f && hasValue(gr.f, gv)) {
           /* שורות הטבלה בטופס: 0 מיומנויות, 1 ערכים, 2 פעולות. בכרטיס: ערך, מיומנות, פעולה */
           var ORDER = [[1, 'ערכים'], [0, 'מיומנויות'], [2, 'פעולות']];
@@ -286,7 +347,9 @@ var VAADA_DECK = (function () {
         }
         var fu = get('future'), fr = tableRows(fu.f, fu.v);
         if (fr.length) {
-          var fsl = sl.blocks.length ? S(sec.title + ' · תמונת עתיד', color, sec.id) : sl;
+          var fsl = sl.blocks.length && !NEWD ? S(sec.title + ' · תמונת עתיד', color, sec.id) : sl;
+          fsl.future = !NEWD;   /* במצגת הוועדה: עם הנתונים הרוחביים בהתחלה (מיטל, 11.12.26) */
+          if (fsl === sl && !NEWD) sl.title = sec.title + ' · תמונת עתיד';
           fsl.vis({ type: 'stats', items: fr.map(function (r) { return [r[0], r[1]]; }) }, [tb([3, 9], null, fr, { labelFirst: true, heading: fu.f.l })]);
         }
         if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
@@ -341,15 +404,30 @@ var VAADA_DECK = (function () {
       var ms = S('מדדי צמיחה והתמדה', C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '' });
       if (M.g) {
         var g = M.g;
+        /* צמיחה בירוק, ירידה באדום (מיטל, 11.12.26). הכיוון לפי הלומדים בתשפ"ז מול ממוצע 3 השנים, לא לפי הסימן שבקובץ */
+        var gmk = {};
+        if (NEWD && g[0] && g[4]) { gmk['0,4'] = gmk['0,6'] = g[0] >= g[4] ? 'good' : 'bad'; }
         ms.table([1.4, 1, 1, 1, 1, 1.4, 1.4], ['', 'תשפ"ד', 'תשפ"ה', 'תשפ"ו', 'תשפ"ז', 'ממוצע 3 שנים שקדמו', 'יחס צמיחה / יציבות'],
-          [['מספר לומדים', n0(g[3]), n0(g[2]), n0(g[1]), n0(g[0]), n0(g[4]), g[4] ? pc(g[5]) : '']], { heading: 'מדד צמיחה / יציבות', labelFirst: true, fs: 14 });
+          [['מספר לומדים', n0(g[3]), n0(g[2]), n0(g[1]), n0(g[0]), n0(g[4]), g[4] ? pc(g[5]) : '']], { heading: 'מדד צמיחה / יציבות', labelFirst: true, fs: 14, mk: gmk });
       }
       if (M.p) {
         var p = M.p, rows = [];
-        if (p[0]) rows.push(['מחזור תשפ"ג (מסיימים תשפ"ה)', String(p[0]), String(p[1]), pc(p[2])]);
-        if (p[3]) rows.push(['מחזור תשפ"ד (מסיימים תשפ"ו)', String(p[3]), String(p[4]), pc(p[5])]);
+        /* ממוצעים להשוואה (מיטל, 11.12.26). רשת עם בית ספר אחד — בלי ממוצע רשת (זה בית הספר עצמו) */
+        var who = PAVG.SCH[String(v.semel)] || [txt(V.school && V.school.network), ''];
+        /* כל ממוצע עם חץ וצבע: ירוק כשבית הספר מעליו, אדום כשמתחתיו; החץ והמספר — בכמה נקודות אחוז בית הספר מעל/מתחת (מיטל, 11.12.26) */
+        var pmk = {};
+        function av(key, c, r, ri, ci) {
+          var a = PAVG.AVG[key]; if (!(a && a[c] && a[c][1] > 1)) return '—';
+          var d = Math.round((Number(r) - a[c][0]) * 100);
+          if (d > 0) pmk[ri + ',' + ci] = 'good'; else if (d < 0) pmk[ri + ',' + ci] = 'bad';
+          return pc(a[c][0]) + (d ? (d > 0 ? '  ▲ ' : '  ▼ ') + Math.abs(d) : '');
+        }
+        function prow(label, s, f, r, c) { var x = [label, String(s), String(f), pc(r)], ri = rows.length; return NEWD ? x.concat([av('nat', c, r, ri, 4), av('net:' + who[0], c, r, ri, 5), av('sec:' + who[1], c, r, ri, 6)]) : x; }
+        if (p[0]) rows.push(prow('מחזור תשפ"ג (מסיימים תשפ"ה)', p[0], p[1], p[2], 0));
+        if (p[3]) rows.push(prow('מחזור תשפ"ד (מסיימים תשפ"ו)', p[3], p[4], p[5], 1));
         if (rows.length) {
-          ms.table([2.2, 1, 1, 1], ['', 'מספר מתחילים', 'מספר מסיימים', 'שיעור התמדה'], rows, { heading: 'מדד התמדה', labelFirst: true, fs: 14 });
+          if (NEWD) ms.table([2.2, 1, 1, 1, 1, 1.2, 1.2], ['', 'מספר מתחילים', 'מספר מסיימים', 'שיעור התמדה', 'ממוצע ארצי', 'ממוצע רשת' + (who[0] ? ' ' + who[0] + ' (בתי הספר המקצועיים)' : ''), 'ממוצע מגזר' + (who[1] ? ' ' + who[1] : '')], rows, { heading: 'מדד התמדה', labelFirst: true, fs: 13, mk: pmk });
+          else ms.table([2.2, 1, 1, 1], ['', 'מספר מתחילים', 'מספר מסיימים', 'שיעור התמדה'], rows, { heading: 'מדד התמדה', labelFirst: true, fs: 14 });
           /* בית ספר צומח עם מחזור אחד: בקובץ היחס הוא ממוצע עם שנה ריקה, ולכן לא מוצג (מיטל, 10.12.26) */
           if (rows.length === 2) ms.table([3, 9], null, [['יחס התמדה', pc(p[6])]], { labelFirst: true });
         }
@@ -359,29 +437,30 @@ var VAADA_DECK = (function () {
     /* חניכות וגמר לאורך השנים מנתוני המשרד (V.rasmi, Rasmi.js). אחרי המדדים, sec=netunim כדי שייכנס גם לשקפים הנבחרים.
        תא בלי נתון = "—". בית ספר שלא בחניכות: "לא בחניכות". הגרף בשקף משלו, כמו אקלים לאורך השנים (מיטל, 11.12.26) */
     var YH = { 5782: 'תשפ"ב', 5783: 'תשפ"ג', 5784: 'תשפ"ד', 5785: 'תשפ"ה', 5786: 'תשפ"ו' };
+    /* נתוני המשרד לאורך השנים — שני שקפים נפרדים (מיטל, 11.12.26: "כל אחד בנפרד"): חניכות, ואחריו גמר. בכל אחד טבלה וגרף אחוזים */
     function rasmiSlide() {
       var R = V.rasmi;
       if (!R || (v && v.status === 'closed')) return;
-      var title = 'חניכות וגמר לאורך השנים · נתוני המשרד';
-      var rs = S(title, C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '', src: VAADA_PREFILL.RASMI_LABEL });
-      if (R.noCh) { rs.table([12], null, [['לא בחניכות']]); return; }
       function d(x) { return x == null || x === '' ? '—' : String(x); }
       function pc(x) { return x == null || x === '' ? '—' : x + '%'; }
       var ch = R.ch || {}, z = R.z || {}, gr = R.gr || {};
-      rs.table([1.2, 1, 1, 1, 1.2, 1.2], ['', 'לומדים', 'מועסקים', '% מועסקים', 'מועסקים בתוך ביה"ס', 'מועסקים מחוץ לביה"ס'],
-        [5783, 5784, 5785, 5786].map(function (y) { var c = ch[y] || {}; return [YH[y], d(c.learners), d(c.emp), pc(c.pct), d(c['in']), d(c.out)]; }),
-        { heading: 'חניכות · ממוצע חודשי (אוקטובר–יוני)', labelFirst: true, fs: 14 });
-      rs.table([1.2, 1, 1, 1, 1, 1.1, 1], ['', 'לומדים', 'נבחנים', 'זכאים', '% זכאות', 'ממוצע ציונים', '% 60 ומעלה'],
-        [5782, 5783, 5784, 5785, 5786].map(function (y) { var a = z[y] || {}, g = gr[y] || {}; return [YH[y], d(a.lomdim), d(a.nivchanim), d(a.zakaim), pc(a.pct), d(g.avg), pc(g.p60)]; }),
+      var rc = S('חניכות לאורך השנים · נתוני המשרד', C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '', src: VAADA_PREFILL.RASMI_LABEL });
+      if (R.noCh) rc.table([12], null, [['לא בחניכות']]);
+      else {
+        var cy = [5783, 5784, 5785, 5786];
+        rc.table([1.2, 1, 1, 1, 1.2, 1.2], ['', 'לומדים', 'מועסקים', '% מועסקים', 'מועסקים בתוך ביה"ס', 'מועסקים מחוץ לביה"ס'],
+          cy.map(function (y) { var c = ch[y] || {}; return [YH[y], d(c.learners), d(c.emp), pc(c.pct), d(c['in']), d(c.out)]; }),
+          { heading: 'חניכות · ממוצע חודשי (אוקטובר–יוני)', labelFirst: true, fs: 14 });
+        rc.chart([{ name: '% מועסקים בחניכות', labels: cy.map(function (y) { return YH[y]; }), values: cy.map(function (y) { return ch[y] && ch[y].pct != null ? ch[y].pct : null; }) }],
+          { title: '% מועסקים בחניכות לאורך השנים', percent: true, colors: [C.purple] }, 2.6);
+      }
+      var gy = [5782, 5783, 5784, 5785, 5786];
+      var rg = S('גמר לאורך השנים · נתוני המשרד', C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '', src: VAADA_PREFILL.RASMI_LABEL });
+      rg.table([1.2, 1, 1, 1, 1, 1.1, 1], ['', 'לומדים', 'נבחנים', 'זכאים', '% זכאות', 'ממוצע ציונים', '% 60 ומעלה'],
+        gy.map(function (y) { var a = z[y] || {}, g = gr[y] || {}; return [YH[y], d(a.lomdim), d(a.nivchanim), d(a.zakaim), pc(a.pct), d(g.avg), pc(g.p60)]; }),
         { heading: 'גמר · תעודת מקצוע וציונים', labelFirst: true, fs: 14 });
-      /* גרף אחוזים בלבד: % מועסקים בחניכות ו-% זכאות, לאורך כל השנים */
-      var ys = [5782, 5783, 5784, 5785, 5786];
-      var cs = S(title + ' · גרף', C.blue, 'netunim').set({ kick: 'נתוני בית הספר', edit: '', src: VAADA_PREFILL.RASMI_LABEL });
-      cs.chart([
-        { name: '% מועסקים בחניכות', labels: ys.map(function (y) { return YH[y]; }), values: ys.map(function (y) { return ch[y] && ch[y].pct != null ? ch[y].pct : null; }) },
-        { name: '% זכאות לתעודת מקצוע', labels: ys.map(function (y) { return YH[y]; }), values: ys.map(function (y) { return z[y] && z[y].pct != null ? z[y].pct : null; }) }
-      ], { title: 'חניכות וגמר לאורך השנים', percent: true, colors: [C.purple, 'D9A441'], big: true }, 4.6);
-      if (!cs.blocks.length) slides.pop();
+      rg.chart([{ name: '% זכאות לתעודת מקצוע', labels: gy.map(function (y) { return YH[y]; }), values: gy.map(function (y) { return z[y] && z[y].pct != null ? z[y].pct : null; }) }],
+        { title: '% זכאות לתעודת מקצוע לאורך השנים', percent: true, colors: ['D9A441'] }, 2.6);
     }
     o.sections.forEach(function (sec) { oneSec(sec); imgSlides(sec); if (sec.id === 'netunim') { metricsSlide(); rasmiSlide(); } });
 
@@ -463,7 +542,11 @@ var VAADA_DECK = (function () {
   }
 
   /* ===== השקפים הנבחרים: סדר היום של הוועדה (נייר יעקבזון, 3.11.26) ===== */
+  /* מצגת הוועדה בסדר החדש (הערות מיטל, 11.12.26) — "מכאן והלאה": ועדה סגורה או שתאריכה לפני 11.12.26 נשארת בסדר הקודם */
+  var NEW_FROM = '2026-12-11';
+  function isNewDeck(v) { return v && v.status !== 'closed' && !(v.date && String(v.date).slice(0, 10) < NEW_FROM); }
   function agenda(o) {
+    if (isNewDeck(o.V.v)) return agendaNew(o);
     var V = o.V, master = collect(o), prep = (V.docs && V.docs.prep) || {}, slides = [];
     function S(title, color, sec) { var s = new Slide(title, color, sec); slides.push(s); return s; }
     function bySec(id) { return master.slides.filter(function (s) { return s.sec === id; })[0]; }
@@ -543,8 +626,204 @@ var VAADA_DECK = (function () {
     /* סיכום: מה, מי, עד מתי */
     var sum = S('סיכום במליאה: החלטות ושיעורי בית', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
     var ts = V.tasks || [];
-    sum.table([6, 3, 2, 1], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
+    sum.table([5.5, 3, 2, 1.5], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
     return { slides: slides, missing: master.missing };
+  }
+
+  /* סיכום האקלים במצגת הוועדה (מיטל, 11.12.26): ארבעה סיכומים — תלמידים פדגוגי, תלמידים רגשי־חברתי, מורים פדגוגי, מורים רגשי.
+     החלוקה אושרה על ידי מיטל. בכל סיכום: ממוצע הממדים של בית הספר מול ממוצע ההשוואה (רק ממדים שיש להם שני הערכים).
+     צבע: 10% ומעלה מתחת להשוואה (יחסית לה) = אדום; מעל = ירוק. שורות "פדגוגיה" שבתובה הן כפילות של אותם ממדים — לא נספרות.
+     שורות של יחידה (למשל "תלמידים · פנימיה") נכנסות רק כשאין לקהל שורות בלי יחידה */
+  var AK_GROUPS = [
+    ['תלמידים', 'פדגוגי', function (d) { return /חוויית הלמידה/.test(d); }],
+    ['תלמידים', 'רגשי־חברתי', function (d) { return !/חוויית הלמידה/.test(d); }],
+    ['מורים', 'פדגוגי', function (d) { return /פדגוגיה|מסוגלות/.test(d); }],
+    ['מורים', 'רגשי', function (d) { return !/פדגוגיה|מסוגלות/.test(d); }]
+  ];
+  function aklimSummary(value, secId) {
+    var all = (value || []).map(function (r) { r = r || []; return { aud: txt(r[0]), dim: txt(r[1]), last: [4, 3, 2].map(function (i) { return numOf(r[i]); }).filter(function (x) { return x != null; })[0], sim: numOf(r[5]) }; })
+      .filter(function (x) { return x.dim && x.last != null; });
+    var rows = [], mk = {};
+    AK_GROUPS.forEach(function (g) {
+      var base = all.filter(function (x) { return x.aud === g[0]; });
+      if (!base.length) base = all.filter(function (x) { return x.aud.indexOf(g[0] + ' ·') === 0; });
+      var list = base.filter(function (x) { return g[2](x.dim); });
+      if (!list.length) return;
+      var both = list.filter(function (x) { return x.sim != null; });
+      function avg(a, k) { return a.length ? Math.round(a.reduce(function (s, x) { return s + x[k]; }, 0) / a.length * 10) / 10 : null; }
+      var mine = avg(list, 'last'), sm = avg(both, 'sim'), mb = avg(both, 'last');
+      var d = sm ? Math.round((mb - sm) / sm * 1000) / 10 : null, ri = rows.length;
+      if (d != null) { if (d <= -10) mk[ri + ',1'] = mk[ri + ',3'] = 'bad'; else if (d > 0) mk[ri + ',1'] = mk[ri + ',3'] = 'good'; }
+      /* ממוצע בית הספר על אותם ממדים שיש להם השוואה, כדי שהפער יתאים למספרים שבשורה (ממד בלי השוואה — רק כשאין אף אחד עם השוואה) */
+      rows.push([g[0] + ' · ' + g[1], String(both.length ? mb : mine), sm == null ? '' : String(sm), d == null ? '' : d > 0 ? '▲ ' + d + '%' : d < 0 ? '▼ ' + Math.abs(d) + '%' : '=', list.map(function (x) { return x.dim; }).join(' · ')]);
+    });
+    if (!rows.length) return null;
+    var s = new Slide('אקלים · סיכום', C.purple, secId).set({ kick: 'נתוני בית הספר', edit: secId });
+    s.table([2.2, 1.3, 1.3, 1.6, 5.4], ['', 'ממוצע בית הספר', 'ממוצע ההשוואה', 'הפער', 'הממדים'], rows, { labelFirst: true, fs: 13, mk: mk });
+    return s;
+  }
+
+  /* ===== מצגת הוועדה, הסדר החדש (מיטל, 11.12.26, אחרי סבב הערות שני) =====
+     לו"ז ← חלק המנהל.ת: סיפור, נתוני ביה"ס (בלי מספר התלמידים), כוח אדם, ליווי ופיתוח, גאווה, ואז נתונים כלליים: צמיחה והתמדה,
+     חניכות וגמר לאורך השנים (נתוני המשרד), 4 סיכומי אקלים, תמונת עתיד ← פדגוגיה דואלית ← חינוך חברתי ← חניכות ותעסוקה ←
+     מגמות ← ייעוצי (התמדה, תחום ייעוצי, שילוב) ← תוכנית פדגוגית ← נושא לדיון ← סיכום.
+     סיכום הוועדה הקודמת: שורה בראש השקף הראשון של כל חלק. יורדים ממצגת הוועדה (נשארים במצגת האב): נתוני הגמר שבית הספר ממלא,
+     שקפי האקלים המפורטים, עבודה רגשית, ליווי בוגרים, אחר, פירוט סלי השילוב */
+  /* ליווי בוגרים חוזר למצגת הוועדה, בתוך החינוך החברתי (מיטל, 13.12.26) */
+  var DROP_NEW = { rigshi: 1, acher: 1, gmar: 1 };
+  var SIPUR_DROP = { stones: 1, pop: 1, needs: 1, grad: 1 };
+  var PREV_PART = { dualit: 'dualit', gmar: 'dualit', pedagogit: 'dualit', chevrati: 'chevrati', bogrim: 'chevrati', chanichut: 'chanichut', taasuka: 'chanichut', mgamot: 'mgamot', hatmada: 'yeutz', yeutz: 'yeutz', rigshi: 'yeutz', shiluv: 'yeutz', aklim: 'yeutz' };
+  /* שורות בטבלת בעלי התפקידים (koach.roles) לפי מי שמציג.ה */
+  var ROLE_ROW = { principal: 0, ped: 2, chan: 3, chev: 4, yeutz: 5 };
+  function agendaNew(o) {
+    var V = o.V, master = collect(o), prep = (V.docs && V.docs.prep) || {}, slides = [];
+    function S(title, color, sec) { var s = new Slide(title, color, sec); slides.push(s); return s; }
+    function sec(id) { return o.sectionOf(id); }
+    function sval(id, k) { var d = sec(id), f = d ? fieldOf(d, k) : null; return f ? VAADA_PREFILL.deckValue(V, id, f) : null; }
+    /* תמונות שבית הספר העלה לא נכנסות למצגת הוועדה, רק למצגת האב (מיטל, 11.12.26) */
+    function isImg(s) { return s.blocks.length && s.blocks.every(function (b) { return b.type === 'image'; }); }
+    function ofSec(id) { return master.slides.filter(function (s) { return s.sec === id && !s.empty && !s.diyun && !isImg(s); }); }
+    function clone(s, blocks) { var c = new Slide(s.title, s.color, s.sec); for (var k in s) if (s.hasOwnProperty(k)) c[k] = s[k]; c.blocks = blocks; return c; }
+
+    /* סיכום הוועדה הקודמת: שורה בראש השקף הראשון של החלק (מיטל: "שורה רגילה, לפני הטבלה") */
+    var prevT = ((V.prev && V.prev.tasks) || []).filter(function (t) { return t.draft !== 'כן' || t.refStatus; });
+    var prevG = ((V.prev && V.prev.recs) || []).filter(function (r) { return r.ref; });
+    function prevItems(part) {
+      var it = prevT.filter(function (t) { return (PREV_PART[t.sec] || 'general') === part; }).map(function (t) { return [t.text + (t.owner ? ' (' + t.owner + ')' : ''), t.refStatus || 'טרם עודכן', t.refNote]; });
+      if (part === 'general') prevG.forEach(function (r) { it.push([r.text, 'פער', r.ref]); });
+      return it;
+    }
+    var pending = null;   /* החלק הנוכחי: השורה נכנסת לשקף הראשון שנוסף אחריו */
+    function part(p) { pending = prevItems(p); if (!pending.length) pending = null; }
+    /* פירוט הגמר והבגרות (כפתור במצגת האב) — במצגת הוועדה כקישור בשקף "גמר לאורך השנים" (מיטל, 13.12.26) */
+    var gmarMore = [];
+    master.slides.forEach(function (s) { (s.more || []).forEach(function (m) { if (m.sec === 'gmar') gmarMore.push(m); }); });
+    function add(s, blocks) {
+      var c = clone(s, (blocks || s.blocks).slice());
+      if (c.more) { c.more = c.more.filter(function (m) { return m.sec !== 'gmar'; }); if (!c.more.length) delete c.more; }
+      if (pending) { c.blocks.unshift({ type: 'prevline', label: txt(V.prev && V.prev.label) || 'הוועדה הקודמת', items: pending, alt: [tb([6, 2, 4], ['מהוועדה הקודמת', 'סטטוס', 'מה למדנו'], pending, {})] }); pending = null; }
+      slides.push(c);
+    }
+    function addAll(list) { list.forEach(function (s) { add(s); }); }
+    /* חלק בלי אף שקף, אבל עם החלטות מהוועדה הקודמת — שקף קצר משלו, כדי שלא ייעלמו */
+    function flush(label) { if (!pending) return; var s = new Slide('סיכום מהוועדה הקודמת · ' + label, C.blue, ''); s.edit = ''; add(s, []); }
+
+    slides.push(master.slides[0]);   /* פתיחה */
+
+    /* לו"ז: מי מציג.ה — השם מטבלת בעלי התפקידים, ואם אין — התפקיד (מיטל: "השמות האמיתיים") */
+    var roles = sval('koach', 'roles') || [];
+    function who(k, role) { var n = txt(((roles[ROLE_ROW[k]] || [])[0])); return n ? n + ' · ' + role : role; }
+    var megs = (sval('mgamot', 'list') || []).filter(function (it) { return it && txt(it.name); });
+    if (!megs.length) megs = (sval('sipur', 'megamot') || []).map(function (r) { return { name: txt((r || [])[0]) }; }).filter(function (x) { return x.name; });
+    var lz = [['30', 'פתיחה: הסיפור הבית ספרי ונתוני בית הספר', who('principal', 'המנהל.ת')],
+      ['15', 'פדגוגיה דואלית', who('ped', 'הרכז.ת הפדגוגי.ת')],
+      ['20', 'חניכות ותעסוקה', who('chan', 'רכז.ת החניכות')]];
+    (megs.length ? megs : [{}]).forEach(function (m) { lz.push(['20', 'מגמה' + (m.name ? ': ' + txt(m.name) : ' (לכל מגמה)'), txt(m.lead) ? txt(m.lead) + ' · רכז.ת המגמה' : 'רכז.ת המגמה']); });
+    /* החינוך החברתי לפני הייעוצי, כמו בשקפים (מיטל, 13.12.26) */
+    lz.push(['15', 'חינוך חברתי ערכי וליווי בוגרים', who('chev', 'הרכז.ת החברתי.ת')]);
+    lz.push(['30', 'תחום ייעוצי טיפולי', who('yeutz', 'היועץ.ת')]);
+    lz.push(['', 'נושא לדיון וסיכום במליאה', 'כל המשתתפים']);
+    S('לוח הזמנים של הוועדה', C.gold, '').set({ kick: 'סדר היום', edit: '' })
+      .vis({ type: 'agenda', items: lz }, [tb([1.4, 7, 3], ['דקות', 'מה', 'מציג.ה'], lz, { fs: lz.length > 9 ? 13 : 15 })]);
+
+    /* חלק המנהל.ת */
+    part('general');
+    var dropL = {};
+    (sec('sipur') ? sec('sipur').fields : []).forEach(function (f) { if (SIPUR_DROP[f.k]) dropL[f.l] = 1; });
+    ofSec('sipur').forEach(function (s) {
+      var bl = s.blocks.map(function (b) {
+        if (b.type !== 'table' || b.head || !b.opts.labelFirst) return b;
+        var r = b.rows.filter(function (x) { return !dropL[x[0]]; });
+        return r.length ? Object.assign({}, b, { rows: r }) : null;
+      }).filter(Boolean);
+      if (bl.length) add(s, bl);
+    });
+    var netT = sec('netunim') ? sec('netunim').title : '', stL = sec('netunim') ? fieldOf(sec('netunim'), 'students').l : '';
+    var netRest = [];
+    ofSec('netunim').forEach(function (s) {
+      if (s.title !== netT) { netRest.push(s); return; }
+      var bl = s.blocks.filter(function (b) { return b.type !== 'chart' && !(b.opts && b.opts.heading === stL); });
+      if (bl.length) add(s, bl);
+    });
+    addAll(ofSec('koach')); addAll(ofSec('pituach')); addAll(ofSec('gaava'));
+    /* נתונים כלליים על בית הספר: מדדי צמיחה והתמדה ונתוני המשרד (באותו סדר, צמודים), 4 סיכומי אקלים, תמונת עתיד */
+    addAll(netRest);
+    var ak = sec('aklim'), akS = ak ? aklimSummary(VAADA_PREFILL.deckValue(V, 'aklim', fieldOf(ak, 'scores')), 'aklim') : null;
+    if (akS) add(akS);
+    addAll(master.slides.filter(function (s) { return s.future; }));
+    flush('כללי');
+
+    /* ועדה שכבר בחרה תחנות לפני שהבחירה ירדה (מיטל: "להשאיר בוועדות האלה") */
+    (prep.stations || []).filter(function (st) { return txt(st.title); }).forEach(function (st, si) {
+      var s = S(txt(st.title), SEC_COLOR[st.sec] || C.blue, st.sec || 'station').set({ kick: 'תחנה ' + (si + 1), edit: 'prep' });
+      var kv = [];
+      if (txt(st.lead)) kv.push(['מוביל.ת התחנה', txt(st.lead)]);
+      kv.push(['צורך', txt(st.need) || 'טרם נכתב']);
+      if (txt(st.data)) kv.push(['הנתון שעליו הצורך נשען', txt(st.data)]);
+      s.table([3, 9], null, kv, { labelFirst: true });
+      var ssec = st.sec ? sec(st.sec) : null, planF = ssec ? ssec.fields.filter(function (f) { return f.t === 'plan'; })[0] : null;
+      var plan = planF ? VAADA_PREFILL.deckValue(V, ssec.id, planF) : null;
+      ((plan && plan.goals) || []).forEach(function (g, i) {
+        if (!filled(g)) return;
+        s.vis(goalBlock(g, 'מטרה ' + (i + 1), ['פעולות', 'משאבים', 'איך נדע שהצלחנו']), goalAlt(g, 'מטרה ' + (i + 1), ['פעולות', 'משאבים', 'מדדי הצלחה']));
+      });
+      if (txt(st.res)) s.table([3, 9], null, [['משאבים מסל התוכניות', txt(st.res)]], { labelFirst: true });
+    });
+
+    /* התחומים לפי הלו"ז */
+    part('dualit'); addAll(ofSec('dualit')); flush('פדגוגיה דואלית');
+    if (gmarMore.length) {
+      var gTo = slides.filter(function (s) { return /^גמר לאורך השנים/.test(s.title); })[0] || slides[slides.length - 1];
+      gTo.more = (gTo.more || []).concat(gmarMore);
+    }
+    /* נתוני התעסוקה של המשרד לפי מגמה יורדים ממצגת הוועדה, נשארים במצגת האב (מיטל, 13.12.26) */
+    part('chanichut'); addAll(ofSec('chanichut')); addAll(ofSec('taasuka').filter(function (s) { return !s.megRasmi; })); flush('חניכות ותעסוקה');
+    /* מגמות: רכז.ת המגמה והאתגר הפדגוגי (הפירוט במצגת האב). כל מגמה שמולא בה משהו, ותמונות שהועלו למגמות */
+    part('mgamot');
+    /* השקף המלא של מצגת האב: האתגר, המצב היום ומה עושים (מיטל, 13.12.26: "זה ממש דל") */
+    addAll(ofSec('mgamot'));
+    flush('מקצוע ומגמה');
+    /* ייעוצי: התמדה (הנתונים קודם), התחום הייעוצי, מספר הזכאים לסלי שילוב. בלי שקפי האקלים — הסיכום כבר הוצג (מיטל) */
+    /* חינוך חברתי ערכי וליווי בוגרים: לפני התמדה ונשירה (מיטל, 13.12.26) */
+    part('chevrati');
+    addAll(ofSec('chevrati').filter(function (s) { return !s.future; }));
+    addAll(ofSec('bogrim'));
+    flush('חינוך חברתי ערכי');
+    part('yeutz');
+    var yeutzFrom = slides.length;
+    var ht = ofSec('hatmada');
+    addAll(ht.filter(function (s) { return / · נתונים$/.test(s.title); }).concat(ht.filter(function (s) { return !/ · נתונים$/.test(s.title); })));
+    addAll(ofSec('yeutz'));
+    var shT = txt(sval('shiluv', 'total'));
+    if (shT) {
+      var sh = new Slide('תלמידים זכאים לסלי שילוב', SEC_COLOR.shiluv, 'shiluv').set({ kick: 'ייעוץ־טיפול' });
+      sh.vis({ type: 'stats', items: [['מספר התלמידים הזכאים לסלי שילוב', shT]] }, [tb([3, 9], null, [['מספר התלמידים הזכאים לסלי שילוב', shT]], { labelFirst: true })]);
+      /* בתוך השקף שלפניו (האחרון של חלק הייעוץ־טיפול), לא בשקף משלו (מיטל, 13.12.26) */
+      if (slides.length > yeutzFrom) slides[slides.length - 1].blocks = slides[slides.length - 1].blocks.concat(sh.blocks);
+      else add(sh);
+    }
+    flush('ייעוץ־טיפול');
+
+    /* בסוף: התוכנית הפדגוגית ושקפים של בית הספר שסומנו */
+    addAll(ofSec('pedagogit'));
+    master.slides.filter(function (s) { return s.sec === 'shkafim' && s.own; }).forEach(function (s) { slides.push(s); });
+
+    var dropT = {};
+    Object.keys(DROP_NEW).forEach(function (id) { if (sec(id)) dropT[sec(id).title] = 1; });
+    var miss = master.missing.filter(function (t) { return !dropT[t]; });
+    if (miss.length) S('תחומים שטרם מולאו', C.blue, '').set({ kick: 'סדר היום · נתונים' }).table([12], null, miss.map(function (t) { return [t]; }));
+
+    var STEPS = [['שאלות בהרה', 'שאלות להבנה בלבד, בלי הצעות ובלי שיפוט.'], ['רעיונות וכיוונים', 'הצעות, ניסיון ומשאבים. המנהל מקשיב ורושם, בלי להגיב ובלי להצדיק.'], ['שיקוף', 'מה אני לוקח מכאן, ומה הצעד הראשון.']];
+    var dy = master.slides.filter(function (s) { return s.diyun; })[0], iss = prep.issue || {};
+    if (dy) S('נושא לדיון', C.gold, dy.sec).set({ kick: 'סדר היום · נושא לדיון', blocks: dy.blocks.slice() }).table([1.6, 10.4], ['שלב', 'מה קורה'], STEPS, { labelFirst: true });
+    else if (filled(iss.data) || filled(iss.price) || filled(iss.question)) {
+      S('במת היוועצות', C.gold, 'consult').set({ kick: 'סדר היום · היוועצות', edit: 'prep' }).table([3, 9], null, [['הנתונים והבעיה', txt(iss.data)], ['המחירים', txt(iss.price)], ['שאלת ההיוועצות', txt(iss.question)]].filter(function (r) { return r[1]; }), { labelFirst: true })
+        .table([1.6, 10.4], ['שלב', 'מה קורה'], STEPS, { labelFirst: true });
+    }
+    var sum = S('סיכום במליאה: החלטות ושיעורי בית', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
+    var ts = V.tasks || [];
+    sum.table([5.5, 3, 2, 1.5], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
+    return { slides: slides, missing: miss };
   }
 
   /* ===== PowerPoint ===== */
@@ -731,10 +1010,13 @@ var VAADA_DECK = (function () {
     if (O.heading) h += '<tr><th colspan="' + b.colW.length + '" class="hd" style="background:#' + accent + '">' + esc(O.heading) + '</th></tr>';
     if (b.head) h += '<tr>' + b.head.map(function (t) { return '<th style="background:#' + tint + '">' + esc(t) + '</th>'; }).join('') + '</tr>';
     if (O.heading || b.head) h += '</thead>';
-    h += '<tbody>' + b.rows.map(function (r) {
+    h += '<tbody>' + b.rows.map(function (r, ri) {
       return '<tr>' + r.map(function (t, i) {
         var lab = O.labelFirst && i === 0, l = b.head && b.head[i] ? ' data-l="' + esc(b.head[i]) + '"' : '';
         var cls = lab ? 'lab' : O.trendCol === i && t ? 'trend' + (t.charAt(0) === '▲' ? ' up' : t.charAt(0) === '▼' ? ' down' : '') : '';
+        /* צבע לתא (מיטל, 11.12.26): O.mk['שורה,עמודה'] = good (ירוק) · bad (אדום). רק בהצגה וב-PDF, לא ב-PowerPoint */
+        var mk = O.mk && O.mk[ri + ',' + i];
+        if (mk) cls = (cls ? cls + ' ' : '') + 'mk-' + mk;
         return '<td' + l + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</tbody></table>';
@@ -762,12 +1044,13 @@ var VAADA_DECK = (function () {
   function dl(items) { return '<dl>' + items.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + lines(r[1]) + '</dd></div>'; }).join('') + '</dl>'; }
   function zonesHtml(b) {
     var h = '<div class="dk-mg">' + (b.lead ? '<p class="mg-lead">רכז.ת המגמה / מורה מוביל: <b>' + esc(b.lead) + '</b></p>' : '');
-    if (b.chal) h += '<div class="mg-chal">' + IC.flag + '<div><b>האתגר המרכזי לתשפ"ז</b><p>' + lines(b.chal) + '</p></div></div>';
+    if (b.chal) h += '<div class="mg-chal">' + IC.flag + '<div><b>האתגר הפדגוגי המרכזי לתשפ"ז</b><p>' + lines(b.chal) + '</p></div></div>';
     if (b.zones.length) h += '<div class="mg-z n' + b.zones.length + '">' + b.zones.map(function (z) { return '<section class="mg-zone"><h3>' + esc(z.t) + '</h3>' + dl(z.items) + '</section>'; }).join('') + '</div>';
     return h + '</div>';
   }
   function pairHtml(b) {
-    return '<div class="dk-pair">' + b.items.map(function (r, i) { return '<section class="' + (i ? 'ch' : 'pr') + '">' + (i ? IC.flag : IC.star) + '<div><h3>' + esc(r[0]) + '</h3><p>' + lines(r[1]) + '</p></div></section>'; }).join('') + '</div>';
+    /* r[2]: 'pr' (גאווה) או 'ch' (אתגר, מודגש). בלי r[2] — הראשון גאווה והשני אתגר, כמו קודם */
+    return '<div class="dk-pair">' + b.items.map(function (r, i) { var k = r[2] || (i ? 'ch' : 'pr'); return '<section class="' + k + '">' + (k === 'ch' ? IC.flag : IC.star) + '<div><h3>' + esc(r[0]) + '</h3><p>' + lines(r[1]) + '</p></div></section>'; }).join('') + '</div>';
   }
   function pillarsHtml(b) {
     var any = b.items.some(function (p) { return p.focus; });
@@ -776,9 +1059,10 @@ var VAADA_DECK = (function () {
     }).join('') + '</div>';
   }
   function statsHtml(b) {
-    return '<div class="dk-stats">' + b.items.map(function (r) {
-      var v = txt(r[1]), big = v.length <= 14;
-      return '<div class="st"><span>' + esc(r[0]) + '</span><b class="' + (big ? 'big' : 'txt') + '">' + lines(v || '—') + '</b></div>';
+    /* r[2]: good / bad — צבע לכרטיס (11.12.26). b.text: הכול כטקסט, בלי מספר גדול */
+    return '<div class="dk-stats' + (b.text ? ' txtonly' : '') + '">' + b.items.map(function (r) {
+      var v = txt(r[1]), big = !b.text && v.length <= 14;
+      return '<div class="st' + (r[2] ? ' mk-' + r[2] : '') + '"><span>' + esc(r[0]) + '</span><b class="' + (big ? 'big' : 'txt') + '">' + lines(v || '—') + '</b></div>';
     }).join('') + '</div>';
   }
   function groupGoals(blocks) {
@@ -790,6 +1074,18 @@ var VAADA_DECK = (function () {
     });
     return out;
   }
+  /* לו"ז הוועדה (מיטל, 11.12.26: "מעוצב יותר", עם השמות): שורה לכל חלק — דקות בעיגול, מה, ומי מציג.ה */
+  function agendaHtml(b) {
+    return '<ol class="dk-lz">' + b.items.map(function (r) {
+      return '<li' + (r[0] ? '' : ' class="end"') + '><span class="lz-t">' + (r[0] ? '<b>' + esc(r[0]) + '</b><small>דקות</small>' : '') + '</span><span class="lz-w">' + esc(r[1]) + '</span><span class="lz-p">' + esc(r[2]) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  /* סיכום הוועדה הקודמת בראש התחום: שורה רגילה לכל החלטה (מיטל, 11.12.26) */
+  function prevHtml(b) {
+    return '<div class="dk-prev"><b>' + esc(b.label) + ':</b><ul>' + b.items.map(function (r) {
+      return '<li>' + esc(r[0]) + ' <span class="pst">' + esc(r[1]) + '</span>' + (r[2] ? ' <span class="pnote">· ' + esc(r[2]) + '</span>' : '') + '</li>';
+    }).join('') + '</ul></div>';
+  }
   function blockHtml(b, accent) {
     if (b.type === 'table') return tableHtml(b, accent);
     if (b.type === 'chart') return chartHtml(b);
@@ -798,6 +1094,8 @@ var VAADA_DECK = (function () {
     if (b.type === 'pair') return pairHtml(b);
     if (b.type === 'pillars') return pillarsHtml(b);
     if (b.type === 'stats') return statsHtml(b);
+    if (b.type === 'agenda') return agendaHtml(b);
+    if (b.type === 'prevline') return prevHtml(b);
     return '<img class="dk-img" data-img="' + esc(b.im.id) + '" alt="' + esc(b.im.name) + '">';
   }
   /* meta: { n, of, kind, live } — מספר השקף ושם המצגת, בפס העליון. live: בהצגה (לא ב-PDF) מופיעים כפתורי "נתונים נוספים" */
