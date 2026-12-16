@@ -504,9 +504,10 @@ var VAADA_DECK = (function () {
       var color = SEC_COLOR[st.sec] || C.blue, s = S(txt(st.title), color, st.sec || 'station').set({ kick: 'תחנה ' + (si + 1), edit: 'prep' });
       var kv = [];
       if (txt(st.lead)) kv.push(['מוביל.ת התחנה', txt(st.lead)]);
-      kv.push(['צורך', txt(st.need) || 'טרם נכתב']);
+      /* צורך ריק לא מוצג: עמוד ההכנה ירד ב-11.12.26 ואין איפה לכתוב אותו (מיטל, 16.12.26, אחרי אורט אורמת) */
+      if (txt(st.need)) kv.push(['צורך', txt(st.need)]);
       if (txt(st.data)) kv.push(['הנתון שעליו הצורך נשען', txt(st.data)]);
-      s.table([3, 9], null, kv, { labelFirst: true });
+      if (kv.length) s.table([3, 9], null, kv, { labelFirst: true });
       var sec = st.sec ? o.sectionOf(st.sec) : null, planF = sec ? sec.fields.filter(function (f) { return f.t === 'plan'; })[0] : null;
       var plan = planF ? VAADA_PREFILL.deckValue(V, sec.id, planF) : null;
       ((plan && plan.goals) || []).forEach(function (g, i) {
@@ -514,6 +515,7 @@ var VAADA_DECK = (function () {
         s.vis(goalBlock(g, 'מטרה ' + (i + 1), ['פעולות', 'משאבים', 'איך נדע שהצלחנו']), goalAlt(g, 'מטרה ' + (i + 1), ['פעולות', 'משאבים', 'מדדי הצלחה']));
       });
       if (txt(st.res)) s.table([3, 9], null, [['משאבים מסל התוכניות', txt(st.res)]], { labelFirst: true });
+      if (!s.blocks.length) slides.pop();   /* תחנה בלי שום תוכן: בלי שקף ריק */
       secSlides(st.sec);
     });
 
