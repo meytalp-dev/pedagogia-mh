@@ -365,7 +365,7 @@ var VAADA_DECK = (function () {
           var G = dr.filter(function (r) { return numOf(r[5]) != null || numOf(r[6]) != null; });
           if (G.length) {
             var GL = G.map(function (r) { return r[0]; });
-            sd.chart([series(GL, G, 5, 'נשירה סמויה'), series(GL, G, 6, 'נשירה גלויה')], { title: 'נשירה סמויה וגלויה לפי שכבה', colors: [C.purple, C.red] }, 2.8);
+            sd.chart([series(GL, G, 5, 'נשירה גלויה'), series(GL, G, 6, 'נשירה סמויה')], { title: 'נשירה גלויה וסמויה לפי שכבה', colors: [C.purple, C.red] }, 2.8);
           }
         }
         return;
