@@ -230,6 +230,10 @@ ul.plain li{margin:3px 0}
 .dk-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.4cqw 1.4cqw;font-size:1.8cqw}
 .dk-legend i{display:inline-block;width:1.2cqw;height:1.2cqw;border-radius:.25cqw;margin-inline-end:.4cqw;vertical-align:-.1cqw}
 .dk-img{display:block;max-width:100%;max-height:37cqw;margin:0 auto;border-radius:.6cqw;box-shadow:0 .6cqw 1.8cqw -1.2cqw rgba(53,32,60,.6)}
+/* כמה תמונות בשקף (20.12.26): 2–3 בשורה, 4 ברשת 2×2 */
+.dk-imgs{display:grid;gap:1.2cqw;align-items:center;justify-items:center}
+.dk-imgs.n2,.dk-imgs.n4{grid-template-columns:1fr 1fr}.dk-imgs.n3{grid-template-columns:1fr 1fr 1fr}
+.dk-imgs .dk-img{max-height:34cqw}.dk-imgs.n4 .dk-img{max-height:17.5cqw}
 /* ===== בלוקים חזותיים (7.12.26): יעד, מגמה, עוגנים, צמד, מספרים ===== */
 .dk-ic{width:2.2cqw;height:2.2cqw;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dk-goal{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:.9cqw;overflow:hidden;box-shadow:0 .5cqw 1.6cqw -1.1cqw rgba(74,47,82,.45)}
@@ -246,7 +250,9 @@ ul.plain li{margin:3px 0}
 .chips span{background:#F0E9F1;color:var(--plum);border-radius:.6cqw;padding:.25cqw .9cqw;font-weight:600;white-space:pre-wrap}
 .dk-goal .gm{display:flex;align-items:flex-start;gap:.8cqw;margin:.8cqw 1.4cqw 1.1cqw;padding:.8cqw 1.1cqw;background:#F7EEDD;border-inline-start:.4cqw solid var(--gold);border-radius:.6cqw;color:#5A3D0E}
 .dk-goal .gm b{flex:none;font-family:Rubik,sans-serif}
-.dk-goal .gm ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3cqw 1.6cqw}
+.dk-goal .gm ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.35cqw;flex:1;min-width:0}
+/* "איך נדע שהצלחנו": פריט מתחת לפריט. בשורה עם גלישה פריטים ארוכים נכתבו זה על זה (רהט, 20.12.26) */
+.dk-goal .gm li{margin:0;min-width:0}
 .dk-goal .gm .dk-ic{color:var(--gold)}
 .dk-goals{display:grid;gap:1.2cqw;align-items:stretch}
 .dk-goals.n2{grid-template-columns:1fr 1fr}.dk-goals.n3{grid-template-columns:1fr 1fr 1fr}
@@ -259,7 +265,7 @@ ul.plain li{margin:3px 0}
 /* יעדים ארוכים: אחד מתחת לשני, ובתוך כל יעד פעולות ומשאבים זה לצד זה */
 .dk-goals.n1 .dk-goal header{flex-direction:row;align-items:baseline;gap:1cqw}
 .dk-goals.n1 .dk-goal .gb{grid-template-columns:1.5fr 1fr;gap:1.6cqw}
-.dk-goals.n1 .dk-goal .gm,.dk-goals.n1 .dk-goal .gm ul{flex-direction:row}
+.dk-goals.n1 .dk-goal .gm{flex-direction:row}
 .dk-mg .mg-lead{margin:-.4cqw 0 1cqw;color:var(--sl-muted)}
 .dk-mg .mg-lead b{color:var(--plum)}
 .mg-chal{display:flex;gap:1cqw;align-items:flex-start;background:#F7EEDD;border:1px solid #E8D3AE;border-inline-start:.5cqw solid var(--gold);border-radius:.8cqw;padding:1cqw 1.4cqw;margin-bottom:1.3cqw;color:#5A3D0E}
@@ -444,6 +450,7 @@ table.grid.short td.rowlbl,table.grid.short thead th:first-child{width:2.6em;min
   .dk-chart figcaption{font-size:15px}
   .dk-legend{gap:4px 12px;font-size:.85rem}.dk-legend i{width:10px;height:10px;margin-inline-end:4px}
   .dk-img{max-height:none}
+  .dk-imgs.n3{grid-template-columns:1fr 1fr}.dk-imgs .dk-img,.dk-imgs.n4 .dk-img{max-height:none}
   .dk-ic{width:20px;height:20px}
   .dk-goal header{padding:10px 12px;gap:8px}.dk-goal .gn{font-size:13px;padding:2px 9px}.dk-goal h3{font-size:18px}
   .dk-goals.n2,.dk-goals.n3{grid-template-columns:1fr;gap:12px}.dk-goals.n3 .dk-goal h3{font-size:18px}
