@@ -145,6 +145,9 @@
         throw new Error(res && res.error);
       }
       D = res.data || {};
+      /* לא בחניכות (מיטל, 7.12.26 — כמו בתובה): רכז.ת חניכות לא נחשב תפקיד חסר בכפר עקב, אור דניאל וסור באהר */
+      if (D.school && D.nispach && D.nispach.missing && { '64103': 1, '42925': 1, '64101': 1 }[String(D.school.semel)])
+        D.nispach.missing = D.nispach.missing.filter(function (m) { return m.indexOf('רכז.ת חניכות') !== 0; });
       if (IS_ADMIN && !AS) return pickSchool();
       if (D.error === 'noschool' || !D.school) return noSchool();
       $('meSchool').textContent = D.school.name;
@@ -288,14 +291,9 @@
     /* נספח */
     if (!n) out.push({ k: 'nispach', t: 'נספח בעלי התפקידים', st: 'err' });
     else if (!n.submitted) out.push({ k: 'nispach', t: 'נספח בעלי התפקידים', st: 'gap', d: 'הנספח עוד לא הוגש.', acts: a(LINK.nispach, 'להגשת הנספח', 1), link: 'nispach' });
-    else if (n.missing.length) {
-      var nm = n.missing.map(function (m) { return m.split(' — ')[0]; });
-      out.push({ k: 'nispach', t: 'נספח בעלי התפקידים', st: 'gap',
-        d: 'הנספח הוגש ב-' + n.ts + '. חסרים: ' + nm.join(', ') + '.', acts: '<button type="button" class="btn primary sm" data-nsadd="1">הוספת בעל/ת תפקיד</button>', link: 'nispach',
-        html: esc('הנספח הוגש ב-' + n.ts + '.') + whoBox('nispach', (nm.length === 1 ? 'חסר תפקיד אחד' : 'חסרים ' + nm.length + ' תפקידים') + ' — אילו?',
-          nm.map(function (m) { return [esc(m), m]; }), 'תפקידים שחסרים בנספח בעלי התפקידים — ' + D.school.name + ':', '') });
-    }
-    else out.push({ k: 'nispach', t: 'נספח בעלי התפקידים', st: 'done', d: 'הוגש ב-' + n.ts + '. כל התפקידים מאוישים.' });
+    /* חוסר = הנספח לא הוגש. תפקיד לא מאויש מוצג ב'בעלי התפקידים' ולא נספר כחוסר (מיטל, 7.12.26 — כמו בתובה) */
+    else out.push({ k: 'nispach', t: 'נספח בעלי התפקידים', st: 'done', d: 'הוגש ב-' + n.ts + '.' +
+      (n.missing.length ? ' ' + (n.missing.length === 1 ? 'תפקיד אחד לא מאויש' : n.missing.length + ' תפקידים לא מאוישים') + " — מופיע ב'בעלי התפקידים'." : ' כל התפקידים מאוישים.') });
     /* השתלמות מוסדית */
     var BS = 'בחירת ההשתלמות המוסדית';
     if (ST.bs !== 'ok') out.push({ k: 'bs', t: BS, st: ST.bs });
@@ -598,9 +596,9 @@
     if (!n) { rB = failed(); rS = 'לא נטען'; }
     else if (!n.submitted) { rS = tag('', 'הנספח לא הוגש'); rB = '<div class="empty">הנספח עוד לא הוגש.</div><div class="acts"><a class="btn primary sm" href="' + LINK.nispach + '" target="_blank" rel="noopener">להגשת הנספח' + I.ext + '</a></div>'; }
     else {
-      rS = n.people.length + ' · ' + (n.missing.length ? tag('', n.missing.length === 1 ? 'חסר תפקיד אחד' : n.missing.length + ' תפקידים חסרים') : tag('ok', 'מאויש'));
+      rS = n.people.length + ' · ' + (n.missing.length ? tag('', n.missing.length === 1 ? 'תפקיד אחד לא מאויש' : n.missing.length + ' לא מאוישים') : tag('ok', 'מאויש'));
       rB = '<div class="small" style="margin-bottom:10px">הנספח הוגש ' + esc(n.ts) + '</div>' + (window.NSADD ? NSADD.box(n) : '');
-      if (n.missing.length) rB += '<div class="miss">' + n.missing.map(function (x) { return tag('', 'חסר: ' + x.split(' — ')[0]); }).join('') + '</div>';
+      if (n.missing.length) rB += '<div class="miss">' + n.missing.map(function (x) { return tag('', 'לא מאויש: ' + x.split(' — ')[0]); }).join('') + '</div>';
       rB += n.people.map(function (q) { return person(String(q.role).split(' — ')[0] + (q.detail ? ' · ' + q.detail : ''), q.name, q.phone, q.email); }).join('');
     }
     h += sec('roles', I.users, 'בעלי התפקידים', rS, rB);
