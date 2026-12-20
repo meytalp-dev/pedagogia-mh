@@ -36,11 +36,13 @@
   }
   function count(n, one, many) { return n === 1 ? one : n + ' ' + many; }
   function fmtDate(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+  /* התאריך היום בישראל, yyyy-mm-dd */
+  function todayIL() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
   function fmtAt(d) { var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(d || ''); return m ? m[3] + '.' + m[2] + ' ' + m[4] : (d || ''); }
 
   var ERR = {
     network: 'אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב.', server: 'משהו השתבש בשרת. מנסים שוב בעוד רגע.',
-    forbidden: 'אין לחשבון הזה הרשאה לפעולה.', notfound: 'הוועדה לא נמצאה.', closed: 'הוועדה סגורה. המנהל.ת יכול.ה לפתוח אותה מחדש.', notclosed: 'חותמים אחרי שסוגרים את הוועדה.', nofile: 'המסמך עדיין לא זמין במערכת החדשה.',
+    forbidden: 'אין לחשבון הזה הרשאה לפעולה.', notfound: 'הוועדה לא נמצאה.', closed: 'הוועדה סגורה. המנהל.ת יכול.ה לפתוח אותה מחדש.', notclosed: 'חותמים אחרי שסוגרים את הוועדה.', early: 'אפשר לסגור את הוועדה רק מיום הוועדה.', nofile: 'המסמך עדיין לא זמין במערכת החדשה.',
     toolong: 'התחום ארוך מדי לשמירה. כדאי לקצר או להעביר חלק לקובץ.', toolarge: 'הקובץ גדול מ-8MB.', toolargeNet: 'מהרשת הזאת אפשר להעלות תמונה עד 3MB. מקטינים את התמונה או מעלים מרשת אחרת (למשל מהטלפון).',imgmax: 'כבר יש 20 תמונות בוועדה הזו. כדי להוסיף, מוחקים תמונה אחרת.', badmail: 'כתובת המייל לא תקינה.', otherschool: 'המייל הזה רשום בנספח בעלי התפקידים בבית ספר אחר, ולכן אי אפשר לשייך אותו לכאן. אם זו טעות, פנו למרחב הפדגוגי.',empty: 'לא נכתב טקסט.',
     notlisted: 'המייל הזה לא ברשימה. אפשר לנסות מייל אחר שלך, או ללחוץ "נתקלתם בבעיה?" למטה.',
     cooldown: 'קוד נשלח לפני פחות מדקה. בודקים במייל (גם בספאם).', quota: 'הגענו למכסת המיילים של היום. מנסים שוב מחר.',
@@ -2316,9 +2318,14 @@
     h += '<div class="acts" style="margin:0 0 14px"><button type="button" class="btn small" id="printBtn">הדפסה / PDF</button>';
     if (!V.caps.rep) h += mailBtn({ id: 'mailSum', cls: 'btn small', label: 'מייל לכלל המשתתפים', to: v.emails, subject: 'סיכום הוועדה המלווה: ' + v.school, lines: sumLines(), html: true });
     if (!V.caps.rep && v.status === 'closed' && v.netEmail) h += mailBtn({ id: 'mailSign', cls: 'btn small', label: 'בקשת חתימה ממנהל.ת האזור', to: v.netEmail, subject: 'חתימה על פרוטוקול הוועדה המלווה: ' + v.school, lines: ['שלום ' + (v.netName || '') + ',', 'פרוטוקול הוועדה המלווה של ' + v.school + ' מוכן לחתימה:', SITE + '#v/' + v.id + '/sign', 'בכניסה מקלידים את המייל הזה ומקבלים קוד.', 'תודה!'] });
-    if (v.status !== 'closed' && canClose) h += '<button type="button" class="btn small primary" id="closeBtn">סגירת הוועדה</button>';
+    /* סוגרים רק מיום הוועדה (השרת אוכף גם הוא) */
+    var early = v.date && v.date > todayIL();
+    if (v.status !== 'closed' && canClose && !early) h += '<button type="button" class="btn small primary" id="closeBtn">סגירת הוועדה</button>';
     if (v.status === 'closed' && V.caps.manage) h += '<button type="button" class="btn small" id="reopenBtn">פתיחה מחדש</button>';
-    h += '</div>' + signCard() + protocolHtml();
+    h += '</div>';
+    if (v.status !== 'closed' && canClose) h += '<p class="rs" style="margin:-6px 0 14px">' + (early ? 'אפשר לסגור את הוועדה מיום הוועדה (' + fmtDate(v.date) + '). ' : '') +
+      'סוגרים את הוועדה אחרי שהתקיימה: הפרוטוקול ננעל לעריכה, נפתחות החתימות, והמשימות עוברות לוועדה הבאה.</p>';
+    h += signCard() + protocolHtml();
     if (V.caps.rep) APP.innerHTML = h; else shell(h);
     $('#printBtn').onclick = function () { window.print(); };
     wireMail();
