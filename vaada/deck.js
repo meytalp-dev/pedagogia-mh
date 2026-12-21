@@ -430,7 +430,7 @@ var VAADA_DECK = (function () {
             var a = PAVG.GAVG && PAVG.GAVG[key]; if (!(a && a[1] > 1)) return '—';
             var d = Math.round((gs - a[0]) * 100);
             if (d > 0) cmk['0,' + ci] = 'good'; else if (d < 0) cmk['0,' + ci] = 'bad';
-            return gw(a[0]) + (d ? (d > 0 ? '  ▲ ' : '  ▼ ') + Math.abs(d) : '');
+            return gw(a[0]);
           };
           ms.table([2.2, 1.2, 1.2, 1.2, 1.2], ['', 'בית הספר', 'ממוצע ארצי', 'ממוצע רשת' + (gwho[0] ? ' ' + gwho[0] + ' (בתי הספר המקצועיים)' : ''), 'ממוצע מגזר' + (gwho[1] ? ' ' + gwho[1] : '')],
             [['תשפ"ז מול ממוצע 3 השנים שקדמו', gw(gs), gav('nat', 2), gav('net:' + gwho[0], 3), gav('sec:' + gwho[1], 4)]], { heading: 'צמיחה / יציבות מול הממוצע', labelFirst: true, fs: 13, mk: cmk });
@@ -440,13 +440,13 @@ var VAADA_DECK = (function () {
         var p = M.p, rows = [];
         /* ממוצעים להשוואה (מיטל, 11.12.26). רשת עם בית ספר אחד — בלי ממוצע רשת (זה בית הספר עצמו) */
         var who = PAVG.SCH[String(v.semel)] || [txt(V.school && V.school.network), ''];
-        /* כל ממוצע עם חץ וצבע: ירוק כשבית הספר מעליו, אדום כשמתחתיו; החץ והמספר — בכמה נקודות אחוז בית הספר מעל/מתחת (מיטל, 11.12.26) */
+        /* כל ממוצע: האחוז וצבע — ירוק כשבית הספר מעליו, אדום כשמתחתיו. בלי החץ והפער בנקודות (מיטל, 21.12.26: "המספרים מבלבלים") */
         var pmk = {};
         function av(key, c, r, ri, ci) {
           var a = PAVG.AVG[key]; if (!(a && a[c] && a[c][1] > 1)) return '—';
           var d = Math.round((Number(r) - a[c][0]) * 100);
           if (d > 0) pmk[ri + ',' + ci] = 'good'; else if (d < 0) pmk[ri + ',' + ci] = 'bad';
-          return pc(a[c][0]) + (d ? (d > 0 ? '  ▲ ' : '  ▼ ') + Math.abs(d) : '');
+          return pc(a[c][0]);
         }
         function prow(label, s, f, r, c) { var x = [label, String(s), String(f), pc(r)], ri = rows.length; return NEWD ? x.concat([av('nat', c, r, ri, 4), av('net:' + who[0], c, r, ri, 5), av('sec:' + who[1], c, r, ri, 6)]) : x; }
         if (p[0]) rows.push(prow('מחזור תשפ"ג (מסיימים תשפ"ה)', p[0], p[1], p[2], 0));
