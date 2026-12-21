@@ -824,6 +824,16 @@ var VAADA_DECK = (function () {
       slides.push(c);
     }
     function addAll(list) { list.forEach(function (s) { add(s); }); }
+    /* תמצית בנקודות (מיטל, 20.12.26: "יותר מדי, תתמצת בבוגרים ובייעוצי בנקודות"): במצגת הוועדה רק הפעולות, במשפט הראשון,
+       והפירוט המלא — שקפי מצגת האב — נפתח מכפתור "פירוט מלא". בלי AI: המשפט הראשון כפי שנכתב, "…" כשיש עוד */
+    function brief(t, max) {
+      max = max || 160;
+      t = txt(t).replace(/^\s*\d+\s*[-–.)]*\s*/, '');
+      var line = t.split('\n')[0], m = line.match(/^.*?[.!?](\s|$)/), first = (m ? m[0] : line).trim();   /* בלי lookbehind: לא נתמך בספארי ישן */
+      if (first.length > max + 10) { var cut = first.lastIndexOf(' ', max); first = first.slice(0, cut > max / 2 ? cut : max); }
+      return first.length < t.trim().length ? first.replace(/[\s.,;:!?]+$/, '') + '…' : first;
+    }
+    function fullMore(id, label) { var ms = master.slides.filter(function (s) { return s.sec === id && !isImg(s) && !s.empty; }); return ms.length ? [{ sec: id, label: label, slides: ms }] : null; }
     /* חלק בלי אף שקף, אבל עם החלטות מהוועדה הקודמת — שקף הסיכום לבד, כדי שלא ייעלמו */
     function flush() { if (pending) prevSlide(); }
 
@@ -908,14 +918,43 @@ var VAADA_DECK = (function () {
     /* חינוך חברתי ערכי וליווי בוגרים: לפני התמדה ונשירה (מיטל, 13.12.26) */
     part('chevrati');
     addAll(ofSec('chevrati').filter(function (s) { return !s.future; }));
-    addAll(ofSec('bogrim'));
+    /* ליווי בוגרים בתמצית: המטרה, שורה לכל שלב בתוכנית, יעד סוף השנה */
+    (function () {
+      var d = sec('bogrim'); if (!d) return;
+      var goal = txt(sval('bogrim', 'goal')), pf = fieldOf(d, 'plan'), pv = sval('bogrim', 'plan') || [], meas = txt(sval('bogrim', 'measure'));
+      var acts = (pf && pf.rows || []).map(function (l, i) { var a = txt((pv[i] || [])[0]); return a ? l + ': ' + brief(a, 110) : ''; }).filter(Boolean);
+      if (!goal && !acts.length && !meas) { addAll(ofSec('bogrim')); return; }
+      var b = new Slide(d.title, SEC_COLOR.bogrim || SEC_COLOR.chevrati, 'bogrim');
+      b.kick = (master.slides.filter(function (x) { return x.sec === 'bogrim'; })[0] || {}).kick || '';
+      b.vis({ type: 'goal', n: 'המטרה', title: goal ? brief(goal) : 'טרם נכתב', acts: acts, res: [], meas: meas ? [meas] : [], heads: ['תוכנית השנה בנקודות', '', 'יעד לסוף השנה'] },
+        [tb([3, 9], null, [['המטרה', goal]].concat(acts.map(function (a) { return ['', a]; }), meas ? [['יעד לסוף השנה', meas]] : []), { labelFirst: true })]);
+      b.more = fullMore('bogrim', 'פירוט מלא: ליווי בוגרים');
+      add(b);
+      addAll(imgsOf('bogrim'));
+    })();
     flush('חינוך חברתי ערכי');
     part('yeutz');
     var yeutzFrom = slides.length;
     function noImg(s) { return !isImg(s); }
     var ht = ofSec('hatmada').filter(noImg);
     addAll(ht.filter(function (s) { return / · נתונים( · המשך)?$/.test(s.title); }).concat(ht.filter(function (s) { return !/ · נתונים( · המשך)?$/.test(s.title); })));
-    addAll(ofSec('yeutz').filter(noImg));
+    /* התחום הייעוצי בתמצית: הגאווה והאתגרים כמו שהם, ולכל יעד — רשימת הפעולות המרכזיות (בלי משאבים ו"איך נדע") */
+    (function () {
+      var d = sec('yeutz'), pf = d && d.fields.filter(function (f) { return f.t === 'plan'; })[0], p = pf ? VAADA_PREFILL.deckValue(V, 'yeutz', pf) : null;
+      var goals = ((p && p.goals) || []).filter(filled);
+      if (!goals.length) { addAll(ofSec('yeutz').filter(noImg)); return; }
+      var ys = ofSec('yeutz').filter(noImg);
+      var head = ys[0] && ys[0].blocks.filter(function (b) { return b.type === 'pair'; });
+      var y = new Slide(d.title, SEC_COLOR.yeutz, 'yeutz');
+      y.kick = (ys[0] || {}).kick || '';
+      goals.forEach(function (g, i) {
+        var acts = (g.rows || []).filter(filled).map(function (r) { return brief(r[0]); }).filter(Boolean);
+        y.vis({ type: 'goal', n: 'יעד ' + (i + 1), title: brief(g.g), acts: acts, res: [], meas: [], heads: ['פעולות מרכזיות', '', ''] }, goalAlt(g, 'יעד ' + (i + 1), ['פעולות מרכזיות', 'משאבים ותוכניות', 'איך נדע שהצלחנו']));
+      });
+      y.more = fullMore('yeutz', 'פירוט מלא: תחום ייעוצי טיפולי');
+      if (head && head.length) { var h = new Slide(d.title, SEC_COLOR.yeutz, 'yeutz'); h.kick = y.kick; h.blocks = head; add(h); }
+      add(y);
+    })();
     var shT = txt(sval('shiluv', 'total'));
     if (shT) {
       var sh = new Slide('תלמידים זכאים לסלי שילוב', SEC_COLOR.shiluv, 'shiluv').set({ kick: 'ייעוץ־טיפול' });
