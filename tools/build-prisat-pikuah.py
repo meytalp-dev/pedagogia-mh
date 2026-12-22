@@ -34,12 +34,15 @@ import openpyxl
 sys.stdout.reconfigure(encoding='utf-8')
 
 DL   = r'C:/Users/meyta/Downloads'
-SITE = os.path.join(DL, 'pedagogia-mh')
+SITE = os.environ.get('PM_SITE') or os.path.join(DL, 'pedagogia-mh')
 OUT  = os.path.join(SITE, 'prisat-pikuah.html')
 X_PRISA  = os.path.join(DL, 'פריסת פיקוח 05.10.2026.xlsx')
 X_SCHOOL = os.path.join(DL, 'בתי ספר תשפז מעודכן 30.08.2026.xlsx')
 X_NETS   = os.path.join(DL, 'אנשי קשר עמותות ורשתות תשפז מעודכן 10.9.2026.xlsx')
-UPDATED  = 'מעודכן ל-5.10.2026 · הנהלות הרשתות: 10.9.2026'
+UPDATED  = 'מעודכן ל-22.12.2026 · הנהלות הרשתות: 10.9.2026'
+# שינויי מפקח.ת פדגוגי.ת אחרי קובץ הפריסה — דורסים את הקובץ (סמל ← מפקחים)
+#   מיטל 22.12.26: תפן ליזמות → ליאת צבר; עמל טייבה ב' → יסמין אמון
+SUP_OVERRIDE = {'52920': ['ליאת צבר'], '44011': ['יסמין אמון']}
 # סמל שהשתנה בפריסה ועדיין לא ברשימת בתי הספר: סמל חדש ← סמל ישן (פרטים נלקחים מהישן)
 SEMEL_OLD = {'64101': '64104'}   # צור באהר, פריסה 5.10.2026
 
@@ -150,6 +153,8 @@ for r in pr[1:]:
                         ther=clean(r[cT]).replace('ד"ר', 'ד״ר'))
 if len(prisa) != 64:
     sys.exit('בפריסה %d מוסדות ולא 64 — עוצרים' % len(prisa))
+for _s, _sups in SUP_OVERRIDE.items():
+    prisa[_s]['sups'] = list(_sups)
 
 # ── 3. רשימת בתי הספר ───────────────────────────────────────────────────────────
 sr = rows_of(X_SCHOOL)
