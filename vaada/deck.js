@@ -111,6 +111,16 @@ var VAADA_DECK = (function () {
     }
     function addFormTable(sl, f, value, opts) {
       var rows = tableRows(f, value);
+      /* sum: בלי שורות שיש בהן רק שם מגמה, ובסוף שורת "סך הכל" מחושבת (מיטל, 22.12.26) */
+      if (f.sum) {
+        rows = rows.filter(function (r) { return r.slice(1).some(function (x) { return x !== ''; }); });
+        if (rows.length) rows.push(f.cols.map(function (c, j) {
+          if (j === 0) return 'סך הכל';
+          var s = 0, any = false;
+          rows.forEach(function (r) { var n = numOf(r[j]); if (n != null) { s += n; any = true; } });
+          return any ? String(Math.round(s * 100) / 100) : '';
+        }));
+      }
       if (!rows.length) return false;
       var head = (f.rows ? [''] : []).concat(f.cols.map(function (c) { return c.l; }));
       var cw = opts && opts.colW ? opts.colW : head.map(function (h, i) { return f.rows && i === 0 ? 1.5 : 1; });
@@ -261,7 +271,7 @@ var VAADA_DECK = (function () {
         if (!er.length) sl.aside = 'פירוט: בגרות ותכנון';
         var bg = get('bagrut');
         if (txt(bg.v)) bsl().table([3, 9], null, [['זכאות לבגרות', txt(bg.v)]], { labelFirst: true });
-        ['bsubj', 'tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
+        ['bsubj', 'trackm', 'tracks'].forEach(function (k) { var x = get(k); if (hasValue(x.f, x.v)) addFormTable(bsl(), x.f, x.v, { fs: 14 }); });
         return;
       }
       if (sec.id === 'taasuka') {

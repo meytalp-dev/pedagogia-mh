@@ -595,3 +595,6 @@ input[type=text],input[type=email],input[type=date],input[type=search],input[inp
 .clash p{margin:0 0 10px}
 .clash-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .clash small{color:var(--muted)}
+/* שורת "סך הכל" מחושבת בטבלה עם sum (22.12.26) */
+table.grid tfoot td{background:var(--paper);font-variant-numeric:tabular-nums}
+table.grid tfoot b[data-sumc]{display:block;padding:4px 8px}

@@ -824,8 +824,24 @@
     f.cols.forEach(function (c) { h += '<th scope="col">' + esc(c.l) + '</th>'; });
     h += (f.add ? '<th aria-label="מחיקה"></th>' : '') + '</tr></thead><tbody>';
     for (var r = 0; r < n; r++) h += tableRow(f, val, r, off);
-    h += '</tbody></table></div>' + (f.add ? '<button type="button" class="link" data-addrow="' + f.k + '">+ הוספת שורה</button>' : '') + '</div>';
+    h += '</tbody>' + (f.sum ? sumFoot(f, val) : '') + '</table></div>' + (f.add ? '<button type="button" class="link" data-addrow="' + f.k + '">+ הוספת שורה</button>' : '') + '</div>';
     return h;
+  }
+  /* sum: שורת "סך הכל" מחושבת לעמודות המספרים (מיטל, 22.12.26). ב-tfoot, ולכן readTable לא קורא ולא שומר אותה */
+  function sumOf(rows, i) {
+    var s = 0, any = false;
+    (rows || []).forEach(function (r) { var n = parseFloat(r && r[i]); if (!isNaN(n)) { s += n; any = true; } });
+    return any ? String(Math.round(s * 100) / 100) : '';
+  }
+  function sumFoot(f, val) {
+    return '<tfoot><tr class="sumrow">' + f.cols.map(function (c, i) {
+      return c.t === 'num' ? '<td data-l="' + esc(c.l) + '"><b data-sumc="' + i + '">' + esc(sumOf(val, i)) + '</b></td>' : '<td class="rowlbl"><b>' + (i === 0 ? 'סך הכל' : '') + '</b></td>';
+    }).join('') + (f.add ? '<td></td>' : '') + '</tr></tfoot>';
+  }
+  function sumRefresh(tb) {
+    if (!tb || !$('[data-sumc]', tb)) return;
+    var rows = $$('tbody tr', tb).map(function (tr) { var o = []; $$('[data-cell]', tr).forEach(function (c) { o[+c.getAttribute('data-c')] = c.value; }); return o; });
+    $$('[data-sumc]', tb).forEach(function (b) { b.textContent = sumOf(rows, +b.getAttribute('data-sumc')); });
   }
   function tableRow(f, val, r, off) {
     var h = '<tr>' + (f.rows ? '<td class="rowlbl">' + esc(f.rows[r]) + '</td>' : '');
@@ -1190,6 +1206,7 @@
     }
     form.addEventListener('input', function (e) {
       if (e.target.hasAttribute('data-num')) e.target.value = e.target.value.replace(/[^\d.]/g, '');
+      if (e.target.closest) sumRefresh(e.target.closest('[data-table]'));
       changed(e.target);
     });
     form.addEventListener('change', function (e) {
@@ -1205,6 +1222,7 @@
       } else if (t.hasAttribute('data-delrow')) {
         var tb = t.closest('[data-table]');
         t.closest('tr').parentNode.removeChild(t.closest('tr'));
+        sumRefresh(tb);
         changed(tb);
         steps.rebuild();
       } else if ((k = t.getAttribute('data-addrep'))) {
