@@ -820,7 +820,7 @@
     /* שורות ממוספרות (1, 2, 3): עמודת התווית צרה, כדי שלא תיראה כמו שדה (מיטל, 5.11.26) */
     var short = rows && rows.every(function (l) { return l.length <= 2; });
     var h = '<div class="f"><span class="lbl">' + esc(f.l) + (tag || '') + '</span>' + (f.h ? '<span class="hint">' + esc(f.h) + '</span>' : '') +
-      (off ? '<span class="hint rasmi-hint">תא שמסומן "' + esc(VAADA_PREFILL.RASMI_LABEL) + '" לא נערך. ממלאים רק את מה שחסר.</span>' : '') + '<div class="tblw"><table class="grid' + (tight ? ' tight' : '') + (short ? ' short' : '') + '" data-table="' + f.k + '"><thead><tr>' + (rows ? '<th></th>' : '');
+      (off ? '<span class="hint rasmi-hint">תא שמסומן "' + esc(VAADA_PREFILL.RASMI_LABEL) + '" לא נערך. ממלאים רק את מה שחסר.</span>' : '') + '<div class="tblw"><table class="grid' + (tight ? ' tight' : '') + (short ? ' short' : '') + '" data-table="' + f.k + '"' + (f.of ? ' data-of="' + f.of + '"' : '') + '><thead><tr>' + (rows ? '<th></th>' : '');
     f.cols.forEach(function (c) { h += '<th scope="col">' + esc(c.l) + '</th>'; });
     h += (f.add ? '<th aria-label="מחיקה"></th>' : '') + '</tr></thead><tbody>';
     for (var r = 0; r < n; r++) h += tableRow(f, val, r, off);
@@ -834,14 +834,23 @@
     return any ? String(Math.round(s * 100) / 100) : '';
   }
   function sumFoot(f, val) {
-    return '<tfoot><tr class="sumrow">' + f.cols.map(function (c, i) {
+    /* טבלה עם שורות קבועות (f.rows): "סך הכל" בעמודת התוויות */
+    return '<tfoot><tr class="sumrow">' + (f.rows ? '<td class="rowlbl"><b>סך הכל</b></td>' : '') + f.cols.map(function (c, i) {
       return c.t === 'num' ? '<td data-l="' + esc(c.l) + '"><b data-sumc="' + i + '">' + esc(sumOf(val, i)) + '</b></td>' : '<td class="rowlbl"><b>' + (i === 0 ? 'סך הכל' : '') + '</b></td>';
-    }).join('') + (f.add ? '<td></td>' : '') + '</tr></tfoot>';
+    }).join('') + (f.add ? '<td></td>' : '') + '</tr>' +
+      (f.of ? '<tr class="sumwarn" hidden><td colspan="' + (f.cols.length + (f.rows ? 1 : 0) + (f.add ? 1 : 0)) + '" data-sumwarn></td></tr>' : '') + '</tfoot>';
   }
   function sumRefresh(tb) {
     if (!tb || !$('[data-sumc]', tb)) return;
     var rows = $$('tbody tr', tb).map(function (tr) { var o = []; $$('[data-cell]', tr).forEach(function (c) { o[+c.getAttribute('data-c')] = c.value; }); return o; });
     $$('[data-sumc]', tb).forEach(function (b) { b.textContent = sumOf(rows, +b.getAttribute('data-sumc')); });
+    /* of: הסכום מול שדה אחר בטופס — תמונת עתיד מול מספר הבוגרים במחזור (מיטל, 22.12.26) */
+    var of = tb.getAttribute('data-of'), w = $('[data-sumwarn]', tb);
+    if (!of || !w) return;
+    var src = $('[data-f="' + of + '"]'), tot = parseFloat(src && src.value), sum = parseFloat(sumOf(rows, 0));
+    var bad = !isNaN(tot) && !isNaN(sum) && sum > tot;
+    w.textContent = bad ? 'סכום השורות (' + sum + ') גדול ממספר הבוגרים במחזור (' + tot + '). כדאי לבדוק את המספרים.' : '';
+    w.parentNode.hidden = !bad;
   }
   function tableRow(f, val, r, off) {
     var h = '<tr>' + (f.rows ? '<td class="rowlbl">' + esc(f.rows[r]) + '</td>' : '');
@@ -914,7 +923,7 @@
     var hint = f.h ? '<span class="hint">' + esc(f.h) + '</span>' : '';
     if (f.t === 'area') return '<label class="f"><b>' + esc(f.l) + tag + '</b>' + hint + '<textarea data-f="' + f.k + '">' + esc(val) + '</textarea></label>';
     if (f.t === 'yn') return '<label class="f"><b>' + esc(f.l) + tag + '</b>' + hint + '<select data-f="' + f.k + '"><option value=""></option><option' + (val === 'כן' ? ' selected' : '') + '>כן</option><option' + (val === 'לא' ? ' selected' : '') + '>לא</option></select></label>';
-    return '<label class="f"><b>' + esc(f.l) + tag + '</b>' + hint + '<input type="text"' + (f.t === 'num' ? ' inputmode="numeric"' : '') + ' data-f="' + f.k + '" value="' + esc(val) + '"></label>';
+    return '<label class="f"><b>' + esc(f.l) + tag + '</b>' + hint + '<input type="text"' + (f.t === 'num' ? ' inputmode="numeric" data-num' : '') + ' data-f="' + f.k + '" value="' + esc(val) + '"></label>';
   }
 
   /* קריאת הערך מהטופס */
@@ -1204,9 +1213,11 @@
       if (tag) tag.parentNode.removeChild(tag);
       queue(k, readField(form, f));
     }
+    $$('[data-of]', form).forEach(sumRefresh);   /* התראת הסכום מוצגת כבר בפתיחה, אם המספרים שנשמרו לא מסתדרים */
     form.addEventListener('input', function (e) {
       if (e.target.hasAttribute('data-num')) e.target.value = e.target.value.replace(/[^\d.]/g, '');
       if (e.target.closest) sumRefresh(e.target.closest('[data-table]'));
+      if (e.target.hasAttribute('data-f')) $$('[data-of="' + e.target.getAttribute('data-f') + '"]', form).forEach(sumRefresh);
       changed(e.target);
     });
     form.addEventListener('change', function (e) {

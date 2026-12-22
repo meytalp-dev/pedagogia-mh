@@ -364,14 +364,26 @@ var VAADA_DECK = (function () {
             addFormTable({ table: function (cw, h, r, op) { gsl.blocks[gsl.blocks.length - 1].alt.push(tb(cw, h, r, op)); } }, gr.f, gv);
           }
         }
-        var fu = get('future'), fr = tableRows(fu.f, fu.v);
+        /* תמונת עתיד בפורמט האחיד (מיטל, 22.12.26): מספר ואחוז מתוך בוגרי המחזור. לא מולא — הטבלה הקודמת, כמו קודם */
+        var fu = get('future'), fr = tableRows(fu.f, fu.v), fuHead = fu.f ? fu.f.l : 'תמונת עתיד', fNote = '', fTiles = null;
+        var fn = get('futN'), ft = get('fut'), fN = numOf(txt(fn.v));
+        var ftr = ft.f ? tableRows(ft.f, ft.v).filter(function (r) { return numOf(r[1]) != null; }) : [];
+        if (ftr.length) {
+          /* בכרטיס: האחוז גדול, מספר התלמידים בכותרת ("המספרים מבלבלים", מיטל). בטבלה: שניהם */
+          fuHead = 'תמונת עתיד';
+          fTiles = ftr.map(function (r) { var n = numOf(r[1]); return fN ? [r[0] + ' · ' + n + ' בוגרים', Math.round(n / fN * 100) + '%'] : [r[0], String(n)]; });
+          fr = ftr.map(function (r) { var n = numOf(r[1]); return [r[0], fN ? n + ' (' + Math.round(n / fN * 100) + '%)' : String(n)]; });
+          if (fN) { fTiles.unshift(['בוגרי המחזור', String(fN)]); fr.unshift(['בוגרי המחזור', String(fN)]); }
+          fNote = txt(get('futNote').v);
+        }
         /* "לא רלוונטי" לא תופס כרטיס גדול בשקף (מיטל, 20.12.26) */
         if (NEWD) fr = fr.filter(function (r) { return !/^\s*(לא רלוונטי|לא רלבנטי|אין|-|—)?\s*$/.test(r[1] || ''); });
         if (fr.length) {
           var fsl = sl.blocks.length && !NEWD ? S(sec.title + ' · תמונת עתיד', color, sec.id) : sl;
           fsl.future = !NEWD;   /* במצגת הוועדה: עם הנתונים הרוחביים בהתחלה (מיטל, 11.12.26) */
           if (fsl === sl && !NEWD) sl.title = sec.title + ' · תמונת עתיד';
-          fsl.vis({ type: 'stats', items: fr.map(function (r) { return [r[0], r[1]]; }) }, [tb([3, 9], null, fr, { labelFirst: true, heading: fu.f.l })]);
+          fsl.vis({ type: 'stats', items: fTiles || fr.map(function (r) { return [r[0], r[1]]; }) }, [tb([3, 9], null, fr, { labelFirst: true, heading: fuHead })]);
+          if (fNote) fsl.table([3, 9], null, [['תמונת עתיד: הערות', fNote]], { labelFirst: true });
         }
         if (!sl.blocks.length) slides.splice(slides.indexOf(sl), 1);
         return;

@@ -571,6 +571,8 @@ input[type=text],input[type=email],input[type=date],input[type=search],input[inp
   table.grid.tight td{width:auto;border-top:0}
   table.grid.tight td.rowlbl{display:flex;align-items:center;background:transparent;color:var(--ink);min-width:0}
   table.grid.tight td[data-l]::before{display:none}
+  table.grid tfoot tr.sumwarn:not([hidden]){display:block}
+  table.grid tfoot tr.sumwarn td{display:block;width:auto}
   .fbar{flex-wrap:nowrap;gap:4px;margin-bottom:6px}
   .fbar a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:4px 6px;font-size:.8rem;line-height:1.15}
   .fbar.instep{display:none}
@@ -598,3 +600,5 @@ input[type=text],input[type=email],input[type=date],input[type=search],input[inp
 /* שורת "סך הכל" מחושבת בטבלה עם sum (22.12.26) */
 table.grid tfoot td{background:var(--paper);font-variant-numeric:tabular-nums}
 table.grid tfoot b[data-sumc]{display:block;padding:4px 8px}
+/* of: הסכום גדול מהשדה שמולו — תמונת עתיד מול מספר הבוגרים (22.12.26) */
+table.grid tfoot tr.sumwarn td{background:var(--warn-soft);color:#4A3210;font-weight:600;padding:8px 10px;border-inline-start:4px solid var(--warn)}
