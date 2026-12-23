@@ -204,6 +204,7 @@ ul.plain li{margin:3px 0}
 /* צבע לתא (מיטל, 11.12.26): ירוק = צמיחה / מעל הדומים / משתתף בהכשרה; אדום = ירידה / 10% מתחת לדומים / חסר */
 .dk-tb td.mk-good{background:#DCEFD8;color:#1F5A2A;font-weight:700}
 .dk-tb td.mk-bad{background:#F9DAD6;color:#8E2219;font-weight:700}
+.dk-tb td.mk-up::after,.dk-tb td.mk-down::after{font-size:.7em;margin-inline-start:.35em;color:var(--sl-muted);vertical-align:.1em}.dk-tb td.mk-up::after{content:'▲'}.dk-tb td.mk-down::after{content:'▼'}
 .dk-stats .st.mk-good{background:#DCEFD8;border-top-color:#2E7D3A}.dk-stats .st.mk-good b.big{color:#1F5A2A}
 .dk-stats .st.mk-bad{background:#F9DAD6;border-top-color:#B3261E}.dk-stats .st.mk-bad b.big{color:#8E2219}
 .dk-stats.txtonly{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.2cqw}

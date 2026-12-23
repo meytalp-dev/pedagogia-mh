@@ -23,6 +23,8 @@
   /* מטמון בין דף לדף (8.12.26, "הטעינה איטית"): בתוך אותה ועדה מציגים מיד את מה שכבר נטען ומרעננים ברקע.
      WR סופר כתיבות לשרת: תשובת רענון שהתחילה לפני כתיבה, או בזמן כתיבה, נזרקת — כדי לא לדרוס את מה שנשמר עכשיו */
   var READ_ACTIONS = ['board', 'vaada', 'live', 'school', 'file', 'past', 'pastFile', 'supPrep', 'help'];
+  var IMG_CACHE = {};
+  var LOCAL_WRITES = ['save', 'note', 'noteDel', 'taskSave', 'taskDel', 'taskStatus', 'preNote', 'preNoteDel', 'preReply'];
   var WR = { seq: 0, live: 0 }, VRAW = '', V_AT = 0, SCH_AT = 0;
 
   /* ===== עזרים ===== */
@@ -55,7 +57,8 @@
     var body = Object.assign({ action: action, token: S.token }, data || {});
     var write = READ_ACTIONS.indexOf(action) < 0;
     /* כל כתיבה (חוץ משמירת שדה בתחום, שמעדכנת את S.V בעצמה) מבטלת את המטמון: אחריה טוענים מהשרת כמו קודם */
-    var drop = write && action !== 'save';
+    /* גם הערות, החלטות והערות פיקוח מעדכנות את S.V בעצמן: בלי זה, אחרי כל הערה בוועדה המעבר לשקף הבא טען את כל הוועדה מחדש (מיטל, 22.12.26: "איטיות בהעברה בין הדפים") */
+    var drop = write && LOCAL_WRITES.indexOf(action) < 0;
     if (write) { WR.seq++; WR.live++; S.SCH = null; }
     if (drop) V_AT = 0;
     /* ApiRoute (../api-route.js): ברשת שחוסמת את גוגל (משרד העבודה) עוברים דרך api.pedagogiamh.co.il */
@@ -442,7 +445,9 @@
     if (S.V && S.V.v.id === id && withVaada.keep) { withVaada.keep = false; return then(); }
     withVaada.keep = false;
     /* אותה ועדה כבר טעונה (לפני פחות משתי דקות): מציגים מיד, ומרעננים ברקע לכל היותר פעם ב-20 שניות */
-    if (S.V && S.V.v.id === id && Date.now() - V_AT < 120000) {
+    /* בתוך המצגת (שקף לשקף) גם אחרי שתי דקות: דיון ארוך על שקף לא מעכב את השקף הבא, והרענון רץ ברקע (מיטל, 22.12.26) */
+    var pg = location.hash.split('/')[2];
+    if (S.V && S.V.v.id === id && V_AT && (Date.now() - V_AT < 120000 || pg === 'live' || pg === 'all')) {
       /* קודם מנקים את הדף הקודם, כמו בטעינה רגילה: שדה שנסגר עכשיו נשמר לתחום שלו, לפני שהתור עובר לתחום הבא */
       loading();
       then();
@@ -1888,9 +1893,16 @@
       if (e.key === 'ArrowLeft' && n < slides.length - 1) go(base + (n + 1));
       if (e.key === 'ArrowRight' && n > 0) go(base + (n - 1));
     };
+    /* תמונה שכבר הורדה נשמרת בזיכרון: חזרה לשקף לא מורידה אותה שוב מהשרת (22.12.26). עד 30 תמונות, אחרי זה מתחילים מחדש */
     $$('[data-img]').forEach(function (img) {
       img.addEventListener('load', fitSoon);
-      api('file', { fileId: img.getAttribute('data-img') }).then(function (r) { if (r.ok) img.src = 'data:' + r.mime + ';base64,' + r.b64; }).catch(function () {});
+      var fid = img.getAttribute('data-img');
+      if (IMG_CACHE[fid]) { img.src = IMG_CACHE[fid]; return; }
+      api('file', { fileId: fid }).then(function (r) {
+        if (!r.ok) return;
+        if (Object.keys(IMG_CACHE).length >= 30) IMG_CACHE = {};
+        img.src = IMG_CACHE[fid] = 'data:' + r.mime + ';base64,' + r.b64;
+      }).catch(function () {});
     });
     if (!secId) return;
     wirePrev(secId);

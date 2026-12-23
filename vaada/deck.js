@@ -146,7 +146,8 @@ var VAADA_DECK = (function () {
     var cover = S('', C.gold, '');
     cover.cover = { year: v.year, school: txt(v.school), date: dmy(v.date), rec: txt(v.recName) };
 
-    /* סיכום מהוועדה הקודמת (השם מ-7.12.26, קודם "מה סיכמנו") */
+    /* סיכום מהוועדה הקודמת (השם מ-7.12.26, קודם "מה סיכמנו"). בוועדות החדשות אחרי שקף הסיפור הבית ספרי, ולא מיד אחרי הפתיחה (מיטל, 22.12.26) */
+    function prevSlides() {
     var prev = (V.prev && V.prev.tasks) || [];
     var prevDone = prev.filter(function (t) { return t.draft !== 'כן' || t.refStatus; });
     if (prevDone.length) {
@@ -155,6 +156,8 @@ var VAADA_DECK = (function () {
     }
     var prevGaps = ((V.prev && V.prev.recs) || []).filter(function (r) { return r.ref; });
     if (prevGaps.length) S('הפערים שזוהו ב' + V.prev.label).set({ kick: 'הוועדה הקודמת' }).table([6, 6], ['פער', 'מה קרה'], prevGaps.map(function (r) { return [r.text, r.ref]; }));
+    }
+    if (!NEWD) prevSlides();
 
     /* תמונות שהועלו לתחום ("תמונות לשקפים"): שקף לכל תמונה, אחרי התחום */
     function imgSlides(sec) {
@@ -442,7 +445,7 @@ var VAADA_DECK = (function () {
         if (NEWD && g[0] && g[4]) { gmk['0,4'] = gmk['0,6'] = g[0] >= g[4] ? 'good' : 'bad'; }
         ms.table([1.4, 1, 1, 1, 1, 1.4, 1.4], ['', 'תשפ"ד', 'תשפ"ה', 'תשפ"ו', 'תשפ"ז', 'ממוצע 3 שנים שקדמו', 'יחס צמיחה / יציבות'],
           [['מספר לומדים', n0(g[3]), n0(g[2]), n0(g[1]), n0(g[0]), n0(g[4]), g[4] ? pc(g[5]) : '']], { heading: 'מדד צמיחה / יציבות', labelFirst: true, fs: 14, mk: gmk });
-        /* ממוצעי צמיחה להשוואה, כמו בהתמדה (מיטל, 16.12.26: "ממוצע"): ירוק כשבית הספר מעל הממוצע, אדום כשמתחת.
+        /* ממוצעי צמיחה להשוואה, כמו בהתמדה (מיטל, 16.12.26: "ממוצע"). בלי צבע, חץ קטן: ▲ בית הספר מעל הממוצע, ▼ מתחת (מיטל, 22.12.26).
            כאן במילים (עלייה/ירידה) ולא בסימן, כי בטבלה שמעל היחס מוצג בערך מוחלט */
         if (NEWD && g[4] && g[5] != null && g[5] !== '') {
           var gwho = PAVG.SCH[String(v.semel)] || [txt(V.school && V.school.network), ''];
@@ -451,7 +454,7 @@ var VAADA_DECK = (function () {
           var gav = function (key, ci) {
             var a = PAVG.GAVG && PAVG.GAVG[key]; if (!(a && a[1] > 1)) return '—';
             var d = Math.round((gs - a[0]) * 100);
-            if (d > 0) cmk['0,' + ci] = 'good'; else if (d < 0) cmk['0,' + ci] = 'bad';
+            if (d > 0) cmk['0,' + ci] = 'up'; else if (d < 0) cmk['0,' + ci] = 'down';
             return gw(a[0]);
           };
           ms.table([2.2, 1.2, 1.2, 1.2, 1.2], ['', 'בית הספר', 'ממוצע ארצי', 'ממוצע רשת' + (gwho[0] ? ' ' + gwho[0] + ' (בתי הספר המקצועיים)' : ''), 'ממוצע מגזר' + (gwho[1] ? ' ' + gwho[1] : '')],
@@ -462,12 +465,12 @@ var VAADA_DECK = (function () {
         var p = M.p, rows = [];
         /* ממוצעים להשוואה (מיטל, 11.12.26). רשת עם בית ספר אחד — בלי ממוצע רשת (זה בית הספר עצמו) */
         var who = PAVG.SCH[String(v.semel)] || [txt(V.school && V.school.network), ''];
-        /* כל ממוצע: האחוז וצבע — ירוק כשבית הספר מעליו, אדום כשמתחתיו. בלי החץ והפער בנקודות (מיטל, 21.12.26: "המספרים מבלבלים") */
+        /* כל ממוצע: האחוז וחץ קטן — ▲ בית הספר מעליו, ▼ מתחתיו. בלי צבע (מיטל, 22.12.26) ובלי הפער בנקודות (21.12.26: "המספרים מבלבלים") */
         var pmk = {};
         function av(key, c, r, ri, ci) {
           var a = PAVG.AVG[key]; if (!(a && a[c] && a[c][1] > 1)) return '—';
           var d = Math.round((Number(r) - a[c][0]) * 100);
-          if (d > 0) pmk[ri + ',' + ci] = 'good'; else if (d < 0) pmk[ri + ',' + ci] = 'bad';
+          if (d > 0) pmk[ri + ',' + ci] = 'up'; else if (d < 0) pmk[ri + ',' + ci] = 'down';
           return pc(a[c][0]);
         }
         function prow(label, s, f, r, c) { var x = [label, String(s), String(f), pc(r)], ri = rows.length; return NEWD ? x.concat([av('nat', c, r, ri, 4), av('net:' + who[0], c, r, ri, 5), av('sec:' + who[1], c, r, ri, 6)]) : x; }
@@ -510,7 +513,7 @@ var VAADA_DECK = (function () {
       rg.chart([{ name: '% זכאות לתעודת מקצוע', labels: gy.map(function (y) { return YH[y]; }), values: gy.map(function (y) { return z[y] && z[y].pct != null ? z[y].pct : null; }) }],
         { title: '% זכאות לתעודת מקצוע לאורך השנים', percent: true, colors: ['D9A441'] }, 2.6);
     }
-    o.sections.forEach(function (sec) { oneSec(sec); imgSlides(sec); if (sec.id === 'netunim') { metricsSlide(); rasmiSlide(); } });
+    o.sections.forEach(function (sec) { oneSec(sec); imgSlides(sec); if (sec.id === 'sipur' && NEWD) prevSlides(); if (sec.id === 'netunim') { metricsSlide(); rasmiSlide(); } });
 
     /* המלצות המפקח.ת */
     var recs = V.recs || [];
@@ -879,8 +882,7 @@ var VAADA_DECK = (function () {
     S('לוח הזמנים של הוועדה', C.gold, '').set({ kick: 'סדר היום', edit: '' })
       .vis({ type: 'agenda', items: lz }, [tb([1.4, 7, 3], ['דקות', 'מה', 'מציג.ה'], lz, { fs: lz.length > 9 ? 13 : 15 })]);
 
-    /* חלק המנהל.ת */
-    part('general');
+    /* חלק המנהל.ת. סיכום הוועדה הקודמת של החלק הכללי — אחרי הסיפור הבית ספרי ("תעודת הזהות" של בית הספר), לא לפניו (מיטל, 22.12.26) */
     var dropL = {};
     (sec('sipur') ? sec('sipur').fields : []).forEach(function (f) { if (SIPUR_DROP[f.k]) dropL[f.l] = 1; });
     ofSec('sipur').forEach(function (s) {
@@ -891,6 +893,7 @@ var VAADA_DECK = (function () {
       }).filter(Boolean);
       if (bl.length) add(s, bl);
     });
+    part('general');
     var netT = sec('netunim') ? sec('netunim').title : '', stL = sec('netunim') ? fieldOf(sec('netunim'), 'students').l : '';
     var netRest = [];
     ofSec('netunim').forEach(function (s) {
@@ -1213,7 +1216,7 @@ var VAADA_DECK = (function () {
       return '<tr>' + r.map(function (t, i) {
         var lab = O.labelFirst && i === 0, l = b.head && b.head[i] ? ' data-l="' + esc(b.head[i]) + '"' : '';
         var cls = lab ? 'lab' : O.trendCol === i && t ? 'trend' + (t.charAt(0) === '▲' ? ' up' : t.charAt(0) === '▼' ? ' down' : '') : '';
-        /* צבע לתא (מיטל, 11.12.26): O.mk['שורה,עמודה'] = good (ירוק) · bad (אדום). רק בהצגה וב-PDF, לא ב-PowerPoint */
+        /* צבע לתא (מיטל, 11.12.26): O.mk['שורה,עמודה'] = good (ירוק) · bad (אדום) · up/down (חץ קטן בלי צבע). רק בהצגה וב-PDF, לא ב-PowerPoint */
         var mk = O.mk && O.mk[ri + ',' + i];
         if (mk) cls = (cls ? cls + ' ' : '') + 'mk-' + mk;
         return '<td' + l + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</td>';
