@@ -110,6 +110,23 @@ ul.d li{margin:2px 0}
 .gtab td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
 .files a{display:inline-flex;gap:6px;align-items:center;margin-inline-end:12px}
 .nochange{color:var(--muted);font-size:14px}
+/* פגישה + הערה למדריך (23.12.26) */
+.mt{font-size:13.5px;white-space:nowrap}
+.mt.past{color:var(--muted)} .mt.none{color:var(--muted);font-style:italic}
+.fb{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;display:grid;gap:10px}
+.fb .meet{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;color:var(--navy)}
+.fb label{font-weight:700;color:var(--navy);font-size:14.5px}
+.fb textarea{width:100%;min-height:110px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;resize:vertical}
+.fb .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.main{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.main:hover{background:#234b66}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.fb .to{font-size:13.5px;color:var(--muted)}
+.fb .ok{color:var(--green);font-weight:700;font-size:13.5px}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:9;box-shadow:var(--shadow-m)}
+.full{margin-top:14px}
+.full .mod{border-color:var(--line)}
+.full .src{font-size:13.5px;color:var(--muted);margin:4px 0 0}
 footer{text-align:center;color:#7d8a97;font-size:.8rem;margin-top:40px;line-height:1.8}
 footer a{color:#7d8a97}
 </style>
@@ -192,9 +209,53 @@ footer a{color:#7d8a97}
       document.getElementById('app').hidden = false;
       document.getElementById('folder').href = r.folder;
       render();
+      loadMenor();
     } catch (e) {
       if (!D) gate.innerHTML = '<b>לא הצלחנו לטעון</b>בדקו את החיבור ורעננו.';
     }
+  }
+
+  /* ---------- מועד הפגישה האישית + מייל המדריך: מהשרת של מנור (הקביעה העצמית בדף pgisha) ---------- */
+  let M = null;
+  async function loadMenor() {
+    if (!D || !D.menor) return;
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(D.menor.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body: JSON.stringify({action:'mslots.export', key: D.menor.key})});
+        const t = await r.text();
+        if (t.trim().startsWith('{')) { const j = JSON.parse(t); if (j.ok) { M = j; render(); } return; }
+      } catch (e) {}
+      await new Promise(res => setTimeout(res, 1500 * (i + 1)));
+    }
+  }
+  const DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+  const meetOf = slug => (M && M.meetings[slug]) || null;
+  const meetPast = m => new Date(m.date + 'T' + m.end + ':00+02:00') < new Date();
+  const meetLbl = m => { const [y, mo, d] = m.date.split('-').map(Number); return 'יום ' + DAYS[new Date(y, mo - 1, d).getDay()] + ' ' + d + '.' + mo + ' · ' + m.start; };
+  const meetCell = slug => {
+    if (!M) return '<span class="mt none">…</span>';
+    const m = meetOf(slug);
+    if (!m) return '<span class="mt none">טרם נקבעה</span>';
+    return `<span class="mt${meetPast(m) ? ' past' : ''}" dir="rtl">${esc(meetLbl(m))}${meetPast(m) ? ' (התקיימה)' : ''}</span>`;
+  };
+  const calLink = (it, m) => {
+    const f = s => s.replace(/[-:]/g, '');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('פגישה אישית עם ' + it.guide + ' — תוכנית הגמר') +
+      '&dates=' + f(m.date) + 'T' + f(m.start) + '00/' + f(m.date) + 'T' + f(m.end) + '00&ctz=Asia/Jerusalem';
+  };
+
+  /* ---------- בלי שורות כפולות (מיטל, 23.12.26) ----------
+     מדריך/ה עם אותה תוכנית בשני מגזרים (כללי + עותק חרדי וכו'): מוצגת רק השורה שבה עבד/ה על המודולות.
+     לא עבד/ה באף אחת — שורה אחת בלבד. תוכניות שונות של אותו מדריך/ה (רבקה: היסטוריה + אזרחות) נשארות. */
+  function shown() {
+    const g = {};
+    D.items.forEach(i => (g[i.slug + '|' + i.program] = g[i.slug + '|' + i.program] || []).push(i));
+    return D.items.filter(i => {
+      const grp = g[i.slug + '|' + i.program];
+      if (grp.length < 2) return true;
+      return grp.some(x => x.state) ? !!i.state : i === grp[0];
+    });
   }
 
   /* ---------- סיכום לכל מדריך×תוכנית ---------- */
@@ -214,7 +275,7 @@ footer a{color:#7d8a97}
   }
 
   function render() {
-    const items = D.items.map(it => Object.assign(it, {S: sum(it)}));
+    const items = shown().map(it => Object.assign(it, {S: sum(it)}));
     document.getElementById('upd').textContent = 'עודכן ' + fmt(D.now);
     const guides = [...new Set(items.map(i => i.slug))];
     const sent = items.filter(i => i.S.state === 'sent').length, work = items.filter(i => i.S.state === 'work').length;
@@ -236,12 +297,13 @@ footer a{color:#7d8a97}
 
     const rows = items.filter(i => (!sec || i.sector === sec) && (!subj || i.subject === subj))
       .sort((a, b) => a.subject.localeCompare(b.subject, 'he') || a.sector.localeCompare(b.sector) || a.guide.localeCompare(b.guide, 'he'));
-    document.getElementById('tbl').innerHTML = `<thead><tr><th>מדריך/ה</th><th>תוכנית</th><th>מגזר</th><th>התקדמות</th>
+    document.getElementById('tbl').innerHTML = `<thead><tr><th>מדריך/ה</th><th>פגישה</th><th>תוכנית</th><th>מגזר</th><th>התקדמות</th>
       <th title="מאושרות · עם תיקונים · דורשות דיון">החלטות</th><th>שכבות</th><th>מחוונים</th><th>קבצים</th><th>עדכון אחרון</th><th>מצב</th></tr></thead><tbody>` +
       rows.map(i => {
         const S = i.S, pct = S.total ? Math.round(S.decided / S.total * 100) : 0;
         return `<tr class="row" data-id="${esc(i.slug + '|' + i.id)}">
-          <td class="nm"><b>${esc(i.guide)}</b></td>
+          <td class="nm"><b>${esc(i.guide)}</b>${i.note && i.note.sentAt ? '<small>הערה נשלחה ' + fmt(i.note.sentAt) + '</small>' : ''}</td>
+          <td>${meetCell(i.slug)}</td>
           <td class="nm">${esc(i.title)}${i.copy ? '<small>עותק מגזרי</small>' : ''}</td>
           <td><span class="sec">${esc(i.sectorLabel)}</span></td>
           <td><div class="bar"><i style="width:${pct}%"></i></div><span class="pct">${S.decided}/${S.total} מודולות</span></td>
@@ -250,7 +312,8 @@ footer a{color:#7d8a97}
           <td>${fmt(S.saved)}</td>
           <td><span class="st ${S.state}">${{sent:'נשלח ' + fmt(S.sent), work:'בעבודה', none:'טרם נכנס/ה'}[S.state]}</span></td></tr>`;
       }).join('') + '</tbody>';
-    if (openId) showDetail(openId, false);
+    const ta = document.getElementById('noteTxt');
+    if (openId && !(ta && document.activeElement === ta)) showDetail(openId, false);   // לא מרעננים באמצע כתיבה
   }
 
   /* ---------- פירוט ---------- */
@@ -275,7 +338,8 @@ footer a{color:#7d8a97}
     const s = it.state;
     let html = `<div class="dhead"><h2>${esc(it.guide)} · ${esc(it.title)} <span class="sec">מגזר ${esc(it.sectorLabel)}</span></h2>
       <button class="btn" id="closeD">סגירה</button></div>`;
-    if (!s) { el.innerHTML = html + '<p class="nochange">עדיין לא נכנס/ה לתוכנית.</p>'; bindClose(); if (scroll) el.scrollIntoView({behavior:'smooth'}); return; }
+    html += fbHtml(it);
+    if (!s) { el.innerHTML = html + '<p class="nochange">עדיין לא נכנס/ה לתוכנית.</p>' + fullHtml(); bindClose(); bindFb(it); if (scroll) el.scrollIntoView({behavior:'smooth'}); return; }
     html += `<p class="upd">עדכון אחרון ${fmt(it.S.saved)} · ${s.submittedAt ? 'נשלח לאישור ' + fmt(s.submittedAt) : 'טרם נשלח לאישור'}</p>`;
     const g = s.general || {};
     const Q = [['missing', 'מה חסר בתוכנית'], ['hours', 'שעות, סדר ופריסה על פני השכבות'], ['assess', 'הערכה ומחוונים'], ['fit', 'התאמה לתלמידים ולמגזר'], ['other', 'הערות נוספות']];
@@ -321,10 +385,178 @@ footer a{color:#7d8a97}
       html += `<div class="mod ${cls}"><div class="mh"><span class="num">${i + 1}</span><b>${esc(m.name || 'ללא שם')}</b>${m.isNew ? '<span class="pill new">מודולה חדשה</span>' : ''}${pill}</div>
         <div class="mb">${body || '<span class="nochange">בלי שינויים או הערות</span>'}</div></div>`;
     });
-    el.innerHTML = html;
+    el.innerHTML = html + fullHtml();
     bindClose();
+    bindFb(it);
     if (scroll) el.scrollIntoView({behavior:'smooth', block:'start'});
   }
+
+  /* ---------- הערה למדריך במייל (23.12.26) ----------
+     נייד: קישור mailto אמיתי שה-href שלו נבנה מחדש בכל הקלדה. מחשב: טיוטת Gmail מ-merhav + הגוף מועתק כ-HTML מימין לשמאל. */
+  const SIGN = 'המרחב הפדגוגי · מינהל הכשרות מקצועיות ופיתוח כוח אדם · משרד העבודה';
+  const FROM = 'merhav@pedagogiamh.co.il';
+  const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && innerWidth < 900);
+  const drafts = {};          // טקסט שהוקלד ועוד לא נשמר — שורד ריענון אוטומטי של הדף
+  let noteT = 0;
+  const emailOf = it => (M && M.emails[it.slug]) || '';
+  const firstName = it => it.guide.split(' ')[0];
+  const noteText = id => { const it = itemById(id); return id in drafts ? drafts[id] : ((it.note && it.note.text) || ''); };
+  const itemById = id => { const [slug, aid] = id.split('|'); return D.items.find(i => i.slug === slug && i.id === aid); };
+  const mailSubject = it => 'תוכנית הלימודים בגמר — ' + it.title + ' (' + it.sectorLabel + ')';
+  function mailParts(it, note) {
+    const m = meetOf(it.slug), when = m && !meetPast(m) ? meetLbl(m).replace(' · ', ' בשעה ') : '';
+    return {
+      hi: 'שלום ' + firstName(it) + ',',
+      intro: 'כמה הערות על תוכנית הלימודים בגמר — ' + it.title + ' (' + it.sectorLabel + '):',
+      note: note.trim(),
+      meet: when ? 'נמשיך לדבר על זה בפגישה שלנו ' + when + '.' : '',
+      link: it.link
+    };
+  }
+  function mailText(it, note) {
+    const p = mailParts(it, note);
+    return [p.hi, '', p.intro, p.note, '', p.meet, 'הקישור לתוכנית: ' + p.link, '', 'תודה,', SIGN].filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+  function mailHtml(it, note) {
+    const p = mailParts(it, note);
+    const para = t => `<p style="margin:0 0 12px">${esc(t).replace(/\n/g, '<br>')}</p>`;
+    return `<div dir="rtl" style="text-align:right;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0f2f52">` +
+      para(p.hi) + para(p.intro) + para(p.note) + (p.meet ? para(p.meet) : '') +
+      `<table role="presentation" cellpadding="0" cellspacing="0" align="right" style="margin:4px 0 16px"><tr><td bgcolor="#2b5a7a" style="border-radius:8px;padding:11px 22px">` +
+      `<a href="${esc(p.link)}" style="color:#ffffff;font-weight:bold;text-decoration:none">לתוכנית שלך</a></td></tr></table><div style="clear:both"></div>` +
+      para('תודה,') + `<p style="margin:0;color:#5b6b7a;font-size:13px">${esc(SIGN)}</p></div>`;
+  }
+  const mailtoHref = (it, note) => 'mailto:' + encodeURIComponent(emailOf(it)) + '?subject=' + encodeURIComponent(mailSubject(it)) + '&body=' + encodeURIComponent(mailText(it, note));
+
+  function fbHtml(it) {
+    const id = it.slug + '|' + it.id, m = meetOf(it.slug), note = noteText(id), em = emailOf(it), mob = isMobile();
+    const meet = !M ? '<span class="mt none">טוענים את מועד הפגישה…</span>'
+      : m ? `<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>פגישה אישית: ${esc(meetLbl(m))}${meetPast(m) ? ' (התקיימה)' : ''}
+           ${meetPast(m) ? '' : `<a class="btn" href="${esc(calLink(it, m))}" target="_blank" rel="noopener">ליומן</a>`}`
+      : '<span class="mt none">טרם נקבעה פגישה אישית (בדף הקביעה של מנור)</span>';
+    const ready = em && note.trim();
+    const sent = it.note && it.note.sentAt ? `<span class="ok">נשלח ${fmt(it.note.sentAt)}</span>` : '';
+    return `<div class="fb">
+      <div class="meet">${meet}</div>
+      <label for="noteTxt">הערה ל${esc(firstName(it))} על התוכנית</label>
+      <textarea id="noteTxt" placeholder="מה לתקן, להשלים או לחשוב עליו לקראת הפגישה">${esc(note)}</textarea>
+      <div class="acts">
+        ${mob
+          ? `<a class="btn main" id="mailBtn" href="${ready ? esc(mailtoHref(it, note)) : '#'}" aria-disabled="${ready ? 'false' : 'true'}"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>שליחה במייל</a>`
+          : `<button class="btn main" id="mailBtn" type="button" aria-disabled="${ready ? 'false' : 'true'}"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>טיוטה ב-Gmail</button>`}
+        <span class="to">${!M ? '' : em ? 'אל: <span dir="ltr">' + esc(em) + '</span>' : 'אין כתובת מייל במנור'}</span>
+        <span id="noteSaved" class="to"></span>${sent}
+      </div>
+    </div>`;
+  }
+
+  function bindFb(it) {
+    const id = it.slug + '|' + it.id, ta = document.getElementById('noteTxt'), btn = document.getElementById('mailBtn');
+    if (!ta) return;
+    const sync = () => {
+      const ready = !!(emailOf(it) && ta.value.trim());
+      btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+      if (btn.tagName === 'A') btn.href = ready ? mailtoHref(it, ta.value) : '#';
+    };
+    ta.addEventListener('input', () => {
+      drafts[id] = ta.value; sync();
+      document.getElementById('noteSaved').textContent = '';
+      clearTimeout(noteT); noteT = setTimeout(() => saveNote(it, ta.value), 1200);
+    });
+    ta.addEventListener('blur', () => { if (id in drafts) { clearTimeout(noteT); saveNote(it, drafts[id]); } });
+    btn.addEventListener('click', e => {
+      if (btn.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+      const note = ta.value;
+      if (btn.tagName !== 'A') {
+        const box = document.createElement('div');
+        box.contentEditable = 'true'; box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        box.innerHTML = mailHtml(it, note); document.body.appendChild(box);
+        const r = document.createRange(); r.selectNode(box.firstElementChild);   // כולל העטיפה עם dir="rtl"
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        // ה-HTML נכתב ללוח במפורש: העתקת הבחירה לבדה מאבדת את העטיפה עם dir="rtl"
+        const onCopy = ev => { ev.clipboardData.setData('text/html', mailHtml(it, note)); ev.clipboardData.setData('text/plain', mailText(it, note)); ev.preventDefault(); };
+        document.addEventListener('copy', onCopy);
+        let ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+        document.removeEventListener('copy', onCopy);
+        sel.removeAllRanges(); box.remove();
+        const url = 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(FROM) + '&view=cm&fs=1&to=' + encodeURIComponent(emailOf(it)) +
+          '&su=' + encodeURIComponent(mailSubject(it)) + (ok ? '' : '&body=' + encodeURIComponent(mailText(it, note)));
+        window.open(url, '_blank', 'noopener');
+        toast(ok ? 'נפתחה טיוטה מ-merhav. לחצי בגוף המייל ו-Ctrl+V' : 'נפתחה טיוטה מ-merhav עם הנוסח');
+      } else {
+        toast('בדקי שבשורת "מאת" מופיע merhav@pedagogiamh.co.il');
+      }
+      saveNote(it, note, true);
+    });
+  }
+
+  async function saveNote(it, text, sent) {
+    const id = it.slug + '|' + it.id;
+    try {
+      const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({action:'note', k:K, slug:it.slug, a:it.id, text, sent: !!sent})});
+      const j = JSON.parse(await r.text());
+      if (!j.ok) throw new Error(j.error);
+      it.note = j.note;
+      if (drafts[id] === text) delete drafts[id];
+      const s = document.getElementById('noteSaved');
+      if (s && openId === id) s.textContent = 'נשמר';
+      if (sent) render();
+    } catch (e) {
+      const s = document.getElementById('noteSaved');
+      if (s && openId === id) s.textContent = 'לא נשמר. ננסה שוב';
+      setTimeout(() => { if (drafts[id] === text || sent) saveNote(it, text, sent); }, 4000);
+    }
+  }
+
+  function toast(t) {
+    const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = t;
+    document.body.appendChild(el); setTimeout(() => el.remove(), 5000);
+  }
+
+  /* ---------- התוכנית המלאה ----------
+     מי שכבר נכנס/ה: הנוסח הנוכחי מתוך המצב שלו/ה (כולל תיקונים). מי שעוד לא: הנוסח המקורי מהשרת, לפי בקשה. */
+  const fullOpen = {}, progCache = {};
+  const fullHtml = () => `<div class="full" id="full">${fullOpen[openId]
+    ? '<button class="btn" type="button" id="fullBtn">הסתרת התוכנית המלאה</button><div id="fullBody">' + fullBody(itemById(openId)) + '</div>'
+    : '<button class="btn" type="button" id="fullBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>הצגת התוכנית המלאה</button>'}</div>`;
+  const li = arr => arr.length ? `<ul class="d">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<span class="empty">—</span>';
+  function fullBody(it) {
+    let mods, src;
+    if (it.state) {
+      const txt = a => (a || []).filter(x => !x.gone && (x.text || '').trim()).map(x => x.text);
+      mods = it.state.modules.filter(m => !m.gone).map(m => ({name: m.name, knowledge: txt(m.knowledge), skills: txt(m.skills),
+        apprenticeship: m.apprenticeship, assessment: m.assessment, hours: m.hours, methods: txt(m.methods)}));
+      src = 'הנוסח הנוכחי, כולל התיקונים של ' + it.guide + '. מודולות שהוצע למחוק לא מוצגות.';
+    } else {
+      const p = progCache[it.program];
+      if (!p) { loadProgram(it); return '<p class="nochange">טוענים את התוכנית…</p>'; }
+      mods = p.modules.map(m => ({name: m.name, knowledge: m.knowledge || [], skills: m.skills || [], apprenticeship: m.apprenticeship,
+        assessment: m.assessment, hours: m.hours, methods: m.methods || []}));
+      src = 'הנוסח המקורי. ' + it.guide + ' עדיין לא נכנס/ה לתוכנית.';
+    }
+    return `<p class="src">${esc(src)}</p>` + mods.map((m, i) => `<div class="mod"><div class="mh"><span class="num">${i + 1}</span><b>${esc(m.name || 'ללא שם')}</b>${m.hours ? `<span class="pill none">${esc(m.hours)} שעות</span>` : ''}</div>
+      <div class="mb"><div class="blk"><h4>ידע</h4>${li(m.knowledge)}</div><div class="blk"><h4>מיומנות</h4>${li(m.skills)}</div>
+      ${(m.apprenticeship || '').trim() ? `<div class="blk"><h4>חניכות / התנסות</h4>${esc(m.apprenticeship)}</div>` : ''}
+      ${(m.assessment || '').trim() ? `<div class="blk"><h4>תוצר למידה / אופן הערכה</h4>${esc(m.assessment)}</div>` : ''}
+      ${m.methods.length ? `<div class="blk"><h4>דרכי הוראה</h4>${li(m.methods)}</div>` : ''}</div></div>`).join('');
+  }
+  async function loadProgram(it) {
+    if (progCache[it.program] === 0) return;
+    progCache[it.program] = 0;
+    try {
+      const r = await getJSON(API + '?mode=program&k=' + encodeURIComponent(K) + '&id=' + encodeURIComponent(it.program));
+      if (!r.ok) throw new Error(r.error);
+      progCache[it.program] = r.program;
+    } catch (e) { delete progCache[it.program]; }
+    const fb = document.getElementById('fullBody');
+    if (fb && openId === it.slug + '|' + it.id) fb.innerHTML = progCache[it.program] ? fullBody(it) : '<p class="nochange">לא הצלחנו לטעון את התוכנית. נסו שוב.</p>';
+  }
+  document.getElementById('detail').addEventListener('click', e => {
+    if (!e.target.closest('#fullBtn')) return;
+    fullOpen[openId] = !fullOpen[openId];
+    document.getElementById('full').outerHTML = fullHtml();
+  });
   function attList(a) {
     const f = (a.files || []), l = (a.links || []).filter(x => x.url);
     if (!f.length && !l.length) return '';
@@ -343,14 +575,14 @@ footer a{color:#7d8a97}
   document.getElementById('subj').addEventListener('change', e => { subj = e.target.value; render(); });
   document.getElementById('refresh').addEventListener('click', load);
   document.getElementById('copyMiss').addEventListener('click', () => {
-    const list = D.items.filter(i => sum(i).state !== 'sent').map((i, n) => `${n + 1}. ${i.guide} — ${i.title} (${i.sectorLabel})${sum(i).state === 'work' ? ' · התחיל/ה' : ''}`).join('\n');
+    const list = shown().filter(i => sum(i).state !== 'sent').map((i, n) => `${n + 1}. ${i.guide} — ${i.title} (${i.sectorLabel})${sum(i).state === 'work' ? ' · התחיל/ה' : ''}`).join('\n');
     navigator.clipboard.writeText('טרם שלחו את אישור התוכנית:\n' + list).then(() => {
       const b = document.getElementById('copyMiss'); const t = b.innerHTML; b.textContent = 'הועתק'; setTimeout(() => b.innerHTML = t, 1500);
     });
   });
   document.getElementById('csv').addEventListener('click', () => {
     const head = ['מדריך/ה', 'תחום', 'תוכנית', 'מגזר', 'הוחלט', 'מודולות', 'מאושרות', 'עם תיקונים', 'דורשות דיון', 'הוצע למחוק', 'שכבות', 'מחוונים', 'קבצים', 'עדכון אחרון', 'נשלח'];
-    const rows = D.items.map(i => { const S = sum(i); return [i.guide, i.subject, i.title, i.sectorLabel, S.decided, S.total, S.ok, S.fix, S.talk, S.gone, S.grades, S.rubrics, S.att, fmt(S.saved), S.sent ? fmt(S.sent) : '']; });
+    const rows = shown().map(i => { const S = sum(i); return [i.guide, i.subject, i.title, i.sectorLabel, S.decided, S.total, S.ok, S.fix, S.talk, S.gone, S.grades, S.rubrics, S.att, fmt(S.saved), S.sent ? fmt(S.sent) : '']; });
     const csv = '﻿' + [head, ...rows].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
