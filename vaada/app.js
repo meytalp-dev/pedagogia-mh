@@ -206,17 +206,22 @@
       if (!r.ok) return failed(r.error);
       var me = r.me;
       if (me.principalOf.length === 1 && !me.all && r.schools.length === 1) { location.replace('#s/' + me.principalOf[0]); return; }
-      if (!r.schools.length) return viewMine(me);
+      if (!r.schools.length || me.role === 'holder') return viewMine(me, r.schools);
       viewBoard(r);
     }).catch(function () {});
   }
 
   /* בעל.ת תפקיד או רשם.ת: רק מה ששויך */
-  function viewMine(me) {
+  function viewMine(me, schools) {
     var h = '<div class="head"><h1>הוועדה המלווה</h1><p>אלה הפריטים שהמנהל.ת שייך.ה אליך.</p></div>';
     var byV = {};
     me.assigned.forEach(function (a) { (byV[a.vid] = byV[a.vid] || []).push(a.sec); });
     h += '<div class="card">';
+    /* רכז.ת פדגוגי.ת: גם המצגת המלאה, כמו המנהל.ת (מיטל, 24.12.26) */
+    (schools || []).forEach(function (s) {
+      var sv = s.vaadot.filter(function (x) { return x.stage === 'a'; })[0];
+      if (sv) h += '<a class="row" href="#v/' + esc(sv.id) + '/all"><span class="rm"><span class="rt">המצגת המלאה של הוועדה</span><br><span class="rs">' + esc(s.name) + '</span></span><span class="tag info">צפייה</span></a>';
+    });
     me.recorderOf.forEach(function (id) { h += '<a class="row" href="#v/' + esc(id) + '"><span class="rm"><span class="rt">רישום הפרוטוקול של הוועדה</span></span><span class="tag info">רשם.ת</span></a>'; });
     (me.netOf || []).forEach(function (id) { h += '<a class="row" href="#v/' + esc(id) + '/sign"><span class="rm"><span class="rt">פרוטוקול הוועדה וחתימה</span></span><span class="tag info">מנהל.ת אזור</span></a>'; });
     Object.keys(byV).forEach(function (vid) {
