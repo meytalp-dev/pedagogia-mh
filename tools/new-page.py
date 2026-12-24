@@ -12,7 +12,7 @@
 """
 import argparse, io, os, re, sys
 
-SHELL = 'bikur-sadir.html'   # עמוד נהלים תקין — מקור המעטפת
+SHELL = 'hachala.html'   # עמוד נהלים תקין — מקור המעטפת
 
 
 def slice_shell(path):

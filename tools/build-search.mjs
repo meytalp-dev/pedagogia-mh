@@ -25,6 +25,7 @@ const MAX_TEXT = 2600; // תווי טקסט לעמוד — מספיק להתאמ
 
 /* עמודים שאינם חלק מהאתר הציבורי (טפסים, גיליונות, תבניות) */
 const SKIP = new Set([
+  "bikur-sadir.html", "tofes-divuach-chodshi.html", "michtav-kabas.html", "michtav-sium-limudim.html", // הפניות לנוהל המאוחד klita-miyun.html (24.12.26)
   "rishum-mekav.html",
   "tochniyot-megamot.html", // מוסתר מ-7.10.26 — הטופס הפך לאנגלית ומתמטיקה, פריט 05 חזר ל"בקרוב"
   "chomrei-megamot.html", "milon-megamot.html", // חומרים ומילון מהמפקחים המקצועיים (11.12.26) — מוסתרים עד שמיטל תחליט לקשר
@@ -105,8 +106,6 @@ const CAT_OF = {
   "career-rakaz.html": "career",
 
   "preda-yb.html": "pedagogi",
-  "bikur-sadir.html": "nehalim",
-  "michtav-kabas.html": "nehalim",
   "michtav-aklim.html": "nehalim",
   "hachala.html": "nehalim",
 
@@ -133,8 +132,6 @@ const CAT_OF = {
   "klita-miyun.html": "nehalim",
   "chasimat-kfulim.html": "nehalim",
   "sherut-leumi.html": "nehalim",
-  "michtav-sium-limudim.html": "nehalim",
-  "tofes-divuach-chodshi.html": "nehalim",
 
   "hishtalmuyot.html": "hadracha",
   "hishtalmut-gmul.html": "hadracha",
@@ -167,9 +164,7 @@ const EXTRA_KEYS = {
   "prisat-pikuah.html": "מפקחים מפקחת חלוקת בתי ספר מערך טיפולי רשתות עמותות סמל מוסד",
   "work-plans.html": "תוכנית עבודה יעדים מדדים בעלי תפקידים",
   "nispach-baaley-tafkidim.html": "נספח בעלי תפקידים טופס מילוי מקוון הגשה מפקח מינוי",
-  "tofes-divuach-chodshi.html": "היעדרויות נוכחות דיווח חודשי",
-  "michtav-kabas.html": "קב\"ס ביקור סדיר נשירה",
-  "bikur-sadir.html": "קב\"ס נוכחות היעדרות נשירה",
+  "klita-miyun.html": "קב\"ס ביקור סדיר נוכחות היעדרות היעדרויות נשירה התמדה גריעה דיווח חודשי מכתב סיום לימודים ויתור סודיות",
   "install.html": "אפליקציה נייד מסך הבית PWA",
   "tools/index.html": "מחוללים משחקים חידונים מצגות אינפוגרפיקה AI",
   "gantt.html": "לוח שנה מועדים צוותים תאריכים",
