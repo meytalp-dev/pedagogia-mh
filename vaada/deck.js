@@ -13,7 +13,7 @@ var VAADA_DECK = (function () {
   var FONT = 'David';
   var C = { blue: '3088C9', green: '359937', red: 'EB5859', purple: '9481BB', gold: 'A2752C', ink: '1A1A1A', muted: '595959', line: '8C8C8C', dark: '156082' };
   var TINT = { '3088C9': 'A6CAEC', '359937': 'B4E5A2', 'EB5859': 'FBD5D1', '9481BB': 'DDD3EC', '156082': 'A6CAEC' };
-  var SEC_COLOR = { dualit: C.green, gmar: C.green, chanichut: C.green, taasuka: C.green, mgamot: C.green, hatmada: C.purple, chevrati: C.red, yeutz: C.purple, shiluv: C.purple, aklim: C.purple, rigshi: C.purple };
+  var SEC_COLOR = { dualit: C.green, gmar: C.green, chanichut: C.green, taasuka: C.green, mgamot: C.green, hatmada: C.purple, chevrati: C.red, yeutz: C.purple, shiluv: C.purple, aklim: C.purple, rigshi: C.purple, sal: C.gold };
   /* ממוצעי התמדה (מיטל, 11.12.26): ארצי, רשת ומגזר (יהודי / חרדי / ערבי, לפי מגזר בפריסת הפיקוח; מיטל אישרה את החלוקה).
      סכום המסיימים חלקי סכום המתחילים בכל מחזור, מ-oz6r1 (Metrics.js). בלי 42925, 64101, 64103 — אין להם נתוני התמדה.
      AVG: nat / net:<רשת> / sec:<מגזר> → [מחזור תשפ"ג, מחזור תשפ"ד], כל אחד [שיעור, מספר בתי ספר]. SCH: סמל → [רשת, מגזר].
@@ -182,11 +182,42 @@ var VAADA_DECK = (function () {
         if (txt(it.body)) s.table([12], null, [[txt(it.body)]]);
       });
     }
+    /* סל התוכניות (מיטל, 24.12.26): במצגת האב בלבד. שקפים לכל רכיב, רק אחרי שהמנהל.ת התחיל.ה לסמן; לפני כן שקף אחד שאומר שטרם סומן.
+       החלוקה לשקפים כאן ולא ב-paginate, כי צבעי התאים (mk) נקבעים לפי מספר השורה בשקף */
+    function salSlides(sec) {
+      var rows = VAADA.salRows(V.sal, val(sec, sec.fields[0])), any = rows.some(function (r) { return r.dn || r.go || r.ni != null; });
+      if (!any) {
+        if (rows.length && v.status !== 'closed') S(sec.title, SEC_COLOR.sal, sec.id).set({ empty: true, kick: sec.g }).table([12], null, [['התוכניות טרם סומנו · ממלא.ת: ' + sec.who]]);
+        return;
+      }
+      var colW = [5, 1.5, 1.4, 1.4, 1.4, 1.5], head = ['תוכנית', 'שכבות', 'עלות', 'ביצוע', 'הצלחה', VAADA.SAL_MARKS[2][1]], none = 'טרם סומן';
+      VAADA.SAL_COMP.forEach(function (c) {
+        var list = rows.filter(function (r) { return r.k === c[0]; }), pages = [[]], left = PAGE_LINES - 1.4;
+        list.forEach(function (r) {
+          var cells = [r.n, r.g, r.c == null ? '' : Math.round(r.c).toLocaleString('en-US') + ' ₪', VAADA.salText('dn', r.dn) || none, r.dn === 'y' ? VAADA.salText('ok', r.ok) || none : '—', VAADA.salText('go', r.go) || none];
+          var L = rowLines({ colW: colW, opts: { fs: 14 } }, cells) + 0.3;
+          if (L > left && pages[pages.length - 1].length) { pages.push([]); left = PAGE_LINES - 1.4; }
+          left -= L;
+          pages[pages.length - 1].push({ r: r, cells: cells });
+        });
+        if (list.length) pages.forEach(function (pg, i) {
+          var mk = {};
+          pg.forEach(function (x, ri) {
+            if (x.r.dn === 'y') mk[ri + ',3'] = 'good'; else if (x.r.dn === 'n') mk[ri + ',3'] = 'bad';
+            if (x.r.ok) mk[ri + ',4'] = x.r.ok === 'y' ? 'good' : 'bad';
+            if (x.r.go === 'y') mk[ri + ',5'] = 'good';
+          });
+          S(sec.title + ' · ' + c[1] + (pages.length > 1 ? ' (' + (i + 1) + ' מתוך ' + pages.length + ')' : ''), SEC_COLOR.sal, sec.id).set({ kick: sec.g })
+            .table(colW, head, pg.map(function (x) { return x.cells; }), { fs: 14, mk: mk });
+        });
+      });
+    }
     /* התחומים לפי סדר המצגת */
     function oneSec(sec) {
       /* קובץ ב"תמונות לשקפים" מקבל שקף משלו, ולא מחזיק לבד שקף ריק של התחום */
       var hasFile = (V.files || []).some(function (x) { return x.sec === sec.id && x.field !== 'img'; });
       if (sec.id === 'shkafim') return ownSlides(sec);
+      if (sec.id === 'sal') return salSlides(sec);
       /* ציוני האקלים נכנסים רק כשקפים משלהם, לא כטבלה נוספת בשקף התחום */
       var scoresF = sec.id === 'aklim' ? fieldOf(sec, 'scores') : null;
       var aklimT = scoresF ? aklimSlides(val(sec, scoresF), scoresF, sec.id) : [];
@@ -701,7 +732,7 @@ var VAADA_DECK = (function () {
     /* כל שקפי הנתונים של תחום ממצגת האב (טבלאות, גרפים, תמונות). כל תחום נכנס פעם אחת (מיטל, 15.11.26) */
     var used = {};
     function secSlides(id) {
-      if (!id || id === 'shkafim' || used[id]) return;
+      if (!id || id === 'shkafim' || id === 'sal' || used[id]) return;   /* סל התוכניות: במצגת האב בלבד (מיטל, 24.12.26) */
       used[id] = true;
       master.slides.filter(function (s) { return s.sec === id && !s.empty && !s.diyun; }).forEach(function (s) { slides.push(s); });
     }

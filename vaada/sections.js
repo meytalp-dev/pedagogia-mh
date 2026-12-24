@@ -147,6 +147,9 @@ var VAADA = (function () {
       { k: 'c109', t: 'area', l: 'תכנית עבודה עבור הכנה ועידוד גיוס לשירות משמעותי (קוד 109)' },
       { k: 'c113', t: 'area', l: 'תכניות עבודה להעשרה בבתי ספר פנימייתיים (קוד 113)' }
     ] },
+    /* סל התוכניות (מיטל, 24.12.26): רק המנהל.ת מסמנ.ת, גם אחרי שהוועדה נסגרה (late). לא נספר בתחומים. במצגת האב בלבד.
+       הערך: { m: { <id>: { dn, ok, go } }, nw: [{ k, n, g, dn, ok, go }] }. התוכניות עצמן ב-Sal.js בשרת */
+    { id: 'sal', g: 'תוכניות', title: 'סל התוכניות תשפ"ז', who: 'מנהל.ת', dom: 'acher', opt: true, late: true, fields: [{ k: 'it', t: 'sal', l: 'סל התוכניות תשפ"ז' }] },
     { id: 'acher', g: 'תוכניות', title: 'אחר לבחירת ביה"ס', who: 'מנהל.ת', dom: 'acher', opt: true, fields: [plan('plan')] },
     /* שקפים שבית הספר מוסיף בעצמו, עם תמונות אם רוצים (מיטל, 8.11.26) */
     { id: 'shkafim', g: 'תוכניות', title: 'שקפים שלנו', who: 'מנהל.ת', dom: 'acher', opt: true, fields: [
@@ -183,5 +186,26 @@ var VAADA = (function () {
   /* כמה תחומים נספרים למונה: תחום רשות לא נספר */
   function required(stage) { return sections(stage).filter(function (s) { return !s.opt; }); }
 
-  return { sections: sections, section: section, required: required, DOMS: DOMS, STATUSES: STATUSES, STAGES: STAGES, YEAR: YEAR };
+  /* ===== סל התוכניות: רכיבים, סימונים, והרשימה עם הסימונים (משמש את הטופס, המצגת וההזנה לנוער) ===== */
+  var SAL_COMP = [['a', 'מקצוע וחניכות'], ['t', 'ייעוצי-טיפולי'], ['p', 'פדגוגיה חדשנית'], ['h', 'חברתי-ערכי']];
+  var SAL_MARKS = [
+    ['dn', 'ביצוע', [['y', 'בוצע'], ['n', 'לא בוצע'], ['w', 'עדיין לא']]],
+    ['ok', 'הצלחה', [['y', 'מוצלח'], ['n', 'לא מוצלח']]],
+    ['go', 'תשפ"ח', [['y', 'ממשיכים'], ['n', 'לא ממשיכים']]]
+  ];
+  function salText(mark, v) {
+    for (var i = 0; i < SAL_MARKS.length; i++) if (SAL_MARKS[i][0] === mark) for (var j = 0; j < SAL_MARKS[i][2].length; j++) if (SAL_MARKS[i][2][j][0] === v) return SAL_MARKS[i][2][j][1];
+    return '';
+  }
+  /* הצלחה נספרת רק כשהתוכנית בוצעה. ni = המקום ברשימת התוכניות שהמנהל.ת הוסיפ.ה */
+  function salRows(list, it) {
+    it = it || {};
+    var m = it.m || {}, out = [];
+    function row(o, x) { x = x || {}; o.dn = x.dn || ''; o.ok = o.dn === 'y' ? x.ok || '' : ''; o.go = x.go || ''; out.push(o); }
+    (list || []).forEach(function (r) { row({ id: r[0], k: r[1], n: r[2], g: r[3] || '', d: r[4] || '', c: r[5] == null ? null : r[5] }, m[r[0]]); });
+    (it.nw || []).forEach(function (x, i) { if (String(x.n || '').trim()) row({ ni: i, k: x.k, n: String(x.n).trim(), g: String(x.g || '').trim(), d: '', c: null }, x); });
+    return out;
+  }
+
+  return { SAL_COMP: SAL_COMP, SAL_MARKS: SAL_MARKS, salText: salText, salRows: salRows, sections: sections, section: section, required: required, DOMS: DOMS, STATUSES: STATUSES, STAGES: STAGES, YEAR: YEAR };
 })();

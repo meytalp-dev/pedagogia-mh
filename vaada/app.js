@@ -495,7 +495,9 @@
   function secs() { return VAADA.sections(S.V.v.stage); }
   function visibleSecs() { var V = S.V; return secs().filter(function (s) { return V.caps.full || V.caps.mine.indexOf(s.id) > -1; }); }
   function secStatus(id) { var x = S.V.secs[id]; return x ? x.status : ''; }
+  function optLbl(s) { return s.opt && !s.late ? ' (רשות)' : ''; }
   function statusTag(id) {
+    if (id === 'sal') { var sc = salCount(salRowsNow()); return '<span class="tag' + (sc.all && sc.on === sc.all ? ' ok' : sc.on ? ' info' : '') + '">' + (sc.all ? 'סומנו ' + sc.on + ' מתוך ' + sc.all : 'טרם התחיל') + '</span>'; }
     var st = secStatus(id);
     if (st === 'done') return '<span class="tag ok">הושלם</span>';
     if (st === 'started') return '<span class="tag info">בעבודה</span>';
@@ -572,6 +574,8 @@
       ['tasks', 'החלטות ומשימות', V.tasks.length ? 'בוצעו ' + doneT + ' מתוך ' + V.tasks.length : 'עדיין אין החלטות'],
       ['sign', 'פרוטוקול וחתימות', V.v.status === 'closed' ? 'נחתם על ידי ' + signed + ' מתוך ' + need.length : 'חותמים אחרי סגירת הוועדה']
     ];
+    /* ועדה שנסגרה: הדבר היחיד שעוד ממלאים בה */
+    if (V.v.status === 'closed' && V.caps.edit.indexOf('sal') > -1) { var sc = salCount(salRowsNow()); tiles.unshift(['e/sal', VAADA.section(V.v.stage, 'sal').title, sc.all ? 'סומנו ' + sc.on + ' מתוך ' + sc.all + ' תוכניות' : 'הוספת התוכניות וסימון']); }
     if (V.caps.brief) tiles.push(['brief', 'שיחה מצומצמת', 'מפקח.ת ומנהל.ת בלבד']);
     if (V.caps.hivui) tiles.push(['hivui', 'חיווי להנהלת המינהל', 'תמונת מצב והחלטות מרכזיות']);
     if (V.caps.supPaper) tiles.push(['sup', 'הכנת מפקח.ת', 'שאלות, סימני אזהרה ונתונים']);
@@ -617,13 +621,13 @@
       if (s.g !== g) {
         if (g) h += '</details>';
         g = s.g;
-        var inG = vis.filter(function (x) { return x.g === g; }), doneG = inG.filter(function (x) { return secStatus(x.id) === 'done'; }).length;
+        var inG = vis.filter(function (x) { return x.g === g && !x.late; }), doneG = inG.filter(function (x) { return secStatus(x.id) === 'done'; }).length;
         h += '<details class="secgrp"' + (!V.caps.manage || (nx && nx.g === g) ? ' open' : '') + '><summary><b>' + esc(g) + '</b><span class="rs">' + doneG + ' מתוך ' + inG.length + '</span></summary>';
       }
       var who = whoFills(s.id);
       var pt = V.prev.tasks.filter(function (t) { return t.sec === s.id; });
       var open = pt.filter(function (t) { return !t.refStatus; }).length, pre = preList(s.id).length;
-      h += '<div class="sec-row" data-sec="' + s.id + '"><div class="rm"><a href="#v/' + v.id + '/e/' + s.id + '">' + esc(s.title) + (s.opt ? ' (רשות)' : '') + '</a><br><span class="rs">' +
+      h += '<div class="sec-row" data-sec="' + s.id + '"><div class="rm"><a href="#v/' + v.id + '/e/' + s.id + '">' + esc(s.title) + optLbl(s) + '</a><br><span class="rs">' +
         (who.length ? 'ממלא.ת: ' + esc(who.join(', ')) : 'ממלא.ת: המנהל.ת') + (open ? ' · ' + count(open, 'משימה אחת', 'משימות') + ' מהוועדה הקודמת' : '') + '</span>' +
         (pre ? '<br><span class="tag warn">' + count(pre, 'הערה אחת', 'הערות') + ' של הפיקוח</span>' : '') + '</div>' + statusTag(s.id) + '</div>';
       if (i === vis.length - 1) h += '</details>';
@@ -664,7 +668,7 @@
         (manage ? '<div class="hacts">' + (x.email && x.secs.length ? holderMail(x) : '') + '<button type="button" class="link" data-he="' + esc(x.key) + '">עריכה</button><button type="button" class="link" data-hd="' + esc(x.key) + '">הסרה</button></div>' : '') + '</div>';
     }).join('') : '<div class="empty">אין בעלי תפקידים שממלאים תחומים. התחומים אצל המנהל.ת.</div>') + '</div>';
     var none = secs().filter(function (s) { return !whoFills(s.id).length; });
-    if (none.length) h += '<details class="card"><summary><b>' + count(none.length, 'תחום אחד', 'תחומים') + ' אצל המנהל.ת</b></summary>' + plainList(none.map(function (s) { return esc(s.title) + (s.opt ? ' (רשות)' : ''); })) + '</details>';
+    if (none.length) h += '<details class="card"><summary><b>' + count(none.length, 'תחום אחד', 'תחומים') + ' אצל המנהל.ת</b></summary>' + plainList(none.map(function (s) { return esc(s.title) + optLbl(s); })) + '</details>';
     if (manage && offs.length) h += '<details class="card"><summary>הוסרו (' + offs.length + ')</summary>' + offs.map(function (x) {
       return '<div class="hrow"><div class="rm">' + esc(x.name) + ' <span class="rs">' + esc(x.role || '') + '</span></div><button type="button" class="link" data-hr="' + esc(x.key) + '">החזרה</button></div>';
     }).join('') + '</details>';
@@ -699,7 +703,7 @@
       '<label class="f"><b>שם</b><input type="text" name="name" required value="' + esc(x.name) + '"></label>' +
       '<label class="f"><b>תפקיד</b><input type="text" name="role" placeholder="למשל: רכז.ת מגמה, סגן.ית מנהל.ת" value="' + esc(x.role) + '"></label>' +
       '<label class="f"><b>מייל</b><span class="hint">איתו נכנסים למעגל ומקבלים קוד</span><input type="email" name="email" dir="ltr" required value="' + esc(x.email) + '"></label>' +
-      '<fieldset class="f hsecs"><legend><b>התחומים שהוא.היא ממלא.ת</b></legend>' + secs().map(function (s) {
+      '<fieldset class="f hsecs"><legend><b>התחומים שהוא.היא ממלא.ת</b></legend>' + secs().filter(function (s) { return !s.late; }).map(function (s) {
         return '<label class="chk"><input type="checkbox" value="' + s.id + '"' + (x.secs.indexOf(s.id) > -1 ? ' checked' : '') + '> ' + esc(s.title) + (s.opt ? ' (רשות)' : '') + '</label>';
       }).join('') + '</fieldset>' +
       '<div class="acts"><button class="btn primary small">שמירה</button><button type="button" class="btn small" id="hCancel">ביטול</button></div></form>';
@@ -1199,6 +1203,7 @@
     }
     var h = '<a class="crumb" href="' + (V.caps.full ? '#v/' + v.id + '/fill' : '#') + '">→ ' + (V.caps.full ? 'כל התחומים' : 'התחומים שלי') + '</a>' +
       '<div class="head stephead"><h1>' + esc(sec.title) + '</h1><p>' + esc(v.school) + ' · בלי שמות תלמידים</p></div>';
+    if (secId === 'sal') return viewSal(h + preBox(secId) + prevLine(secId), sec, pending);
     h += preBox(secId) + prevLine(secId) + tuvaBox(secId) + rasmiBox(secId);
     h += '<form class="card" id="sf" onsubmit="return false">' + sec.fields.map(function (f) { return fieldHtml(sec, f); }).join('') + fileHtml(IMG_FIELD, secId) + '</form>';
     var isDone = secStatus(secId) === 'done';
@@ -1288,6 +1293,124 @@
     };
     if (pending) { setSaved('שומר טיוטה שלא נשמרה…'); flush(); }
     else if (Q.clash) showClash(Q);
+  }
+  /* ===== סל התוכניות (מיטל, 24.12.26): רכיב אחד בכל פעם, כמה תוכניות במסך, וסימון בלחיצה =====
+     כל לחיצה נשמרת לבד, דרך אותו תור של שאר התחומים. לחיצה חוזרת על אותו סימון מבטלת אותו */
+  var SAL_AT = { k: 'a', p: 0 }, SAL_PAGE = 5;
+  function salVal() { var x = S.V.secs.sal; return (x && x.data && x.data.it) || {}; }
+  function salRowsNow() { return VAADA.salRows(S.V.sal, salVal()); }
+  function salCount(rows) { return { all: rows.length, on: rows.filter(function (r) { return r.dn; }).length }; }
+  function salMoney(c) { return c == null ? '' : Math.round(c).toLocaleString('en-US') + ' ₪'; }
+  function salSub(r) {
+    var a = [r.g, salMoney(r.c)].filter(Boolean).map(esc).join(' · ');
+    return (r.d ? '<span class="sd">' + esc(r.d) + '</span>' : '') + (a ? '<span class="rs">' + a + '</span>' : '');
+  }
+  function viewSal(top, sec, pending) {
+    var V = S.V, it = JSON.parse(JSON.stringify(salVal())), box, adding = false;
+    it.m = it.m || {}; it.nw = it.nw || [];
+    function of(k) { return VAADA.salRows(V.sal, it).filter(function (r) { return r.k === k; }); }
+    if (!of(SAL_AT.k).length) { var f1 = VAADA.SAL_COMP.filter(function (c) { return of(c[0]).length; })[0]; SAL_AT = { k: f1 ? f1[0] : 'a', p: 0 }; }
+    shell(top + ((V.sal || []).length ? '' : '<div class="card">רשימת התוכניות של בית הספר לא נמצאת במערכת. בוחרים רכיב ומוסיפים את התוכניות שבסל.</div>') +
+      '<form class="card salf" id="sf" onsubmit="return false"></form><div class="savebar snav"><button type="button" class="btn small" id="salP">→ הקודם</button><span class="smid"><span class="rs" id="salPos"></span><span class="saved" id="saved">הכול נשמר אוטומטית</span></span><button type="button" class="btn small primary" id="salN">הבא ←</button></div>');
+    box = $('#sf');
+    wirePrev('sal');
+    function store() {
+      var o = JSON.parse(JSON.stringify(it));
+      if (!Object.keys(o.m).length) delete o.m;
+      if (!o.nw.length) delete o.nw;
+      queue('it', o);
+    }
+    function rowHtml(r) {
+      var key = r.ni != null ? 'n' + r.ni : r.id;
+      return '<div class="salr" data-r="' + key + '"><div class="sn"><b>' + esc(r.n) + '</b>' + salSub(r) + (r.ni != null ? '<button type="button" class="link danger" data-sdel="' + r.ni + '">מחיקה</button>' : '') + '</div><div class="sms">' +
+        VAADA.SAL_MARKS.map(function (m) {
+          if (m[0] === 'ok' && r.dn !== 'y') return '';
+          return '<div class="smk" role="group" aria-label="' + esc(m[1] + ': ' + r.n) + '"><span class="rs">' + esc(m[1]) + '</span><span class="sseg">' + m[2].map(function (x) {
+            return '<button type="button" data-m="' + m[0] + '" data-v="' + x[0] + '" aria-pressed="' + (r[m[0]] === x[0]) + '">' + esc(x[1]) + '</button>';
+          }).join('') + '</span></div>';
+        }).join('') + '</div></div>';
+    }
+    function tabs() {
+      return '<div class="salt" role="group" aria-label="רכיב בסל">' + VAADA.SAL_COMP.map(function (c) {
+        var n = salCount(of(c[0]));
+        return '<button type="button" data-k="' + c[0] + '" aria-pressed="' + (c[0] === SAL_AT.k) + '"><b>' + esc(c[1]) + '</b><span>' + (n.all ? n.on + ' מתוך ' + n.all : 'אין תוכניות') + '</span></button>';
+      }).join('') + '</div>';
+    }
+    function ci() { return VAADA.SAL_COMP.map(function (c) { return c[0]; }).indexOf(SAL_AT.k); }
+    function pagesOf(k) { return Math.max(1, Math.ceil(of(k).length / SAL_PAGE)); }
+    function draw(focus) {
+      var list = of(SAL_AT.k);
+      SAL_AT.p = Math.max(0, Math.min(SAL_AT.p, pagesOf(SAL_AT.k) - 1));
+      var from = SAL_AT.p * SAL_PAGE, part = list.slice(from, from + SAL_PAGE), last = SAL_AT.p === pagesOf(SAL_AT.k) - 1;
+      box.innerHTML = '<div id="salTabs">' + tabs() + '</div>' + (part.map(rowHtml).join('') || '<div class="empty">אין תוכניות ברכיב הזה.</div>') +
+        (!last ? '' : adding ? '<div class="saladd"><label class="f"><b>שם התוכנית</b><span class="hint">בלי שמות של אנשים</span><input type="text" id="saN" maxlength="120"></label><label class="f"><b>שכבות</b><input type="text" id="saG" maxlength="40"></label>' +
+          '<div class="acts"><button type="button" class="btn small primary" id="saOk">הוספה</button><button type="button" class="btn small" id="saNo">ביטול</button></div></div>'
+          : '<button type="button" class="btn small" id="saAdd">+ תוכנית שלא מופיעה ברשימה</button>');
+      $('#salPos').textContent = list.length ? (from + 1) + '–' + (from + part.length) + ' מתוך ' + list.length : '';
+      $('#salP').disabled = !ci() && !SAL_AT.p;
+      $('#salN').disabled = last && ci() === VAADA.SAL_COMP.length - 1;
+      if (focus) { var e = $(focus, box); if (e) e.focus(); }
+    }
+    function move(d) {
+      adding = false;
+      var p = SAL_AT.p + d, i = ci();
+      if (p >= 0 && p < pagesOf(SAL_AT.k)) SAL_AT.p = p;
+      else if (VAADA.SAL_COMP[i + d]) { var k = VAADA.SAL_COMP[i + d][0]; SAL_AT = { k: k, p: d > 0 ? 0 : pagesOf(k) - 1 }; }
+      draw(); window.scrollTo(0, 0);
+    }
+    $('#salP').onclick = function () { move(-1); };
+    $('#salN').onclick = function () { move(1); };
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && /^sa[NG]$/.test(e.target.id)) { e.preventDefault(); $('#saOk').click(); } });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-k')) { SAL_AT = { k: b.getAttribute('data-k'), p: 0 }; adding = false; return draw('[data-k="' + SAL_AT.k + '"]'); }
+      if (b.id === 'saAdd') { adding = true; return draw('#saN'); }
+      if (b.id === 'saNo') { adding = false; return draw('#saAdd'); }
+      if (b.id === 'saOk') {
+        var n = $('#saN').value.trim(), g = $('#saG').value.trim();
+        if (!n) { $('#saN').focus(); return toast('כתבו את שם התוכנית'); }
+        if (it.nw.length >= 60) return toast('אפשר להוסיף עד 60 תוכניות');
+        var o = { k: SAL_AT.k, n: n }; if (g) o.g = g;
+        it.nw.push(o); adding = false; store();
+        SAL_AT.p = pagesOf(SAL_AT.k) - 1;
+        return draw('[data-r="n' + (it.nw.length - 1) + '"] [data-m]');
+      }
+      if (b.hasAttribute('data-sdel')) {
+        var di = Number(b.getAttribute('data-sdel'));
+        if (!confirm('למחוק את "' + it.nw[di].n + '"?')) return;
+        it.nw.splice(di, 1); store(); return draw();
+      }
+      if (b.hasAttribute('data-m')) {
+        var wrap = b.closest('[data-r]'), key = wrap.getAttribute('data-r'), own = key.charAt(0) === 'n', x = own ? it.nw[Number(key.slice(1))] : (it.m[key] = it.m[key] || {});
+        var mk = b.getAttribute('data-m'), v = b.getAttribute('data-v');
+        if (x[mk] === v) delete x[mk]; else x[mk] = v;
+        if (x.dn !== 'y') delete x.ok;
+        if (!own && !Object.keys(x).length) delete it.m[key];
+        store();
+        /* רק השורה והמונים מתעדכנים, כדי שהמסך לא יקפוץ */
+        var r = of(SAL_AT.k).filter(function (y) { return (y.ni != null ? 'n' + y.ni : y.id) === key; })[0];
+        wrap.outerHTML = rowHtml(r);
+        $('#salTabs').innerHTML = tabs();
+        var nb = $('[data-r="' + key + '"] [data-m="' + mk + '"][data-v="' + v + '"]', box); if (nb) nb.focus({ preventScroll: true });
+      }
+    });
+    draw();
+    if (pending) { setSaved('שומר טיוטה שלא נשמרה…'); flush(); }
+    else if (Q.clash) showClash(Q);
+  }
+  /* לקריאה בלבד: רכיב מקופל, התוכניות והסימונים */
+  function salRo() {
+    var rows = salRowsNow();
+    if (!rows.length) return noneVal();
+    return VAADA.SAL_COMP.map(function (c) {
+      var l = rows.filter(function (r) { return r.k === c[0]; }), n = salCount(l);
+      if (!l.length) return '';
+      return '<details class="block"><summary><b>' + esc(c[1]) + '</b> <span class="rs">סומנו ' + n.on + ' מתוך ' + n.all + '</span></summary>' + l.map(function (r) {
+        var t = VAADA.SAL_MARKS.map(function (m) { return r[m[0]] ? '<span class="tag' + (r[m[0]] === 'y' ? ' ok' : r[m[0]] === 'n' ? ' warn' : '') + '">' + esc(VAADA.salText(m[0], r[m[0]])) + '</span>' : ''; }).join(' ');
+        return '<div class="salr"><div class="sn"><b>' + esc(r.n) + '</b>' + salSub(r) + '</div><div class="stags">' + (t.trim() || '<span class="tag">טרם סומן</span>') + '</div></div>';
+      }).join('') + '</details>';
+    }).join('');
   }
   function fieldDef(sec, k) {
     var f = sec.fields.filter(function (x) { return x.k === k; })[0];
@@ -1627,6 +1750,7 @@
   function roField(sec, f) {
     var val = initial(sec.id, f), h = '<div class="f"><span class="lbl">' + esc(f.l) + srcTag(sec.id, f) + '</span>';
     if (f.old && !anyVal(val)) return '';
+    if (f.t === 'sal') return salRo();
     if (f.t === 'table') h += roTable(f, val, sec.id);
     else if (f.t === 'file') {
       var list = S.V.files.filter(function (x) { return x.sec === sec.id && x.field === f.k; });
