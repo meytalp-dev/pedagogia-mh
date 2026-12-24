@@ -44,7 +44,7 @@
 
   var ERR = {
     network: 'אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב.', server: 'משהו השתבש בשרת. מנסים שוב בעוד רגע.',
-    forbidden: 'אין לחשבון הזה הרשאה לפעולה.', notfound: 'הוועדה לא נמצאה.', closed: 'הוועדה סגורה. המנהל.ת יכול.ה לפתוח אותה מחדש.', notclosed: 'חותמים אחרי שסוגרים את הוועדה.', early: 'אפשר לסגור את הוועדה רק מיום הוועדה.', nofile: 'המסמך עדיין לא זמין במערכת החדשה.',
+    forbidden: 'אין לחשבון הזה הרשאה לפעולה.', notfound: 'הוועדה לא נמצאה.', closed: 'הוועדה סגורה. המנהל.ת יכול.ה לפתוח אותה מחדש.', notclosed: 'חותמים אחרי שסוגרים את הוועדה.', early: 'אפשר לסגור את הוועדה רק מיום הוועדה.', incomplete: 'כדי לסגור צריך לפחות 3 החלטות, ולכל אחת אחראי, מדד ומועד.', nofile: 'המסמך עדיין לא זמין במערכת החדשה.',
     toolong: 'התחום ארוך מדי לשמירה. כדאי לקצר או להעביר חלק לקובץ.', toolarge: 'הקובץ גדול מ-8MB.', toolargeNet: 'מהרשת הזאת אפשר להעלות תמונה עד 3MB. מקטינים את התמונה או מעלים מרשת אחרת (למשל מהטלפון).',imgmax: 'כבר יש 20 תמונות בוועדה הזו. כדי להוסיף, מוחקים תמונה אחרת.', badmail: 'כתובת המייל לא תקינה.', otherschool: 'המייל הזה רשום בנספח בעלי התפקידים בבית ספר אחר, ולכן אי אפשר לשייך אותו לכאן. אם זו טעות, פנו למרחב הפדגוגי.',empty: 'לא נכתב טקסט.',
     notlisted: 'המייל הזה לא ברשימה. אפשר לנסות מייל אחר שלך, או ללחוץ "נתקלתם בבעיה?" למטה.',
     cooldown: 'קוד נשלח לפני פחות מדקה. בודקים במייל (גם בספאם).', quota: 'הגענו למכסת המיילים של היום. מנסים שוב מחר.',
@@ -281,7 +281,7 @@
   }
 
   /* ===== מסלול המנהל.ת: הקישור שנשלח למנהלים. אותם עמודים ואותם נתונים, בלי התפריט המלא (מיטל, 5.11.26) ===== */
-  var FOCUS_PAGES = ['prev', 'prep', 'fill', 'holders', 'e', 'deck', 'live', 'all', 'pre'];
+  var FOCUS_PAGES = ['prev', 'prep', 'fill', 'holders', 'e', 'deck', 'live', 'all', 'pre', 'sign'];
   var FOCUS_KEY = 'vaada_focus';
   function focusOn() { try { return sessionStorage.getItem(FOCUS_KEY) === '1'; } catch (e) { return false; } }
   function setFocus(on) { try { if (on) sessionStorage.setItem(FOCUS_KEY, '1'); else sessionStorage.removeItem(FOCUS_KEY); } catch (e) {} }
@@ -289,7 +289,7 @@
     var base = '#v/' + S.V.v.id;
     /* בתוך הצעדים בטלפון הסרגל מוסתר: המסך נשאר למה שממלאים עכשיו */
     var inStep = /\/(e|prep)(\/|$)/.test(location.hash);
-    return '<nav class="fbar' + (inStep ? ' instep' : '') + '" aria-label="השלבים"><a href="' + base + '/fill"' + (cur === 'fill' ? ' aria-current="page"' : '') + '>1. מילוי מצגת האב</a><a href="' + base + '/deck"' + (cur === 'deck' ? ' aria-current="page"' : '') + '>2. המצגת</a></nav>';
+    return '<nav class="fbar' + (inStep ? ' instep' : '') + '" aria-label="השלבים"><a href="' + base + '/fill"' + (cur === 'fill' ? ' aria-current="page"' : '') + '>1. מילוי מצגת האב</a><a href="' + base + '/deck"' + (cur === 'deck' ? ' aria-current="page"' : '') + '>2. המצגת</a><a href="' + base + '/sign"' + (cur === 'sign' ? ' aria-current="page"' : '') + '>3. סיכום וסגירה</a></nav>';
   }
   /* הקישור למנהלים פותח ישר את מילוי מצגת האב. אחריה בוחרים תחנות (מיטל, 5.11.26) */
   function viewFocus(semel) {
@@ -1854,9 +1854,12 @@
     var sl = slides[n], secId = sl.sec, edit = editHref(sl);
     BACK = null;
     var prevN = n > 0 ? '<a class="btn small" href="' + base + (n - 1) + '" id="sPrev">→ הקודם</a>' : '';
-    var nextN = n < slides.length - 1 ? '<a class="btn small" href="' + base + (n + 1) + '" id="sNext">הבא ←</a>' : (focusOn() ? '<a class="btn small primary" href="#v/' + v.id + '/deck">חזרה למצגת</a>' : '<a class="btn small primary" href="#v/' + v.id + '/sign">לפרוטוקול ←</a>');
+    var nextN = n < slides.length - 1 ? '<a class="btn small" href="' + base + (n + 1) + '" id="sNext">הבא ←</a>' : '<a class="btn small primary" href="#v/' + v.id + '/sign">לפרוטוקול ←</a>';
     var preMode = all && !!V.caps.preNote, hide = preMode ? SIDE_HIDE_PRE : SIDE_HIDE, sideLbl = preMode ? 'הערות הפיקוח' : 'הערות לדיון';
-    var side = secId ? '<aside class="lside" id="lside">' + (all ? preCard() : '') + notesCard() + decideCard() + (prevList(secId).length ? '<details class="card" style="margin:0"><summary><b>סיכום מהוועדה הקודמת</b></summary>' + prevBox(secId) + '</details>' : '') + '</aside>' : '';
+    /* השקף האחרון: "מסכמים וסוגרים", תמיד פתוח ליד השקף (מיטל, 24.12.26) */
+    var sumBox = secId === 'summary' ? closeBox() : '';
+    if (sumBox) hide = false;
+    var side = sumBox ? '<aside class="lside" id="lside">' + sumBox + notesCard() + '</aside>' : secId ? '<aside class="lside" id="lside">' + (all ? preCard() : '') + notesCard() + decideCard() + (prevList(secId).length ? '<details class="card" style="margin:0"><summary><b>סיכום מהוועדה הקודמת</b></summary>' + prevBox(secId) + '</details>' : '') + '</aside>' : '';
     shell(vHead() + '<div class="lnav">' + prevN + '<select id="lsel" aria-label="מעבר לשקף">' + slides.map(function (s, i) { return '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(s.cover ? 'פתיחה' : s.title) + '</option>'; }).join('') + '</select>' + nextN +
       (edit ? '<a class="btn small" href="' + edit + '" id="editBtn">עריכה</a>' : '') +
       '<button type="button" class="btn small" id="menuBtn" aria-pressed="' + !MENU_HIDE + '">' + (MENU_HIDE ? 'תפריט' : 'הסתרת התפריט') + '</button>' +
@@ -1885,7 +1888,7 @@
     };
     if (side) $('#sideBtn').onclick = function () {
       hide = !hide;
-      if (preMode) SIDE_HIDE_PRE = hide; else SIDE_HIDE = hide;
+      if (sumBox) { /* רק בשקף הזה */ } else if (preMode) SIDE_HIDE_PRE = hide; else SIDE_HIDE = hide;
       $('.live').classList.toggle('solo', hide);
       this.textContent = hide ? sideLbl : 'הסתרת ההערות';
       this.setAttribute('aria-pressed', String(!hide));
@@ -1910,6 +1913,7 @@
       }).catch(function () {});
     });
     if (!secId) return;
+    if (sumBox) wireClose(function () { var k = collectSlides(all).slides.map(function (s) { return s.sec; }).lastIndexOf('summary'); if (k !== n) history.replaceState(null, '', base + k); viewLive(k, all); });
     wirePrev(secId);
     if (all) { drawPre(secId); wirePre(secId); }
     drawNotes(secId); drawDecisions(secId);
@@ -1923,6 +1927,9 @@
           if (mine !== liveId || !r.ok) return;
           V.notes = r.notes; V.tasks = r.tasks;
           drawNotes(secId);
+          /* החלטות שנרשמו ממחשב אחר מופיעות גם בקופסת הסגירה, בלי למחוק הקלדה */
+          var cbx = $('#closeBox'), typing = cbx && (cbx.contains(document.activeElement) || $$('#closeBox input, #closeBox textarea').some(function (i) { return i.value !== i.defaultValue; }));
+          if (sumBox && cbx && !typing) { cbx.outerHTML = closeBox(); wireClose(function () { viewLive(n, all); }); }
           /* לא לצייר מחדש רשימה בזמן עריכת החלטה */
           if (!$('#tform') || !$('#tform').contains(document.activeElement)) drawDecisions(secId);
           tick();
@@ -2310,7 +2317,7 @@
         tf.reset(); $('#tid').value = ''; b.textContent = 'שמירת ההחלטה'; drawDecisions(sec);
       }).catch(function () {});
     };
-    $('#tlist').addEventListener('click', function (e) {
+    if ($('#tlist')) $('#tlist').addEventListener('click', function (e) {
       var ed = e.target.getAttribute('data-tedit2'), del = e.target.getAttribute('data-tdel2');
       if (ed) {
         var t = S.V.tasks.filter(function (x) { return x.id === ed; })[0];
@@ -2353,34 +2360,132 @@
     }
     return h + '</div>';
   }
+  /* ===== סיכום וסגירה (מיטל, 24.12.26): בשקף האחרון של המצגת ובעמוד הפרוטוקול =====
+     לפחות 3 החלטות, ולכל אחת אחראי, מדד ומועד. השרת אוכף (closeCheck_). הסגירה שולחת את הפרוטוקול */
+  var MIN_DECISIONS = 3;
+  function taskMiss(t) {
+    var m = [];
+    if (!String(t.owner || '').trim()) m.push('אחראי');
+    if (!String(t.measure || '').trim()) m.push('מדד הצלחה');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(t.follow || '').trim())) m.push('מועד מעקב');
+    return m;
+  }
+  function closeReady() { var ts = S.V.tasks; return ts.length >= MIN_DECISIONS && ts.every(function (t) { return !taskMiss(t).length; }); }
+  function closeBox() {
+    var V = S.V, v = V.v, ts = V.tasks, can = V.caps.decide, early = v.date && v.date > todayIL();
+    if (v.status === 'closed') return '<div class="card" id="closeBox"><h3>הוועדה נסגרה</h3>' + protoLine() + '</div>';
+    if (!V.caps.close && !can) return '';
+    var bad = ts.filter(function (t) { return taskMiss(t).length; }), who = esc(v.recName || (v.recEmail ? 'הרשם.ת' : 'המנהל.ת'));
+    var h = '<div class="card closebox" id="closeBox"><h3>מסכמים וסוגרים</h3>' +
+      '<ul class="plain cchk"><li class="' + (ts.length >= MIN_DECISIONS ? 'ok' : '') + '">' + (ts.length >= MIN_DECISIONS ? 'נרשמו ' + ts.length + ' החלטות' : (!ts.length ? 'עדיין לא נרשמו החלטות' : ts.length === 1 ? 'נרשמה החלטה אחת' : 'נרשמו ' + ts.length + ' החלטות') + ', וצריך לפחות ' + MIN_DECISIONS) + '</li>' +
+      '<li class="' + (ts.length && !bad.length ? 'ok' : '') + '">' + (!ts.length || bad.length ? 'לכל החלטה צריך אחראי, מדד ומועד' + (bad.length ? '. חסר ב-' + bad.length : '') : 'לכל החלטה יש אחראי, מדד ומועד') + '</li></ul>';
+    bad.forEach(function (t) {
+      h += '<div class="task cmiss" data-cm="' + esc(t.id) + '"><b>' + esc(t.text) + '</b><small>חסר: ' + taskMiss(t).join(', ') + '</small>' +
+        (can ? '<label class="f"><b>אחראי.ת</b><input type="text" data-cf="owner" value="' + esc(t.owner) + '"></label><label class="f"><b>מדד הצלחה</b><input type="text" data-cf="measure" value="' + esc(t.measure) + '"></label><label class="f"><b>מועד מעקב</b><input type="date" data-cf="follow" value="' + esc(t.follow) + '"></label><button type="button" class="btn small" data-csave="' + esc(t.id) + '">שמירה</button> <button type="button" class="link danger" data-cdel="' + esc(t.id) + '">מחיקת ההחלטה</button>' : '') + '</div>';
+    });
+    if (can) h += '<details class="cnew"' + (ts.length < MIN_DECISIONS ? ' open' : '') + '><summary><b>החלטה חדשה</b></summary><form id="cform">' +
+      '<label class="f"><b>תחום</b><select id="csec">' + secs().map(function (s) { return '<option value="' + s.id + '">' + esc(s.title) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="f"><b>מה הוחלט</b><textarea rows="2" id="ctext" style="min-height:62px"></textarea></label>' +
+      '<label class="f"><b>אחראי.ת</b><input type="text" id="cowner"></label><label class="f"><b>מדד הצלחה</b><input type="text" id="cmeasure"></label><label class="f"><b>מועד מעקב</b><input type="date" id="cfollow"></label>' +
+      '<button class="btn small" id="cadd">הוספת ההחלטה</button></form></details>';
+    else if (!closeReady()) h += '<p class="rs">את ההחלטות משלים.ה ' + who + '.</p>';
+    if (V.caps.close) {
+      var to = V.protoTo || { parts: [], sign: [] };
+      h += '<label class="f"><b>מיילים של המשתתפים</b><span class="hint">מופרדים בפסיק. לכתובות האלה יישלח סיכום ההחלטות.</span><textarea id="cmails" dir="ltr" rows="2" style="min-height:56px">' + esc(v.emails) + '</textarea></label>' +
+        '<p class="rs">הסיכום יישלח גם אל: <span dir="ltr">' + (esc(to.parts.concat(to.sign).filter(function (m) { return String(v.emails || '').toLowerCase().indexOf(m) < 0; }).join(', ')) || '—') + '</span></p>' +
+        '<button type="button" class="btn primary" id="closeBtn"' + (closeReady() && !early ? '' : ' disabled') + '>סגירה ושליחת הפרוטוקול</button>' +
+        '<p class="rs">' + (early ? 'אפשר לסגור מיום הוועדה (' + fmtDate(v.date) + ').' : 'אחרי הסגירה אי אפשר לערוך. כדאי לוודא קודם שגם ההערות והמלצות המפקח.ת נרשמו.') + '</p>';
+    }
+    return h + '</div>';
+  }
+  function protoLine() {
+    var v = S.V.v, st = v.protoState;
+    if (!st) return '<p class="rs">הוועדה נסגרה בלי שליחה אוטומטית.</p>' + (S.V.caps.close ? '<button type="button" class="btn small" id="protoBtn">שליחת הסיכום למשתתפים</button>' : '');
+    if (st === 'נשלח') return '<p class="rs">הסיכום נשלח ב-' + fmtAt(v.protoAt) + (v.protoTo ? ' אל: <span dir="ltr">' + esc(v.protoTo) + '</span>' : '') + '</p>';
+    return '<p class="rs">' + (st === 'נשלח חלקית' ? 'הסיכום נשלח רק לחלק מהנמענים' + (v.protoTo ? ': <span dir="ltr">' + esc(v.protoTo) + '</span>' : '') : 'הסיכום עוד לא נשלח. המערכת תנסה שוב בבוקר, חוץ משבת') + '.</p>' +
+      (S.V.caps.close ? '<button type="button" class="btn small" id="protoBtn">שליחה עכשיו</button>' : '');
+  }
+  var PROTO_WHY = { shabbat: 'הוועדה נסגרה. הסיכום יישלח אחרי השבת.', quota: 'הוועדה נסגרה. מכסת המיילים של היום נגמרה, והסיכום יישלח בבוקר.', nomails: 'הוועדה נסגרה, אבל אין כתובות לשליחת הסיכום.', mail: 'הוועדה נסגרה, אבל שליחת הסיכום נתקלה בתקלה.' };
+  function wireClose(redraw) {
+    var el = $('#closeBox'); if (!el) return;
+    var V = S.V, v = V.v;
+    /* מיילים שהוקלדו ועוד לא נשלחו לא הולכים לאיבוד כשהקופסה מצוירת מחדש */
+    function keep() { var m = $('#cmails'); if (m) v.emails = m.value; }
+    function put(task, b) {
+      b.disabled = true;
+      api('taskSave', { id: v.id, task: task }).then(function (r) {
+        b.disabled = false;
+        if (!r.ok) return toast(errText(r.error));
+        var i = V.tasks.map(function (t) { return t.id; }).indexOf(r.task.id);
+        if (i > -1) V.tasks[i] = r.task; else V.tasks.push(r.task);
+        keep(); redraw();
+      }).catch(function () { b.disabled = false; });
+    }
+    $$('#closeBox [data-csave]').forEach(function (b) {
+      b.onclick = function () {
+        var t = V.tasks.filter(function (x) { return x.id === b.getAttribute('data-csave'); })[0], o = Object.assign({}, t);
+        $$('[data-cm="' + t.id + '"] [data-cf]').forEach(function (i) { o[i.getAttribute('data-cf')] = i.value; });
+        put({ id: o.id, sec: o.sec, text: o.text, owner: o.owner, res: o.res, measure: o.measure, follow: o.follow, party: o.party }, b);
+      };
+    });
+    $$('#closeBox [data-cdel]').forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm('למחוק את ההחלטה?')) return;
+        var tid = b.getAttribute('data-cdel');
+        api('taskDel', { id: v.id, taskId: tid }).then(function (r) {
+          if (!r.ok) return toast(errText(r.error));
+          V.tasks = V.tasks.filter(function (x) { return x.id !== tid; }); keep(); redraw();
+        }).catch(function () {});
+      };
+    });
+    var f = $('#cform');
+    if (f) f.onsubmit = function (e) {
+      e.preventDefault();
+      var t = $('#ctext').value.trim();
+      if (!t) return toast('כותבים קודם מה הוחלט');
+      put({ sec: $('#csec').value, text: t, owner: $('#cowner').value, measure: $('#cmeasure').value, follow: $('#cfollow').value }, $('#cadd'));
+    };
+    var cb = $('#closeBtn');
+    if (cb) cb.onclick = function () {
+      if (!confirm('לסגור את הוועדה ולשלוח את סיכום ההחלטות במייל? אחרי הסגירה אי אפשר לערוך. המנהל.ת יכול.ה לפתוח מחדש.')) return;
+      cb.disabled = true;
+      api('close', { id: v.id, emails: $('#cmails').value }).then(function (r) {
+        if (!r.ok) { cb.disabled = false; return toast(errText(r.error)); }
+        var p = r.proto || {};
+        toast(p.state === 'נשלח' ? 'הוועדה נסגרה והסיכום נשלח ל-' + p.count + ' נמענים' : PROTO_WHY[p.why] || 'הוועדה נסגרה.');
+        S.board = null;
+        if (/\/sign$/.test(location.hash)) route(); else location.hash = '#v/' + v.id + '/sign'; /* לא go(): הוא מציג את הנתונים מלפני הסגירה */
+      }).catch(function () { cb.disabled = false; });
+    };
+    var pb = $('#protoBtn');
+    if (pb) pb.onclick = function () {
+      pb.disabled = true;
+      api('protoResend', { id: v.id }).then(function (r) {
+        if (!r.ok) { pb.disabled = false; return toast(errText(r.error)); }
+        toast(r.proto.state === 'נשלח' ? 'הסיכום נשלח ל-' + r.proto.count + ' נמענים' : PROTO_WHY[r.proto.why] || errText('server')); route();
+      }).catch(function () { pb.disabled = false; });
+    };
+  }
+
   function viewSign() {
     var V = S.V, v = V.v;
     var h = V.caps.rep ? '<div class="head"><h1>פרוטוקול הוועדה</h1><p>' + esc(v.school) + '</p></div>' : vHead();
     if (v.date && v.status !== 'closed') {
       var d = new Date(v.date + 'T12:00:00'); d.setDate(d.getDate() + 2);
-      h += '<div class="deadline">סיכום הוועדה נשלח לכלל המשתתפים בתוך 48 שעות: עד ' + fmtDate(d.toISOString().slice(0, 10)) + '.</div>';
+      h += '<div class="deadline">סוגרים את הוועדה בתוך 48 שעות, והסיכום נשלח לבד לכלל המשתתפים: עד ' + fmtDate(d.toISOString().slice(0, 10)) + '.</div>';
     }
-    var canClose = V.caps.manage || V.caps.decide;
     h += '<div class="acts" style="margin:0 0 14px"><button type="button" class="btn small" id="printBtn">הדפסה / PDF</button>';
     if (!V.caps.rep) h += mailBtn({ id: 'mailSum', cls: 'btn small', label: 'מייל לכלל המשתתפים', to: v.emails, subject: 'סיכום הוועדה המלווה: ' + v.school, lines: sumLines(), html: true });
     if (!V.caps.rep && v.status === 'closed' && v.netEmail) h += mailBtn({ id: 'mailSign', cls: 'btn small', label: 'בקשת חתימה ממנהל.ת האזור', to: v.netEmail, subject: 'חתימה על פרוטוקול הוועדה המלווה: ' + v.school, lines: ['שלום ' + (v.netName || '') + ',', 'פרוטוקול הוועדה המלווה של ' + v.school + ' מוכן לחתימה:', SITE + '#v/' + v.id + '/sign', 'בכניסה מקלידים את המייל הזה ומקבלים קוד.', 'תודה!'] });
-    /* סוגרים רק מיום הוועדה (השרת אוכף גם הוא) */
-    var early = v.date && v.date > todayIL();
-    if (v.status !== 'closed' && canClose && !early) h += '<button type="button" class="btn small primary" id="closeBtn">סגירת הוועדה</button>';
     if (v.status === 'closed' && V.caps.manage) h += '<button type="button" class="btn small" id="reopenBtn">פתיחה מחדש</button>';
     h += '</div>';
-    if (v.status !== 'closed' && canClose) h += '<p class="rs" style="margin:-6px 0 14px">' + (early ? 'אפשר לסגור את הוועדה מיום הוועדה (' + fmtDate(v.date) + '). ' : '') +
-      'סוגרים את הוועדה אחרי שהתקיימה: הפרוטוקול ננעל לעריכה, נפתחות החתימות, והמשימות עוברות לוועדה הבאה.</p>';
+    if (!V.caps.rep) h += closeBox();
     h += signCard() + protocolHtml();
     if (V.caps.rep) APP.innerHTML = h; else shell(h);
     $('#printBtn').onclick = function () { window.print(); };
     wireMail();
     function reload() { S.board = null; route(); }
-    var cb = $('#closeBtn');
-    if (cb) cb.onclick = function () {
-      if (!confirm('לסגור את הוועדה? אחרי הסגירה אי אפשר לערוך, אפשר לחתום, והמשימות עוברות לוועדה הבאה. המנהל.ת יכול.ה לפתוח מחדש.')) return;
-      api('close', { id: v.id }).then(function (r) { if (!r.ok) return toast(errText(r.error)); reload(); }).catch(function () {});
-    };
+    wireClose(viewSign);
     var rb = $('#reopenBtn');
     if (rb) rb.onclick = function () {
       if (!confirm('לפתוח מחדש? החתימות יימחקו, וצריך יהיה לחתום שוב.')) return;
@@ -2419,7 +2524,7 @@
     return h + '</article>';
   }
   function sumLines() {
-    var V = S.V, v = V.v, out = ['שלום,', 'מצורף סיכום הוועדה המלווה של ' + v.school + (v.date ? ' מתאריך ' + fmtDate(v.date) : '') + '.', ''];
+    var V = S.V, v = V.v, out = ['שלום,', 'סיכום הוועדה המלווה של ' + v.school + (v.date ? ' מתאריך ' + fmtDate(v.date) : '') + '.', ''];
     VAADA.DOMS.forEach(function (d) {
       var ts = V.tasks.filter(function (t) { return domOfSec(t.sec) === d[0]; });
       if (!ts.length) return;
@@ -2427,7 +2532,7 @@
       ts.forEach(function (t) { out.push('• ' + t.text + (t.owner ? ' (' + t.owner + ')' : '') + (t.follow ? ', מעקב ' + fmtDate(t.follow) : '')); });
       out.push('');
     });
-    out.push('הפרוטוקול המלא מצורף כקובץ.', 'תודה לכל השותפים.');
+    out.push('תודה לכל השותפים.');
     return out;
   }
 

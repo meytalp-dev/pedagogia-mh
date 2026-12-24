@@ -603,3 +603,16 @@ table.grid tfoot td{background:var(--paper);font-variant-numeric:tabular-nums}
 table.grid tfoot b[data-sumc]{display:block;padding:4px 8px}
 /* of: הסכום גדול מהשדה שמולו — תמונת עתיד מול מספר הבוגרים (22.12.26) */
 table.grid tfoot tr.sumwarn td{background:var(--warn-soft);color:#4A3210;font-weight:600;padding:8px 10px;border-inline-start:4px solid var(--warn)}
+
+/* מסכמים וסוגרים (24.12.26) */
+.closebox .f{margin:0 0 8px}
+.closebox .cchk{list-style:none;padding:0;margin:0 0 10px}
+.closebox .cchk li{padding-inline-start:24px;position:relative;font-weight:600}
+.closebox .cchk li::before{content:'○';position:absolute;inset-inline-start:2px;color:var(--warn)}
+.closebox .cchk li.ok::before{content:'✓';color:var(--navy)}
+.closebox .cmiss{border-inline-start:3px solid var(--amber);padding:8px 10px;margin-bottom:10px}
+.closebox .cnew{margin:10px 0}
+.closebox .cnew form{margin-top:8px}
+.closebox span[dir=ltr],#closeBox span[dir=ltr]{unicode-bidi:embed;overflow-wrap:anywhere}
+.closebox #closeBtn{width:100%}
+.closebox #closeBtn:disabled{opacity:.5;cursor:not-allowed}

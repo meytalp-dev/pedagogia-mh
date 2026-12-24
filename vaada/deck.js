@@ -755,9 +755,9 @@ var VAADA_DECK = (function () {
     }
 
     /* סיכום: מה, מי, עד מתי */
-    var sum = S('סיכום במליאה: החלטות ושיעורי בית', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
+    var sum = S('מסכמים וסוגרים: ההחלטות שלנו', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
     var ts = V.tasks || [];
-    sum.table([5.5, 3, 2, 1.5], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
+    sum.table([4.6, 2.4, 3.4, 1.6], ['מה הוחלט', 'מי', 'איך נדע שהצלחנו', 'עד מתי'], ts.length ? ts.map(function (t) { return [t.text, [t.owner, t.party].filter(Boolean).join(' · '), t.measure, dmy(t.follow)]; }) : [['עדיין אין החלטות', '', '', '']]);
     return { slides: slides, missing: master.missing };
   }
 
@@ -878,7 +878,8 @@ var VAADA_DECK = (function () {
     /* החינוך החברתי לפני הייעוצי, כמו בשקפים (מיטל, 13.12.26) */
     lz.push(['15', 'חינוך חברתי ערכי וליווי בוגרים', who('chev', 'הרכז.ת החברתי.ת')]);
     lz.push(['30', 'תחום ייעוצי טיפולי', who('yeutz', 'היועץ.ת')]);
-    lz.push(['', 'נושא לדיון וסיכום במליאה', 'כל המשתתפים']);
+    lz.push(['', 'נושא לדיון', 'כל המשתתפים']);
+    lz.push(['10', 'מסכמים וסוגרים: החלטות, אחראי, מדד ומועד', who('principal', 'המנהל.ת')]);
     S('לוח הזמנים של הוועדה', C.gold, '').set({ kick: 'סדר היום', edit: '' })
       .vis({ type: 'agenda', items: lz }, [tb([1.4, 7, 3], ['דקות', 'מה', 'מציג.ה'], lz, { fs: lz.length > 9 ? 13 : 15 })]);
 
@@ -1009,9 +1010,9 @@ var VAADA_DECK = (function () {
       S('במת היוועצות', C.gold, 'consult').set({ kick: 'סדר היום · היוועצות', edit: 'prep' }).table([3, 9], null, [['הנתונים והבעיה', txt(iss.data)], ['המחירים', txt(iss.price)], ['שאלת ההיוועצות', txt(iss.question)]].filter(function (r) { return r[1]; }), { labelFirst: true })
         .table([1.6, 10.4], ['שלב', 'מה קורה'], STEPS, { labelFirst: true });
     }
-    var sum = S('סיכום במליאה: החלטות ושיעורי בית', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
+    var sum = S('מסכמים וסוגרים: ההחלטות שלנו', C.blue, 'summary').set({ kick: 'סדר היום · סיכום', edit: '' });
     var ts = V.tasks || [];
-    sum.table([5.5, 3, 2, 1.5], ['מה', 'מי', 'עד מתי', 'באחריות'], ts.length ? ts.map(function (t) { return [t.text, t.owner, dmy(t.follow), t.party || 'בית הספר']; }) : [['עדיין אין החלטות', '', '', '']]);
+    sum.table([4.6, 2.4, 3.4, 1.6], ['מה הוחלט', 'מי', 'איך נדע שהצלחנו', 'עד מתי'], ts.length ? ts.map(function (t) { return [t.text, [t.owner, t.party].filter(Boolean).join(' · '), t.measure, dmy(t.follow)]; }) : [['עדיין אין החלטות', '', '', '']]);
     /* שקפים שנבנו כאן (סיכום הוועדה הקודמת, נושא לדיון, סיכום) — אותה חלוקה לשקפי המשך */
     var outS = [];
     /* שקפי המשך שהתרוקנו חלקית (שורות שירדו ממצגת הוועדה) מתאחדים בחזרה כשהם נכנסים יחד */
