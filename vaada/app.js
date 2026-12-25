@@ -738,7 +738,6 @@
       '<label class="f"><b>מנהל.ת אזור: שם</b><input type="text" data-m="netName" value="' + esc(v.netName) + '"></label>' +
       '<label class="f"><b>מנהל.ת אזור: מייל</b><span class="hint">נכנס.ת עם המייל הזה ורואה רק את הפרוטוקול והחתימה.</span><input type="email" dir="ltr" data-m="netEmail" value="' + esc(v.netEmail) + '"></label>' +
       '<label class="f"><b>משתתפים</b><span class="hint">שם ותפקיד, שורה לכל אחד.ת. חובה: מנהל.ת והנהלה, מנהל.ת אזור, מפקח.ת כולל.ת, מפקחת מערך טיפולי, מפקחים מקצועיים.</span><textarea data-m="parts">' + esc(v.parts) + '</textarea></label>' +
-      '<label class="f"><b>מיילים למשלוח הסיכום (רשות)</b><span class="hint">מופרדים בפסיק</span><input type="text" dir="ltr" data-m="emails" value="' + esc(v.emails) + '"></label>' +
       '<div class="saved" id="metaSaved"></div></div></details>';
   }
   function wireMeta() {
@@ -2485,7 +2484,7 @@
     return h + '</div>';
   }
   /* ===== סיכום וסגירה (מיטל, 24.12.26): בשקף האחרון של המצגת ובעמוד הפרוטוקול =====
-     לפחות 3 החלטות, ולכל אחת אחראי, מדד ומועד. השרת אוכף (closeCheck_). הסגירה שולחת את הפרוטוקול */
+     יש יעדים: כולם נכנסים לבד והחלטות הן תוספת. אין יעדים: לפחות 3 החלטות. לכל החלטה אחראי, מדד ומועד (מיטל, 25.12.26). השרת אוכף (closeCheck_). הסגירה שולחת את הפרוטוקול */
   var MIN_DECISIONS = 3;
   function taskMiss(t) {
     var m = [];
@@ -2494,31 +2493,67 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(t.follow || '').trim())) m.push('מועד מעקב');
     return m;
   }
-  function closeReady() { var ts = S.V.tasks; return ts.length >= MIN_DECISIONS && ts.every(function (t) { return !taskMiss(t).length; }); }
+  function closeReady() { var ts = S.V.tasks; return (goalsNow().length > 0 || ts.length >= MIN_DECISIONS) && ts.every(function (t) { return !taskMiss(t).length; }); }
+  /* היעדים שבית הספר כתב. מי שרואה את כל התחומים: מהנתונים שבדף (כולל מה שנשמר עכשיו). אחרת: מהשרת */
+  function goalsNow() {
+    var V = S.V;
+    return V.caps.full ? VAADA.goals(V.v.stage, function (id) { return V.secs[id] ? V.secs[id].data : null; }) : V.goals || [];
+  }
+  function goalsTable(gs) {
+    return '<div class="tblw"><table class="grid"><thead><tr><th>תחום</th><th>היעד</th><th>מדדי הצלחה</th></tr></thead><tbody>' + gs.map(function (g) {
+      return '<tr><td data-l="תחום">' + esc(g.title) + '</td><td data-l="היעד">' + esc(g.text) + '</td><td data-l="מדדי הצלחה">' + esc(g.measure) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  /* טיוטת ההערה נשמרת במכשיר עד הסגירה */
+  function insightKey() { return 'vaada_insight_' + S.V.v.id; }
+  function insightVal() { var t = ''; try { t = localStorage.getItem(insightKey()) || ''; } catch (e) {} return t || S.V.v.insight || ''; }
+  /* נמעני הסיכום (מיטל, 25.12.26): הכתובות כבר במערכת, ולא מקלידים אותן. כולם מסומנים, ומורידים רק את מי שלא צריך.
+     המצב נשמר ב-S.cm, שציור מחדש של הקופסה לא ימחק סימון */
+  function mailSplit(t) { return String(t || '').toLowerCase().split(/[\s,;]+/).filter(Boolean); }
+  function mailState() {
+    var V = S.V, v = V.v, to = V.protoTo || { parts: [], sign: [], fixed: [], people: [] };
+    if (S.cm && S.cm.id === v.id) return S.cm;
+    var saved = mailSplit(v.emails), known = (to.fixed || []).slice(), off = {};
+    (to.people || []).forEach(function (p) { known.push(p.email); if (v.protoAt && saved.indexOf(p.email) < 0) off[p.email] = 1; });
+    return (S.cm = { id: v.id, off: off, extra: saved.filter(function (m) { return known.indexOf(m) < 0; }).join(', ') });
+  }
+  function mailList() {
+    var m = mailState();
+    return ((S.V.protoTo || {}).people || []).filter(function (p) { return !m.off[p.email]; }).map(function (p) { return p.email; }).concat(mailSplit(m.extra)).join(', ');
+  }
+  function mailHtml() {
+    var to = S.V.protoTo || {}, m = mailState(), ppl = to.people || [], on = ppl.filter(function (p) { return !m.off[p.email]; }).length;
+    return '<div class="f"><b>למי נשלח הסיכום</b><p class="rs">תמיד: המנהל.ת, הרשם.ת, המפקח.ת הפדגוגי.ת ונציג.ת הרשת (<span dir="ltr">' + esc((to.fixed || []).join(', ') || '—') + '</span>)</p>' +
+      (ppl.length ? '<details class="cppl"' + (m.open ? ' open' : '') + '><summary>בעלי תפקידים ומפקחים <span class="tag" id="cpn">' + on + ' מתוך ' + ppl.length + '</span></summary>' + ppl.map(function (p) {
+        return '<label class="cpp"><input type="checkbox" data-cm-on="' + esc(p.email) + '"' + (m.off[p.email] ? '' : ' checked') + '><span>' + esc(p.name || p.email) + ' <small>' + esc(p.role) + '</small></span></label>';
+      }).join('') + '</details>' : '') +
+      '<details class="cextra"' + (m.extra ? ' open' : '') + '><summary>להוסיף כתובת נוספת (רשות)</summary><textarea id="cmails" dir="ltr" rows="2" style="min-height:56px" aria-label="כתובות נוספות, מופרדות בפסיק">' + esc(m.extra) + '</textarea></details></div>';
+  }
   function closeBox() {
     var V = S.V, v = V.v, ts = V.tasks, can = V.caps.decide, early = v.date && v.date > todayIL();
     if (v.status === 'closed') return '<div class="card" id="closeBox"><h3>הוועדה נסגרה</h3>' + protoLine() + '</div>';
     if (!V.caps.close && !can) return '';
-    var bad = ts.filter(function (t) { return taskMiss(t).length; }), who = esc(v.recName || (v.recEmail ? 'הרשם.ת' : 'המנהל.ת'));
+    var gs = goalsNow(), bad = ts.filter(function (t) { return taskMiss(t).length; }), who = esc(v.recName || (v.recEmail ? 'הרשם.ת' : 'המנהל.ת'));
     var h = '<div class="card closebox" id="closeBox"><h3>מסכמים וסוגרים</h3>' +
-      '<ul class="plain cchk"><li class="' + (ts.length >= MIN_DECISIONS ? 'ok' : '') + '">' + (ts.length >= MIN_DECISIONS ? 'נרשמו ' + ts.length + ' החלטות' : (!ts.length ? 'עדיין לא נרשמו החלטות' : ts.length === 1 ? 'נרשמה החלטה אחת' : 'נרשמו ' + ts.length + ' החלטות') + ', וצריך לפחות ' + MIN_DECISIONS) + '</li>' +
-      '<li class="' + (ts.length && !bad.length ? 'ok' : '') + '">' + (!ts.length || bad.length ? 'לכל החלטה צריך אחראי, מדד ומועד' + (bad.length ? '. חסר ב-' + bad.length : '') : 'לכל החלטה יש אחראי, מדד ומועד') + '</li></ul>';
+      '<ul class="plain cchk">' +
+      (gs.length ? '<li class="ok">' + (gs.length === 1 ? 'יעד אחד של בית הספר נכנס' : gs.length + ' יעדים של בית הספר נכנסים') + ' לבד לפרוטוקול ולסיכום</li>' : '<li class="' + (ts.length >= MIN_DECISIONS ? 'ok' : '') + '">לא נכתבו יעדים, ולכן צריך לפחות ' + MIN_DECISIONS + ' החלטות. נרשמו ' + ts.length + '</li>') +
+      (ts.length ? '<li class="' + (bad.length ? '' : 'ok') + '">' + (bad.length ? 'לכל החלטה צריך אחראי, מדד ומועד. חסר ב-' + bad.length : (ts.length === 1 ? 'החלטה אחת מלאה' : ts.length + ' החלטות מלאות')) + '</li>' : '') + '</ul>';
+    if (gs.length) h += '<details class="cgoals"><summary>היעדים שנכנסים</summary>' + gs.map(function (g) { return '<div class="cgi"><small>' + esc(g.title) + '</small><div class="val">' + esc(g.text) + '</div></div>'; }).join('') + '</details>';
     bad.forEach(function (t) {
       h += '<div class="task cmiss" data-cm="' + esc(t.id) + '"><b>' + esc(t.text) + '</b><small>חסר: ' + taskMiss(t).join(', ') + '</small>' +
         (can ? '<label class="f"><b>אחראי.ת</b><input type="text" data-cf="owner" value="' + esc(t.owner) + '"></label><label class="f"><b>מדד הצלחה</b><input type="text" data-cf="measure" value="' + esc(t.measure) + '"></label><label class="f"><b>מועד מעקב</b><input type="date" data-cf="follow" value="' + esc(t.follow) + '"></label><button type="button" class="btn small" data-csave="' + esc(t.id) + '">שמירה</button> <button type="button" class="link danger" data-cdel="' + esc(t.id) + '">מחיקת ההחלטה</button>' : '') + '</div>';
     });
-    if (can) h += '<details class="cnew"' + (ts.length < MIN_DECISIONS ? ' open' : '') + '><summary><b>החלטה חדשה</b></summary><form id="cform">' +
+    if (can) h += '<details class="cnew"' + (!gs.length && ts.length < MIN_DECISIONS ? ' open' : '') + '><summary><b>הוספת החלטה' + (gs.length ? ' (רשות)' : '') + '</b></summary><form id="cform">' +
       '<label class="f"><b>תחום</b><select id="csec">' + secs().map(function (s) { return '<option value="' + s.id + '">' + esc(s.title) + '</option>'; }).join('') + '</select></label>' +
       '<label class="f"><b>מה הוחלט</b><textarea rows="2" id="ctext" style="min-height:62px"></textarea></label>' +
       '<label class="f"><b>אחראי.ת</b><input type="text" id="cowner"></label><label class="f"><b>מדד הצלחה</b><input type="text" id="cmeasure"></label><label class="f"><b>מועד מעקב</b><input type="date" id="cfollow"></label>' +
       '<button class="btn small" id="cadd">הוספת ההחלטה</button></form></details>';
     else if (!closeReady()) h += '<p class="rs">את ההחלטות משלים.ה ' + who + '.</p>';
     if (V.caps.close) {
-      var to = V.protoTo || { parts: [], sign: [] };
-      h += '<label class="f"><b>מיילים של המשתתפים</b><span class="hint">מופרדים בפסיק. לכתובות האלה יישלח סיכום ההחלטות.</span><textarea id="cmails" dir="ltr" rows="2" style="min-height:56px">' + esc(v.emails) + '</textarea></label>' +
-        '<p class="rs">הסיכום יישלח גם אל: <span dir="ltr">' + (esc(to.parts.concat(to.sign).filter(function (m) { return String(v.emails || '').toLowerCase().indexOf(m) < 0; }).join(', ')) || '—') + '</span></p>' +
+      h += '<label class="f"><b>הערה מהדיון (רשות)</b><span class="hint">מה השתנה או התחדד בוועדה. נכנסת לפרוטוקול ולא נשלחת במייל.</span><textarea id="cinsight" rows="3" maxlength="2000">' + esc(insightVal()) + '</textarea></label>' +
+        mailHtml() +
         '<button type="button" class="btn primary" id="closeBtn"' + (closeReady() && !early ? '' : ' disabled') + '>סגירה ושליחת הפרוטוקול</button>' +
-        '<p class="rs">' + (early ? 'אפשר לסגור מיום הוועדה (' + fmtDate(v.date) + ').' : 'אחרי הסגירה אי אפשר לערוך. כדאי לוודא קודם שגם ההערות והמלצות המפקח.ת נרשמו.') + '</p>';
+        '<p class="rs">' + (early ? 'אפשר לסגור מיום הוועדה (' + fmtDate(v.date) + ').' : 'אחרי הסגירה אי אפשר לערוך. כדאי לוודא קודם שהמלצות המפקח.ת נרשמו.') + '</p>';
     }
     return h + '</div>';
   }
@@ -2534,7 +2569,15 @@
     var el = $('#closeBox'); if (!el) return;
     var V = S.V, v = V.v;
     /* מיילים שהוקלדו ועוד לא נשלחו לא הולכים לאיבוד כשהקופסה מצוירת מחדש */
-    function keep() { var m = $('#cmails'); if (m) v.emails = m.value; }
+    function keep() { var m = $('#cmails'); if (m) mailState().extra = m.value; }
+    $$('#closeBox [data-cm-on]').forEach(function (i) {
+      i.onchange = function () {
+        var off = mailState().off, all = $$('#closeBox [data-cm-on]');
+        if (i.checked) delete off[i.getAttribute('data-cm-on')]; else off[i.getAttribute('data-cm-on')] = 1;
+        $('#cpn').textContent = all.filter(function (x) { return x.checked; }).length + ' מתוך ' + all.length;
+      };
+    });
+    var pd = $('#closeBox .cppl'); if (pd) pd.addEventListener('toggle', function () { mailState().open = pd.open; });
     function put(task, b) {
       b.disabled = true;
       api('taskSave', { id: v.id, task: task }).then(function (r) {
@@ -2562,6 +2605,11 @@
         }).catch(function () {});
       };
     });
+    var ins = $('#cinsight');
+    if (ins) ins.oninput = function () {
+      v.insight = ins.value;
+      try { localStorage.setItem(insightKey(), ins.value); } catch (e) {}
+    };
     var f = $('#cform');
     if (f) f.onsubmit = function (e) {
       e.preventDefault();
@@ -2571,10 +2619,13 @@
     };
     var cb = $('#closeBtn');
     if (cb) cb.onclick = function () {
-      if (!confirm('לסגור את הוועדה ולשלוח את סיכום ההחלטות במייל? אחרי הסגירה אי אפשר לערוך. המנהל.ת יכול.ה לפתוח מחדש.')) return;
+      if (!confirm('לסגור את הוועדה ולשלוח את הסיכום במייל? אחרי הסגירה אי אפשר לערוך. המנהל.ת יכול.ה לפתוח מחדש.')) return;
       cb.disabled = true;
-      api('close', { id: v.id, emails: $('#cmails').value }).then(function (r) {
+      keep();
+      api('close', { id: v.id, emails: mailList(), insight: $('#cinsight').value }).then(function (r) {
         if (!r.ok) { cb.disabled = false; return toast(errText(r.error)); }
+        S.cm = null;
+        try { localStorage.removeItem(insightKey()); } catch (e) {}
         var p = r.proto || {};
         toast(p.state === 'נשלח' ? 'הוועדה נסגרה והסיכום נשלח ל-' + p.count + ' נמענים' : PROTO_WHY[p.why] || 'הוועדה נסגרה.');
         S.board = null;
@@ -2599,7 +2650,7 @@
       h += '<div class="deadline">סוגרים את הוועדה בתוך 48 שעות, והסיכום נשלח לבד לכלל המשתתפים: עד ' + fmtDate(d.toISOString().slice(0, 10)) + '.</div>';
     }
     h += '<div class="acts" style="margin:0 0 14px"><button type="button" class="btn small" id="printBtn">הדפסה / PDF</button>';
-    if (!V.caps.rep) h += mailBtn({ id: 'mailSum', cls: 'btn small', label: 'מייל לכלל המשתתפים', to: v.emails, subject: 'סיכום הוועדה המלווה: ' + v.school, lines: sumLines(), html: true });
+    if (!V.caps.rep) h += mailBtn({ id: 'mailSum', cls: 'btn small', label: 'מייל לכלל המשתתפים', to: v.emails || (V.protoTo ? mailList() : ''), subject: 'סיכום הוועדה המלווה: ' + v.school, lines: sumLines(), html: true });
     if (!V.caps.rep && v.status === 'closed' && v.netEmail) h += mailBtn({ id: 'mailSign', cls: 'btn small', label: 'בקשת חתימה ממנהל.ת האזור', to: v.netEmail, subject: 'חתימה על פרוטוקול הוועדה המלווה: ' + v.school, lines: ['שלום ' + (v.netName || '') + ',', 'פרוטוקול הוועדה המלווה של ' + v.school + ' מוכן לחתימה:', SITE + '#v/' + v.id + '/sign', 'בכניסה מקלידים את המייל הזה ומקבלים קוד.', 'תודה!'] });
     if (v.status === 'closed' && V.caps.manage) h += '<button type="button" class="btn small" id="reopenBtn">פתיחה מחדש</button>';
     h += '</div>';
@@ -2634,6 +2685,9 @@
       h += '<h2>מעקב אחרי ' + esc(V.prev.label) + '</h2><div class="tblw"><table class="grid"><thead><tr><th>משימה</th><th>סטטוס</th><th>מה למדנו</th><th>ממשיכים</th></tr></thead><tbody>' +
         pt.map(function (t) { return '<tr><td data-l="משימה">' + esc(t.text) + '</td><td data-l="סטטוס">' + esc(t.refStatus || 'לא עודכן') + '</td><td data-l="מה למדנו" class="val">' + esc(t.refNote) + '</td><td data-l="ממשיכים">' + esc(t.refCont) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
+    if (v.insight && v.status === 'closed') h += '<h2>הערה מהדיון</h2><p class="val">' + esc(v.insight) + '</p>';
+    var gs = goalsNow();
+    if (gs.length) h += '<h2>היעדים של בית הספר</h2>' + goalsTable(gs);
     VAADA.DOMS.forEach(function (d) {
       var ts = V.tasks.filter(function (t) { return domOfSec(t.sec) === d[0]; });
       var ns = V.notes.filter(function (n) { return domOfSec(n.sec) === d[0]; });
@@ -2644,7 +2698,7 @@
       if (ns.length) h += '<h3 style="margin:12px 0 2px">הערות מהדיון</h3>' + ns.map(function (n) { return '<div class="note"><small>' + esc(n.name) + '</small><div class="val">' + esc(n.text) + '</div></div>'; }).join('');
     });
     if ((V.recs || []).length) h += '<h2>המלצות המפקח.ת</h2><ul class="plain">' + V.recs.map(function (r) { return '<li>' + esc(r.text) + '</li>'; }).join('') + '</ul>';
-    if (!V.tasks.length && !V.notes.length && !pt.length) h += '<p class="empty">עדיין אין החלטות. הן נכתבות בהצגה הדיגיטלית של הוועדה.</p>';
+    if (!V.tasks.length && !V.notes.length && !pt.length && !gs.length) h += '<p class="empty">עדיין אין החלטות. הן נכתבות בהצגה הדיגיטלית של הוועדה.</p>';
     return h + '</article>';
   }
   function sumLines() {
@@ -2656,6 +2710,8 @@
       ts.forEach(function (t) { out.push('• ' + t.text + (t.owner ? ' (' + t.owner + ')' : '') + (t.follow ? ', מעקב ' + fmtDate(t.follow) : '')); });
       out.push('');
     });
+    var gs = goalsNow();
+    if (gs.length) { out.push('היעדים של בית הספר:'); gs.forEach(function (g) { out.push('• ' + g.title + ': ' + g.text); }); out.push(''); }
     out.push('תודה לכל השותפים.');
     return out;
   }

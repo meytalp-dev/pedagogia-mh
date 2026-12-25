@@ -207,5 +207,25 @@ var VAADA = (function () {
     return out;
   }
 
-  return { SAL_COMP: SAL_COMP, SAL_MARKS: SAL_MARKS, salText: salText, salRows: salRows, sections: sections, section: section, required: required, DOMS: DOMS, STATUSES: STATUSES, STAGES: STAGES, YEAR: YEAR };
+  /* כל היעדים שבית הספר כתב לפני הוועדה. נכנסים לבד לפרוטוקול ולסיכום, בלי בחירה (מיטל, 25.12.26).
+     dataOf(תחום) = מה שנשמר בתחום. מוחזר: תחום, היעד, מדד */
+  function goals(stage, dataOf) {
+    var out = [];
+    function s(x) { return String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); }
+    function list(x) { return Array.isArray(x) ? x : []; }
+    sections(stage).forEach(function (sec) {
+      var d = dataOf(sec.id) || {};
+      function add(text, measure) { if (s(text)) out.push({ sec: sec.id, title: sec.title, text: s(text), measure: s(measure) }); }
+      sec.fields.forEach(function (f) {
+        if (f.t === 'plan') list((d[f.k] || {}).goals).forEach(function (g) { g = g || {}; add(g.g, list(g.rows).map(function (r) { return s((r || [])[2]); }).filter(Boolean).join('; ')); });
+        if (f.k === 'goals3') list(d.goals3).forEach(function (r, i) { r = r || []; if (s(r[0])) add((f.rows[i] ? f.rows[i] + ': ' : '') + s(r[0]), r[1]); });
+      });
+      if (sec.id === 'bogrim') add(d.goal, d.measure);
+      if (sec.id === 'shiluv') add(d.goals, '');
+      if (sec.id === 'aklim') add(list(list(d.concl)[1]).map(s).filter(Boolean).join('; '), '');
+    });
+    return out;
+  }
+
+  return { goals: goals, SAL_COMP: SAL_COMP, SAL_MARKS: SAL_MARKS, salText: salText, salRows: salRows, sections: sections, section: section, required: required, DOMS: DOMS, STATUSES: STATUSES, STAGES: STAGES, YEAR: YEAR };
 })();
