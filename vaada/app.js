@@ -1452,10 +1452,9 @@
       return shell(h);
     }
     h += '<div class="card summary"><b>' + count(list.length, 'הערה אחת', 'הערות') + ' · נענו ' + answered + '</b><div class="bar"><i style="width:' + Math.round(answered / list.length * 100) + '%"></i></div>';
-    var mineUnsent = list.filter(function (n) { return n.email === S.me.email && !n.sentAt; }).length;
     var repUnsent = list.filter(function (n) { return (n.reply || n.mark) && !n.replySentAt; }).length;
-    if (V.caps.preNote && open) h += '<div class="acts"><button type="button" class="btn small primary" id="preSendSup"' + (mineUnsent ? '' : ' disabled') + '>' + (mineUnsent ? 'שליחת ' + count(mineUnsent, 'ההערה שלי', 'ההערות שלי') + ' למנהל.ת במייל' : 'כל ההערות שלך נשלחו') + '</button><a class="btn small" href="#v/' + v.id + '/all/0">להוספת הערות במצגת האב</a></div>';
-    if (canAns) h += '<div class="acts"><button type="button" class="btn small primary" id="preSendP"' + (repUnsent ? '' : ' disabled') + '>' + (repUnsent ? 'שליחת ' + count(repUnsent, 'התשובה', 'התשובות') + ' למפקחים במייל' : 'אין תשובות חדשות לשליחה') + '</button></div>';
+    if (V.caps.preNote && open) h += '<div class="acts"><a class="btn small" href="#v/' + v.id + '/all/0">להוספת הערות במצגת האב</a></div><p class="rs" style="margin:8px 0 0">' + 'ההערות נשלחות לבית הספר לבד, במייל אחד בבוקר (לא בשבת), עד מועד הוועדה.</p>';
+    if (canAns) h += '<p class="rs" style="margin:8px 0 0">' + (repUnsent ? count(repUnsent, 'תשובה אחת תישלח', 'תשובות יישלחו') + ' לפיקוח לבד, במייל אחד בבוקר (לא בשבת).' : 'התשובות נשלחות לפיקוח לבד, במייל אחד בבוקר (לא בשבת).') + '</p>';
     h += '</div>';
     secs().forEach(function (s) {
       var ns = list.filter(function (n) { return n.sec === s.id; });
@@ -1469,7 +1468,7 @@
         return x + '<form class="preform" data-pf="' + esc(n.id) + '"><div class="premarks" role="radiogroup" aria-label="סימון">' +
           ['טופל', 'לא רלוונטי'].map(function (m) { return '<label><input type="radio" name="m' + esc(n.id) + '" value="' + m + '"' + (n.mark === m ? ' checked' : '') + '> ' + m + '</label>'; }).join('') +
           '</div><textarea rows="2" aria-label="תשובה" placeholder="תשובה למפקח.ת (רשות)">' + esc(n.reply || '') + '</textarea>' +
-          '<div class="acts" style="margin-top:6px"><button class="btn small">שמירת התשובה</button><span class="rs psaved">' + (n.replyAt ? 'נשמר ' + fmtAt(n.replyAt) + (n.replySentAt ? ' · נשלח' : ' · טרם נשלח') : '') + '</span></div></form></div>';
+          '<div class="acts" style="margin-top:6px"><button class="btn small">שמירת התשובה</button><span class="rs psaved">' + (n.replyAt ? 'נשמר ' + fmtAt(n.replyAt) + (n.replySentAt ? ' · נשלח' : ' · יישלח בבוקר') : '') + '</span></div></form></div>';
       }).join('') + '</div>';
     });
     shell(h);
@@ -1494,22 +1493,6 @@
           if (!r.ok) return toast(errText(r.error));
           V.preNotes = V.preNotes.filter(function (n) { return n.id !== id; }); viewPre();
         }).catch(function () {});
-      };
-    });
-    [['#preSendSup', 'sup'], ['#preSendP', 'principal']].forEach(function (x) {
-      var b = $(x[0]);
-      if (!b) return;
-      b.onclick = function () {
-        b.disabled = true;
-        api('preSend', { id: v.id, who: x[1] }).then(function (r) {
-          if (!r.ok) { b.disabled = false; return toast(errText(r.error)); }
-          V.preNotes.forEach(function (n) {
-            if (x[1] === 'sup' && n.email === S.me.email && !n.sentAt) n.sentAt = r.at;
-            if (x[1] === 'principal' && (n.reply || n.mark) && !n.replySentAt) n.replySentAt = r.at;
-          });
-          toast(x[1] === 'sup' ? 'נשלח מייל למנהל.ת' : (r.mails === 1 ? 'נשלח מייל למפקח.ת' : 'נשלחו ' + r.mails + ' מיילים למפקחים'));
-          viewPre();
-        }).catch(function () { b.disabled = false; });
       };
     });
   }
