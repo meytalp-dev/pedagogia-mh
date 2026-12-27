@@ -140,6 +140,52 @@ for sc in schools:
             mg['sup_raw'] = ' + '.join(mg['sups'])
 assert used_new == set(SUP_NEW), set(SUP_NEW) - used_new
 
+# המגמות והשכבות לפי טבלת השליטה של 27.12.26 (מיטל: "מה שכתוב בטבלה לגבי המגמות הוא שקובע").
+# מגמה קיימת שומרת על שמה ומקבלת שכבות ומפקח.ת מהטבלה; מגמה חדשה נוספת; מגמה שאינה בטבלה יורדת.
+TABLE = os.path.join(DL, 'טבלת שליטה פיקוח מקצועי 27.12.26 - עם עיצוב שיער.xlsx')
+# לא בטבלה, אבל יש בהן תלמידים או שהן בבירור מול המינהל: נשארות עד לתשובה
+KEEP = {('54107', '8122'), ('54101', '3735'), ('54108', '2341'), ('52919', '573'), ('54100', '1104'),
+        ('54106', '3061'), ('54105', '8122'), ('58801', '286'), ('61902', '9942'),
+        ('84104', '603'), ('42919', '617')}
+# בטבלה 7.9 המוסדות האלה בלי סמל. 64101 = הסמל שבו צור בהאר רשום במערכות
+NO_SEMEL = {'אור דניאל נתניה': '42925', 'צור באהר': '64101', 'כפר עקב': '64103'}
+for sc in schools:
+    sc['semel'] = sc['semel'] or NO_SEMEL.get(sc['name'], '')
+table, cur_semel = {}, None
+for r in openpyxl.load_workbook(TABLE, data_only=True).worksheets[0].iter_rows(min_row=2, max_col=11, values_only=True):
+    if r[0]:
+        cur_semel = str(int(r[0])).replace('64104', '64101')
+    if val(r[8]) and '1805' not in val(r[8]):
+        table.setdefault(cur_semel, []).append((val(r[8]), val(r[9])))
+for sc in schools:
+    if sc['semel'] in ('53808', '62301') or sc['semel'] not in table:
+        continue
+    rows = {split_megama(raw)[1]: (raw, sup) for raw, sup in table[sc['semel']]}
+    for mg in sc['megamot']:                      # מגמות שהיו רשומות בלי סמל
+        if not mg['tet'] and not mg['code']:
+            for code, (raw, _) in rows.items():
+                if split_megama(raw)[0][:8] == mg['name'][:8]:
+                    mg['code'] = code
+        if sc['semel'] == '42924' and mg['name'].startswith('בניית אתרים'):
+            mg['code'] = '8222'
+    out = [m for m in sc['megamot'] if m['tet'] or m['code'] in rows or (sc['semel'], m['code']) in KEEP]
+    for mg in out:
+        if mg['code'] in rows and not mg['tet']:
+            raw, sup = rows[mg['code']]
+            mg['grades'] = split_megama(raw)[2]
+            mg['raw'] = '%s - %s (%s)' % (mg['name'], mg['code'], mg['grades']) if mg['grades'] else mg['raw']
+            if sup and sup != 'לא יהיה':
+                mg['sups'], mg['sup_note'] = split_sup(sup)
+                mg['sup_raw'] = sup
+    have = {m['code'] for m in out}
+    for code, (raw, sup) in rows.items():
+        if code not in have:
+            name, _, grades = split_megama(raw)
+            sups, sup_note = split_sup(sup)
+            out.append({'raw': raw, 'sup_raw': sup, 'note': '', 'name': name, 'code': code, 'grades': grades,
+                        'sups': sups, 'sup_note': sup_note, 'tet': False})
+    sc['megamot'] = out
+
 # ── 4. המפקח.ת הפדגוגי.ת — מצטרף מפריסת הפיקוח שכבר באתר ─────────────────────
 shell_src = io.open(SHELL, encoding='utf-8').read()
 ped = {}
