@@ -330,7 +330,11 @@ footer a{color:#7d8a97}
   const ha = location.hash.match(/[#&]a=([^&]+)/);
   const gate = document.getElementById('gate');
   const fail = (t, d) => { gate.innerHTML = '<b>' + t + '</b>' + d; };
-  window.addEventListener('hashchange', () => location.reload());
+  window.addEventListener('hashchange', () => {
+    const hm = location.hash.match(/[#&]k=([^&]+)/), nk = hm ? decodeURIComponent(hm[1]) : '';
+    if (!nk) { if (K) history.replaceState(null, '', location.pathname + location.search + '#k=' + encodeURIComponent(K)); return; }
+    if (nk !== K) location.reload();
+  });
   if (!K) { fail('הקישור חסר', 'יש לפתוח את הדף מהקישור האישי שנשלח אליכם.'); return; }
   const getJSON = async (url, tries = 4) => {
     for (let i = 0; i < tries; i++) {
@@ -792,6 +796,14 @@ footer a{color:#7d8a97}
   const confirmEl = document.getElementById('confirm'), submitEl = document.getElementById('submit');
   confirmEl.checked = !!S.confirmed;
   confirmEl.addEventListener('change', () => { S.confirmed = confirmEl.checked; save(); });
+
+  document.getElementById('jump').addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#mod-"]');
+    if (!a) return;
+    e.preventDefault();
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
 
   function progress() {
     const decided = S.modules.filter(m => m.gone || m.status).length;
