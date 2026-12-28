@@ -185,7 +185,7 @@ var VAADA_DECK = (function () {
     /* סל התוכניות (מיטל, 24.12.26): במצגת האב בלבד. שקפים לכל רכיב, רק אחרי שהמנהל.ת התחיל.ה לסמן; לפני כן שקף אחד שאומר שטרם סומן.
        החלוקה לשקפים כאן ולא ב-paginate, כי צבעי התאים (mk) נקבעים לפי מספר השורה בשקף */
     function salSlides(sec) {
-      var rows = VAADA.salRows(V.sal, val(sec, sec.fields[0])), any = rows.some(function (r) { return r.dn || r.go || r.ni != null; });
+      var rows = VAADA.salList((V.tuva || {}).salForm || null, V.sal, val(sec, sec.fields[0])), any = rows.some(function (r) { return r.dn || r.go || r.ni != null; });
       if (!any) {
         if (rows.length && v.status !== 'closed') S(sec.title, SEC_COLOR.sal, sec.id).set({ empty: true, kick: sec.g }).table([12], null, [['התוכניות טרם סומנו · ממלא.ת: ' + sec.who]]);
         return;

@@ -43,6 +43,7 @@
   function fmtAt(d) { var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(d || ''); return m ? m[3] + '.' + m[2] + ' ' + m[4] : (d || ''); }
 
   var ERR = {
+    salform: 'את הסל ממלאים עכשיו בטופס סל התוכניות. מרעננים את הדף ולוחצים על "למילוי הסל".',
     network: 'אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב.', server: 'משהו השתבש בשרת. מנסים שוב בעוד רגע.',
     forbidden: 'אין לחשבון הזה הרשאה לפעולה.', notfound: 'הוועדה לא נמצאה.', closed: 'הוועדה סגורה. המנהל.ת יכול.ה לפתוח אותה מחדש.', notclosed: 'חותמים אחרי שסוגרים את הוועדה.', early: 'אפשר לסגור את הוועדה רק מיום הוועדה.', incomplete: 'כדי לסגור צריך לפחות 3 החלטות, ולכל אחת אחראי, מדד ומועד.', nofile: 'המסמך עדיין לא זמין במערכת החדשה.',
     toolong: 'התחום ארוך מדי לשמירה. כדאי לקצר או להעביר חלק לקובץ.', toolarge: 'הקובץ גדול מ-8MB.', toolargeNet: 'מהרשת הזאת אפשר להעלות תמונה עד 3MB. מקטינים את התמונה או מעלים מרשת אחרת (למשל מהטלפון).',imgmax: 'כבר יש 20 תמונות בוועדה הזו. כדי להוסיף, מוחקים תמונה אחרת.', badmail: 'כתובת המייל לא תקינה.', otherschool: 'המייל הזה רשום בנספח בעלי התפקידים בבית ספר אחר, ולכן אי אפשר לשייך אותו לכאן. אם זו טעות, פנו למרחב הפדגוגי.',empty: 'לא נכתב טקסט.',
@@ -1297,14 +1298,23 @@
      כל לחיצה נשמרת לבד, דרך אותו תור של שאר התחומים. לחיצה חוזרת על אותו סימון מבטלת אותו */
   var SAL_AT = { k: 'a', p: 0 }, SAL_PAGE = 5;
   function salVal() { var x = S.V.secs.sal; return (x && x.data && x.data.it) || {}; }
-  function salRowsNow() { return VAADA.salRows(S.V.sal, salVal()); }
+  function salForm() { return (S.V.tuva || {}).salForm || null; }   /* מולא בטופס סל התוכניות */
+  function salRowsNow() { return VAADA.salList(salForm(), S.V.sal, salVal()); }
   function salCount(rows) { return { all: rows.length, on: rows.filter(function (r) { return r.dn; }).length }; }
   function salMoney(c) { return c == null ? '' : Math.round(c).toLocaleString('en-US') + ' ₪'; }
   function salSub(r) {
     var a = [r.g, salMoney(r.c)].filter(Boolean).map(esc).join(' · ');
     return (r.d ? '<span class="sd">' + esc(r.d) + '</span>' : '') + (a ? '<span class="rs">' + a + '</span>' : '');
   }
+  /* הטופס פתוח בבית הספר: כאן רק רואים, וממלאים שם (מיטל, 28.12.26) */
+  var SAL_URL = 'https://tfasim.pedagogiamh.co.il/sal/';
+  function viewSalForm(top) {
+    var n = salCount(salRowsNow());
+    shell(top + '<div class="card"><p>את הסל ממלאים בטופס סל התוכניות. מה שממלאים שם מופיע כאן ובמצגת האב.</p><p class="rs">סומנו ' + n.on + ' מתוך ' + n.all + '</p><div class="acts"><a class="btn primary" href="' + SAL_URL + '" target="_blank" rel="noopener">למילוי הסל</a></div></div><div class="card">' + salRo() + '</div>');
+    wirePrev('sal');
+  }
   function viewSal(top, sec, pending) {
+    if (salForm()) return viewSalForm(top);
     var V = S.V, it = JSON.parse(JSON.stringify(salVal())), box, adding = false;
     it.m = it.m || {}; it.nw = it.nw || [];
     function of(k) { return VAADA.salRows(V.sal, it).filter(function (r) { return r.k === k; }); }

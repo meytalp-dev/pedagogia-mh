@@ -190,8 +190,8 @@ var VAADA = (function () {
   var SAL_COMP = [['a', 'מקצוע וחניכות'], ['t', 'ייעוצי-טיפולי'], ['p', 'פדגוגיה חדשנית'], ['h', 'חברתי-ערכי']];
   var SAL_MARKS = [
     ['dn', 'ביצוע', [['y', 'בוצע'], ['n', 'לא בוצע'], ['w', 'עדיין לא']]],
-    ['ok', 'הצלחה', [['y', 'מוצלח'], ['n', 'לא מוצלח']]],
-    ['go', 'תשפ"ח', [['y', 'ממשיכים'], ['n', 'לא ממשיכים']]]
+    ['ok', 'הצלחה', [['y', 'מוצלח'], ['n', 'פחות מוצלח']]],
+    ['go', 'תשפ"ח', [['y', 'מבקשים להמשיך'], ['n', 'לא ממשיכים']]]
   ];
   function salText(mark, v) {
     for (var i = 0; i < SAL_MARKS.length; i++) if (SAL_MARKS[i][0] === mark) for (var j = 0; j < SAL_MARKS[i][2].length; j++) if (SAL_MARKS[i][2][j][0] === v) return SAL_MARKS[i][2][j][1];
@@ -205,6 +205,12 @@ var VAADA = (function () {
     (list || []).forEach(function (r) { row({ id: r[0], k: r[1], n: r[2], g: r[3] || '', d: r[4] || '', c: r[5] == null ? null : r[5] }, m[r[0]]); });
     (it.nw || []).forEach(function (x, i) { if (String(x.n || '').trim()) row({ ni: i, k: x.k, n: String(x.n).trim(), g: String(x.g || '').trim(), d: '', c: null }, x); });
     return out;
+  }
+
+  /* הסל כמו שממלאים אותו בטופס סל התוכניות (מיטל, 28.12.26). form = השורות שהגיעו משם, או null כשהטופס עוד לא פתוח בבית הספר, ואז הסימון של המעגל */
+  function salList(form, list, it) {
+    if (!form) return salRows(list, it);
+    return form.map(function (r) { return { id: '', k: r[0], n: r[1], g: r[2], d: r[3], c: r[4], dn: r[5], ok: r[5] === 'y' ? r[6] : '', go: r[7] }; });
   }
 
   /* כל היעדים שבית הספר כתב לפני הוועדה. נכנסים לבד לפרוטוקול ולסיכום, בלי בחירה (מיטל, 25.12.26).
@@ -227,5 +233,5 @@ var VAADA = (function () {
     return out;
   }
 
-  return { goals: goals, SAL_COMP: SAL_COMP, SAL_MARKS: SAL_MARKS, salText: salText, salRows: salRows, sections: sections, section: section, required: required, DOMS: DOMS, STATUSES: STATUSES, STAGES: STAGES, YEAR: YEAR };
+  return { goals: goals, SAL_COMP: SAL_COMP, SAL_MARKS: SAL_MARKS, salText: salText, salRows: salRows, salList: salList, sections: sections, section: section, required: required, DOMS: DOMS, STATUSES: STATUSES, STAGES: STAGES, YEAR: YEAR };
 })();
