@@ -1416,7 +1416,7 @@
       var l = rows.filter(function (r) { return r.k === c[0]; }), n = salCount(l);
       if (!l.length) return '';
       return '<details class="block"><summary><b>' + esc(c[1]) + '</b> <span class="rs">סומנו ' + n.on + ' מתוך ' + n.all + '</span></summary>' + l.map(function (r) {
-        var t = VAADA.SAL_MARKS.map(function (m) { return r[m[0]] ? '<span class="tag' + (r[m[0]] === 'y' ? ' ok' : r[m[0]] === 'n' ? ' warn' : '') + '">' + esc(VAADA.salText(m[0], r[m[0]])) + '</span>' : ''; }).join(' ');
+        var t = VAADA.SAL_MARKS.map(function (m) { return r[m[0]] ? '<span class="tag' + (r[m[0]] === 'y' || r[m[0]] === 'p' ? ' ok' : r[m[0]] === 'n' ? ' warn' : '') + '">' + esc(VAADA.salText(m[0], r[m[0]])) + '</span>' : ''; }).join(' ');
         return '<div class="salr"><div class="sn"><b>' + esc(r.n) + '</b>' + salSub(r) + '</div><div class="stags">' + (t.trim() || '<span class="tag">טרם סומן</span>') + '</div></div>';
       }).join('') + '</details>';
     }).join('');

@@ -203,7 +203,7 @@ var VAADA_DECK = (function () {
         if (list.length) pages.forEach(function (pg, i) {
           var mk = {};
           pg.forEach(function (x, ri) {
-            if (x.r.dn === 'y') mk[ri + ',3'] = 'good'; else if (x.r.dn === 'n') mk[ri + ',3'] = 'bad';
+            if (x.r.dn === 'y' || x.r.dn === 'p') mk[ri + ',3'] = 'good'; else if (x.r.dn === 'n') mk[ri + ',3'] = 'bad';
             if (x.r.ok) mk[ri + ',4'] = x.r.ok === 'y' ? 'good' : 'bad';
             if (x.r.go === 'y') mk[ri + ',5'] = 'good';
           });
