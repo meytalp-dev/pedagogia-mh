@@ -107,7 +107,7 @@ print('עדכון 3.12.26: %d שורות, לא הותאמו: %s' % (len(used), [
 
 # מפקחים שכבר לא קיימים (מיטל, 15.12.26) — יוצאים מכל מגמה. מגמה שהיו בה רק הם נשארת בלי מפקח.ת;
 # מגמה משותפת (למשל "עפרה פנטון + ריבה ניצן") נשארת עם השותף.ה בלבד. לא ממציאים מחליף.
-REMOVED = {'נילי מלמוד', 'ריבה ניצן', 'משה אלפי', 'שוש טהל'}
+REMOVED = {'נילי מלמוד', 'שוש טהל'}   # ריבה ניצן ומשה אלפי חזרו לטבלה (קלרה, 29.12.26)
 for sc in schools:
     for mg in sc['megamot']:
         mg['name'], mg['code'], mg['grades'] = split_megama(mg['raw'])
@@ -140,11 +140,13 @@ assert used_new == set(SUP_NEW), set(SUP_NEW) - used_new
 
 # המגמות והשכבות לפי טבלת השליטה של 27.12.26 (מיטל: "מה שכתוב בטבלה לגבי המגמות הוא שקובע").
 # מגמה קיימת שומרת על שמה ומקבלת שכבות ומפקח.ת מהטבלה; מגמה חדשה נוספת; מגמה שאינה בטבלה יורדת.
-TABLE = os.path.join(DL, 'טבלת שליטה פיקוח מקצועי 29.12.26 - עם עיצוב שיער.xlsx')
+TABLE = os.path.join(DL, 'טבלת שליטה מעודכנת - פיקוח מקצועי ורשתות תשפז.xlsx')
 # מגמות שאינן בטבלה ובכל זאת נשארות. מ-29.12.26 ריק: כל המגמות הפתוחות נכנסו לטבלה או ירדו
 KEEP = set()
 # רשומים בטבלה בשם פרטי בלבד: מוצגים כ"טרם שויך" עד שיתקבל שם מלא
-PENDING = {'פאדי'}
+PENDING = set()
+# אותה מגמה רשומה בטבלה בשני סמלים (מיטל, 29.12.26): 611 בפלמחים = 617
+SAME = {('42919', '611')}
 # בטבלה 7.9 המוסדות האלה בלי סמל. 64101 = הסמל שבו צור בהאר רשום במערכות
 NO_SEMEL = {'אור דניאל נתניה': '42925', 'צור באהר': '64101', 'כפר עקב': '64103'}
 for sc in schools:
@@ -153,10 +155,12 @@ table, cur_semel = {}, None
 for r in openpyxl.load_workbook(TABLE, data_only=True).worksheets[0].iter_rows(min_row=2, max_col=11, values_only=True):
     if r[0]:
         cur_semel = str(int(r[0])).replace('64104', '64101')
+    if (cur_semel, split_megama(val(r[8]))[1]) in SAME:
+        continue
     if val(r[8]) and '1805' not in val(r[8]):
         table.setdefault(cur_semel, []).append((val(r[8]), '' if val(r[9]) in PENDING else val(r[9])))
 for sc in schools:
-    if sc['semel'] in ('53808', '62301') or sc['semel'] not in table:
+    if sc['semel'] not in table:
         continue
     rows = {split_megama(raw)[1]: (raw, sup) for raw, sup in table[sc['semel']]}
     for mg in sc['megamot']:                      # מגמות שהיו רשומות בלי סמל
@@ -171,6 +175,8 @@ for sc in schools:
         if mg['code'] in rows and not mg['tet']:
             raw, sup = rows[mg['code']]
             mg['grades'] = split_megama(raw)[2]
+            if mg['name'].endswith('ינקות לסוג'):          # במקור הישן נחתך ה-1
+                mg['name'] += ' 1'
             mg['raw'] = '%s - %s (%s)' % (mg['name'], mg['code'], mg['grades']) if mg['grades'] else mg['raw']
             if sup and sup != 'לא יהיה':
                 mg['sups'], mg['sup_note'] = split_sup(sup)
