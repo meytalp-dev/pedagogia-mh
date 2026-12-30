@@ -2486,7 +2486,9 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(t.follow || '').trim())) m.push('מועד מעקב');
     return m;
   }
-  function closeReady() { var ts = S.V.tasks; return (goalsNow().length > 0 || ts.length >= MIN_DECISIONS) && ts.every(function (t) { return !taskMiss(t).length; }); }
+  /* החלטה שנמשכת משנה שעברה: פרטים חסרים הם תזכורת ולא עוצרים (מיטל, 29.12.26). אותו כלל בשרת, closeCheck_ */
+  function taskOld(t) { return !!(S.V.prev && S.V.prev.old && t.from); }
+  function closeReady() { var ts = S.V.tasks; return (goalsNow().length > 0 || ts.length >= MIN_DECISIONS) && ts.every(function (t) { return taskOld(t) || !taskMiss(t).length; }); }
   /* היעדים שבית הספר כתב. מי שרואה את כל התחומים: מהנתונים שבדף (כולל מה שנשמר עכשיו). אחרת: מהשרת */
   function goalsNow() {
     var V = S.V;
@@ -2526,16 +2528,19 @@
     var V = S.V, v = V.v, ts = V.tasks, can = V.caps.decide, early = v.date && v.date > todayIL();
     if (v.status === 'closed') return '<div class="card" id="closeBox"><h3>הוועדה נסגרה</h3>' + protoLine() + '</div>';
     if (!V.caps.close && !can) return '';
-    var gs = goalsNow(), bad = ts.filter(function (t) { return taskMiss(t).length; }), who = esc(v.recName || (v.recEmail ? 'הרשם.ת' : 'המנהל.ת'));
+    var part = ts.filter(function (t) { return taskMiss(t).length; }), olds = part.filter(taskOld), full = ts.length - part.length;
+    var gs = goalsNow(), bad = part.filter(function (t) { return !taskOld(t); }), who = esc(v.recName || (v.recEmail ? 'הרשם.ת' : 'המנהל.ת'));
     var h = '<div class="card closebox" id="closeBox"><h3>מסכמים וסוגרים</h3>' +
       '<ul class="plain cchk">' +
       (gs.length ? '<li class="ok">' + (gs.length === 1 ? 'יעד אחד של בית הספר נכנס' : gs.length + ' יעדים של בית הספר נכנסים') + ' לבד לפרוטוקול ולסיכום</li>' : '<li class="' + (ts.length >= MIN_DECISIONS ? 'ok' : '') + '">לא נכתבו יעדים, ולכן צריך לפחות ' + MIN_DECISIONS + ' החלטות. נרשמו ' + ts.length + '</li>') +
-      (ts.length ? '<li class="' + (bad.length ? '' : 'ok') + '">' + (bad.length ? 'לכל החלטה צריך אחראי, מדד ומועד. חסר ב-' + bad.length : (ts.length === 1 ? 'החלטה אחת מלאה' : ts.length + ' החלטות מלאות')) + '</li>' : '') + '</ul>';
+      (bad.length || full ? '<li class="' + (bad.length ? '' : 'ok') + '">' + (bad.length ? 'לכל החלטה חדשה צריך אחראי, מדד ומועד. חסר ב-' + bad.length : (full === 1 ? 'החלטה אחת מלאה' : full + ' החלטות מלאות')) + '</li>' : '') + '</ul>';
     if (gs.length) h += '<details class="cgoals"><summary>היעדים שנכנסים</summary>' + gs.map(function (g) { return '<div class="cgi"><small>' + esc(g.title) + '</small><div class="val">' + esc(g.text) + '</div></div>'; }).join('') + '</details>';
-    bad.forEach(function (t) {
-      h += '<div class="task cmiss" data-cm="' + esc(t.id) + '"><b>' + esc(t.text) + '</b><small>חסר: ' + taskMiss(t).join(', ') + '</small>' +
+    var missRow = function (t) {
+      return '<div class="task cmiss" data-cm="' + esc(t.id) + '"><b>' + esc(t.text) + '</b><small>חסר: ' + taskMiss(t).join(', ') + '</small>' +
         (can ? '<label class="f"><b>אחראי.ת</b><input type="text" data-cf="owner" value="' + esc(t.owner) + '"></label><label class="f"><b>מדד הצלחה</b><input type="text" data-cf="measure" value="' + esc(t.measure) + '"></label><label class="f"><b>מועד מעקב</b><input type="date" data-cf="follow" value="' + esc(t.follow) + '"></label><button type="button" class="btn small" data-csave="' + esc(t.id) + '">שמירה</button> <button type="button" class="link danger" data-cdel="' + esc(t.id) + '">מחיקת ההחלטה</button>' : '') + '</div>';
-    });
+    };
+    h += bad.map(missRow).join('');
+    if (olds.length) h += '<details class="cold"' + (S.coldOpen ? ' open' : '') + '><summary>' + (olds.length === 1 ? 'החלטה אחת משנה שעברה בלי כל הפרטים' : olds.length + ' החלטות משנה שעברה בלי כל הפרטים') + '</summary><p class="rs">כדאי להשלים אחראי, מדד ומועד. אפשר לסגור גם בלי זה.</p>' + olds.map(missRow).join('') + '</details>';
     if (can) h += '<details class="cnew"' + (!gs.length && ts.length < MIN_DECISIONS ? ' open' : '') + '><summary><b>הוספת החלטה' + (gs.length ? ' (רשות)' : '') + '</b></summary><form id="cform">' +
       '<label class="f"><b>תחום</b><select id="csec">' + secs().map(function (s) { return '<option value="' + s.id + '">' + esc(s.title) + '</option>'; }).join('') + '</select></label>' +
       '<label class="f"><b>מה הוחלט</b><textarea rows="2" id="ctext" style="min-height:62px"></textarea></label>' +
@@ -2570,6 +2575,7 @@
         $('#cpn').textContent = all.filter(function (x) { return x.checked; }).length + ' מתוך ' + all.length;
       };
     });
+    var od = $('#closeBox .cold'); if (od) od.addEventListener('toggle', function () { S.coldOpen = od.open; });
     var pd = $('#closeBox .cppl'); if (pd) pd.addEventListener('toggle', function () { mailState().open = pd.open; });
     function put(task, b) {
       b.disabled = true;

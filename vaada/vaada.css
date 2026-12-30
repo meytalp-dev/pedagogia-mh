@@ -614,7 +614,7 @@ table.grid tfoot tr.sumwarn td{background:var(--warn-soft);color:#4A3210;font-we
 .closebox .cgoals summary{padding:8px 0;font-weight:600;cursor:pointer}
 .closebox .cgi{padding:8px 0;border-top:1px dashed var(--line);overflow-wrap:anywhere}
 .closebox .cgi small{color:var(--muted)}
-.closebox .cppl summary,.closebox .cextra summary{padding:8px 0;font-weight:600;cursor:pointer}
+.closebox .cppl summary,.closebox .cextra summary,.closebox .cold summary{padding:8px 0;font-weight:600;cursor:pointer}
 .closebox .cpp{display:flex;gap:10px;align-items:center;min-height:44px;border-top:1px dashed var(--line)}
 .closebox .cpp input{width:20px;height:20px;flex:none;margin:0}
 .closebox .cpp small{color:var(--muted)}
