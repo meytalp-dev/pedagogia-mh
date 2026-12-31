@@ -149,6 +149,7 @@
         throw new Error(res && res.error);
       }
       D = res.data || {};
+      if (D.nispach && D.nispach.people && window.NSADD) D.nispach.people = NSADD.people(D.nispach.people);
       /* לא בחניכות (מיטל, 7.12.26 — כמו בתובה): רכז.ת חניכות לא נחשב תפקיד חסר בכפר עקב, אור דניאל וסור באהר */
       if (D.school && D.nispach && D.nispach.missing && { '64103': 1, '42925': 1, '64101': 1 }[String(D.school.semel)])
         D.nispach.missing = D.nispach.missing.filter(function (m) { return m.indexOf('רכז.ת חניכות') !== 0; });
@@ -562,7 +563,7 @@
     else {
       rS = n.people.length + ' · ' + (n.missing.length ? tag('', n.missing.length === 1 ? 'תפקיד אחד לא מאויש' : n.missing.length + ' לא מאוישים') : tag('ok', 'מאויש'));
       rB = '<div class="small" style="margin-bottom:10px">הנספח הוגש ' + esc(n.ts) + '</div>' + (window.NSADD ? NSADD.box(n) : '');
-      if (n.missing.length) rB += '<div class="miss">' + n.missing.map(function (x) { return tag('', 'לא מאויש: ' + x.split(' — ')[0]); }).join('') + '</div>';
+      if (n.missing.length) rB += '<div class="miss">' + n.missing.map(function (x) { return tag('', 'לא מאויש: ' + (window.NSADD ? NSADD.missLabel(x) : x.split(' — ')[0])); }).join('') + '</div>';
       rB += n.people.map(function (q) { return person(String(q.role).split(' — ')[0] + (q.detail ? ' · ' + q.detail : ''), q.name, q.phone, q.email); }).join('');
     }
     h += sec('roles', I.users, 'בעלי התפקידים', rS, rB);

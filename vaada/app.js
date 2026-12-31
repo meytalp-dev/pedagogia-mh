@@ -434,7 +434,7 @@
     var roles = ((r.tuva || {}).roles || []).filter(function (x) { return x.role; }), base = '#v/' + r.current;
     if (!roles.length) return '<div class="card empty">אין במערכת נספח בעלי תפקידים לבית הספר.' + goLink(base + '/e/koach', 'למילוי כוח האדם בוועדה') + '</div>';
     return '<div class="card"><div class="rs" style="margin-bottom:8px">מנספח בעלי התפקידים שהוגש. תיקונים נעשים בתחום כוח האדם בוועדה.</div><div class="tblw"><table class="grid"><thead><tr><th>תפקיד</th><th>שם</th><th>שעות</th><th>ותק</th></tr></thead><tbody>' +
-      roles.map(function (x) { return '<tr><td class="rowlbl">' + esc(x.role) + (x.detail ? ' <span class="rs">' + esc(x.detail) + '</span>' : '') + '</td><td data-l="שם">' + (x.vacant ? '<span class="tag warn">טרם אויש</span>' : esc(x.name)) + '</td><td data-l="שעות">' + esc(x.hours) + '</td><td data-l="ותק">' + esc(x.years) + '</td></tr>'; }).join('') +
+      roles.map(function (x) { return '<tr><td class="rowlbl">' + esc(VAADA_PREFILL.roleName(x)) + (VAADA_PREFILL.roleDetail(x) ? ' <span class="rs">' + esc(VAADA_PREFILL.roleDetail(x)) + '</span>' : '') + '</td><td data-l="שם">' + (x.vacant ? '<span class="tag warn">טרם אויש</span>' : esc(x.name)) + '</td><td data-l="שעות">' + esc(x.hours) + '</td><td data-l="ותק">' + esc(x.years) + '</td></tr>'; }).join('') +
       '</tbody></table></div>' + goLink(base + '/e/koach', 'לעדכון בכוח האדם') + '</div>';
   }
 
@@ -663,7 +663,7 @@
       (manage ? 'בעלי התפקידים מנספח בעלי התפקידים שויכו לבד לתחומים שלהם, לפי התפקיד. אפשר לשנות תחומים, להסיר ולהוסיף. כל אחד.ת נכנס.ת עם המייל שכאן ורואה רק את התחומים שלו.ה.' : 'בעלי התפקידים שממלאים תחומים בוועדה.') + '</p></div>';
     if (manage) h += '<div class="acts" style="margin-bottom:12px"><button type="button" class="btn primary small" id="hAdd">+ הוספת בעל.ת תפקיד</button></div><div id="hForm"></div>';
     h += '<div class="card">' + (act.length ? act.map(function (x) {
-      return '<div class="hrow" data-k="' + esc(x.key) + '"><div class="rm"><b>' + esc(x.name) + '</b> <span class="rs">' + esc(x.role || '') + (x.detail ? ' · ' + esc(x.detail) : '') + (x.src === 'נוסף' ? ' · נוסף.ה ידנית' : '') + '</span>' +
+      return '<div class="hrow" data-k="' + esc(x.key) + '"><div class="rm"><b>' + esc(x.name) + '</b> <span class="rs">' + esc(VAADA_PREFILL.roleName(x)) + (VAADA_PREFILL.roleDetail(x) ? ' · ' + esc(VAADA_PREFILL.roleDetail(x)) : '') + (x.src === 'נוסף' ? ' · נוסף.ה ידנית' : '') + '</span>' +
         (x.email ? '<div class="rs" dir="ltr" style="text-align:right">' + esc(x.email) + '</div>' : '') +
         '<div class="htags">' + (x.secs.length ? x.secs.map(function (s) { return '<span class="tag">' + esc(title(s)) + '</span>'; }).join('') : '<span class="tag warn">בלי תחום</span>') + '</div></div>' +
         (manage ? '<div class="hacts">' + (x.email && x.secs.length ? holderMail(x) : '') + '<button type="button" class="link" data-he="' + esc(x.key) + '">עריכה</button><button type="button" class="link" data-hd="' + esc(x.key) + '">הסרה</button></div>' : '') + '</div>';
@@ -671,7 +671,7 @@
     var none = secs().filter(function (s) { return !whoFills(s.id).length; });
     if (none.length) h += '<details class="card"><summary><b>' + count(none.length, 'תחום אחד', 'תחומים') + ' אצל המנהל.ת</b></summary>' + plainList(none.map(function (s) { return esc(s.title) + optLbl(s); })) + '</details>';
     if (manage && offs.length) h += '<details class="card"><summary>הוסרו (' + offs.length + ')</summary>' + offs.map(function (x) {
-      return '<div class="hrow"><div class="rm">' + esc(x.name) + ' <span class="rs">' + esc(x.role || '') + '</span></div><button type="button" class="link" data-hr="' + esc(x.key) + '">החזרה</button></div>';
+      return '<div class="hrow"><div class="rm">' + esc(x.name) + ' <span class="rs">' + esc(VAADA_PREFILL.roleName(x)) + '</span></div><button type="button" class="link" data-hr="' + esc(x.key) + '">החזרה</button></div>';
     }).join('') + '</details>';
     h += '<div class="acts"><a class="btn small" href="#v/' + v.id + '/fill">→ חזרה למילוי מצגת האב</a></div>';
     shell(h);

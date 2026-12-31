@@ -9,6 +9,17 @@ window.VAADA_PREFILL = (function () {
   /* התאמת שורות הטבלה לשמות התפקידים בנספח */
   var ROLE_MATCH = { 'מנהל.ת': /^מנהל/, 'סגן.ית מנהל.ת': /סגן/, 'רכז פדגוגי': /פדגוג/, 'רכז חניכות': /חניכות/, 'רכז חברתי': /חברתי/, 'יועץ/יועצים': /יוע[ץצ]|ייעוץ/, 'מת"לית': /מת.?ל/, 'רכז הכלה ושילוב': /הכלה|שילוב/ };
 
+  /* בנספח רכז.ת פדגוגי.ת וסגן.ית מנהל.ת רשומים תחת שם משולב אחד, והפירוט אומר מי מהם (מיטל, 31.12.26).
+     בלי פירוט = רכז.ת פדגוגי.ת. סגן.ית רק למי שסומן.ה כך */
+  var COMBO = 'רכז.ת פדגוגי.ת · סגן.ית מנהל.ת';
+  function roleName(r) {
+    if (str(r.role).trim() !== COMBO) return str(r.role);
+    var d = str(r.detail).trim();
+    return d === 'שני התפקידים' ? 'רכז.ת פדגוגי.ת וסגן.ית מנהל.ת' : /סגן/.test(d) ? 'סגן.ית מנהל.ת' : 'רכז.ת פדגוגי.ת';
+  }
+  /* הפירוט להצגה: בתפקיד המשולב הוא כבר בשם */
+  function roleDetail(r) { return str(r.role).trim() === COMBO ? '' : str(r.detail); }
+
   function str(x) { return x == null ? '' : String(x); }
   function filled(x) {
     if (x == null) return false;
@@ -34,7 +45,7 @@ window.VAADA_PREFILL = (function () {
   /* שמות מהנספח. חברות בהנהלה והכשרה ממלאים ידנית */
   function rolesRows(V, f) {
     return f.rows.map(function (l) {
-      var names = V.tuva.roles.filter(function (r) { return !r.vacant && r.name && ROLE_MATCH[l] && ROLE_MATCH[l].test(r.role || ''); }).map(function (r) { return r.name; });
+      var names = V.tuva.roles.filter(function (r) { return !r.vacant && r.name && ROLE_MATCH[l] && ROLE_MATCH[l].test(roleName(r)); }).map(function (r) { return r.name; });
       /* המנהל.ת לא ברשימת הנספח: השם מקובץ המנהלים */
       var pr = ((V.seed || {}).sipur || {}).principal;
       if (l === 'מנהל.ת' && !names.length && pr && filled(pr.v)) names = [pr.v];
@@ -117,5 +128,5 @@ window.VAADA_PREFILL = (function () {
     return !!sec && sec.fields.some(function (f) { return source(V, secId, f) !== ''; });
   }
 
-  return { value: value, deckValue: deckValue, source: source, hasAny: hasAny, official: official, withOfficial: withOfficial, RASMI_LABEL: RASMI_LABEL };
+  return { roleName: roleName, roleDetail: roleDetail, value: value, deckValue: deckValue, source: source, hasAny: hasAny, official: official, withOfficial: withOfficial, RASMI_LABEL: RASMI_LABEL };
 })();

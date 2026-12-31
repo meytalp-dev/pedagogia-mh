@@ -9,7 +9,8 @@
 
   var GATE = 'https://script.google.com/macros/s/AKfycbywIY6p7ZaAqABYVDfZi7lWXJavv0OLa0ocyU3V4Cc6ZTnc1lTVmHRe1bJmQ0a8F359/exec';
   /* זהה ל-TZ_NISPACH_ROLES בשער */
-  var ROLES = ['רכז.ת פדגוגי.ת · סגן.ית מנהל.ת', 'רכז.ת חינוך חברתי יוצר', 'רכז.ת צוות צעיר', 'רכז.ת חניכות',
+  var COMBO = 'רכז.ת פדגוגי.ת · סגן.ית מנהל.ת', PED = 'רכז.ת פדגוגי.ת', SGAN = 'סגן.ית מנהל.ת';
+  var ROLES = [COMBO, 'רכז.ת חינוך חברתי יוצר', 'רכז.ת צוות צעיר', 'רכז.ת חניכות',
     'מת״ל/ית — מעריך.ה ומקדם.ת תפקודי למידה', 'רכז.ת הכלה ושילוב', 'יועץ.ת חינוכי.ת',
     'רכז.ת אס״א — מניעת אלימות, סמים והתנהגויות סיכוניות', 'רכז.ת ביטחון, בטיחות והיערכות לחירום', 'רכז.ת טיולים',
     'רכז.ת מחשוב והוראה טכנולוגית', 'רכז.ת בגרות', 'רכז.ת משמעת', 'רכז.ת מערכת',
@@ -48,12 +49,25 @@
   /* missing: "תפקיד" או "תפקיד — פירוט" (מה שהשער מחזיר) */
   function split(m) { var i = String(m).indexOf(' — '), r = i > -1 ? m.slice(0, i) : m; return ROLES.indexOf(r) > -1 ? [r, i > -1 ? m.slice(i + 3) : ''] : [m, '']; }
 
+  /* 31.12.26 (מיטל): רכז.ת פדגוגי.ת וסגן.ית מנהל.ת מוצגים בנפרד. בגיליון ובשער השם המשולב נשאר, והפירוט אומר מי מהם */
+  function people(list) {
+    var out = [];
+    (list || []).forEach(function (p) {
+      if (p.role !== COMBO) { out.push(p); return; }
+      var d = String(p.detail || ''), both = d === 'שני התפקידים', dep = /סגן/.test(d);
+      if (both || !dep) out.push(Object.assign({}, p, { role: PED, detail: '' }));
+      if (both || dep) out.push(Object.assign({}, p, { role: SGAN, detail: '' }));
+    });
+    return out;
+  }
+  function missLabel(m) { var x = split(m); return x[0] === COMBO ? (/סגן/.test(x[1]) ? SGAN : PED) : String(m).split(' — ')[0]; }
+
   function box(n) {
     var miss = (n.missing || []).map(split).filter(function (x) { return ROLES.indexOf(x[0]) > -1; });
-    var opt = function (r, d) { var v = r + (d ? ' — ' + d : ''); return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; };
+    var opt = function (r, d) { var v = r + (d ? ' — ' + d : ''); return '<option value="' + esc(v) + '">' + esc(r === COMBO ? missLabel(v) : v) + '</option>'; };
     var sel = '<option value="">בחירת תפקיד…</option>' +
       (miss.length ? '<optgroup label="חסרים בנספח">' + miss.map(function (x) { return opt(x[0], x[1]); }).join('') + '</optgroup>' : '') +
-      '<optgroup label="בעל/ת תפקיד נוסף/ת">' + ROLES.map(function (r) { return opt(r, ''); }).join('') + '</optgroup>';
+      '<optgroup label="בעל/ת תפקיד נוסף/ת">' + opt(COMBO, PED) + opt(COMBO, SGAN) + ROLES.slice(1).map(function (r) { return opt(r, ''); }).join('') + '</optgroup>';
     return '<div class="acts" style="margin:0 0 10px"><button type="button" class="btn primary sm" data-nsadd="1">+ הוספת בעל/ת תפקיד</button></div>' +
       '<form class="ns-form" id="nsForm" hidden novalidate>' +
       '<h4>הוספת בעל/ת תפקיד לנספח</h4>' +
@@ -100,6 +114,8 @@
       role: rv[0], detail: rv[1] || ($('nsDetailL').hidden ? '' : $('nsDetail').value.trim()),
       name: name, hours: $('nsHours').value.trim(), phone: $('nsPhone').value.trim(), email: $('nsEmail').value.trim()
     };
+    /* שורת "טרם אויש" בלי פירוט היא של הרכז.ת הפדגוגי.ת: שולחים בלי פירוט כדי שהשער ימלא אותה ולא יוסיף שורה */
+    if (body.role === COMBO && body.detail === PED && T().data().nispach.missing.indexOf(COMBO) > -1) body.detail = '';
     var b = $('nsSave'); b.disabled = true; b.textContent = 'שומר…'; msg('');
     fetch(GATE, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
@@ -107,8 +123,8 @@
         if (!r || !r.ok) throw new Error((r && r.error) || 'server');
         /* עדכון מקומי — בלי לטעון את כל צוהר מחדש */
         var n = T().data().nispach, label = body.role + (body.detail ? ' — ' + body.detail : '');
-        n.people.push({ role: body.role, detail: body.detail, name: name, email: body.email, phone: body.phone });
-        var i = n.missing.indexOf(label); if (i < 0) i = n.missing.indexOf(body.role);
+        n.people = n.people.concat(people([{ role: body.role, detail: body.detail, name: name, email: body.email, phone: body.phone }]));
+        var i = n.missing.indexOf(label); if (i < 0 && body.detail !== SGAN) i = n.missing.indexOf(body.role);
         if (i > -1) n.missing.splice(i, 1);
         T().go('s');
         var sec = document.querySelector('details[data-sec="roles"]'); if (sec) sec.open = true;
@@ -131,5 +147,5 @@
   document.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('#nsForm') && $('nsMsg')) msg(''); });
   document.addEventListener('submit', function (e) { if (e.target && e.target.id === 'nsForm') { e.preventDefault(); save(); } });
 
-  window.NSADD = { box: box, open: open, busy: function () { var f = $('nsForm'); return !!(f && !f.hidden); } };
+  window.NSADD = { people: people, missLabel: missLabel, box: box, open: open, busy: function () { var f = $('nsForm'); return !!(f && !f.hidden); } };
 })();
