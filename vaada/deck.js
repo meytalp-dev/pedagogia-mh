@@ -1216,10 +1216,22 @@ var VAADA_DECK = (function () {
     '<circle cx="50" cy="50" r="38" stroke="currentColor" stroke-dasharray="132 239"/><circle cx="50" cy="50" r="38" stroke="#C4862A" stroke-dasharray="26 239" stroke-dashoffset="-164"/>' +
     '<circle cx="50" cy="50" r="38" stroke="#7F9A8E" stroke-dasharray="20 239" stroke-dashoffset="-204"/></g></svg>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* כיתוב ארוך מתחת לעמודות נשבר לשורות ברוחב העמודה, כדי שלא יעלה על השכן (31.12.26) */
+  function wrapLabel(l, max) {
+    var lines = [];
+    String(l == null ? '' : l).split(/\s+/).forEach(function (w) {
+      var last = lines.length - 1;
+      if (last >= 0 && (lines[last] + ' ' + w).length <= max) lines[last] += ' ' + w; else lines.push(w);
+    });
+    return lines;
+  }
   function chartHtml(b) {
     var data = b.series, O = b.opts, labels = data[0].labels, colors = O.colors.map(hc);
     var maxV = O.percent || O.max100 ? 100 : Math.max.apply(null, data.map(function (d) { return Math.max.apply(null, d.values.concat([1])); }));
     var W0 = 720, H0 = 230, base = 195, top = 22, group = W0 / labels.length, bar = Math.min(62, (group * 0.72) / data.length);
+    var wrapped = labels.map(function (l) { return wrapLabel(l, Math.max(6, Math.floor((group - 6) / 6.6))); });
+    var rows = Math.max.apply(null, wrapped.map(function (w) { return w.length; })), labFs = rows > 1 ? 13 : 14, valFs = bar < 30 ? 11.5 : 14;
+    H0 += (rows - 1) * 15;
     var h = '<figure class="dk-chart' + (O.big ? ' big' : '') + '">' + (O.title && !O.big ? '<figcaption>' + esc(O.title) + '</figcaption>' : '') + '<svg viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + esc(O.title || 'גרף') + '">';
     labels.forEach(function (l, i) {
       /* השנה הראשונה בצד ימין */
@@ -1228,10 +1240,10 @@ var VAADA_DECK = (function () {
         var val = d.values[i], bh = (val / maxV) * (base - top), x = start + bar * (data.length - 1 - j);
         if (val != null) {
           h += '<rect x="' + x.toFixed(1) + '" y="' + (base - bh).toFixed(1) + '" width="' + (bar - 3).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="#' + colors[j % colors.length] + '"></rect>';
-          h += '<text x="' + (x + (bar - 3) / 2).toFixed(1) + '" y="' + (base - bh - 6).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="700">' + val + (O.percent ? '%' : '') + '</text>';
+          h += '<text x="' + (x + (bar - 3) / 2).toFixed(1) + '" y="' + (base - bh - 6).toFixed(1) + '" text-anchor="middle" font-size="' + valFs + '" font-weight="700">' + val + (O.percent ? '%' : '') + '</text>';
         }
       });
-      h += '<text x="' + (gx + group / 2).toFixed(1) + '" y="' + (base + 21) + '" text-anchor="middle" font-size="14" class="lab">' + esc(l) + '</text>';
+      h += '<text x="' + (gx + group / 2).toFixed(1) + '" y="' + (base + 21) + '" text-anchor="middle" font-size="' + labFs + '" class="lab">' + wrapped[i].map(function (w, k) { return '<tspan x="' + (gx + group / 2).toFixed(1) + '"' + (k ? ' dy="15"' : '') + '>' + esc(w) + '</tspan>'; }).join('') + '</text>';
     });
     h += '<line x1="0" x2="' + W0 + '" y1="' + base + '" y2="' + base + '" stroke="#616868" stroke-width="1.5"></line></svg>';
     if (O.legend) h += '<div class="dk-legend">' + data.map(function (d, j) { return '<span><i style="background:#' + colors[j % colors.length] + '"></i>' + esc(d.name) + '</span>'; }).join('') + '</div>';
