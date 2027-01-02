@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מיפוי למידה מרחוק · שאלון למורים</title>
+<meta name="description" content="שש שאלות קצרות למורים על הלמידה מרחוק. בלי שם, כשתי דקות.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="מיפוי למידה מרחוק">
+<meta property="og:description" content="שש שאלות קצרות למורים. בלי שם, כשתי דקות.">
+<meta property="og:image" content="https://pedagogiamh.co.il/logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" href="logo.png">
+<meta name="theme-color" content="#0D3B66">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh;display:flex;flex-direction:column}
+.mp{width:100%;max-width:660px;margin:0 auto;padding:26px 18px 40px;flex:1}
+.mp-logo{display:block;height:54px;width:auto;margin:0 0 22px}
+.mp h1{font-size:1.7rem;line-height:1.25;margin:0;color:var(--navy)}
+.mp-sch{margin:4px 0 0;font-size:1.05rem;font-weight:600;color:var(--accent)}
+.mp-bar{height:8px;border-radius:8px;background:var(--border);overflow:hidden;margin:20px 0 8px}
+.mp-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:8px;transition:width .25s}
+.mp-step{font-size:.92rem;color:var(--text2);margin:0 0 12px}
+.mp-card{padding:24px 24px 22px}
+.mp-card h2{font-size:1.3rem;line-height:1.4;margin:0 0 16px;color:var(--navy);outline:none}
+.mp-card p{line-height:1.7;margin:0 0 14px;color:var(--text)}
+.mp-o{display:grid;gap:10px}
+.mp-o button{font:inherit;font-size:1.08rem;text-align:right;min-height:52px;padding:12px 18px;border:1.5px solid var(--border-strong);border-radius:14px;background:#fff;color:var(--text);cursor:pointer}
+.mp-o button:hover{border-color:var(--accent)}
+.mp-o button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff;font-weight:600}
+.mp button:focus-visible,.mp select:focus-visible,.mp textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mp select,.mp textarea{width:100%;font-family:inherit;font-size:1.05rem;padding:13px 14px;border:1.5px solid var(--border-strong);border-radius:12px;background:#fff;color:var(--text)}
+.mp textarea{min-height:130px;line-height:1.6;resize:vertical}
+.mp-act{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}
+.mp-act .btn:disabled{opacity:.6}
+.mp-lk{background:none;border:0;padding:8px 0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer}
+.mp-msg{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFF6E5;border:1px solid #E6C992;color:#5C3D00;line-height:1.6}
+.mp-msg[hidden]{display:none}
+.mp-help{margin:18px 4px 0;font-size:.92rem;color:var(--text2)}
+.mp-help a{color:var(--accent);font-weight:700}
+.mp-foot{text-align:center;font-size:.85rem;line-height:1.8;color:var(--text2);padding:18px}
+.mp-foot a{color:inherit;font-weight:600}
+@media(max-width:560px){.mp-card{padding:20px 16px}.mp-act .btn{flex:1 1 100%;justify-content:center}}
+</style>
+</head>
+<body>
+<main class="mp" id="main">
+  <img class="mp-logo" src="img/logo-minhal.png" alt="מינהל הכשרות מקצועיות ופיתוח כוח אדם, משרד העבודה">
+  <h1>מיפוי למידה מרחוק</h1>
+  <p class="mp-sch" id="sch" hidden></p>
+  <div id="prog" hidden><div class="mp-bar" aria-hidden="true"><i id="bar"></i></div><p class="mp-step" id="step"></p></div>
+  <div class="card mp-card" id="box" style="margin-top:18px"></div>
+  <p class="mp-help">נתקלתם בבעיה? <a id="help" href="mailto:merhav@pedagogiamh.co.il">כתבו לנו</a>: <span dir="ltr">merhav@pedagogiamh.co.il</span></p>
+</main>
+<footer class="mp-foot">המרחב הפדגוגי · מינהל הכשרות מקצועיות ופיתוח כוח אדם · משרד העבודה<br>האתר נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos</a></footer>
+<script src="api-route.js"></script>
+<script>
+(function(){
+  'use strict';
+  var API='https://script.google.com/macros/s/AKfycbx1rc-lfpe2fNg_KuJU0Czrk1HFwfrCBrO468Cgwp5MQn22pzau6Q0AwehWiQkrfYxS/exec';
+  var SCHOOLS=[["54107","אבו סנאן"],["54105","אום אל פחם בנות"],["54112","אום אל פחם בנים"],["42925","אור דניאל"],["62903","אור העתיד תורני מקצועי"],["45005","אורט אורמת"],["65007","אורט בית הערבה"],["55003","אורט כרמל"],["45002","אורט תל נוף"],["45001","אורט תעשייה אווירית"],["54113","אכסאל"],["54100","אל אמאני סכנין"],["54108","אלחכמה כסרא-סמיע"],["54021","אנרג'י טק"],["55621","בית אל"],["82923","בית דוד"],["64100","בית חנינה בנות"],["64102","בית חנינה בנים"],["52918","ג'וליס בנות"],["45007","דן גורמה"],["65601","דעת נחליאל"],["53405","דרור גליל"],["83425","דרור נווה מדבר"],["61902","הדר"],["53403","התיכון החברתי חיפה"],["63401","חוש\"ן"],["54109","טורען"],["58801","טל חרמון"],["55400","ישיבת חנוך לנער"],["82922","ישיבת עתיד אור מנחם"],["55501","כפר זיתים"],["54102","כפר יסיף"],["64103","כפר עקב"],["84101","לקייה"],["54009","מעיינות"],["83424","מצפה רמון"],["46101","נחלים"],["54008","נצרת"],["84104","סכנין תל שבע"],["64001","עמל אשדוד"],["44011","עמל טייבה ב'"],["44050","עמל טק אין"],["84003","עמל רהט"],["54101","ערערה"],["82918","עתיד באר שבע"],["52923","עתיד בת עמי"],["52916","עתיד גליל מערבי ירכא בנים"],["52919","עתיד זוקו"],["52922","עתיד טק ביר אל מכסור"],["42924","עתיד כפר חב\"ד"],["52901","עתיד כרמיאל"],["42919","עתיד פלמחים"],["64101","צור בהאר"],["65079","צור ברק"],["52921","צור ים"],["82921","קמ\"ג דימונה"],["51511","רימונים"],["54017","רמת דוד"],["84102","שגב שלום"],["54106","שפרעם"],["44008","תיכון החממה"],["43403","תיכון חברתי ת\"א"],["52909","תיכון טכנולוגי אי טק סקול (מסעדה)"],["54040","תיכון שיח"],["52920","תפן ליזמות"]];
+  /* סדר התשובות = הסדר ב-MIPUI_Q שבשרת (חירום.js). שינוי = בשני המקומות */
+  var Q=[
+    ['באיזה תחום אתם מלמדים?',['עיוני','מגמה מעשית','חינוך וטיפול']],
+    ['האם יש לכם בבית מחשב וחיבור יציב לאינטרנט?',['כן','חלקית','לא']],
+    ['כמה מהתלמידים שלכם משתתפים בשיעורים מרחוק?',['רובם','כמחציתם','מיעוטם','עוד לא התקיימו שיעורים']],
+    ['מה הקושי המרכזי כרגע?',['נוכחות','הכנת חומרים','תרגול ומשוב','ציוד וחיבור','הוראה מעשית','קשר עם תלמידים','אחר']],
+    ['באיזה נושא תועיל לכם הדרכה של 15 דקות?',['NotebookLM','פעילות ב-Canvas','סרטון ב-Vids','ניהול הלמידה מרחוק','אין צורך']]
+  ];
+  var box=document.getElementById('box'), a=[], free='', i=0, id='', sch=null;
+  function $(x){ return document.getElementById(x); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function rid(){ var b=new Uint8Array(16); crypto.getRandomValues(b); return Array.prototype.map.call(b,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+  function done(v){ var k='pmh:mipui:'+sch[0]; try{ if(v) localStorage.setItem(k,'1'); return !!localStorage.getItem(k); }catch(e){ return false; } }
+  function pick(s){
+    sch=SCHOOLS.filter(function(x){ return x[0]===s; })[0]||null;
+    $('sch').hidden=!sch; $('sch').textContent=sch?sch[1]:'';
+    $('help').href='mailto:merhav@pedagogiamh.co.il?subject='+encodeURIComponent('שאלון מיפוי למידה מרחוק')+'&body='+encodeURIComponent('שלום רב,\r\n\r\nנתקלתי בבעיה בשאלון המיפוי'+(sch?', בית ספר '+sch[1]:'')+'.\r\nמה קרה:\r\n');
+    return sch;
+  }
+  function focus(){ var h=box.querySelector('h2'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } scrollTo(0,0); }
+  function prog(n){ $('prog').hidden=!n; if(n){ $('bar').style.width=(n/6*100)+'%'; $('step').textContent='שאלה '+n+' מתוך 6'; } }
+
+  function intro(){
+    prog(0);
+    if(sch&&done()){ thanks('התשובה שלכם התקבלה','כבר מילאתם את השאלון במכשיר הזה.'); return; }
+    box.innerHTML='<h2>שש שאלות קצרות, כשתי דקות</h2><p>השאלון בלי שם. הנהלת בית הספר ורכז.ת התקשוב יראו סיכום במספרים, ואת מה שתכתבו בשאלה האחרונה, רק אחרי שיענו לפחות חמישה מורים.</p>'+
+      (sch?'':'<label for="ss" style="font-weight:700;display:block;margin-bottom:8px">באיזה בית ספר אתם מלמדים?</label><select id="ss"><option value="">בחירת בית ספר</option>'+SCHOOLS.map(function(s){ return '<option value="'+s[0]+'">'+esc(s[1])+'</option>'; }).join('')+'</select>')+
+      '<div class="mp-act"><button class="btn primary" id="go">התחלה</button></div><div class="mp-msg" id="msg" role="alert" hidden></div>';
+    $('go').onclick=function(){
+      if(!sch){ if(!pick($('ss').value)){ $('msg').textContent='כדי להתחיל, בוחרים בית ספר מהרשימה.'; $('msg').hidden=false; return; } if(done()){ intro(); return; } }
+      id=rid(); i=0; q();
+    };
+  }
+  function q(){
+    if(i>=Q.length){ last(); return; }
+    prog(i+1);
+    box.innerHTML='<h2>'+esc(Q[i][0])+'</h2><div class="mp-o" role="group">'+Q[i][1].map(function(o,n){ return '<button type="button" data-n="'+n+'" aria-pressed="'+(a[i]===n)+'">'+esc(o)+'</button>'; }).join('')+'</div>'+
+      (i?'<div class="mp-act"><button type="button" class="mp-lk" id="back">לשאלה הקודמת</button></div>':'');
+    box.querySelector('.mp-o').onclick=function(e){
+      var b=e.target.closest('button'); if(!b||box.dataset.w) return;
+      a[i]=+b.dataset.n; box.dataset.w='1';
+      box.querySelectorAll('.mp-o button').forEach(function(x){ x.setAttribute('aria-pressed',x===b); });
+      setTimeout(function(){ delete box.dataset.w; i++; q(); },220);
+    };
+    if(i) $('back').onclick=function(){ if(box.dataset.w) return; i--; q(); };
+    focus();
+  }
+  function last(){
+    prog(6);
+    box.innerHTML='<h2><label for="fr">מה עובד אצלכם, ואפשר לשתף עם הצוות?</label></h2><p>לא חובה. בלי שמות ובלי פרטים על תלמידים.</p><textarea id="fr" maxlength="400"></textarea>'+
+      '<div class="mp-act"><button class="btn primary" id="send">שליחה</button><button type="button" class="mp-lk" id="back">לשאלה הקודמת</button></div><div class="mp-msg" id="msg" role="alert" hidden></div>';
+    $('fr').value=free; $('fr').oninput=function(){ free=this.value; };
+    $('back').onclick=function(){ i=Q.length-1; q(); };
+    $('send').onclick=send; focus();
+  }
+  function send(){
+    var b=$('send'); b.disabled=true; $('back').disabled=true; $('fr').disabled=true; b.textContent='שולחים…'; $('msg').hidden=true;
+    /* אותו rid בכל ניסיון: שליחה חוזרת לא נספרת פעמיים */
+    var body=JSON.stringify({action:'cherumMipui',school:sch[0],a:a.slice(0,Q.length),free:free,rid:id});
+    function post(n){
+      return ApiRoute.url(API).then(function(u){
+        var c=window.AbortController?new AbortController():null, t=setTimeout(function(){ if(c) c.abort(); },45000);
+        return fetch(u,{method:'POST',body:body,signal:c?c.signal:undefined}).then(function(r){ return r.json(); }).then(function(d){ clearTimeout(t); if(!d||d.service) throw 0; return d; });
+      }).catch(function(){ if(n>=3){ ApiRoute.failed(); return {ok:false}; } return new Promise(function(k){ setTimeout(k,1500); }).then(function(){ return post(n+1); }); });
+    }
+    post(1).then(function(d){
+      if(d.ok){ done(true); thanks('תודה, התשובה התקבלה','היא תעזור לבית הספר לתכנן את הלמידה מרחוק ואת ההדרכות לצוות.'); return; }
+      b.disabled=false; $('back').disabled=false; $('fr').disabled=false; b.textContent='שליחה';
+      $('msg').textContent=d.error==='limit'?'התקבלו היום הרבה תשובות מבית הספר. אפשר לנסות שוב מחר.':'השליחה לא הצליחה. התשובות נשמרו בדף, ואפשר ללחוץ שוב על ״שליחה״.'; $('msg').hidden=false;
+    });
+  }
+  function thanks(h,p){
+    prog(0);
+    box.innerHTML='<h2>'+h+'</h2><p>'+p+'</p><div class="mp-act"><a class="btn primary" href="emergency.html#p-shiur">כלים לשיעור מרחוק</a><button type="button" class="mp-lk" id="more">מילוי נוסף, של מורה אחר.ת</button></div>';
+    $('more').onclick=function(){ a=[]; free=''; id=rid(); i=0; q(); };
+    focus();
+  }
+  pick((/[?&]s=(\d{5})\b/.exec(location.search)||[])[1]||'');
+  intro();
+})();
+</script>
+</body>
+</html>
