@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגול לבגרות · המרחב הפדגוגי</title>
+<meta name="description" content="תרגול לבגרות במתמטיקה, היסטוריה, אזרחות, עברית ותנ״ך, עם הסבר, רמז ופתרון לכל שאלה.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="תרגול לבגרות">
+<meta property="og:description" content="שאלות עם הסבר, רמז ופתרון מלא. בלי הרשמה.">
+<meta property="og:image" content="https://pedagogiamh.co.il/logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" href="logo.png">
+<!-- עמוד לתלמידים: בלי gate.js ובלי auth.js, כמו shiur.html.
+     אין שרת. ההתקדמות נשמרת במכשיר בלבד, והתוצאה נשלחת למורה רק כשהתלמיד.ה שולחים אותה בוואטסאפ.
+     השאלות: tirgul-bagrut/<מקצוע>.js -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2e9;--card:#fffdf8;--line:#e6dccb;--soft:#f1ebdf;--ink:#1d2b3a;--ink2:#526373;--navy:#0f2f52;--gold:#8a5a2b;--teal:#2a6f68;--red:#a32d2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 'IBM Plex Sans Hebrew',system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 50px}
+h1{font-size:1.75rem;line-height:1.3;color:var(--navy);margin:4px 0 6px}h2{font-size:1.25rem;line-height:1.5;color:var(--navy);margin:0 0 14px}
+p{margin:0 0 10px}.sub{color:var(--ink2)}.kick{color:var(--gold);font-weight:600;font-size:.9rem}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #c8955a;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.subs .card{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.subs h2{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:11px 24px;font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:var(--navy)}.btn:disabled{opacity:.4;cursor:default}
+.list button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:8px}
+.list button:hover{background:var(--soft)}.list span{color:var(--ink2);white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--teal)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.95rem}
+.link{background:none;border:0;padding:6px 0;color:var(--navy);text-decoration:underline}
+bdi{display:inline-block;max-width:100%}.tx{white-space:pre-line}.pas{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid #cfc2aa;border-radius:12px;padding:12px 16px;margin-top:9px}
+.opt[aria-pressed=true]{border-color:var(--navy);background:#e9eef1}
+.opt.good{border-color:var(--teal);background:#e4f0ec}.opt.bad{border-color:var(--red);background:#f9e9e7}.opt:disabled{cursor:default}
+.opt b{display:block;font-size:.9rem}.opt.good b{color:var(--teal)}.opt.bad b{color:var(--red)}
+.box{border-right:4px solid var(--gold);padding:2px 14px 2px 0;margin-top:16px}.box.ok{border-color:var(--teal)}.box strong{display:block;color:var(--navy)}
+.score{font-size:3rem;font-weight:700;color:var(--navy);line-height:1.2}
+label{display:block;font-weight:500;margin-top:16px}input{width:100%;background:#fff;border:1px solid #cfc2aa;border-radius:10px;padding:11px 13px;margin-top:4px}
+.ok-msg{color:var(--teal);font-weight:600}
+footer{text-align:center;font-size:.85rem;color:var(--ink2);margin-top:36px}footer a{color:inherit}
+@media(max-width:560px){.subs{grid-template-columns:1fr}h1{font-size:1.45rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap"><main id="app" tabindex="-1" style="outline:none"></main>
+<footer>המרחב הפדגוגי · מינהל הכשרות מקצועיות ופיתוח כוח אדם · משרד העבודה<br>האתר נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos</a></footer></div>
+<script>
+(function(){
+'use strict';
+var SUBJ=[['math','מתמטיקה','35371'],['history','היסטוריה','22261'],['civics','אזרחות','34281'],['hebrew','עברית','11281'],['tanakh','תנ״ך','1261']];
+var app=document.getElementById('app'),D=window.TB={},S=null,cur=null;
+function el(t,a){var e=document.createElement(t),i;for(var k in a||{}){if(k==='on')e.onclick=a.on;else if(k==='text')e.textContent=a.text;else if(k==='math')put(e,a.math);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k])}
+ for(i=2;i<arguments.length;i++)if(arguments[i])e.append(arguments[i]);return e}
+/* ביטוי מתמטי בתוך עברית מוצג משמאל לימין */
+var RUN=/[(]?[A-Za-z0-9√∠△π∡][A-Za-z0-9₀-₉⁰¹²³⁴-⁹ⁿ.,:%₪°×÷·+\-−=≤≥<>≈→\/()^√π∠△∡' ]*/g;
+/* כל משוואה ברצף היא יחידה נפרדת, כדי שהסדר יישמר מימין לשמאל */
+function put(e,s){String(s).split(/([,:] +(?![^()]*\)))/).forEach(function(t,i){if(i%2)e.append(t);else one(e,t)})}
+function one(e,s){var at=0;s.replace(RUN,function(m,i){
+  var r=m.replace(/[\s.,:→\-−+=(']+$/,'');while((r.match(/\)/g)||[]).length>(r.match(/\(/g)||[]).length&&/\)$/.test(r))r=r.slice(0,-1).trim();
+  var lead=0;if((r.match(/\(/g)||[]).length>(r.match(/\)/g)||[]).length&&r[0]==='('){lead=1}
+  r=r.slice(lead);if(!/[A-Za-z=×÷+−<>≤≥\/√^]|\d\s*-\s*\d/.test(r))return m;
+  i+=lead;e.append(ar(s.slice(at,i)));var b=document.createElement('bdi');b.dir='ltr';b.textContent=r;e.append(b);at=i+r.length;return m});
+ e.append(ar(s.slice(at)))}
+function ar(t){return t.replace(/→/g,'←')}
+function show(){app.textContent='';for(var i=0;i<arguments.length;i++)if(arguments[i])app.append(arguments[i]);scrollTo(0,0);app.focus({preventScroll:true})}
+function key(){return 'pmh:tirgul:'+cur[0]}
+function save(){try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(key()));return s&&s.v===D[cur[0]].v&&s.at<s.q.length?s:null}catch(e){return null}}
+function copy(t,out,msg){function done(ok){out.textContent=ok?msg:'ההעתקה לא הצליחה.'}
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old()}
+function addr(id){return 'https://pedagogiamh.co.il/tirgul-bagrut.html?m='+id}
+function url(id){try{history.replaceState(null,'',id?'?m='+id:location.pathname)}catch(e){}}
+
+function home(){cur=null;url('');document.title='תרגול לבגרות · המרחב הפדגוגי';var g=el('div',{'class':'subs'});
+ SUBJ.forEach(function(s){var out=el('span',{'class':'ok-msg',role:'status'});
+  g.append(el('div',{'class':'card'},el('h2',{text:s[1]}),el('div',{'class':'sub',text:'לפי שאלון '+s[2]+' · קיץ תשפ״ה'}),
+   el('div',{'class':'row'},el('button',{'class':'btn',text:'לתרגול','aria-label':'לתרגול ב'+s[1],on:function(){open(s)}}),
+   el('button',{'class':'btn alt',text:'העתקת קישור','aria-label':'העתקת קישור לתרגול ב'+s[1],on:function(){copy(addr(s[0]),out,'הקישור הועתק.')}})),out))});
+ show(el('h1',{text:'תרגול לבגרות'}),el('p',{'class':'sub',text:'לכל שאלה יש הסבר, רמז ופתרון. אין צורך בהרשמה. בסיום אפשר לשלוח את התוצאה למורה.'}),g)}
+
+function open(s){cur=s;if(D[s[0]])return start();show(el('p',{text:'טוען את השאלות…'}));
+ var j=document.createElement('script');j.src='tirgul-bagrut/'+s[0]+'.js?v=1';j.onload=start;
+ j.onerror=function(){j.remove();show(el('p',{text:'לא הצלחנו לטעון את השאלות. בדקו את החיבור ונסו שוב.'}),el('button',{'class':'btn',text:'ניסיון נוסף',on:function(){open(s)}}))};document.head.append(j)}
+function back(t){return el('button',{'class':'link',text:t||'לכל המקצועות',on:home})}
+function begin(list,name){S={v:D[cur[0]].v,q:list,at:0,a:[],name:name};save();ask()}
+function start(){var d=D[cur[0]],Q=d.q,old=load(),L=el('div',{'class':'list'}),by=[],idx={};url(cur[0]);document.title='תרגול לבגרות · '+cur[1];
+ Q.forEach(function(q,i){if(!(q.s in idx)){idx[q.s]=by.length;by.push([q.s,[]])}by[idx[q.s]][1].push(i)});
+ function add(n,l){L.append(el('button',{on:function(){begin(l,n)}},el('b',{text:n}),el('span',{text:l.length===1?'שאלה אחת':l.length+' שאלות'})))}
+ add('כל השאלות',Q.map(function(_,i){return i}));if(by.length>1)by.forEach(function(b){add(b[0],b[1])});
+ show(back(),el('h1',{text:'תרגול לבגרות · '+cur[1]}),el('p',{'class':'sub',text:'השאלות מבוססות על שאלון '+cur[2]+', קיץ תשפ״ה, והותאמו לשאלות בחירה. בבחינה עצמה חלק מהשאלות פתוחות.'}),
+  old?el('div',{'class':'card'},el('h2',{text:'יש תרגול שלא הסתיים'}),el('p',{text:old.name+' · שאלה '+(old.at+1)+' מתוך '+old.q.length}),el('button',{'class':'btn',text:'המשך התרגול',on:function(){S=old;ask()}})):null,
+  el('h2',{text:'בחרו מה לתרגל',style:'margin-top:22px'}),L)}
+
+function box(t,x,c){var b=el('div',{'class':'box tx '+(c||'')},el('strong',{text:t}));put(b,x);return b}
+function ask(){var q=D[cur[0]].q[S.q[S.at]],pick=-1,hint=0,n=S.q.length,left=n-S.at;
+ var chk=el('button',{'class':'btn',text:'בדיקת התשובה',disabled:''}),help=el('div',{'aria-live':'polite'}),res=el('div',{'aria-live':'polite'}),ops=el('div',{role:'group','aria-label':'תשובות אפשריות'});
+ var bt=el('button',{'class':'btn alt',text:'הסבר',on:function(){bt.disabled=true;help.append(box(q.tt,q.t+(q.e?'\n\n'+q.e:'')))}}),bh=el('button',{'class':'btn alt',text:'רמז',on:function(){bh.disabled=true;hint=1;help.append(box('רמז',q.h))}});
+ q.o.forEach(function(o,i){ops.append(el('button',{'class':'opt','aria-pressed':'false',math:o,on:function(){pick=i;chk.disabled=false;[].forEach.call(ops.children,function(b,j){b.setAttribute('aria-pressed',j===i)})}}))});
+ var acts=el('div',{'class':'row'},chk,bt,bh);
+ chk.onclick=function(){var ok=pick===q.c;S.a.push([ok?1:0,hint]);S.at++;save();
+  [].forEach.call(ops.children,function(b,i){b.disabled=true;if(i===q.c){b.classList.add('good');b.append(el('b',{text:'התשובה הנכונה'}))}else if(i===pick){b.classList.add('bad');b.append(el('b',{text:'התשובה שבחרתם'}))}});
+  acts.remove();res.append(box(ok?'תשובה נכונה':'התשובה אינה נכונה. כך פותרים:',q.x,ok?'ok':''));
+  var nx=el('button',{'class':'btn',text:left>1?'לשאלה הבאה':'לתוצאה',on:left>1?ask:end});res.append(el('div',{'class':'row'},nx));nx.focus({preventScroll:true})};
+ show(el('div',{'class':'top'},el('span',{text:'שאלה '+(S.at+1)+' מתוך '+n}),el('button',{'class':'link',text:'יציאה ושמירה',on:start})),
+  el('div',{'class':'bar'},el('i',{style:'width:'+Math.round(S.at/n*100)+'%'})),
+  el('div',{'class':'card'},el('div',{'class':'kick',text:q.g}),q.p?el('div',{'class':'pas tx',math:q.p}):null,el('h2',{'class':'tx',math:q.q}),ops,acts,help,res))}
+
+function end(){var Q=D[cur[0]].q,n=S.q.length,good=0,h=0,wrong=[],topics=[];
+ S.a.forEach(function(a,i){good+=a[0];h+=a[1];if(!a[0]){wrong.push(S.q[i]);var g=Q[S.q[i]].g;if(topics.indexOf(g)<0)topics.push(g)}});
+ var pct=Math.round(good/n*100),nm=el('input',{id:'nm',autocomplete:'off',maxlength:'60'}),out=el('span',{'class':'ok-msg',role:'status'}),now=new Date(),date=now.getDate()+'.'+(now.getMonth()+1)+'.'+now.getFullYear();
+ try{localStorage.removeItem(key())}catch(e){}
+ function msg(){return 'תוצאת תרגול לבגרות\n'+(nm.value.trim()?'שם וכיתה: '+nm.value.trim()+'\n':'')+'מקצוע: '+cur[1]+' ('+S.name+')\nתאריך: '+date+'\nציון: '+pct+' ('+good+' תשובות נכונות מתוך '+n+')\nרמזים: '+h+(topics.length?'\nנושאים לחזרה: '+topics.join(', '):'')}
+ var wa=el('a',{'class':'btn',href:'#',target:'_blank',rel:'noopener',text:'שליחה למורה בוואטסאפ'});function upd(){wa.href='https://wa.me/?text='+encodeURIComponent(msg())}nm.oninput=upd;upd();
+  show(el('h1',{text:'סיימתם את התרגול'}),el('div',{'class':'card'},el('div',{'class':'sub',text:cur[1]+' · '+S.name}),el('div',{'class':'score',text:String(pct)}),el('p',{text:good+' תשובות נכונות מתוך '+n}),
+   topics.length?el('div',{},el('strong',{text:'נושאים לחזרה'}),el('p',{text:topics.join(' · ')})):null,
+   wrong.length?el('div',{'class':'row'},el('button',{'class':'btn alt',text:'תרגול חוזר של השאלות שטעיתם בהן',on:function(){begin(wrong,'תרגול חוזר')}})):null),
+  el('div',{'class':'card'},el('h2',{text:'שליחת התוצאה למורה'}),el('p',{'class':'sub',text:'נפתחת הודעה מוכנה, ואתם בוחרים למי לשלוח. הפרטים לא נשמרים באתר.'}),el('label',{'for':'nm',text:'שם וכיתה'}),nm,
+   el('div',{'class':'row'},wa,el('button',{'class':'btn alt',text:'העתקת התוצאה',on:function(){copy(msg(),out,'התוצאה הועתקה.')}})),out),
+  el('div',{'class':'row'},el('button',{'class':'btn alt',text:'תרגול נוסף ב'+cur[1],on:start}),back()))}
+var m=new URLSearchParams(location.search).get('m'),f=SUBJ.filter(function(s){return s[0]===m})[0];if(f)open(f);else home();
+})();
+</script>
+</body>
+</html>
