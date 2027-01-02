@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" role="img">
+<rect width="1024" height="576" fill="#E4ECF1"/>
+<circle cx="880" cy="110" r="190" fill="#F3E6D2"/><circle cx="120" cy="470" r="200" fill="#D6E8E4"/>
+<rect y="486" width="1024" height="90" fill="#D9C7A8"/><rect y="486" width="1024" height="8" fill="#C6B18D"/>
+<!-- מחשב נייד -->
+<rect x="262" y="96" width="500" height="340" rx="22" fill="#0F2F52"/><rect x="280" y="114" width="464" height="304" rx="10" fill="#FFFDF8"/>
+<path d="M206 436h612l34 44a10 10 0 0 1-8 16H180a10 10 0 0 1-8-16z" fill="#2B4A6B"/><rect x="452" y="436" width="120" height="12" rx="6" fill="#0F2F52"/>
+<!-- לוח המורה -->
+<rect x="296" y="130" width="282" height="196" rx="10" fill="#1F5A54"/>
+<path d="M322 168h120M322 194h86M322 220h104" stroke="#FFFDF8" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+<circle cx="510" cy="222" r="30" fill="#E9B98F"/><path d="M478 218c0-50 64-50 64 0-10-16-22-20-32-20s-22 4-32 20z" fill="#3A2A22"/><path d="M452 326c0-44 26-66 58-66s58 22 58 66z" fill="#E0A03C"/>
+<!-- משתתפים -->
+<g id="t"><rect x="592" y="130" width="136" height="90" rx="10" fill="#CFE0EC"/><circle cx="660" cy="168" r="18" fill="#C98F62"/><path d="M641 166c0-32 38-32 38 0-6-9-12-12-19-12s-13 3-19 12z" fill="#22201F"/><path d="M624 220c0-22 16-32 36-32s36 10 36 32z" fill="#2B6CA3"/></g>
+<rect x="592" y="236" width="136" height="90" rx="10" fill="#F3E0CC"/><path d="M638 302v-28c0-34 44-34 44 0v28z" fill="#6B3F26"/><circle cx="660" cy="274" r="17" fill="#EDC4A0"/><path d="M624 326c0-22 16-32 36-32s36 10 36 32z" fill="#1F7A70"/>
+<rect x="296" y="340" width="136" height="64" rx="10" fill="#D6E8E4"/><circle cx="364" cy="366" r="14" fill="#A86F48"/><path d="M349 364c0-26 30-26 30 0-5-7-10-9-15-9s-10 2-15 9z" fill="#1B1716"/><path d="M336 404c0-16 12-22 28-22s28 6 28 22z" fill="#B5553B"/>
+<rect x="444" y="340" width="134" height="64" rx="10" fill="#E6E0F0"/><circle cx="511" cy="366" r="14" fill="#F0CBAA"/><path d="M496 364c0-26 30-26 30 0-5-7-10-9-15-9s-10 2-15 9z" fill="#8A5A2B"/><path d="M483 404c0-16 12-22 28-22s28 6 28 22z" fill="#0F2F52"/>
+<g transform="translate(592 340)"><circle cx="24" cy="32" r="21" fill="#0F2F52"/><path d="M24 20v14M17 31a7 7 0 0 0 14 0M24 38v6" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="74" cy="32" r="21" fill="#1F7A70"/><path d="M64 25h13v14H64zM77 30l8-5v14l-8-5" fill="#fff"/><circle cx="118" cy="32" r="16" fill="#C2452F"/><path d="M110 32h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+<!-- טלפון עם הודעה קולית -->
+<rect x="846" y="270" width="126" height="230" rx="22" fill="#0F2F52"/><rect x="856" y="288" width="106" height="190" rx="10" fill="#FFFDF8"/>
+<rect x="864" y="302" width="80" height="40" rx="12" fill="#D6E8E4"/><path d="M876 314l12 8-12 8z" fill="#1F5A54"/><path d="M898 318v8M906 312v20M914 317v10M922 313v18M930 319v6" stroke="#1F5A54" stroke-width="4" stroke-linecap="round"/>
+<rect x="880" y="354" width="74" height="30" rx="12" fill="#CFE0EC"/><path d="M892 369h48" stroke="#2B4A6B" stroke-width="5" stroke-linecap="round"/>
+<rect x="864" y="396" width="80" height="62" rx="12" fill="#F3E0CC"/><path d="M874 446l18-22 14 14 10-10 18 18z" fill="#E0A03C"/><circle cx="922" cy="412" r="7" fill="#C2452F"/>
+<!-- דף עבודה ועיפרון -->
+<g transform="rotate(-7 120 400)"><rect x="42" y="288" width="150" height="206" rx="8" fill="#FFFDF8" stroke="#C9D3DC" stroke-width="3"/><path d="M90 316h82" stroke="#0F2F52" stroke-width="9" stroke-linecap="round"/><g stroke="#9FB0BF" stroke-width="6" stroke-linecap="round"><path d="M66 352h76M66 388h76M66 424h76M66 460h50"/></g><g fill="none" stroke="#1F7A70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M158 352l6 7 12-14M158 388l6 7 12-14"/><rect x="158" y="415" width="17" height="17" rx="3"/></g></g>
+<g transform="rotate(28 214 470)"><rect x="206" y="392" width="16" height="92" fill="#E0A03C"/><path d="M206 484h16l-8 20z" fill="#F3E0CC"/><path d="M211 497h6l-3 7z" fill="#22201F"/><rect x="206" y="380" width="16" height="14" rx="4" fill="#C2452F"/></g>
+</svg>

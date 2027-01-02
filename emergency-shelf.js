@@ -1,10 +1,9 @@
 /* מדף ההעשרה — למידה בחירום
-   כל פריט נבדק ידנית (curl / דפדפן) בתאריך 7.9.2026 והחזיר 200.
    להוספת משאב: שורה אחת במערך SHELF. אין צורך לגעת ב-HTML.
 
    kind : live | course | video | tour | podcast | bank | guide
    time : short (עד ~15 ד') | lesson (שיעור שלם) | multi (כמה מפגשים ומעלה)
-   who  : students | teacher | both
+   who  : students | teacher | both, או רשימה: ['menahel','rakaz']
 */
 (function () {
   'use strict';
@@ -16,7 +15,7 @@
     tour:    { label: 'סיור וירטואלי', cls: 'k-tour'  },
     podcast: { label: 'האזנה',         cls: 'k-pod'   },
     bank:    { label: 'מאגר מוכן',     cls: 'k-bank'  },
-    guide:   { label: 'מדריך למורה',   cls: 'k-guide' }
+    guide:   { label: 'מדריך לצוות',   cls: 'k-guide' }
   };
 
   var TIME = {
@@ -33,7 +32,7 @@
       src: 'משרד החינוך', kind: 'live', time: 'multi', who: 'students',
       topic: ['ליבה', 'העשרה', 'מתמטיקה', 'אנגלית'],
       badge: 'חינם',
-      desc: 'שיעורים חיים בקבוצות קטנות לכיתות ד׳–י״ב: מקצועות ליבה לצד סדנאות העשרה ומרתונים. תלמיד שנשאר בבית יכול להיכנס לשיעור עוד היום, בלי שהמורה תלמד אותו בעצמה.'
+      desc: 'שיעורים חיים בקבוצות קטנות לכיתות ד׳–י״ב: מקצועות ליבה לצד סדנאות העשרה ומרתונים. תלמידים שנשארו בבית יכולים להצטרף לשיעור חי גם כשאין להם מורה זמין.ה.'
     },
 
     /* ===== קורסים מקוונים לתלמידים ===== */
@@ -154,10 +153,10 @@
     {
       title: 'למידה בחירום — עמוד הריכוז הרשמי',
       url: 'https://pop.education.gov.il/sherutey-tiksuv-bachinuch/emergency-learning/',
-      src: 'המרחב הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
+      src: 'משרד החינוך · הפורטל הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
       topic: ['חירום', 'ניהול למידה'],
       badge: 'להתחיל כאן',
-      desc: 'העמוד הרשמי של המשרד: בוט לאיתור חומרי הוראה, חומרים לחינוך מיוחד ולעולים חדשים, מדור הפוגה ופנאי, וקו החירום הארצי 6552*.'
+      desc: 'עמוד הריכוז של משרד החינוך: בוט לאיתור חומרי הוראה, חומרים לחינוך מיוחד ולעולים חדשים ומדור הפוגה ופנאי.'
     },
     {
       title: 'מאגר יחידות הוראה מתוקשבות',
@@ -170,14 +169,14 @@
     {
       title: 'צוותי תהוד״ה — שגרת חירום',
       url: 'https://pop.education.gov.il/sherutey-tiksuv-bachinuch/emergency-learning/resonance-education-teams-emergency-routine/',
-      src: 'המרחב הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
+      src: 'משרד החינוך · הפורטל הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
       topic: ['חירום', 'צוות', 'רגשי'],
       desc: 'הנחיה מסודרת לצוות החינוכי בהסבה מהירה של שגרת ההוראה למתכונת מקוונת, כולל שמירת קשר עם התלמידים ועם ההורים.'
     },
     {
       title: 'קל לי בדיגיטלי',
       url: 'https://pop.education.gov.il/sherutey-tiksuv-bachinuch/ka-li-digitali/',
-      src: 'המרחב הפדגוגי', kind: 'bank', time: 'short', who: 'teacher',
+      src: 'משרד החינוך · הפורטל הפדגוגי', kind: 'bank', time: 'short', who: 'teacher',
       topic: ['כלים דיגיטליים', 'חגים'],
       desc: 'פעילויות דיגיטליות קצרות שנשלחות למורים בוואטסאפ, סביב חגים ואירועי השנה, וניתנות להתאמה לכל תחום דעת.'
     },
@@ -192,21 +191,21 @@
     {
       title: 'הוראה ולמידה מרחוק במרחבים דיגיטליים',
       url: 'https://pop.education.gov.il/sherutey-tiksuv-bachinuch/distance-teaching-learning-digital/',
-      src: 'המרחב הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
+      src: 'משרד החינוך · הפורטל הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
       topic: ['ניהול למידה', 'רגשי', 'הורים'],
       desc: 'עמוד הריכוז: ניהול הלמידה המקוונת, מיומנויות דיגיטליות, תקשורת עם הורים, למידה רגשית-חברתית ובטיחות ברשת.'
     },
     {
       title: 'מפגש חי מרחוק — Zoom, Meet ו-Teams',
       url: 'https://pop.education.gov.il/sherutey-tiksuv-bachinuch/virtual-classroom-meeting/',
-      src: 'המרחב הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
+      src: 'משרד החינוך · הפורטל הפדגוגי', kind: 'guide', time: 'short', who: 'teacher',
       topic: ['כלים דיגיטליים'],
       desc: 'הצד הטכני יחד עם העקרונות הפדגוגיים לשיעור סינכרוני שלא מתפרק אחרי עשר דקות.'
     },
     {
       title: 'מרחב למידה בקצב אישי',
       url: 'https://pop.education.gov.il/sherutey-tiksuv-bachinuch/digital-classroom-learning-space/',
-      src: 'המרחב הפדגוגי', kind: 'bank', time: 'lesson', who: 'teacher',
+      src: 'משרד החינוך · הפורטל הפדגוגי', kind: 'bank', time: 'lesson', who: 'teacher',
       topic: ['כלים דיגיטליים'],
       desc: 'תבניות מוכנות ל-Classroom, ל-Teams ול-Moodle ללמידה א-סינכרונית.'
     },
@@ -303,6 +302,71 @@
       src: 'רשת עתיד', kind: 'bank', time: 'lesson', who: 'teacher',
       topic: ['זיכרון', 'רגשי'],
       desc: 'מודל שלושה מעגלים — פרט, קהילה, מדינה. לצד 600 ימים ולזכור אותם באותה ספרייה.'
+    },
+
+    /* ===== ניהול ותכנון, למנהלים ולרכזים ===== */
+    {
+      title: 'ערכת ניהול למנהלים בעל־יסודי, תשפ״ז',
+      url: 'https://meyda.education.gov.il/files/Mazkirut_Pedagogit/inovation/tichontalkit.pdf',
+      src: 'משרד החינוך', kind: 'guide', time: 'short', who: ['menahel', 'rakaz'],
+      topic: ['חירום', 'ניהול למידה'],
+      desc: 'הנחיות וקישורים לארגון הלמידה, לכלים, למענים רגשיים ולחומרי הוראה.'
+    },
+    {
+      title: 'חינוך במציאות החדשה: ערכת ניהול בשעת חירום',
+      url: 'https://meyda.education.gov.il/files/HighSchool/nihul_herum_010326.pdf',
+      src: 'משרד החינוך', kind: 'guide', time: 'multi', who: ['menahel', 'rakaz'],
+      topic: ['חירום', 'ניהול למידה', 'צוות'],
+      desc: 'ערכה מפורטת: מיפוי, תרחישים, מערכת שעות, תמיכה בצוות וקשר עם הורים.'
+    },
+    {
+      title: 'סדר יום לדוגמה ללמידה מרחוק בעל־יסודי',
+      url: 'https://meyda.education.gov.il/files/HighSchool/herum/lion_roar_lemida_merahok_050326.pdf',
+      src: 'משרד החינוך', kind: 'guide', time: 'short', who: ['menahel', 'rakaz'],
+      topic: ['חירום', 'מערכת שעות'],
+      desc: 'שני עמודים: דגשים לניהול הלמידה וסדר יום לחטיבת הביניים ולחטיבה העליונה.'
+    },
+    {
+      title: 'ארגון למידה היברידית בעל־יסודי',
+      url: 'https://meyda.education.gov.il/files/HighSchool/irgun_hybrid_teaching_2026.pdf',
+      src: 'משרד החינוך', kind: 'guide', time: 'short', who: ['menahel', 'rakaz'],
+      topic: ['חירום', 'מערכת שעות', 'היברידי'],
+      desc: 'המלצות ארגוניות, רגשיות ופדגוגיות לשילוב בין לימוד בבית הספר ללימוד מרחוק.'
+    },
+    {
+      title: 'כלי לתכנון שיעור בלמידה מרחוק',
+      url: 'https://meyda.education.gov.il/files/Mazkirut_Pedagogit/inovation/lessonplanningtool.pdf',
+      src: 'משרד החינוך', kind: 'guide', time: 'short', who: ['teacher', 'rakaz'],
+      topic: ['ניהול למידה'],
+      desc: 'מה מכינים לפני השיעור, במהלכו ואחריו. מתאים גם למשוב על שיעור.'
+    },
+    {
+      title: 'אקלים כיתה בטוח במרחב המקוון',
+      url: 'https://meyda.education.gov.il/files/shefi/cherum/Haravot_Barzel/Zivtey_Hinuch/Aklim_Kita_Mekuvan/Daf_Merkazi.pdf',
+      src: 'משרד החינוך · שפ״י', kind: 'guide', time: 'short', who: ['teacher', 'rakaz'],
+      topic: ['רגשי'],
+      desc: 'יצירת אווירה בטוחה ותומכת במפגש מקוון.'
+    },
+    {
+      title: 'אקלים כיתה בטוח במרחב המקוון, בערבית',
+      url: 'https://meyda.education.gov.il/files/shefi/cherum/Haravot_Barzel/Zivtey_Hinuch/Aklim_Kita_Mekuvan/Aravit_Model_Merkazi.pdf',
+      src: 'משרד החינוך · שפ״י', kind: 'guide', time: 'short', who: ['teacher', 'rakaz'],
+      topic: ['רגשי', 'ערבית'],
+      desc: 'אותו מסמך בשפה הערבית.'
+    },
+    {
+      title: 'פותחים מסך: מצלמות במפגש מקוון',
+      url: 'https://meyda.education.gov.il/files/shefi/cherum/Haravot_Barzel/Zivtey_Hinuch/Aklim_Kita_Mekuvan/Ptichat_Mazlemot.pdf',
+      src: 'משרד החינוך · שפ״י', kind: 'guide', time: 'short', who: ['teacher', 'rakaz'],
+      topic: ['רגשי', 'ניהול למידה'],
+      desc: 'המלצות לצוות כשתלמידים לא פותחים מצלמה.'
+    },
+    {
+      title: 'אכפת לי ממך: שיחות אישיות עם תלמידים',
+      url: 'https://meyda.education.gov.il/files/shefi/cherum/Haravot_Barzel/Zivtey_Hinuch/Sichot_Ichpat_Li_Mimcha.pdf',
+      src: 'משרד החינוך · שפ״י', kind: 'guide', time: 'short', who: 'teacher',
+      topic: ['רגשי'],
+      desc: 'הנחיות לשיחה אישית של איש או אשת צוות עם תלמיד או תלמידה.'
     }
   ];
 
@@ -318,7 +382,7 @@
   function matches(it) {
     if (state.kind !== 'all' && it.kind !== state.kind) return false;
     if (state.time !== 'all' && it.time !== state.time) return false;
-    if (state.who !== 'all' && it.who !== state.who && it.who !== 'both') return false;
+    if (state.who !== 'all' && [].concat(it.who).indexOf(state.who) === -1 && !(it.who === 'both' && (state.who === 'students' || state.who === 'teacher'))) return false;
     if (state.q) {
       var hay = (it.title + ' ' + it.src + ' ' + it.desc + ' ' + (it.topic || []).join(' ')).toLowerCase();
       if (hay.indexOf(state.q.toLowerCase()) === -1) return false;

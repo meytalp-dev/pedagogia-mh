@@ -6,11 +6,11 @@
 <script src="/analytics.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>למידה בחירום · הבית של המנהיגות הפדגוגית היוצרת</title>
-<meta name="description" content="למידה בחירום — עמוד המורה: מדף העשרה מסונן של שיעורים חיים, קורסים וסיורים וירטואליים בחינם, לצד מודל השיעור 15/25/10, מחולל השיעורים ומסלול ללא מסך.">
+<meta name="description" content="למידה בחירום: כלים למנהלים, לרכזים פדגוגיים ולמורים. מה עושים עכשיו, הודעות מוכנות, מערכת שעות, מודל שיעור, למידה ללא מסך ומדף העשרה.">
 <meta name="pmh-year" content="תשפ״ז">
 <meta property="og:type" content="website">
 <meta property="og:title" content="למידה בחירום">
-<meta property="og:description" content="למידה בחירום — עמוד המורה: מדף העשרה מסונן של שיעורים חיים, קורסים וסיורים וירטואליים בחינם, לצד מודל השיעור 15/25/10, מחולל השיעורים ומסלול ללא מסך.">
+<meta property="og:description" content="למידה בחירום: כלים למנהלים, לרכזים פדגוגיים ולמורים. מה עושים עכשיו, הודעות מוכנות, מערכת שעות, מודל שיעור, למידה ללא מסך ומדף העשרה.">
 <meta property="og:url" content="https://pedagogiamh.co.il/emergency.html">
 <meta property="og:image" content="https://pedagogiamh.co.il/logo.png">
 <meta property="og:locale" content="he_IL">
@@ -128,6 +128,59 @@
 .ppanel{display:none}
 .ppanel.on{display:block;animation:rise .4s var(--ease) both}
 .ppanel>.sechead:first-child{padding-top:26px}
+
+/* ===== בחירת תפקיד ===== */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px var(--px) 6px}
+.role{display:flex;gap:14px;align-items:center;text-align:start;padding:18px 20px;border:1.5px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--sh-sm);cursor:pointer;font-family:inherit;color:var(--navy);transition:border-color .18s var(--ease)}
+.role:hover{border-color:var(--cyan)}
+.role:focus-visible,.ptab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.role .ic{flex:none;background:var(--blue-100);color:var(--navy-800)}
+.role b{display:block;font-size:var(--fs-lg)}
+.role small{display:block;font-size:var(--fs-sm);color:var(--text2);line-height:1.5}
+.role[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.ptab[hidden]{display:none}
+@media(max-width:760px){.roles{gap:8px}.role{flex-direction:column;text-align:center;padding:12px 6px;gap:8px;justify-content:flex-start}.role b{font-size:.95rem}.role small{display:none}}
+/* ===== תוכן לפי תפקיד ===== */
+.pad{padding:18px var(--px) 0}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px var(--px) 0}
+.steps3 .card,.maasi4 .card,.doclinks .card{padding:20px 22px}
+.steps3 h3,.maasi4 h3,.doclinks h3,.msg h3{font-size:var(--fs-lg);margin:0 0 6px;color:var(--navy)}
+.steps3 p,.maasi4 p,.doclinks p{font-size:var(--fs-sm);color:var(--text2);line-height:1.7;margin:0}
+.steps3 ul,.plain{margin:0;padding-inline-start:18px;font-size:.92rem;line-height:1.7;color:var(--text2)}
+.steps3 li,.plain li{margin-bottom:6px}
+.steps3 a,.ctbl a,.src a,.pad .notice a{color:var(--accent);font-weight:700}
+.maasi4{padding:18px var(--px) 0}
+.divuach{display:flex;gap:18px;align-items:center;margin:22px var(--px) 0;padding:20px 26px;border-radius:18px;background:var(--navy);color:#fff}
+.divuach[hidden]{display:none}
+.divuach .ic{flex:none;background:rgba(255,255,255,.16);color:#fff}
+.divuach .tx{flex:1}
+.divuach b{display:block;font-size:1.3rem;line-height:1.3}
+.divuach .tx span{font-size:.95rem;line-height:1.6;color:#E3EAF1}
+.divuach a{flex:none;background:#fff;color:var(--navy);font-weight:700;font-size:1.02rem;border-radius:999px;padding:13px 28px;text-decoration:none}
+.divuach a:hover{background:var(--cyan-100)}
+.divuach a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){.divuach{flex-wrap:wrap;padding:18px;gap:12px}.divuach .tx{flex:1 1 200px}.divuach a{width:100%;text-align:center}}
+.tblwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:18px}
+.ctbl{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.6}
+.ctbl caption{text-align:start;font-weight:700;color:var(--navy);padding:14px 18px 8px;font-size:1.02rem}
+.ctbl th,.ctbl td{text-align:start;vertical-align:top;padding:10px 18px;border-top:1px solid var(--border)}
+.ctbl th{color:var(--navy);background:var(--soft-bg)}
+.ctbl td{color:var(--text2)}
+.ctbl .hr{white-space:nowrap}
+.ctbl td:first-child{color:var(--navy);font-weight:600}
+@media(max-width:600px){.ctbl th,.ctbl td{padding:9px 11px}}
+.src{font-size:.88rem;color:var(--text2);margin:14px 0 0}
+.notice.warn{border-inline-start:4px solid #8A5A00;background:#FFFCF3;margin-bottom:18px}
+.msgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px var(--px) 0}
+.msgs.one{grid-template-columns:1fr}
+.msg{padding:20px 22px;display:flex;flex-direction:column;align-items:flex-start}
+.msgtx{white-space:pre-line;background:var(--soft-bg);border-radius:12px;padding:14px 16px;font-size:.92rem;line-height:1.75;width:100%;flex:1}
+.msg .shelf-copy{margin:12px 0 0;padding:9px 18px;font-size:.88rem}
+.doclinks .card{text-decoration:none}
+.kavim{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px var(--px) 0}
+.kavim a{display:block;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--text2);font-size:.88rem;line-height:1.5}
+.kavim b{display:block;font-size:1.35rem;color:var(--navy);text-align:right}
+@media(max-width:900px){.steps3,.msgs{grid-template-columns:1fr}.kavim{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -350,50 +403,259 @@
     <h1 class="rv d1">למידה בחירום</h1>
   </div>
   <div class="rv d2 headshot">
-    <img src="img/yotzer/media.jpg" alt="תלמידים לומדים מול מחשבים" width="1024" height="484">
-    <span class="chip">מהשטח · החינוך היוצר</span>
+    <img src="img/cherum-lemida.svg" alt="איור: שיעור מקוון במחשב, ולצידו טלפון עם הודעה קולית ודף עבודה" width="1024" height="576">
   </div>
 </div>
 
-<div class="grid c3" style="padding:24px var(--px) 6px" data-pn-skip>
-  <a class="card rv" href="#model" style="padding:20px 22px">
-    <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-    <h2 style="font-size:var(--fs-lg);margin:11px 0 2px">יש לי שיעור חי היום</h2>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">מודל 15/25/10, בנק שגרות פתיחה ומחולל השיעורים ‹</p>
-  </a>
-  <a class="card rv d1" href="#lomasach" style="padding:20px 22px">
-    <div class="ic" style="background:var(--teal-100);color:#1f5a54"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M2 20h20"/><path d="m3 3 18 18"/></svg></div>
-    <h2 style="font-size:var(--fs-lg);margin:11px 0 2px">לחלק מהתלמידים אין מסך</h2>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">מסלול לימוד מלא בוואטסאפ, בטלפון ובדף מודפס ‹</p>
-  </a>
-  <a class="card rv d2" href="#p-madaf" style="padding:20px 22px">
-    <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4z"/><path d="M13 5h7v14h-7z"/><path d="M4 9h7M13 9h7"/></svg></div>
-    <h2 style="font-size:var(--fs-lg);margin:11px 0 2px">התלמידים לומדים לבד</h2>
-    <p style="font-size:var(--fs-sm);color:var(--text2)">מדף ההעשרה — שיעורים חיים, קורסים וסיורים מוכנים לשליחה ‹</p>
-  </a>
+<div class="roles" id="roles" role="group" aria-label="בחירת תפקיד" data-pn-skip>
+  <button type="button" class="role" data-r="menahel" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></span><span><b>מנהל.ת</b><small>מה עושים עכשיו, מיפוי והודעות מוכנות</small></span></button>
+  <button type="button" class="role" data-r="rakaz" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>רכז.ת פדגוגי.ת</b><small>מערכת שעות, תוכנית שבועית ומילוי מקום</small></span></button>
+  <button type="button" class="role" data-r="more" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3z"/><path d="M12 16v4M8 20h8M7 8h6M7 11h4"/></svg></span><span><b>מורה</b><small>מודל שיעור, מגמה מעשית, ללא מסך וקשר עם תלמידים</small></span></button>
 </div>
 
-
 <nav class="ptabs" id="ptabs" role="tablist" aria-label="מדורי העמוד">
-  <button class="ptab on" role="tab" aria-selected="true" data-p="p-shiur">השיעור</button>
-  <button class="ptab" role="tab" aria-selected="false" data-p="p-madaf">מדף ההעשרה</button>
-  <button class="ptab" role="tab" aria-selected="false" data-p="p-nomask">ללא מסך</button>
-  <button class="ptab" role="tab" aria-selected="false" data-p="p-kesher">קשר וליווי</button>
-  <button class="ptab" role="tab" aria-selected="false" data-p="p-talmid">לתלמידים</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-m-achshav" data-role="menahel" hidden>מה עושים עכשיו</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-m-mipuy" data-role="menahel" hidden>מיפוי</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-m-hodaot" data-role="menahel" hidden>הודעות מוכנות</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-r-maarechet" data-role="rakaz" hidden>מערכת שעות</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-r-tichnun" data-role="rakaz" hidden>תעדוף ותוכנית שבועית</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-r-chaser" data-role="rakaz" hidden>כשחסר מורה</button>
+  <button class="ptab on" role="tab" aria-selected="true" data-p="p-shiur" data-role="more">השיעור</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-maasi" data-role="more">מגמה מעשית</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-nomask" data-role="more">ללא מסך</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-kesher" data-role="more">קשר וליווי</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-talmid" data-role="more">לתלמידים</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-madaf" data-role="all">מדף ההעשרה</button>
 </nav>
+
+<div class="divuach" id="divuach" hidden data-pn-skip>
+  <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 13l2.2 2.2L15.5 11"/></svg></div>
+  <div class="tx"><b>דיווח חירום יומי</b><span>מתכונת הלמידה והנוכחות בבית הספר. ממלאים המנהל.ת או הרכז.ת הפדגוגי.ת, דיווח אחד ביום.</span></div>
+  <a href="https://tfasim.pedagogiamh.co.il/divuach/" target="_blank" rel="noopener">למילוי הדיווח<span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+</div>
+
+<section class="ppanel" id="p-m-achshav" role="tabpanel" data-role="menahel">
+<div class="sechead rv" id="achshav">
+  <div class="kicker">למנהל.ת</div>
+  <h2>מה עושים עכשיו</h2>
+  <p>שלושה שלבים, לפי הסדר. ההנחיות הביטחוניות משתנות, ולכן בכל בוקר בודקים קודם את הנחיות פיקוד העורף לאזור של בית הספר.</p>
+</div>
+<div class="steps3">
+  <div class="card rv"><h3>היום</h3><ul>
+    <li>בודקים את הנחיות פיקוד העורף ומחליטים על מתכונת הלמידה: בבית הספר, מרחוק או משולבת.</li>
+    <li>מכנסים את הצל״ח לפגישה קצרה ומחלקים תפקידים.</li>
+    <li>שולחים הודעה אחת ברורה להורים, לתלמידים ולצוות.</li>
+    <li>מוודאים שלכל כיתה יש איש או אשת צוות שיוצרים קשר עם כל תלמיד ותלמידה.</li>
+    <li>ממלאים את הדיווח היומי.</li></ul></div>
+  <div class="card rv d1"><h3>השבוע</h3><ul>
+    <li>ממפים צוות ותלמידים: מי זמין, למי אין מחשב או אינטרנט, ועם מי אין קשר.</li>
+    <li>מאשרים עם הרכז.ת הפדגוגי.ת מערכת שעות קצרה וקבועה.</li>
+    <li>קובעים שיחה קצרה של כל הצוות, פעמיים בשבוע, גם כדי לשמוע מה שלומם.</li>
+    <li>עוברים עם היועצ.ת על התלמידים שזקוקים לתמיכה רגשית.</li>
+    <li>פונים למפקח.ת כשחסרים ציוד, מורים או מענה.</li></ul></div>
+  <div class="card rv d2"><h3>בחזרה לשגרה</h3><ul>
+    <li>פותחים בשיחה בכיתה, ורק אחר כך חוזרים ללימודים.</li>
+    <li>חוזרים בהדרגה. בימים הראשונים ממעטים במבחנים.</li>
+    <li>בודקים בכל מקצוע מה נלמד בפועל ומה צריך להשלים.</li>
+    <li>יוצרים קשר אישי עם מי שלא חזרו.</li>
+    <li>מסכמים עם הצל״ח מה עבד ומה משנים לפעם הבאה.</li></ul></div>
+</div>
+</section>
+
+<section class="ppanel" id="p-m-mipuy" role="tabpanel" data-role="menahel">
+<div class="sechead rv" id="mipuy">
+  <div class="kicker">למנהל.ת</div>
+  <h2>מיפוי צוות ותלמידים</h2>
+  <p>השאלות שכדאי לברר, ומה עושים עם כל תשובה. את הרשימה השמית שומרים בבית הספר בלבד.</p>
+</div>
+<div class="pad">
+  <div class="tblwrap rv" tabindex="0" role="region" aria-label="מיפוי תלמידים"><table class="ctbl">
+    <caption>תלמידים</caption>
+    <thead><tr><th scope="col">מה מבררים</th><th scope="col">מה עושים</th></tr></thead>
+    <tbody>
+      <tr><td>אין מחשב או אינטרנט יציב</td><td>משאילים ציוד אם אפשר, פונים לרשות המקומית, ומעבירים ל<a href="#lomasach">מסלול ללא מסך</a>.</td></tr>
+      <tr><td>אין מקום מתאים ללמוד בבית</td><td>קובעים שעה נוחה לשיחה, ומעדיפים משימות קצרות שאפשר להשלים בכל שעה.</td></tr>
+      <tr><td>לא נכנסים לשיעורים או לא עונים</td><td>אחרי יומיים בלי מענה מעדכנים את היועצ.ת ומתקשרים גם להורים.</td></tr>
+      <tr><td>פגיעה, אובדן, פינוי או בן משפחה במילואים</td><td>מעדכנים את היועצ.ת באותו יום וקובעים איש או אשת קשר קבועים.</td></tr>
+      <tr><td>לקות למידה או הפרעת קשב</td><td>פועלים לפי <a href="cherum-lekuyot-lemida.html">ההמלצות ללמידה מקוונת</a>.</td></tr>
+      <tr><td>נבחנים השנה בבגרות או בגמר</td><td>מקבלים עדיפות במערכת השעות ובקבוצות החיזוק.</td></tr>
+    </tbody></table></div>
+  <div class="tblwrap rv" tabindex="0" role="region" aria-label="מיפוי צוות"><table class="ctbl">
+    <caption>צוות</caption>
+    <thead><tr><th scope="col">מה מבררים</th><th scope="col">מה עושים</th></tr></thead>
+    <tbody>
+      <tr><td>מי במילואים, מי פונו ומי מטפלים בילדים בבית</td><td>מתאימים את השעות, ומעבירים לרכז.ת הפדגוגי.ת כדי לתכנן מילוי מקום.</td></tr>
+      <tr><td>מי זקוקים לעזרה בהוראה מרחוק</td><td>מצמידים עמית או עמיתה מהצוות, או רכז.ת תקשוב.</td></tr>
+      <tr><td>מה שלום אנשי הצוות</td><td>כל חבר.ת הנהלה יוצרים קשר אישי עם קבוצה קטנה מהצוות, פעם בשבוע.</td></tr>
+    </tbody></table></div>
+</div>
+</section>
+
+<section class="ppanel" id="p-m-hodaot" role="tabpanel" data-role="menahel">
+<div class="sechead rv" id="hodaot">
+  <div class="kicker">למנהל.ת</div>
+  <h2>הודעות מוכנות</h2>
+  <p>מעתיקים, משלימים את מה שבסוגריים המרובעים ושולחים.</p>
+</div>
+<div class="msgs">
+  <div class="card rv msg"><h3>להורים · מעבר ללמידה מרחוק</h3><div class="msgtx" id="msg1">הורים יקרים,
+בהתאם להנחיות פיקוד העורף, החל מ[יום ותאריך] נלמד מרחוק.
+יום הלימודים ייפתח בשעה [שעה] במפגש עם המחנכ.ת. הקישור ומערכת השעות יישלחו בקבוצת הכיתה.
+אם אין בבית מחשב או חיבור לאינטרנט, או אם יש משהו שחשוב שנדע, נשמח שתפנו אל [שם ותפקיד] בטלפון [מספר].
+אנחנו כאן לכל שאלה.
+[שם המנהל.ת], [שם בית הספר]</div><button type="button" class="shelf-copy" data-copy="msg1">העתקת ההודעה</button></div>
+  <div class="card rv msg"><h3>לתלמידים · היום הראשון</h3><div class="msgtx" id="msg2">תלמידות ותלמידים יקרים,
+החל מ[יום ותאריך] אנחנו לומדים מרחוק. ניפגש בשעה [שעה] בקישור: [קישור].
+היום קצר: מפגש פתיחה, [מספר] שיעורים ומשימה אחת.
+אם אין לכם אפשרות להתחבר, כתבו למחנכ.ת ונמצא יחד דרך אחרת.
+אם אתם מרגישים לחץ או פחד, אפשר לפנות אליי, למחנכ.ת או ליועצ.ת.
+[שם המנהל.ת]</div><button type="button" class="shelf-copy" data-copy="msg2">העתקת ההודעה</button></div>
+  <div class="card rv msg"><h3>לצוות · פתיחת השבוע</h3><div class="msgtx" id="msg3">צוות יקר,
+תודה על העבודה שלכם בימים האלה.
+השבוע נלמד במתכונת: [בבית הספר / מרחוק / משולבת]. מערכת השעות מצורפת.
+שלושה דברים שחשובים השבוע:
+1. קשר יומי קצר עם כל תלמיד ותלמידה.
+2. רישום נוכחות בכל שיעור.
+3. עדכון היועצ.ת אם אין מענה יומיים, ומיד אם יש חשש לשלום התלמיד.ה.
+ניפגש לשיחת צוות ב[יום ושעה]. אם קשה לכם להגיע או ללמד השבוע, דברו איתי ונמצא פתרון.
+[שם המנהל.ת]</div><button type="button" class="shelf-copy" data-copy="msg3">העתקת ההודעה</button></div>
+  <div class="card rv msg"><h3>להורים · חזרה לבית הספר</h3><div class="msgtx" id="msg4">הורים יקרים,
+בהתאם להנחיות פיקוד העורף, ב[יום ותאריך] נחזור ללמוד בבית הספר. היום ייפתח בשעה [שעה] ויסתיים בשעה [שעה].
+בשעות הראשונות נקדיש זמן לשיחה בכיתות, ונחזור ללימודים בהדרגה.
+אם חל שינוי שחשוב שנדע, או אם הבן או הבת מתקשים לחזור, נשמח שתפנו אל [שם ותפקיד] בטלפון [מספר].
+נשמח לראות את כולם.
+[שם המנהל.ת], [שם בית הספר]</div><button type="button" class="shelf-copy" data-copy="msg4">העתקת ההודעה</button></div>
+</div>
+</section>
+
+<section class="ppanel" id="p-r-maarechet" role="tabpanel" data-role="rakaz">
+<div class="sechead rv" id="maarechet">
+  <div class="kicker">לרכז.ת הפדגוגי.ת</div>
+  <h2>מערכת שעות בחירום</h2>
+  <p>שתי דוגמאות להתאמה לבית הספר. משרד החינוך ממליץ על מפגשים של עד 45 דקות, ועל שתיים או שלוש יחידות לימוד מובנות ביום.</p>
+</div>
+<div class="pad">
+  <div class="tblwrap rv" tabindex="0" role="region" aria-label="דוגמה ליום למידה מרחוק"><table class="ctbl">
+    <caption>יום למידה מרחוק</caption>
+    <thead><tr><th scope="col">שעה</th><th scope="col">מה עושים</th><th scope="col">מי</th></tr></thead>
+    <tbody>
+      <tr><td class="hr">9:00–9:30</td><td>מפגש פתיחה: מה שלומכם, נוכחות וסדר היום</td><td>מחנכ.ת</td></tr>
+      <tr><td class="hr">9:45–10:30</td><td>שיעור חי: מקצוע בעדיפות גבוהה</td><td>מורה מקצועי.ת</td></tr>
+      <tr><td class="hr">10:30–10:45</td><td>הפסקה</td><td></td></tr>
+      <tr><td class="hr">10:45–11:30</td><td>שיעור חי: מקצוע שני או מקצוע המגמה</td><td>מורה מקצועי.ת</td></tr>
+      <tr><td class="hr">11:30–12:00</td><td>הפסקה</td><td></td></tr>
+      <tr><td class="hr">12:00–13:00</td><td>עבודה עצמאית, קבוצת חיזוק קטנה או שיחה אישית</td><td>מורים זמינים לשאלות</td></tr>
+      <tr><td class="hr">13:00–13:20</td><td>סגירת יום: מה למדנו ומה מחכה מחר</td><td>מחנכ.ת</td></tr>
+    </tbody></table></div>
+  <div class="tblwrap rv" tabindex="0" role="region" aria-label="דוגמה לשבוע משולב"><table class="ctbl">
+    <caption>שבוע משולב: בבית הספר ומרחוק</caption>
+    <thead><tr><th scope="col">יום</th><th scope="col">בבית הספר</th><th scope="col">מרחוק</th></tr></thead>
+    <tbody>
+      <tr><td>ראשון</td><td>י״ב: הכנה לבגרות ולגמר</td><td>ט׳, י׳, י״א</td></tr>
+      <tr><td>שני</td><td>י״א: סדנאות המגמה</td><td>ט׳, י׳, י״ב</td></tr>
+      <tr><td>שלישי</td><td>י׳: סדנאות המגמה ומקצועות הליבה</td><td>ט׳, י״א, י״ב</td></tr>
+      <tr><td>רביעי</td><td>ט׳: מקצועות הליבה וזמן כיתה</td><td>י׳, י״א, י״ב</td></tr>
+      <tr><td>חמישי</td><td>קבוצות קטנות מכל השכבות: חיזוק והשלמות</td><td>שאר התלמידים</td></tr>
+    </tbody></table></div>
+  <ul class="plain rv">
+    <li>מספר התלמידים בבית הספר נקבע לפי הנחיות פיקוד העורף והמקום במרחב המוגן.</li>
+    <li>את ימי הנוכחות מקדישים קודם כול למה שקשה ללמד מרחוק: עבודה מעשית, מעבדות וקבוצות חיזוק.</li>
+    <li>שומרים על שעות קבועות. שינוי אחד בשבוע עדיף על שינוי בכל יום.</li>
+  </ul>
+  <p class="src rv">להרחבה, משרד החינוך: <a href="https://meyda.education.gov.il/files/HighSchool/herum/lion_roar_lemida_merahok_050326.pdf" target="_blank" rel="noopener">סדר יום לדוגמה בחטיבה העליונה</a> · <a href="https://meyda.education.gov.il/files/HighSchool/irgun_hybrid_teaching_2026.pdf" target="_blank" rel="noopener">ארגון למידה היברידית</a></p>
+</div>
+</section>
+
+<section class="ppanel" id="p-r-tichnun" role="tabpanel" data-role="rakaz">
+<div class="sechead rv" id="tiaduf">
+  <div class="kicker">לרכז.ת הפדגוגי.ת</div>
+  <h2>מה מלמדים קודם</h2>
+  <p>כשיש פחות שעות, מחליטים מראש מה נכנס אליהן. מתחילים מהמקצועות שנבחנים בהם השנה.</p>
+</div>
+<div class="steps3">
+  <div class="card rv"><h3>עדיפות ראשונה</h3><p>מקצועות שיש בהם השנה בחינת בגרות או גמר. מסדרים אותם לפי תאריך הבחינה ומשבצים בשיעורים חיים.</p></div>
+  <div class="card rv d1"><h3>עדיפות שנייה</h3><p>נושאים שהמשך הלימוד נשען עליהם, ומקצועות המגמה. משלבים שיעור חי עם עבודה עצמאית.</p></div>
+  <div class="card rv d2"><h3>אפשר לדחות</h3><p>נושאים שאפשר ללמד אחרי החזרה, או להעביר כמשימת העשרה מתוך <a href="#p-madaf">מדף ההעשרה</a>.</p></div>
+</div>
+<div class="pad">
+  <div class="notice rv">מועדי הבחינות נמצאים ב<a href="luach-mivchanim.html">לוח המבחנים</a>. שינוי במועד או בתוכן הבחינה תקף רק אחרי הודעה רשמית.</div>
+</div>
+<div class="sechead rv" id="shavua">
+  <h2>תוכנית שבועית למורה</h2>
+  <p>נוסח אחיד לכל המורים. מבקשים למלא אותו עד יום חמישי, לשבוע שאחריו.</p>
+</div>
+<div class="msgs one">
+  <div class="card rv msg"><div class="msgtx" id="msg5">תוכנית שבועית · [מקצוע] · כיתה [כיתה] · שבוע [תאריך]
+1. מה התלמידים ידעו לעשות בסוף השבוע: [מטרה אחת]
+2. שיעורים חיים: [ימים ושעות], הנושא בכל שיעור: [נושא]
+3. עבודה עצמאית: [משימה], זמן משוער: [דקות], להגשה עד: [יום]
+4. לתלמידים בלי מחשב: [שיחה / הודעה קולית / דף מודפס]
+5. איך בודקים שהבינו: [כרטיס יציאה / תוצר / שיחה]
+6. תלמידים שזקוקים לחיזוק, מספר בלבד: [מספר], ומתי: [יום ושעה]</div><button type="button" class="shelf-copy" data-copy="msg5">העתקת התבנית</button></div>
+</div>
+</section>
+
+<section class="ppanel" id="p-r-chaser" role="tabpanel" data-role="rakaz">
+<div class="sechead rv" id="chaser">
+  <div class="kicker">לרכז.ת הפדגוגי.ת</div>
+  <h2>כשחסר מורה</h2>
+  <p>הפתרון תלוי במשך ההיעדרות. בכל מקרה מודיעים לכיתה מראש מה קורה בשיעור.</p>
+</div>
+<div class="steps3">
+  <div class="card rv"><h3>יום או יומיים</h3><ul>
+    <li>משימה עצמאית אחת מתוך התוכנית השבועית.</li>
+    <li>מורה אחר.ת פותחים את המפגש, רושמים נוכחות ומסבירים את המשימה.</li></ul></div>
+  <div class="card rv d1"><h3>עד שבועיים</h3><ul>
+    <li>מאחדים שתי כיתות מקבילות לשיעור חי אחד.</li>
+    <li>מפנים לשיעורים חיים או לקורס מתוך <a href="#p-madaf">מדף ההעשרה</a>, עם משימה לבדיקה.</li>
+    <li>בונים שיעור ב<a href="mecholel.html?mode=remote">מחולל השיעורים</a>, ומורה מאותו תחום עובר.ת עליו.</li></ul></div>
+  <div class="card rv d2"><h3>יותר משבועיים</h3><ul>
+    <li>מעדכנים את המנהל.ת ומחפשים מחליפ.ה קבוע.ה.</li>
+    <li>במקצוע שנבחנים בו השנה, פונים גם למפקח.ת.</li>
+    <li>מעבירים למחליפ.ה את התוכנית השבועית ואת מה שכבר נלמד.</li></ul></div>
+</div>
+</section>
+
+<section class="ppanel" id="p-maasi" role="tabpanel" data-role="more">
+<div class="sechead rv" id="maasi">
+  <div class="kicker">למורי המגמות</div>
+  <h2>מגמה מעשית מהבית</h2>
+  <p>את העבודה בסדנה אי אפשר להעביר הביתה, אבל אפשר ללמד את מה שלפניה ואחריה: תכנון, התבוננות, הסבר ותיעוד.</p>
+</div>
+<div class="grid c4 maasi4">
+  <div class="card rv"><h3>תכנון</h3><p>סקיצה, רשימת חומרים וכלים, חישוב כמויות ועלות, וסדר פעולות.</p></div>
+  <div class="card rv d1"><h3>הדגמה מצולמת</h3><p>המורה מצלמים פעולה אחת, עד חמש דקות. התלמידים עוצרים בכל שלב וכותבים מה נעשה ולמה.</p></div>
+  <div class="card rv"><h3>ניתוח מקרה</h3><p>תמונה של תקלה או של עבודה מוגמרת. מה רואים? מה הסיבה? מה הייתם עושים אחרת?</p></div>
+  <div class="card rv d1"><h3>תיק עבודות</h3><p>בוחרים עבודה שכבר נעשתה בסדנה, מוסיפים תמונות וכותבים הסבר מקצועי קצר.</p></div>
+</div>
+<div class="pad">
+  <div class="notice rv warn"><b>בטיחות:</b> לא נותנים לבצע בבית משימות עם מכונות, כלי חיתוך, חשמל, אש, חומרים כימיים או עבודה על רכב. את אלה עושים רק בסדנה, בהשגחת מורה.</div>
+  <div class="tblwrap rv" tabindex="0" role="region" aria-label="רעיונות למשימות לפי תחום"><table class="ctbl">
+    <caption>רעיונות לפי תחום</caption>
+    <thead><tr><th scope="col">תחום</th><th scope="col">משימה שאפשר לעשות בבית</th></tr></thead>
+    <tbody>
+      <tr><td>בישול וקונדיטאות</td><td>בונים תפריט לאירוע של 20 איש, מחשבים כמויות ועלות למנה ומציינים אלרגנים.</td></tr>
+      <tr><td>רכב</td><td>מקבלים תיאור של תקלה וכותבים סדר בדיקות: מה בודקים קודם ולמה.</td></tr>
+      <tr><td>חשמל ואלקטרוניקה</td><td>קוראים שרטוט, מסמנים את הרכיבים ומסבירים מה יקרה אם אחד מהם יתנתק.</td></tr>
+      <tr><td>עיצוב שיער וטיפוח</td><td>בונים כרטיס לקוח.ה: שאלות לפני הטיפול, התאמה ותכנון שלבי העבודה.</td></tr>
+      <tr><td>עיצוב ומדיה</td><td>מכינים לוח השראה, שלוש סקיצות והסבר קצר לבחירה באחת מהן.</td></tr>
+      <tr><td>חינוך וטיפול</td><td>מתכננים פעילות קצרה לקבוצת גיל אחת: מטרה, מהלך וציוד.</td></tr>
+    </tbody></table></div>
+  <p class="src rv">לשאלה אם משימה מהבית נחשבת לשעות המעשיות, פונים ל<a href="pikuah-miktzoi.html">פיקוח המקצועי של המגמה</a>.</p>
+</div>
+</section>
 
 <section class="ppanel on" id="p-shiur" role="tabpanel">
 <div class="sechead rv" id="model">
-  <div class="kicker">הלב של העמוד</div>
   <h2>מודל השיעור בחירום — 15 / 25 / 10</h2>
-  <p>המחקר על הוראה מרחוק בחירום אומר דבר אחד ברור: מפגש חי ארוך לא עובד. מה שעובד הוא <b>מפגש קצר שמייצר נוכחות</b>, ואחריו עבודה עצמאית מובנית. זו המסגרת לשיעור של 50 דקות — מכווצים או מותחים לפי האורך שלכם.</p>
+  <p>מפגש חי קצר, עבודה עצמאית מובנית וסגירה משותפת. זו מסגרת לשיעור של 50 דקות, וכדאי להתאים אותה לאורך השיעור אצלכם. סקירות מחקר מצאו שאיכות ההוראה חשובה יותר מהאמצעי שבו היא מועברת.</p>
 </div>
 <div style="padding:6px var(--px) 0">
   <div class="model rv">
     <div class="seg" style="--sg:var(--cyan)">
       <div class="min">15<small>דקות</small></div>
-      <h3>מפגש חי — נוכחות</h3>
-      <p>שגרת פתיחה קצרה, מי נמצא ומי חסר, ואז הסבר אחד ממוקד. זהו. לא מרצים 45 דקות מול מסך שחור.</p>
+      <h3>מפגש חי</h3>
+      <p>שגרת פתיחה קצרה, מי נמצא ומי חסר, ואז הסבר אחד ממוקד.</p>
     </div>
     <div class="seg" style="--sg:var(--teal)">
       <div class="min">25<small>דקות</small></div>
@@ -407,7 +669,7 @@
     </div>
   </div>
   <div class="notice rv" style="margin-top:14px;border-inline-start:4px solid var(--accent)">
-    <b style="color:var(--accent)">כלל אצבע:</b> אם השיעור לא מסתיים בכרטיס יציאה — אין לכם מושג מי למד. בחירום זה הנתון החשוב ביותר שיש.
+    <b style="color:var(--accent)">חשוב:</b> כרטיס היציאה מראה מי הבינו ומי זקוקים לעזרה לפני השיעור הבא.
   </div>
 </div>
 
@@ -424,8 +686,8 @@
 
 <div class="sechead rv" id="ptichot">
   <div class="kicker">בנק · להעתקה</div>
-  <h2>שגרות פתיחה — שלוש הדקות שמחזירות קבוצה</h2>
-  <p>בחירום התלמידים לא מגיעים לשיעור, הם מגיעים מהיום שלהם. פתיחה קצרה אחת עושה את ההבדל בין קבוצה למסך שחור. בחרו אחת, אל תמציאו כל יום מחדש.</p>
+  <h2>שגרות פתיחה</h2>
+  <p>פתיחה קצרה עוזרת לתלמידים להתפנות ללמידה. כדאי לבחור אחת ולחזור עליה כמה ימים ברצף.</p>
 </div>
 <div style="padding:6px var(--px) 0">
   <div class="bank rv">
@@ -438,7 +700,7 @@
     <div class="it" style="--bc:var(--cyan)"><b>מהשטח שלנו</b><span>שאלה מקצועית מהחיים: ״איפה ראיתם השבוע משהו שקשור למה שאנחנו לומדים?״</span><span class="t">3 דקות</span></div>
     <div class="it" style="--bc:var(--teal)"><b>60 שניות שקט</b><span>כל אחד כותב לעצמו מה הוא רוצה להוציא מהשיעור. לא משתפים. רק מתמקדים.</span><span class="t">דקה</span></div>
     <div class="it" style="--bc:var(--blue)"><b>תמונה אחת</b><span>המורה מעלה תמונה מהתחום המקצועי ושואל ״מה אתם רואים?״ אין תשובה נכונה.</span><span class="t">3 דקות</span></div>
-    <div class="it" style="--bc:var(--cyan)"><b>הקול של הקבוצה</b><span>סבב מהיר — כל אחד אומר שלום בשמו, מיקרופון פתוח. נשמע טריוויאלי; זה מה שמחזיר קבוצה.</span><span class="t">3 דקות</span></div>
+    <div class="it" style="--bc:var(--cyan)"><b>הקול של הקבוצה</b><span>סבב מהיר — כל אחד אומר שלום בשמו, מיקרופון פתוח.</span><span class="t">3 דקות</span></div>
     <div class="it" style="--bc:var(--teal)"><b>איפה עצרנו</b><span>תלמיד בתורנות מסכם בשתי שורות את השיעור הקודם. האחריות עוברת לקבוצה.</span><span class="t">3 דקות</span></div>
     <div class="it" style="--bc:var(--blue)"><b>מילה אחת</b><span>״באיזו מילה אחת אתם מגיעים לשיעור?״ סבב בצ׳אט. המורה קורא, לא מנתח.</span><span class="t">2 דקות</span></div>
   </div>
@@ -452,7 +714,7 @@
 <div style="padding:6px var(--px) 0">
   <div class="bank rv">
     <div class="it" style="--bc:var(--blue)"><b>3 · 2 · 1</b><span>שלושה דברים שלמדתי · שניים שאשתמש בהם · שאלה אחת שנשארה לי.</span></div>
-    <div class="it" style="--bc:var(--cyan)"><b>איפה נתקעתי</b><span>״המקום שבו הפסקתי להבין הוא…״ — השאלה שחוסכת שיעור שלם של חזרה מיותרת.</span></div>
+    <div class="it" style="--bc:var(--cyan)"><b>איפה הפסקתי להבין</b><span>״המקום שבו הפסקתי להבין הוא…״ כך יודעים על מה לחזור בשיעור הבא.</span></div>
     <div class="it" style="--bc:var(--teal)"><b>אני מלמד.ת אותך</b><span>כתבו שלוש שורות שמסבירות את הנושא לחבר שהחסיר את השיעור.</span></div>
     <div class="it" style="--bc:var(--blue)"><b>הסולם</b><span>1–5: כמה בטוח.ה שאוכל לעשות את זה לבד מחר? מספר אחד, בלי הסבר.</span></div>
     <div class="it" style="--bc:var(--cyan)"><b>שאלה אנונימית</b><span>שאלה אחת למורה, בלי שם. תמיד יש מי שלא ישאל בקול.</span></div>
@@ -466,9 +728,8 @@
 
 <section class="ppanel" id="p-madaf" role="tabpanel">
 <div class="sechead rv" id="madaf">
-  <div class="kicker">הלב החדש של העמוד</div>
   <h2>מדף ההעשרה</h2>
-  <p>לא רשימת קישורים — מדף. כל פריט כאן נבדק ידנית, פתוח בחינם, ומגיע עם התשובה לשלוש השאלות שמורה שואלת בשתי דקות: <b>כמה זמן זה לוקח</b>, <b>למי זה מתאים</b>, ו<b>איך אני שולחת את זה לקבוצה</b>. סננו לפי מה שיש לכם עכשיו.</p>
+  <p>משאבים בחינם ללמידה בחירום. אפשר לסנן לפי סוג, זמן וקהל, ולהעתיק כל פריט לשליחה לקבוצה.</p>
 </div>
 
 <div style="padding:18px var(--px) 0">
@@ -483,7 +744,7 @@
         <button type="button" class="shelf-f" data-f="kind" data-v="video" aria-pressed="false">צפייה</button>
         <button type="button" class="shelf-f" data-f="kind" data-v="podcast" aria-pressed="false">האזנה</button>
         <button type="button" class="shelf-f" data-f="kind" data-v="bank" aria-pressed="false">מאגר מוכן</button>
-        <button type="button" class="shelf-f" data-f="kind" data-v="guide" aria-pressed="false">מדריך למורה</button>
+        <button type="button" class="shelf-f" data-f="kind" data-v="guide" aria-pressed="false">מדריך לצוות</button>
       </div>
     </div>
     <div class="shelf-grp">
@@ -501,6 +762,8 @@
         <button type="button" class="shelf-f on" data-f="who" data-v="all" aria-pressed="true">הכול</button>
         <button type="button" class="shelf-f" data-f="who" data-v="students" aria-pressed="false">לתלמידים</button>
         <button type="button" class="shelf-f" data-f="who" data-v="teacher" aria-pressed="false">למורה</button>
+        <button type="button" class="shelf-f" data-f="who" data-v="rakaz" aria-pressed="false">לרכז.ת</button>
+        <button type="button" class="shelf-f" data-f="who" data-v="menahel" aria-pressed="false">למנהל.ת</button>
       </div>
     </div>
     <div class="shelf-grp shelf-search">
@@ -526,9 +789,8 @@
 
 <section class="ppanel" id="p-nomask" role="tabpanel">
 <div class="sechead rv" id="lomasach">
-  <div class="kicker">שוויון · לא הערת שוליים</div>
   <h2>מסלול ללא מסך</h2>
-  <p>מהמחקר הבינלאומי על למידה בחירום עולה ממצא שקל לפספס: <b>הערוצים הפשוטים — שיחת טלפון, הודעה קולית, דף מודפס — נתנו את התוצאות הטובות ביותר דווקא לתלמידים החלשים.</b> מסך אינו תנאי ללמידה. אצלנו זה לא תרחיש קיצון אלא מציאות של חלק מהתלמידים, ולכן זה מסלול מלא ולא פתרון חירום.</p>
+  <p>לחלק מהתלמידים אין מחשב או חיבור יציב, ולכן כדאי להכין להם מסלול מלא מראש. מחקרים על למידה בחירום מצאו ששיחות טלפון קבועות עם התלמידים וההורים יכולות לקדם למידה גם בלי מסך.</p>
 </div>
 <div class="grid c3" style="padding:20px var(--px) 6px">
   <div class="card rv" style="padding:22px">
@@ -539,7 +801,7 @@
   <div class="card rv d1" style="padding:22px">
     <div class="ic" style="background:var(--cyan-100);color:var(--accent)"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
     <h3 style="font-size:var(--fs-lg);margin:12px 0 4px">טלפון בסבב</h3>
-    <p style="font-size:var(--fs-sm);color:var(--text2);line-height:1.7">שלוש שיחות של 8 דקות ביום, בסבב קבוע — כל תלמיד מקבל שיחה פעם בשבוע. זה נשמע הרבה; זו ההשקעה עם ההחזר הגבוה ביותר בכל הרשימה הזאת.</p>
+    <p style="font-size:var(--fs-sm);color:var(--text2);line-height:1.7">מחלקים את הכיתה בין אנשי הצוות, כך שכל אחד ואחת מלווים קבוצה קטנה. כל תלמיד ותלמידה מקבלים הודעה קצרה בכל יום ושיחה אישית של כ־8 דקות פעם בשבוע.</p>
   </div>
   <div class="card rv d2" style="padding:22px">
     <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3M9 11h6M9 14h6M9 17h4"/></svg></div>
@@ -552,9 +814,8 @@
 
 <section class="ppanel" id="p-kesher" role="tabpanel">
 <div class="sechead rv" id="kesher">
-  <div class="kicker">הכלי החזק ביותר</div>
   <h2>שיחת הקשר — ארבע דקות</h2>
-  <p>תלמיד שלא מתחבר לא צריך עוד הודעה בקבוצה, הוא צריך שיחה. זה הנוסח — לא לקרוא אותו, רק לדעת לאן הולכים.</p>
+  <p>הקצב המומלץ: קשר קצר בכל יום, ושיחה אישית פעם בשבוע. למי שלא מתחברים לשיעורים מתקשרים באותו יום. הנה מהלך אפשרי לשיחה, במילים שלכם.</p>
 </div>
 <div style="padding:6px var(--px) 0">
   <div class="card rv" style="padding:24px 26px">
@@ -566,7 +827,7 @@
       <div style="margin-top:10px"><b>סגירה —</b> <q>אני שולח.ת לך משימה אחת קטנה. נדבר שוב ביום שלישי.</q> תמיד לקבוע מועד הבא. תמיד משימה אחת, לא שבע.</div>
     </div>
     <div class="notice" style="margin-top:16px;border-inline-start:4px solid #8A5A00;background:#FFFCF3">
-      <b style="color:#8A5A00">מתי מעבירים ליועצת — בלי להתלבט:</b> אין קשר יותר משבוע · שינוי חד בתפקוד או בהתנהגות · אמירה על פגיעה עצמית · חשש לביטחון בבית. בשלושת האחרונים — <b>מיידית</b>, לא בסוף היום.
+      <b style="color:#8A5A00">מתי מעדכנים את היועצ.ת:</b> אין מענה יומיים ברצף · שינוי חד בתפקוד או בהתנהגות · אמירה על פגיעה עצמית · חשש לביטחון בבית. בשלושת האחרונים — <b>מיידית</b>. בחשש לפגיעה פועלים לפי <a href="cherum-chovat-divuach.html" style="color:var(--accent);font-weight:700">חובת הדיווח</a>.
     </div>
   </div>
 </div>
@@ -574,18 +835,17 @@
 <div class="sechead rv">
   <div class="kicker">התאוששות</div>
   <h2>חונכות בקבוצות של שלושה־ארבעה</h2>
-  <p>מכל ההתערבויות שנבדקו להתאוששות מפערי למידה, חונכות בקבוצה קטנה נותנת את התשואה הגבוהה ביותר — הרבה מעבר לשיעור נוסף במליאה. בחירום זה גם המקום שבו תלמיד מרגיש שרואים אותו.</p>
+  <p>חונכות בקבוצה קטנה היא אחת הדרכים היעילות להשלמת פערי למידה, והיא גם מאפשרת קשר אישי.</p>
 </div>
 <div class="grid c3" style="padding:20px var(--px) 6px">
   <div class="card rv" style="padding:20px 22px"><h3 style="font-size:var(--fs-base);margin:0 0 4px">המבנה</h3><p style="font-size:var(--fs-sm);color:var(--text2)">3–4 תלמידים · 30 דקות · פעמיים בשבוע · אותה קבוצה קבועה, אותה שעה קבועה.</p></div>
   <div class="card rv d1" style="padding:20px 22px"><h3 style="font-size:var(--fs-base);margin:0 0 4px">התוכן</h3><p style="font-size:var(--fs-sm);color:var(--text2)">נושא אחד בלבד לכל מפגש. לא ״עוזרים בשיעורי בית״ — מלמדים מיומנות אחת עד הסוף.</p></div>
-  <div class="card rv d2" style="padding:20px 22px"><h3 style="font-size:var(--fs-base);margin:0 0 4px">מי מנחה</h3><p style="font-size:var(--fs-sm);color:var(--text2)">מורה, מורה חונך.ת או תלמיד מכיתה בוגרת. <a href="chanichut.html" style="color:var(--accent);font-weight:700">נתיבי החניכות</a> ומערך אס״א (אלכוהול, סמים ואלימות) שלנו הם התשתית.</p></div>
+  <div class="card rv d2" style="padding:20px 22px"><h3 style="font-size:var(--fs-base);margin:0 0 4px">מי מנחה</h3><p style="font-size:var(--fs-sm);color:var(--text2)">מורה, מורה חונך.ת או תלמיד מכיתה בוגרת.</p></div>
 </div>
 
 <div class="sechead rv" id="rigshi">
-  <div class="kicker">קודם אנשים</div>
   <h2>ששת הערוצים — לפי מודל BASIC Ph</h2>
-  <p>מודל החוסן של פרופ׳ מולי להד אומר שלכל אדם יש ערוץ התמודדות אחר. אחרי אירוע, במקום ״שיחה רגשית״ אחת שמתאימה לשליש מהכיתה — לפתוח כמה ערוצים ולתת לכל אחד להיכנס משלו. פעולה אחת לכל ערוץ, בתוך שיעור רגיל.</p>
+  <p>מודל החוסן של פרופ׳ מולי להד אומר שלכל אדם יש ערוץ התמודדות אחר. אחרי אירוע כדאי להציע כמה דרכים, כדי שכל תלמיד ותלמידה ימצאו את המתאימה להם.</p>
 </div>
 <div style="padding:6px var(--px) 0">
   <div class="tips-grid rv">
@@ -597,7 +857,7 @@
     <div class="tipcard" style="--tc:var(--m-green);--tc-ink:var(--m-green-ink)"><b class="tt">גוף</b> — תנועה, נשימה, לצאת מהכיסא. לפעמים זה כל מה שצריך.</div>
   </div>
   <div class="notice rv" style="margin-top:16px;border-inline-start:4px solid #2b5a7a">
-    <b style="color:#2b5a7a">במצוקה נפשית חריפה:</b> ער״ן — קו החירום הנפשי, חיוג <b>1201</b>, זמין 24/7 · או פנייה מיידית ליועצת המוסד
+    <b style="color:#2b5a7a">במצוקה נפשית חריפה:</b> ער״ן — קו החירום הנפשי, חיוג <b>1201</b>, זמין 24/7 · או פנייה מיידית ליועצ.ת בית הספר
   </div>
 </div>
 
@@ -606,8 +866,8 @@
 <section class="ppanel" id="p-talmid" role="tabpanel">
 <div class="sechead rv" id="talmidim">
   <div class="kicker">להעביר לתלמידים</div>
-  <h2>ללמוד לבד — מיומנות שמלמדים, לא מניחים</h2>
-  <p>בחירום הלומד נדרש לנהל את עצמו, וזו בדיוק המיומנות שרוב התלמידים שלנו לא קיבלו. ארבעה כלים שאפשר לשלוח לקבוצה כמו שהם.</p>
+  <h2>ללמוד באופן עצמאי</h2>
+  <p>בלמידה מרחוק התלמידים מנהלים חלק גדול מהזמן בעצמם. ארבעה כלים שאפשר לשלוח לקבוצה.</p>
 </div>
 <div class="grid c3" style="padding:20px var(--px) 6px">
   <div class="card rv" style="padding:20px 22px"><h3 style="font-size:var(--fs-base);margin:0 0 4px">שלוש משימות ביום</h3><p style="font-size:var(--fs-sm);color:var(--text2)">לא יותר. רשימה של שלוש, נמחקות כשגומרים. רשימה ארוכה משתקת.</p></div>
@@ -619,22 +879,29 @@
 </section>
 
 
-<div class="card rv" style="margin:34px var(--px) 8px;padding:24px 26px;background:var(--grad);border:none;color:#fff">
-  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
-    <div style="max-width:660px">
-      <span class="tag" style="background:rgba(255,255,255,.18);color:#fff">למנהל.ת ולרכז.ת</span>
-      <h3 style="color:#fff;font-size:var(--fs-xl);margin:10px 0 4px">הצד הארגוני של החירום</h3>
-      <p style="font-size:var(--fs-md);color:#e9eef1">מיפוי קשר כיתתי, היערכות מראש, דיווח מול המטה והתאמות בבחינות — נמצאים במרחב המנהלים ובמרחב הפיקוח.</p>
-    </div>
-    <div style="display:flex;gap:9px;flex-wrap:wrap">
-      <a class="btn line sm" href="menahalim.html" style="background:#fff">מרחב המנהלים</a>
-      <a class="btn line sm" href="supervision.html" style="background:#fff">מרחב הפיקוח</a>
-    </div>
-  </div>
+<div class="sechead rv" id="mismachim">
+  <h2>נהלים וכלים</h2>
+</div>
+<div class="grid c3 doclinks" style="padding:14px var(--px) 6px">
+  <a class="card rv" href="cherum-lemida-merachok.html"><h3>למידה מרחוק בשעת חירום</h3><p>המתווה: היערכות, מבנה היום ומענים</p></a>
+  <a class="card rv" href="cherum-tzelach.html"><h3>צל״ח</h3><p>הרכב הצוות, תפקידים ותיק חירום</p></a>
+  <a class="card rv" href="cherum-chovat-divuach.html"><h3>חובת דיווח</h3><p>על מה מדווחים, למי ומתי</p></a>
+  <a class="card rv" href="cherum-lekuyot-lemida.html"><h3>לקויות למידה והפרעת קשב</h3><p>התאמות לשיעור, למטלה ולהערכה</p></a>
+  <a class="card rv" href="nihul-merachok.html"><h3>ניהול הלמידה מרחוק</h3><p>נוכחות והגשת מטלות לפי כיתה</p></a>
+  <a class="card rv" href="https://meyda.education.gov.il/files/Mazkirut_Pedagogit/inovation/tichontalkit.pdf" target="_blank" rel="noopener"><h3>ערכת ניהול למנהלים, תשפ״ז</h3><p>משרד החינוך, חטיבת ביניים ועליונה (PDF)</p></a>
+</div>
+<div class="sechead rv" id="siyua">
+  <h2>קווי סיוע</h2>
+</div>
+<div class="kavim rv">
+  <a href="tel:104"><b dir="ltr">104</b><span>פיקוד העורף: הנחיות התגוננות</span></a>
+  <a href="tel:1201"><b dir="ltr">1201</b><span>ער״ן: עזרה ראשונה נפשית, 24 שעות</span></a>
+  <a href="tel:118"><b dir="ltr">118</b><span>משרד הרווחה: סיוע סוציאלי</span></a>
+  <a href="tel:*6552"><b dir="ltr">*6552</b><span>משרד החינוך: מוקד פניות לצוותים, להורים ולתלמידים</span></a>
 </div>
 
 <div class="notice rv" style="margin:14px var(--px) 48px">
-  כל קישור במדף נבדק ידנית ב-7.9.2026. התכנים החיצוניים פתוחים לצפייה באדיבות משרד החינוך וקמפוס IL, מכון דוידסון, אוניברסיטת תל אביב, מוזיאון ישראל, יד ושם, מוזיאון המדע, תאגיד השידור, רשת עמל, מכון ברנקו וייס ורשת עתיד — הקישור חופשי, זכויות היוצרים של בעלי התכנים.
+  התכנים החיצוניים פתוחים לצפייה באדיבות משרד החינוך וקמפוס IL, מכון דוידסון, אוניברסיטת תל אביב, מוזיאון ישראל, יד ושם, מוזיאון המדע, תאגיד השידור, רשת עמל, מכון ברנקו וייס ורשת עתיד — הקישור חופשי, זכויות היוצרים של בעלי התכנים.
 </div>
 
 </main>
@@ -659,14 +926,35 @@
   setNavH(); window.addEventListener('resize',setNavH); window.addEventListener('load',setNavH);
 
   /* עוגן בתוך העמוד -> הכרטיסייה שמכילה אותו */
-  var MAP={model:'p-shiur',mecholel:'p-shiur',ptichot:'p-shiur',yetzia:'p-shiur',
+  var MAP={achshav:'p-m-achshav',mipuy:'p-m-mipuy',hodaot:'p-m-hodaot',maarechet:'p-r-maarechet',
+           tiaduf:'p-r-tichnun',shavua:'p-r-tichnun',chaser:'p-r-chaser',maasi:'p-maasi',
+           model:'p-shiur',mecholel:'p-shiur',ptichot:'p-shiur',yetzia:'p-shiur',
            lomasach:'p-nomask',kesher:'p-kesher',rigshi:'p-kesher',
            talmidim:'p-talmid',madaf:'p-madaf',korsim:'p-madaf'};
 
   function navH(){ return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||64; }
 
+  /* התפקיד שנבחר: מציגים רק את הכרטיסיות שלו, ומדף ההעשרה משותף לכולם */
+  var rolesBox=document.getElementById('roles'), role='more', KEY='pmh:cherum:role';
+  function setRole(r,save){
+    role=r;
+    rolesBox.querySelectorAll('.role').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.r===r?'true':'false'); });
+    bar.querySelectorAll('.ptab').forEach(function(t){ t.hidden=!(t.dataset.role===r||t.dataset.role==='all'); });
+    document.getElementById('divuach').hidden=(r==='more');
+    bar.scrollLeft=0;
+    if(save){ try{ localStorage.setItem(KEY,r); }catch(e){} }
+  }
+  function firstTab(r){ return bar.querySelector('.ptab[data-role="'+r+'"]').dataset.p; }
+  rolesBox.addEventListener('click',function(e){
+    var b=e.target.closest('.role'); if(!b) return;
+    setRole(b.dataset.r,true); show(firstTab(role));
+    history.replaceState(null,'','#'+firstTab(role));
+  });
+
   function show(id,focusId){
     var panel=document.getElementById(id); if(!panel) return;
+    var own=bar.querySelector('.ptab[data-p="'+id+'"]').dataset.role;
+    if(own!=='all'&&own!==role) setRole(own);
     bar.querySelectorAll('.ptab').forEach(function(t){
       var on=(t.dataset.p===id);
       t.classList.toggle('on',on);
@@ -703,6 +991,20 @@
       }
     });
   });
+
+  /* העתקת הודעה או תבנית */
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy), old=b.textContent;
+      function done(){ b.textContent='הועתק'; b.classList.add('ok'); setTimeout(function(){ b.textContent=old; b.classList.remove('ok'); },1800); }
+      function manual(){ var s=getSelection(),g=document.createRange(); g.selectNodeContents(el); s.removeAllRanges(); s.addRange(g); if(document.execCommand('copy')) done(); }
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(done,manual); else manual();
+    });
+  });
+
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  setRole(rolesBox.querySelector('.role[data-r="'+saved+'"]')?saved:'more');
+  show(firstTab(role));
 
   var h=decodeURIComponent(location.hash.slice(1));
   if(h){
