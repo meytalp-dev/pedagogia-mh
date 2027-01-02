@@ -6,7 +6,7 @@
 <script src="/analytics.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>דיווח מתווה למידה · הבית של המנהיגות הפדגוגית היוצרת</title>
-<meta name="description" content="דיווח יומי של מתווה הלמידה בכל בית ספר — למידה מרחוק, היברידית, פיזית או חופשה — ומבט על כל 64 בתי הספר לצוות המטה.">
+<meta name="description" content="דיווח יומי של מתווה הלמידה בכל בית ספר — למידה מרחוק, היברידית, פיזית או חופשה — ומבט על כל בתי הספר לצוות המטה.">
 <meta name="robots" content="noindex">
 <meta name="pmh-year" content="תשפ״ז">
 <meta property="og:type" content="website">
@@ -428,7 +428,7 @@
   <!-- ===== מבט ארצי: מטה ===== -->
   <section class="mv-card" id="mv-nat" hidden aria-labelledby="mv-ntitle">
     <div class="mv-head">
-      <div><h2 id="mv-ntitle">כל בתי הספר<small>64 בתי הספר · לפי שבוע</small></h2></div>
+      <div><h2 id="mv-ntitle">כל בתי הספר<small>לפי שבוע</small></h2></div>
     </div>
     <div class="mv-bar">
       <div class="mv-weeknav">
@@ -473,7 +473,7 @@
 /* ===== דיווח מתווה למידה (18.11.26) =====
    שרת: רויטל/merachok-gas (מתווה.js), אותו שרת של ניהול הלמידה מרחוק.
    כניסה: מפתח בעלי התפקידים שמנור שמר בדפדפן (ts.staff.v1).
-   מנהל.ת / רכז.ת פדגוגי.ת → דיווח על היום. מטה (role: ministry) → כל 64 בתי הספר לפי שבוע.
+   מנהל.ת / רכז.ת פדגוגי.ת → דיווח על היום. מטה (role: ministry) → כל בתי הספר לפי שבוע.
    ?demo=1 → נתונים בדויים, בלי שרת. */
 (function(){
 var BACKEND = "https://script.google.com/macros/s/AKfycbx1rc-lfpe2fNg_KuJU0Czrk1HFwfrCBrO468Cgwp5MQn22pzau6Q0AwehWiQkrfYxS/exec";
@@ -698,9 +698,9 @@ function paintNat(){
   el("mv-days").innerHTML = days.map(function(s){
     var n = d.rows.filter(function(x){ return x.date === s; }).length;
     return '<button type="button" role="tab" aria-selected="' + (s === NAT.day) + '" class="' + (s === NAT.day ? "on" : "") + '" data-d="' + s + '">' +
-      DAYL[dow(s)] + " " + dm(s) + "<small>" + (s > d.today ? "—" : n + "/64") + "</small></button>";
+      DAYL[dow(s)] + " " + dm(s) + "<small>" + (s > d.today ? "—" : n + "/" + d.schools.length) + "</small></button>";
   }).join("");
-  /* סיכום היום שנבחר — על כל 64 */
+  /* סיכום היום שנבחר — על כל בתי הספר */
   var cnt = { none: 0 }; MODES.forEach(function(m){ cnt[m] = 0; });
   d.schools.forEach(function(s){ var x = BY[s.id + "|" + NAT.day]; if (x) cnt[x.mode]++; else cnt.none++; });
   var fm = el("mv-fmode").value;
@@ -719,7 +719,7 @@ function paintNat(){
   NAT.miss = miss;
   /* הטבלה */
   var list = filtered(BY);
-  el("mv-cnt").textContent = "מוצגים " + list.length + " מתוך 64 בתי ספר";
+  el("mv-cnt").textContent = "מוצגים " + list.length + " מתוך " + d.schools.length + " בתי ספר";
   var head = "<thead><tr><th>סמל</th><th>בית הספר</th><th>רשת</th><th>מחוז</th><th>מגזר</th>" +
     days.map(function(s){ return '<th class="' + (s === NAT.day ? "sel" : "") + '">' + DAYL[dow(s)] + " " + dm(s) + "</th>"; }).join("") + "<th>הערות</th></tr></thead>";
   el("mv-tbl").innerHTML = head + "<tbody>" + list.map(function(s){
