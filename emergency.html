@@ -130,7 +130,10 @@
 .ppanel>.sechead:first-child{padding-top:26px}
 
 /* ===== בחירת תפקיד ===== */
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px var(--px) 6px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:24px var(--px) 6px}
+@media(max-width:1100px){.roles{grid-template-columns:repeat(2,1fr)}}
+.tk .card{display:flex;flex-direction:column;align-items:flex-start}
+.tk .lk{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .role{display:flex;gap:14px;align-items:center;text-align:start;padding:18px 20px;border:1.5px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--sh-sm);cursor:pointer;font-family:inherit;color:var(--navy);transition:border-color .18s var(--ease)}
 .role:hover{border-color:var(--cyan)}
 .role:focus-visible,.ptab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -410,6 +413,7 @@
 <div class="roles" id="roles" role="group" aria-label="בחירת תפקיד" data-pn-skip>
   <button type="button" class="role" data-r="menahel" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></span><span><b>מנהל.ת</b><small>מה עושים עכשיו, מיפוי והודעות מוכנות</small></span></button>
   <button type="button" class="role" data-r="rakaz" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>רכז.ת פדגוגי.ת</b><small>מערכת שעות, תוכנית שבועית ומילוי מקום</small></span></button>
+  <button type="button" class="role" data-r="tikshuv" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span><b>רכז.ת תקשוב · שגריר.ת חדשנות</b><small>כלים מההשתלמות, הדרכה לצוות ושימוש בטוח</small></span></button>
   <button type="button" class="role" data-r="more" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3z"/><path d="M12 16v4M8 20h8M7 8h6M7 11h4"/></svg></span><span><b>מורה</b><small>מודל שיעור, מגמה מעשית, ללא מסך וקשר עם תלמידים</small></span></button>
 </div>
 
@@ -420,6 +424,9 @@
   <button class="ptab" role="tab" aria-selected="false" data-p="p-r-maarechet" data-role="rakaz" hidden>מערכת שעות</button>
   <button class="ptab" role="tab" aria-selected="false" data-p="p-r-tichnun" data-role="rakaz" hidden>תעדוף ותוכנית שבועית</button>
   <button class="ptab" role="tab" aria-selected="false" data-p="p-r-chaser" data-role="rakaz" hidden>כשחסר מורה</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-t-kelim" data-role="tikshuv" hidden>כלים לשיעור מרחוק</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-t-hadracha" data-role="tikshuv" hidden>הדרכה לצוות</button>
+  <button class="ptab" role="tab" aria-selected="false" data-p="p-t-batuach" data-role="tikshuv" hidden>שימוש בטוח</button>
   <button class="ptab on" role="tab" aria-selected="true" data-p="p-shiur" data-role="more">השיעור</button>
   <button class="ptab" role="tab" aria-selected="false" data-p="p-maasi" data-role="more">מגמה מעשית</button>
   <button class="ptab" role="tab" aria-selected="false" data-p="p-nomask" data-role="more">ללא מסך</button>
@@ -613,6 +620,111 @@
     <li>מעדכנים את המנהל.ת ומחפשים מחליפ.ה קבוע.ה.</li>
     <li>במקצוע שנבחנים בו השנה, פונים גם למפקח.ת.</li>
     <li>מעבירים למחליפ.ה את התוכנית השבועית ואת מה שכבר נלמד.</li></ul></div>
+</div>
+</section>
+
+<section class="ppanel" id="p-t-kelim" role="tabpanel" data-role="tikshuv">
+<div class="sechead rv" id="kelim">
+  <div class="kicker">לרכז.ת התקשוב · מתוך ההשתלמות</div>
+  <h2>כלים לשיעור מרחוק</h2>
+  <p>הכלים שהכרנו בהשתלמות, ומה כל אחד מהם נותן כשלומדים מהבית. אפשר להעביר כל כרטיס למורים.</p>
+</div>
+<div class="steps3 tk">
+  <div class="card rv"><h3>NotebookLM · כל היחידה במקום אחד</h3>
+    <p>המורה מעלים חומר שכתבו ליחידה אחת, ומפיקים ממנו סקירה קולית, בוחן ואינפוגרפיקה. מתאים לתלמידים שלא הצטרפו לשיעור החי: אפשר להאזין לסקירה גם בלי מחשב.</p>
+    <p class="lk"><a href="https://lerani.co.il/training/notebooklm/presentation.html" target="_blank" rel="noopener">מצגת הסבר<span class="sr-only"> (נפתח בלשונית חדשה)</span></a><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">פתיחת NotebookLM<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></p></div>
+  <div class="card rv d1"><h3>Gemini Canvas · תרגול עם משוב מיידי</h3>
+    <p>פעילות קצרה שהתלמידים פותחים בטלפון, עם הסבר אחרי כל תשובה. מתאים לתרגול עצמאי בין שיעור לשיעור. הבקשה המוכנה נמצאת בהמשך.</p>
+    <p class="lk"><a href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-04/melave.html#t=k&amp;s=5" target="_blank" rel="noopener">צעד אחר צעד, עם תמונות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a><a href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-04/video/canvas.mp4" target="_blank" rel="noopener">סרטון הדגמה<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></p></div>
+  <div class="card rv d2"><h3>Google Vids · סרטון לפתיחת שיעור</h3>
+    <p>סרטון קצר שפותח שיעור מקוון או מציג נושא חדש. מורידים אותו כקובץ ושולחים לקבוצת הכיתה, כך שאפשר לצפות בו בכל שעה.</p>
+    <p class="lk"><a href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-04/melave.html#t=k&amp;s=10" target="_blank" rel="noopener">צעד אחר צעד, עם תמונות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a><a href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-04/video/vids.mp4" target="_blank" rel="noopener">סרטון הדגמה<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></p></div>
+</div>
+<div class="pad">
+  <a class="card rv mech-card" href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-02/kits/raayonot.html" target="_blank" rel="noopener">
+    <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+    <div>
+      <h3>176 רעיונות לשיעור, עם פרומפט מוכן לכל רעיון</h3>
+      <p>מחברת הרעיונות מההשתלמות: 22 מגמות ומקצועות. המורים בוחרים מקצוע, מעתיקים את הפרומפט ומדביקים ב-Gemini. בוחרים רעיונות שאפשר לבצע בבית, בלי סדנה ובלי מדידה.</p>
+      <span class="go">למחברת הרעיונות ‹</span><span class="sr-only"> (נפתח בלשונית חדשה)</span>
+    </div>
+  </a>
+</div>
+<div class="msgs one">
+  <div class="card rv msg"><h3>בקשה ל-Canvas · תרגול מהבית</h3><div class="msgtx" id="msg6">צור/י ב-Canvas פעילות קצרה לתלמידי [מגמה או מקצוע], כיתה [ט/י/יא/יב], שלומדים עכשיו מהבית: 8 שאלות אמריקאיות על [נושא].
+אחרי כל תשובה: משוב מיידי והסבר של משפט אחד.
+בסוף: ציון, ומה כדאי לחזור עליו לפני השיעור הבא.
+בעברית פשוטה, מימין לשמאל, עם כפתורים גדולים שנוחים בטלפון.
+בלי לבקש שם או פרטים מהתלמידים.</div><button type="button" class="shelf-copy" data-copy="msg6">העתקת הבקשה</button></div>
+</div>
+<div class="pad"><div class="notice rv"><b>לפני ששולחים לתלמידים:</b> פעילות שמפרסמים מ-Canvas דרך Google Sites נפתחת רק למי שנכנסו עם חשבון גוגל של משרד החינוך (avoda-edu). כדאי לבדוק עם תלמיד או תלמידה אחת שהקישור נפתח.</div></div>
+</section>
+
+<section class="ppanel" id="p-t-hadracha" role="tabpanel" data-role="tikshuv">
+<div class="sechead rv" id="hadracha">
+  <div class="kicker">לרכז.ת התקשוב · מתוך ההשתלמות</div>
+  <h2>הדרכה לצוות מרחוק</h2>
+  <p>מבררים מה המורים צריכים, מעבירים הדרכה אחת של 15 דקות בזום, וממשיכים בליווי קצר וקבוע.</p>
+</div>
+<div class="steps3 tk">
+  <div class="card rv"><h3>1. שואלים את המורים</h3>
+    <p>שאלון של שלוש שאלות, בלי שמות. התשובות נכנסות לגיליון שלכם. בונים אותו ב-Apps Script עם Gemini, לפי ההוראות מההשתלמות.</p>
+    <p class="lk"><a href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-01/targil.html" target="_blank" rel="noopener">הוראות בנייה, עם תמונות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></p></div>
+  <div class="card rv d1"><h3>2. מעבירים הדרכה קצרה</h3>
+    <p>כלי אחד בלבד, שעונה על הצורך שעלה בשאלון. המצגת לחדר המורים מוכנה: כותבים בה את שם בית הספר ומשתפים מסך.</p>
+    <p class="lk"><a href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-04/cheder-morim.html" target="_blank" rel="noopener">המצגת לחדר המורים<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></p></div>
+  <div class="card rv d2"><h3>3. ממשיכים ללוות</h3><ul>
+    <li>עשר דקות בתחילת ישיבת צוות קיימת: מורה אחד או אחת מציגים מה עשו.</li>
+    <li>עבודה בזוגות בזום, על שיעור אמיתי של השבוע.</li>
+    <li>המלצה קצרה אחת בשבוע בקבוצת הצוות.</li></ul></div>
+</div>
+<div class="msgs">
+  <div class="card rv msg"><h3>בקשה ל-Gemini · שאלון לצוות</h3><div class="msgtx" id="msg7">אני רכז/ת תקשוב בבית ספר. אני רוצה לבנות שאלון קצר למורים שמלמדים עכשיו מרחוק, ב-Google Apps Script שמחובר לגיליון Google (הסקריפט נפתח מתוך הגיליון: תוספים ← Apps Script).
+דף ווב בעברית, מימין לשמאל, שנראה טוב בטלפון, בלי שם ובלי מייל.
+שלוש שאלות:
+1. מה הכי קשה לך עכשיו בלמידה מרחוק? (בחירה: נוכחות התלמידים / הכנת חומרים / תרגול ומשוב / ציוד וחיבור / אחר)
+2. באיזה נושא תעזור לך הדרכה של 15 דקות? (טקסט חופשי)
+3. מה כבר עובד אצלך, ואפשר לשתף עם הצוות? (טקסט חופשי)
+בלחיצה על "שליחה" התשובה נשמרת כשורה חדשה בגיליון, עם תאריך, ומופיעה הודעת תודה.
+תן לי את הקוד המלא של Code.gs, את הקוד המלא של הקובץ Index (עם I גדולה), והוראות צעד אחר צעד: איפה להדביק, איך לאשר הרשאות ואיך לפרוס כאפליקציית אינטרנט כדי לקבל קישור.</div><button type="button" class="shelf-copy" data-copy="msg7">העתקת הבקשה</button></div>
+  <div class="card rv msg"><h3>בקשה ל-Gemini · תוכנית להדרכה</h3><div class="msgtx" id="msg8">אני רכז/ת תקשוב בבית ספר של הכשרה מקצועית. המורים מלמדים עכשיו מרחוק.
+הצורך של הצוות: [הצורך].
+נושא ההדרכה: [כלי אחד או רעיון אחד].
+כתוב/י ב-Canvas תוכנית להדרכה של 15 דקות בזום:
+1. פתיחה, 2 דקות: דוגמה אחת משיעור אמיתי מרחוק.
+2. הדגמה, 4 דקות: מה אני מראה בשיתוף מסך, צעד אחר צעד.
+3. המורים עושים, 7 דקות: מה כל מורה מכינים לשיעור הקרוב שלהם.
+4. סיום, 2 דקות: צעד אחד לנסות השבוע, ולמי פונים לעזרה.
+5. שתי התנגדויות צפויות מהצוות, ומה עונים בקצרה.
+לפני הכתיבה, שאל/י אותי 3 שאלות על הצוות.
+כתוב/י בעברית פשוטה.</div><button type="button" class="shelf-copy" data-copy="msg8">העתקת הבקשה</button></div>
+</div>
+</section>
+
+<section class="ppanel" id="p-t-batuach" role="tabpanel" data-role="tikshuv">
+<div class="sechead rv" id="batuach">
+  <div class="kicker">לרכז.ת התקשוב · מתוך ההשתלמות</div>
+  <h2>שימוש בטוח ב-AI בלמידה מרחוק</h2>
+  <p>הכללים שכדאי להזכיר לצוות, לפי הנחיות משרד החינוך.</p>
+</div>
+<div class="pad">
+  <div class="tblwrap rv" tabindex="0" role="region" aria-label="מותר, מותר בתנאי ואסור"><table class="ctbl">
+    <caption>מה מותר, ובאילו תנאים</caption>
+    <thead><tr><th scope="col">המצב</th><th scope="col">מה עושים</th></tr></thead>
+    <tbody>
+      <tr><td>מותר</td><td>מורים מכינים בעזרת AI שאלות, מצגת או דף עבודה, בלי פרטים של תלמידים, ובודקים כל תוצר לפני שהוא נשלח.</td></tr>
+      <tr><td>מותר בתנאי</td><td>תלמידים עובדים עם AI מהבית: רק בכלי שמופיע בקטלוג של משרד החינוך ומתאים לגילם, באישור הורים, ואחרי שיחה בכיתה על הסיכונים. בעבודה כותבים באיזה כלי נעזרו.</td></tr>
+      <tr><td>אין אישור הורים</td><td>נותנים פעילות חלופית, בלי AI.</td></tr>
+      <tr><td>אסור</td><td>להעלות לכלי AI שמות, ציונים, תמונות, הקלטות או כל פרט מזהה של תלמידים, מורים או בית הספר. גם לא רשימת נוכחות או צילום מסך של שיעור בזום.</td></tr>
+    </tbody></table></div>
+  <div class="tblwrap rv" tabindex="0" role="region" aria-label="לאן פונים לבדיקה"><table class="ctbl">
+    <caption>איפה בודקים</caption>
+    <thead><tr><th scope="col">השאלה</th><th scope="col">המקור</th></tr></thead>
+    <tbody>
+      <tr><td>האם הכלי מאושר, ולאיזה גיל?</td><td><a href="https://pop.education.gov.il/sherutey-tiksuv-bachinuch/international-digital-ai-tools/ai-tools/" target="_blank" rel="noopener">רשימת הכלים של משרד החינוך<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></td></tr>
+      <tr><td>מה כתוב בהנחיות?</td><td><a href="https://meyda.education.gov.il/files/Pop/0files/lemida-metukshevet/AI/AI-Usage-Guidelines.pdf" target="_blank" rel="noopener">תקציר ההנחיות (PDF)<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></td></tr>
+      <tr><td>איך מסכמים כללים בבית הספר?</td><td><a href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-02/kits/mutar.html" target="_blank" rel="noopener">מה מותר בבית הספר: הערכה מההשתלמות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></td></tr>
+    </tbody></table></div>
 </div>
 </section>
 
@@ -926,7 +1038,7 @@
 
   /* עוגן בתוך העמוד -> הכרטיסייה שמכילה אותו */
   var MAP={achshav:'p-m-achshav',mipuy:'p-m-mipuy',hodaot:'p-m-hodaot',maarechet:'p-r-maarechet',
-           tiaduf:'p-r-tichnun',shavua:'p-r-tichnun',chaser:'p-r-chaser',maasi:'p-maasi',
+           tiaduf:'p-r-tichnun',shavua:'p-r-tichnun',chaser:'p-r-chaser',kelim:'p-t-kelim',hadracha:'p-t-hadracha',batuach:'p-t-batuach',maasi:'p-maasi',
            model:'p-shiur',mecholel:'p-shiur',ptichot:'p-shiur',yetzia:'p-shiur',
            lomasach:'p-nomask',kesher:'p-kesher',rigshi:'p-kesher',
            talmidim:'p-talmid',madaf:'p-madaf',korsim:'p-madaf'};
@@ -939,7 +1051,7 @@
     role=r;
     rolesBox.querySelectorAll('.role').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.r===r?'true':'false'); });
     bar.querySelectorAll('.ptab').forEach(function(t){ t.hidden=!(t.dataset.role===r||t.dataset.role==='all'); });
-    document.getElementById('divuach').hidden=(r==='more');
+    document.getElementById('divuach').hidden=(r==='more'||r==='tikshuv');
     bar.scrollLeft=0;
     if(save){ try{ localStorage.setItem(KEY,r); }catch(e){} }
   }
