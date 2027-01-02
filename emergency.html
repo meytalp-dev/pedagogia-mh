@@ -169,6 +169,16 @@
 .ctbl .hr{white-space:nowrap}
 .ctbl td:first-child{color:var(--navy);font-weight:600}
 @media(max-width:600px){.ctbl th,.ctbl td{padding:9px 11px}}
+.mgbox{padding:20px 22px}
+.mgbox label{display:block;font-weight:700;color:var(--navy);font-size:var(--fs-lg);margin-bottom:10px}
+.mgbox select{width:100%;max-width:560px;font-family:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--border-strong);border-radius:12px;background:#fff;color:var(--text)}
+.mgbox select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#mg-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#mg-out:not(:empty){margin-top:16px}
+.mgit{padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:none}
+.mgit p{flex:1;margin:0;font-size:.95rem;line-height:1.7;color:var(--text)}
+.mgit .shelf-copy{margin:12px 0 0;padding:8px 16px}
+@media(max-width:900px){#mg-out{grid-template-columns:1fr}}
 .src{font-size:.88rem;color:var(--text2);margin:14px 0 0}
 .notice.warn{border-inline-start:4px solid #8A5A00;background:#FFFCF3;margin-bottom:18px}
 .msgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px var(--px) 0}
@@ -593,6 +603,16 @@
 5. איך בודקים שהבינו: [כרטיס יציאה / תוצר / שיחה]
 6. תלמידים שזקוקים לחיזוק, מספר בלבד: [מספר], ומתי: [יום ושעה]</div><button type="button" class="shelf-copy" data-copy="msg5">העתקת התבנית</button></div>
 </div>
+<div class="pad">
+  <a class="card rv mech-card" href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-02/kits/raayonot.html" target="_blank" rel="noopener">
+    <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+    <div>
+      <h3>פרומפטים מוכנים לפעילויות עם AI</h3>
+      <p>בוחרים מגמה או מקצוע, מעתיקים את הפרומפט ומדביקים ב-Gemini. מתאים לשיתוף עם המורים ולהכנת שיעור כשחסר מורה.</p>
+      <span class="go">לבחירת פרומפט ‹</span><span class="sr-only"> (נפתח בלשונית חדשה)</span>
+    </div>
+  </a>
+</div>
 </section>
 
 <section class="ppanel" id="p-r-chaser" role="tabpanel" data-role="rakaz">
@@ -630,17 +650,11 @@
 </div>
 <div class="pad">
   <div class="notice rv warn"><b>בטיחות:</b> לא נותנים לבצע בבית משימות עם מכונות, כלי חיתוך, חשמל, אש, חומרים כימיים או עבודה על רכב. את אלה עושים רק בסדנה, בהשגחת מורה.</div>
-  <div class="tblwrap rv" tabindex="0" role="region" aria-label="רעיונות למשימות לפי תחום"><table class="ctbl">
-    <caption>רעיונות לפי תחום</caption>
-    <thead><tr><th scope="col">תחום</th><th scope="col">משימה שאפשר לעשות בבית</th></tr></thead>
-    <tbody>
-      <tr><td>בישול וקונדיטאות</td><td>בונים תפריט לאירוע של 20 איש, מחשבים כמויות ועלות למנה ומציינים אלרגנים.</td></tr>
-      <tr><td>רכב</td><td>מקבלים תיאור של תקלה וכותבים סדר בדיקות: מה בודקים קודם ולמה.</td></tr>
-      <tr><td>חשמל ואלקטרוניקה</td><td>קוראים שרטוט, מסמנים את הרכיבים ומסבירים מה יקרה אם אחד מהם יתנתק.</td></tr>
-      <tr><td>עיצוב שיער וטיפוח</td><td>בונים כרטיס לקוח.ה: שאלות לפני הטיפול, התאמה ותכנון שלבי העבודה.</td></tr>
-      <tr><td>עיצוב ומדיה</td><td>מכינים לוח השראה, שלוש סקיצות והסבר קצר לבחירה באחת מהן.</td></tr>
-      <tr><td>חינוך וטיפול</td><td>מתכננים פעילות קצרה לקבוצת גיל אחת: מטרה, מהלך וציוד.</td></tr>
-    </tbody></table></div>
+  <div class="card rv mgbox" id="megamot">
+    <label for="mg-sel">רעיונות למשימות לפי מגמה</label>
+    <select id="mg-sel"><option value="">בחירת מגמה</option></select>
+    <div id="mg-out" aria-live="polite"></div>
+  </div>
 </div>
 </section>
 
@@ -679,6 +693,17 @@
       <h3>מחולל השיעורים — שיעור מרחוק לפי 15 / 25 / 10</h3>
       <p>בוחרים תחום ונושא, ומקבלים ערכה שבנויה על המודל: מערך שיעור, מצגת לשיתוף מסך, משימה עצמאית מקוונת, כרטיס יציאה מקוון, משחק ובוחן — עם טיפים להעברה בזום או ב-Meet. הכול נבנה כאן באתר, עם כניסה אחת דרך הרישום במנור.</p>
       <span class="go">לבניית שיעור מרחוק ‹</span>
+    </div>
+  </a>
+</div>
+
+<div style="padding:14px var(--px) 0">
+  <a class="card rv mech-card" href="https://tfasim.pedagogiamh.co.il/shagririm/mifgash-02/kits/raayonot.html" target="_blank" rel="noopener">
+    <div class="ic" style="background:var(--blue-100);color:var(--navy-800)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+    <div>
+      <h3>פרומפטים מוכנים לפעילויות עם AI</h3>
+      <p>בוחרים מגמה או מקצוע, מעתיקים את הפרומפט ומדביקים ב-Gemini. מתקבלת פעילות לשיעור.</p>
+      <span class="go">לבחירת פרומפט ‹</span><span class="sr-only"> (נפתח בלשונית חדשה)</span>
     </div>
   </a>
 </div>
@@ -910,6 +935,7 @@
 <!-- foot:end -->
 
 <script src="emergency-shelf.js" defer></script>
+<script src="cherum-megamot.js" defer></script>
 <script src="site.js" defer></script>
 <script src="search.js" defer></script>
 <script src="/pagenav.js" defer></script>
@@ -926,7 +952,7 @@
 
   /* עוגן בתוך העמוד -> הכרטיסייה שמכילה אותו */
   var MAP={achshav:'p-m-achshav',mipuy:'p-m-mipuy',hodaot:'p-m-hodaot',maarechet:'p-r-maarechet',
-           tiaduf:'p-r-tichnun',shavua:'p-r-tichnun',chaser:'p-r-chaser',maasi:'p-maasi',
+           tiaduf:'p-r-tichnun',shavua:'p-r-tichnun',chaser:'p-r-chaser',maasi:'p-maasi',megamot:'p-maasi',
            model:'p-shiur',mecholel:'p-shiur',ptichot:'p-shiur',yetzia:'p-shiur',
            lomasach:'p-nomask',kesher:'p-kesher',rigshi:'p-kesher',
            talmidim:'p-talmid',madaf:'p-madaf',korsim:'p-madaf'};
